@@ -221,6 +221,11 @@
         color: #5eead4;
         font-weight: 700;
       }
+      html.dark-mode #sg-portal-link {
+        background: rgba(17, 24, 39, 0.92) !important;
+        color: #f1f5f9 !important;
+        border-color: rgba(148, 163, 184, 0.24) !important;
+      }
     `;
     document.head.appendChild(style);
   }
