@@ -709,30 +709,57 @@
       glossaryListEl.appendChild(card);
     });
 
-    // Tooltip logic
+    // Tooltip logic (hover, focus & click)
     const tooltip = document.getElementById('glossary-tooltip');
     const tooltipTitle = document.getElementById('tooltip-title');
     const tooltipBody = document.getElementById('tooltip-body');
+    let activeTrigger = null;
+    let hideTimeout = null;
+
+    function showTooltip(btn) {
+      clearTimeout(hideTimeout);
+      const item = GLOSSARY[btn.dataset.term];
+      if (!item) return;
+      activeTrigger = btn;
+      tooltipTitle.textContent = item.title;
+      tooltipBody.textContent = item.def;
+      tooltip.classList.remove('hidden-tooltip');
+      tooltip.classList.add('visible-tooltip');
+
+      const rect = btn.getBoundingClientRect();
+      const ttRect = tooltip.getBoundingClientRect();
+      const padding = 12;
+      let left = rect.left + rect.width / 2 - ttRect.width / 2;
+      left = Math.max(padding, Math.min(left, window.innerWidth - ttRect.width - padding));
+      let top = rect.top - ttRect.height - 10;
+      if (top < padding) top = rect.bottom + 10;
+      tooltip.style.left = `${left}px`;
+      tooltip.style.top = `${top}px`;
+    }
+
     function hideTooltip() {
       tooltip.classList.remove('visible-tooltip');
       tooltip.classList.add('hidden-tooltip');
+      activeTrigger = null;
     }
+
     document.getElementById('tooltip-close').addEventListener('click', hideTooltip);
     document.querySelectorAll('.glossary-term').forEach(btn => {
+      btn.addEventListener('mouseenter', () => showTooltip(btn));
+      btn.addEventListener('focus', () => showTooltip(btn));
+      btn.addEventListener('mouseleave', () => { hideTimeout = setTimeout(hideTooltip, 150); });
+      btn.addEventListener('blur', () => { hideTimeout = setTimeout(hideTooltip, 150); });
       btn.addEventListener('click', (e) => {
         e.stopPropagation();
-        const item = GLOSSARY[btn.dataset.term];
-        if (!item) return;
-        tooltipTitle.textContent = item.title;
-        tooltipBody.textContent = item.def;
-        const rect = btn.getBoundingClientRect();
-        tooltip.style.left = `${Math.min(window.innerWidth - 330, Math.max(12, rect.left))}px`;
-        tooltip.style.top = `${Math.min(window.innerHeight - 140, rect.bottom + 8)}px`;
-        tooltip.classList.remove('hidden-tooltip');
-        tooltip.classList.add('visible-tooltip');
+        if (activeTrigger === btn && tooltip.classList.contains('visible-tooltip')) hideTooltip();
+        else showTooltip(btn);
       });
     });
-    document.addEventListener('click', hideTooltip);
+    tooltip.addEventListener('mouseenter', () => clearTimeout(hideTimeout));
+    tooltip.addEventListener('mouseleave', () => { hideTimeout = setTimeout(hideTooltip, 150); });
+    document.addEventListener('click', (e) => {
+      if (!tooltip.contains(e.target) && !e.target.classList.contains('glossary-term')) hideTooltip();
+    });
 
     // 2. Interactive Quiz
     const QUIZ_QUESTIONS = [
