@@ -426,26 +426,103 @@
             </p>
           </div>
 
-          <div class="space-y-3 text-xs sm:text-sm">
-            <div class="bg-white border border-stone-200 rounded-xl p-4">
-              <p class="font-bold text-stone-900">1. Råvarebaserte næringer</p>
-              <p class="text-stone-700 mt-1">Må ligge der råvarene finnes eller nær dem for å unngå lang transport eller at ferskvarer ødelegges: landbruk, skogbruk, meierier, slakterier og gruvedrift (som <a href="mineraler.html#fensfeltet" class="underline text-nordic-700">Fensfeltet i Nome, Telemark</a>).</p>
+          <!-- Moderne pedagogisk infografikk: De 5 lokaliseringsfaktorene -->
+          <div class="bg-white border border-stone-200 rounded-2xl p-5 sm:p-6 space-y-5 shadow-xs">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-stone-200 pb-3.5">
+              <div>
+                <span class="text-[11px] font-bold uppercase tracking-wider text-nordic-700 block">Infografikk · Lokaliseringsfaktorer</span>
+                <h3 class="font-serif text-xl font-bold text-stone-900">Hvorfor legger bedrifter seg akkurat der de gjør?</h3>
+              </div>
+              <span class="text-[11px] font-medium px-2.5 py-1 rounded-full bg-nordic-50 text-nordic-800 border border-nordic-200">5 hovedtyper næringer</span>
             </div>
-            <div class="bg-white border border-stone-200 rounded-xl p-4">
-              <p class="font-bold text-stone-900">2. Kraftkrevende næringer</p>
-              <p class="text-stone-700 mt-1">Krever store mengder stabil og rimelig elektrisitet, gjerne nær isfri havn: aluminiumsverk (Høyanger) og kjemisk industri (<strong>Yara og Eramet på Herøya i Porsgrunn</strong>).</p>
+
+            <!-- Central hub banner -->
+            <div class="bg-stone-50 border border-stone-200 rounded-xl p-3.5 flex flex-wrap items-center justify-center gap-2 text-xs text-stone-700 text-center">
+              <span class="font-semibold text-stone-900">🏭 Bedriftens stedsvalg</span>
+              <span class="text-stone-400">→</span>
+              <span>styres av <strong>rammevilkår</strong> (lønn, strøm, regler) + <strong>innovasjon</strong> + den viktigste <strong>lokaliseringsfaktoren</strong>:</span>
             </div>
-            <div class="bg-white border border-stone-200 rounded-xl p-4">
-              <p class="font-bold text-stone-900">3. Arbeidsintensive næringer</p>
-              <p class="text-stone-700 mt-1">Trenger mye menneskelig arbeidskraft og har lave transportkostnader: produksjon av klær, leker, internasjonal skipsfart og engelskspråklig kundestøtte – ofte lagt til land med lavere lønninger.</p>
+
+            <!-- 5 factor cards grid -->
+            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3 text-xs">
+              <!-- 1. Råvarebasert -->
+              <div class="border border-emerald-500/30 bg-emerald-50/40 dark:bg-emerald-950/20 rounded-xl p-4 space-y-2 flex flex-col justify-between">
+                <div class="space-y-1.5">
+                  <div class="flex items-center justify-between">
+                    <span class="inline-flex items-center gap-1.5 font-bold text-sm text-stone-900">🪨 1. Råvarebasert</span>
+                    <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-700">Natur</span>
+                  </div>
+                  <p class="text-[11px] font-semibold text-emerald-800">Nøkkel: Nærhet til råvaren før den blir ødelagt eller for dyr å frakte.</p>
+                  <p class="text-stone-700 leading-relaxed">Landbruk, skogbruk, meierier, slakterier, olje/gass og gruvedrift.</p>
+                </div>
+                <p class="pt-2 border-t border-emerald-500/20 text-[11px] text-stone-600">
+                  <strong>Eksempel:</strong> <a href="mineraler.html#fensfeltet" class="underline text-nordic-700 font-medium">Fensfeltet i Nome</a> &amp; Moelven Våler
+                </p>
+              </div>
+
+              <!-- 2. Kraftkrevende -->
+              <div class="border border-amber-500/30 bg-amber-50/40 dark:bg-amber-950/20 rounded-xl p-4 space-y-2 flex flex-col justify-between">
+                <div class="space-y-1.5">
+                  <div class="flex items-center justify-between">
+                    <span class="inline-flex items-center gap-1.5 font-bold text-sm text-stone-900">⚡ 2. Kraftkrevende</span>
+                    <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-800">Energi</span>
+                  </div>
+                  <p class="text-[11px] font-semibold text-amber-900">Nøkkel: Stabil, rikelig og rimelig elektrisitet + gjerne isfri havn.</p>
+                  <p class="text-stone-700 leading-relaxed">Kjemisk industri, kunstgjødsel, aluminiums- og metallverk.</p>
+                </div>
+                <p class="pt-2 border-t border-amber-500/20 text-[11px] text-stone-600">
+                  <strong>Eksempel:</strong> <strong>Yara &amp; Eramet (Herøya, Porsgrunn)</strong>, Hydro Høyanger
+                </p>
+              </div>
+
+              <!-- 3. Arbeidsintensiv -->
+              <div class="border border-rose-500/30 bg-rose-50/40 dark:bg-rose-950/20 rounded-xl p-4 space-y-2 flex flex-col justify-between">
+                <div class="space-y-1.5">
+                  <div class="flex items-center justify-between">
+                    <span class="inline-flex items-center gap-1.5 font-bold text-sm text-stone-900">🧵 3. Arbeidsintensiv</span>
+                    <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-rose-500/15 text-rose-700">Lønn</span>
+                  </div>
+                  <p class="text-[11px] font-semibold text-rose-800">Nøkkel: Lavt lønnsnivå kombinert med lave transportkostnader.</p>
+                  <p class="text-stone-700 leading-relaxed">Klær, sko, leker, internasjonal skipsfart og engelskspråklig kundestøtte.</p>
+                </div>
+                <p class="pt-2 border-t border-rose-500/20 text-[11px] text-stone-600">
+                  <strong>Eksempel:</strong> Tekstilfabrikker i Asia &amp; kundesentre i engelskspråklige land
+                </p>
+              </div>
+
+              <!-- 4. Kunnskapsintensiv -->
+              <div class="border border-sky-500/30 bg-sky-50/40 dark:bg-sky-950/20 rounded-xl p-4 space-y-2 flex flex-col justify-between">
+                <div class="space-y-1.5">
+                  <div class="flex items-center justify-between">
+                    <span class="inline-flex items-center gap-1.5 font-bold text-sm text-stone-900">🧠 4. Kunnskapsintensiv</span>
+                    <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-sky-500/15 text-sky-700">Kompetanse</span>
+                  </div>
+                  <p class="text-[11px] font-semibold text-sky-900">Nøkkel: Tilgang på spesialister, universiteter og teknologiklynger.</p>
+                  <p class="text-stone-700 leading-relaxed">IT, farmasi, forskning og ny grønn batteri- og materialteknologi.</p>
+                </div>
+                <p class="pt-2 border-t border-sky-500/20 text-[11px] text-stone-600">
+                  <strong>Eksempel:</strong> <strong>Vianode (Herøya)</strong> &amp; forskningsmiljøer ved USN Porsgrunn
+                </p>
+              </div>
+
+              <!-- 5. Kundenær -->
+              <div class="border border-teal-500/30 bg-teal-50/40 dark:bg-teal-950/20 rounded-xl p-4 space-y-2 flex flex-col justify-between sm:col-span-2 lg:col-span-2">
+                <div class="space-y-1.5">
+                  <div class="flex items-center justify-between">
+                    <span class="inline-flex items-center gap-1.5 font-bold text-sm text-stone-900">🥐 5. Kundenær virksomhet</span>
+                    <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-teal-500/15 text-teal-800">Marked</span>
+                  </div>
+                  <p class="text-[11px] font-semibold text-teal-900">Nøkkel: Fysisk nærhet til kundene og ferske tjenester – kan ikke flyttes til utlandet.</p>
+                  <p class="text-stone-700 leading-relaxed">Bakerier, frisører, treningssentre, håndverkere, restauranter, skoler og lokal handel.</p>
+                </div>
+                <p class="pt-2 border-t border-teal-500/20 text-[11px] text-stone-600">
+                  <strong>Eksempel:</strong> Butikker, kafeer og håndverkere i <strong>Skien, Porsgrunn og Bamble</strong>
+                </p>
+              </div>
             </div>
-            <div class="bg-white border border-stone-200 rounded-xl p-4">
-              <p class="font-bold text-stone-900">4. Kunnskapsintensive næringer</p>
-              <p class="text-stone-700 mt-1">Avhengige av spesialister og forskningsmiljøer, og samler seg ofte i klynger: IT, farmasi og ny grønn batteriteknologi (som <strong>Vianode på Herøya</strong> i samspill med USN i Porsgrunn).</p>
-            </div>
-            <div class="bg-white border border-stone-200 rounded-xl p-4">
-              <p class="font-bold text-stone-900">5. Kundenær virksomhet</p>
-              <p class="text-stone-700 mt-1">Må ligge fysisk nær kundene selv i en digital tid: bakerier, frisører, treningssentre, håndverkere og butikker i Skien og Porsgrunn.</p>
+
+            <div class="bg-nordic-50/70 border border-nordic-200 rounded-xl p-3 text-[11px] text-nordic-900">
+              <strong>💡 Telemark i et nøtteskall:</strong> Innenfor en halvtimes kjøretur i Grenland og Midt-Telemark finner vi både <em>råvarebasert</em> (Fensfeltet/skogbruk), <em>kraftkrevende</em> (Yara/Eramet), <em>kunnskapsintensiv</em> (Vianode/USN) og <em>kundenær</em> virksomhet!
             </div>
           </div>
 
