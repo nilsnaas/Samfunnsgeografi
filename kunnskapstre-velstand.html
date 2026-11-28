@@ -190,7 +190,10 @@
       <div class="flex flex-wrap items-center gap-1.5 text-xs">
         <button type="button" data-filter="all" class="chapter-pill px-3 py-1 rounded-full border border-emerald-500/60 bg-emerald-500/15 text-emerald-300 font-semibold transition-colors">Oversikt (Kap. 4+)</button>
         <button type="button" data-filter="velstand" class="chapter-pill px-3 py-1 rounded-full border border-slate-500/25 text-sec hover:border-slate-400/50 transition-colors flex items-center gap-1.5">
-          <span class="w-2 h-2 rounded-full bg-teal-400"></span>4.1 Velstand
+          <span class="w-2 h-2 rounded-full bg-teal-400"></span>4.1 Hvorfor er vi rike?
+        </button>
+        <button type="button" data-filter="tjenester" class="chapter-pill px-3 py-1 rounded-full border border-slate-500/25 text-sec hover:border-slate-400/50 transition-colors flex items-center gap-1.5">
+          <span class="w-2 h-2 rounded-full bg-sky-400"></span>4.2 Fra jordbruk til tjenester
         </button>
       </div>
 
@@ -199,6 +202,7 @@
         <a href="kunnskapstre.html" class="elevated-surface border px-2.5 py-1 rounded-md hover:border-emerald-500/60 transition-colors font-medium">🌳 Tre 1 (Kap. 1–3) ↗</a>
         <span class="px-2.5 py-1 rounded-md bg-emerald-600 text-white font-semibold">🌳 Tre 2 (Kap. 4+)</span>
         <a href="velstand.html" class="elevated-surface border px-2.5 py-1 rounded-md hover:border-emerald-500/60 transition-colors font-medium">4.1 Velstand ↗</a>
+        <a href="fra-jordbruk-til-tjenester.html" class="elevated-surface border px-2.5 py-1 rounded-md hover:border-emerald-500/60 transition-colors font-medium">4.2 Tjenester ↗</a>
       </div>
     </div>
   </header>
@@ -582,6 +586,118 @@
         },
         reflection: 'Bør Norge prioritere billig strøm til lokal industri som Yara og Hydro, eller krafteksport til Europa?',
         goal: 'Analysere hva hjørnesteinsbedrifter betyr for lokalsamfunn og hvordan kraftmarkeder påvirker dem.'
+      },
+      {
+        id: 'v7',
+        chapter: 'tjenester',
+        type: 'hovedstamme',
+        icon: '📊',
+        x: 980, y: 460,
+        parents: ['v1'],
+        period: '1814 – 2020',
+        part: 'Kapittel 4.2 · Fra jordbruk til tjenester',
+        title: 'Fra 80 % jordbruk til 78 % tjenester',
+        subtitle: 'Mekanisering, automatisering, digitalisering og bærekraftig tjenestesamfunn',
+        image: 'Images/tjenester-skurtresker.jpg',
+        caption: 'Mekanisering i jordbruket (CC BY-SA 4.0). Primærnæringene falt fra 80 % i 1814 til 2 % i 2020.',
+        enkel: `
+          <p>I 1814 jobbet ca. 80 % i primærnæringene (jordbruk, skogbruk, fiske). Mekanisering og automatisering førte først til vekst i industrien, og i dag jobber <strong>78 %</strong> i tertiærnæringene (tjenester). <a href="fra-jordbruk-til-tjenester.html" class="underline font-semibold text-emerald-400">Åpne kapittel 4.2 →</a></p>
+        `,
+        full: `
+          <p>SSB-tall viser en dramatisk omstilling: Primærnæringene falt fra 80 % (1814) til 2 % (2020), mens tertiærnæringene steg til 78 %. Digitalisering reduserer jobber i bank, post og selvbetjente butikker (som på Herkules i Skien), men erstatter ikke lærere og helsepersonell. Et bærekraftig tjenestesamfunn krever også at vi demper forbrukersamfunnet og planlagt foreldelse. <a href="fra-jordbruk-til-tjenester.html" class="underline font-semibold text-emerald-400">Les hele kapittel 4.2 →</a></p>
+        `,
+        caseHtml: `
+          <div class="elevated-surface border rounded-xl p-4 space-y-2 text-sm">
+            <p class="text-xs font-bold uppercase tracking-wider text-sky-400">SSB · Sysselsetting 2020</p>
+            <p><strong>2 %</strong> primærnæringer · <strong>20 %</strong> sekundærnæringer · <strong>78 %</strong> tertiærnæringer.</p>
+          </div>
+        `,
+        quiz: {
+          q: 'Hvor stor andel av yrkesaktive i Norge jobbet i tertiærnæringene i 2020?',
+          options: ['20 %', '41 %', '56 %', '78 %'],
+          correct: 3,
+          feedback: 'Riktig! Hele 78 % jobbet i tjenestenæringer (tertiærnæringer) i 2020.'
+        },
+        reflection: 'Hvorfor fortsetter tjenestenæringene å vokse selv om bank og butikk blir mer digitalisert?',
+        goal: 'Forstå utviklingen fra jordbrukssamfunn til industrisamfunn og tjenestesamfunn.'
+      },
+      {
+        id: 'v8',
+        chapter: 'tjenester',
+        type: 'fordypning',
+        icon: '🏘️',
+        x: 1120, y: 255,
+        parents: ['v7', 'v5'],
+        period: 'I dag',
+        part: 'Del 3 · Lokalsamfunn & Grenland',
+        title: 'Næringsgrunnlag & ringvirkninger',
+        subtitle: 'Moelven/Forestia i Våler og Herøya/Rafnes i Grenland som motor for tjenesteyrker',
+        image: 'Images/tjenester-porsgrunn.jpg',
+        caption: 'Porsgrunn og Herøya (CC BY-SA 4.0). Industriarbeidsplasser skaper store ringvirkninger for skoler, handel og transport.',
+        enkel: `
+          <p>Selv om 78 % jobber i tjenester, hviler mange lokalsamfunn på vareproduksjon: I Våler skaper Forestia og Moelven ringvirkninger for hele bygda, akkurat som Herøya og Rafnes gjør i Grenland. <a href="fra-jordbruk-til-tjenester.html#naeringsgrunnlag" class="underline font-semibold text-emerald-400">Les mer →</a></p>
+        `,
+        full: `
+          <p>I Våler kommune står Forestia (230 ansatte) og Moelven (100 ansatte) for 20 % av de yrkesaktive, og bærer transport, handel, skoler og eldreomsorg gjennom ringvirkninger. På samme måte er Herøya Industripark (&gt;3 400 ansatte) og INEOS Rafnes motoren i Grenlands næringsgrunnlag for Skien, Porsgrunn og Bamble. <a href="fra-jordbruk-til-tjenester.html#naeringsgrunnlag" class="underline font-semibold text-emerald-400">Les hele delen →</a></p>
+        `,
+        caseHtml: `
+          <div class="elevated-surface border rounded-xl p-4 space-y-2 text-sm">
+            <p class="text-xs font-bold uppercase tracking-wider text-sky-400">Grenland · Hjalmar Johansen vgs</p>
+            <p>Industrien på Herøya og Rafnes skaper oppdrag for verksteder, transport, lærlingeplasser og tjenesteyrker i hele Skien, Porsgrunn og Bamble.</p>
+          </div>
+        `,
+        quiz: {
+          q: 'Hva skjer med lokale tjenesteyrker hvis en hjørnesteinsbedrift legges ned uten å bli erstattet?',
+          options: [
+            'De vokser automatisk',
+            'De rammes hardt fordi grunnlaget for transport, handel, skoler og bosetting svekkes',
+            'Ingenting endrer seg',
+            'Alle blir bønder igjen'
+          ],
+          correct: 1,
+          feedback: 'Riktig! Ringvirkningene forsvinner når næringsgrunnlaget svekkes.'
+        },
+        reflection: 'Hvordan ville Skien, Porsgrunn og Bamble sett ut dersom industrien på Herøya og Rafnes forsvant?',
+        goal: 'Forklare begrepene næringsgrunnlag og ringvirkninger med konkrete eksempler.'
+      },
+      {
+        id: 'v9',
+        chapter: 'tjenester',
+        type: 'motperspektiv',
+        icon: '🌐',
+        x: 880, y: 120,
+        parents: ['v7', 'v6'],
+        period: '1960 – i dag',
+        part: 'Del 4–5 · Global konkurranse',
+        title: 'Frihandel & lokaliseringsfaktorer',
+        subtitle: 'Stordriftsfordeler, landbruksunntaket, rammevilkår og de 5 lokaliseringsfaktorene',
+        image: 'Images/tjenester-sagbruk.jpg',
+        caption: 'Sagbruk og trelast (CC BY-SA 3.0). Frihandel gir stordriftsfordeler, men krever gode rammevilkår og innovasjon.',
+        enkel: `
+          <p>Frihandel etter 1960 ga stordriftsfordeler og globalisering (unntatt jordbruket som beskyttes med toll og subsidier). Hvor bedrifter legger seg styres av rammevilkår, innovasjon og 5 lokaliseringsfaktorer. <a href="fra-jordbruk-til-tjenester.html#lokalisering" class="underline font-semibold text-emerald-400">Les mer →</a></p>
+        `,
+        full: `
+          <p>For å selge mer enn hjemmemarkedet trenger (som Forestia og Yara) trengs frihandel og stordriftsfordeler. Samtidig må bedrifter være konkurransedyktige ut fra rammevilkår (lønn, strømpris, miljøkrav) og innovasjon. De 5 lokaliseringsfaktorene er råvarebaserte, kraftkrevende, arbeidsintensive, kunnskapsintensive og kundenære næringer. <a href="fra-jordbruk-til-tjenester.html#lokalisering" class="underline font-semibold text-emerald-400">Les hele delen →</a></p>
+        `,
+        caseHtml: `
+          <div class="elevated-surface border rounded-xl p-4 space-y-2 text-sm">
+            <p class="text-xs font-bold uppercase tracking-wider text-rose-400">Telemark · Alle 5 faktorene</p>
+            <p><strong>Råvarer:</strong> Fensfeltet/skog · <strong>Kraft:</strong> Yara Herøya · <strong>Kunnskap:</strong> Vianode/USN · <strong>Kundenær:</strong> Handel i Skien/Porsgrunn.</p>
+          </div>
+        `,
+        quiz: {
+          q: 'Hva menes med stordriftsfordeler?',
+          options: [
+            'At varer blir dyrere jo flere man lager',
+            'At produksjonskostnaden per vare synker jo større mengder man produserer',
+            'At man bare selger til hjemmemarkedet',
+            'At man bruker færre maskiner'
+          ],
+          correct: 1,
+          feedback: 'Riktig! Stordriftsfordeler senker kostnaden per produsert enhet.'
+        },
+        reflection: 'Hvilken av de 5 lokaliseringsfaktorene er viktigst for din drømmejobb i fremtiden?',
+        goal: 'Kunne bruke begrepene stordriftsfordeler, rammevilkår, innovasjon og de fem lokaliseringsfaktorene.'
       }
     ];
 
@@ -900,6 +1016,7 @@
         });
         renderTree();
         if (activeFilter === 'velstand') selectNode('v1');
+        if (activeFilter === 'tjenester') selectNode('v7');
         if (activeFilter === 'all') fitOverview();
       });
     });

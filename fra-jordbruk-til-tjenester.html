@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html lang="nb" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Velstand 4.2: Fra jordbruk til tjenester – Samfunnsgeografi</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            serif: ['Source Serif 4', 'Georgia', 'serif'],
+          },
+          colors: {
+            nordic: {
+              50: '#f4f7f6',
+              100: '#e3ebe8',
+              200: '#c6d8d2',
+              600: '#1f6f66',
+              700: '#185952',
+              800: '#154742',
+              900: '#123a36',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #fafaf9;
+      color: #1c1917;
+      font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    }
+    .scroll-mt-header { scroll-margin-top: 2rem; }
+    .glossary-term {
+      font-weight: 700;
+      color: #185952;
+      border-bottom: 1.5px dotted #1f6f66;
+      padding: 0 2px;
+      border-radius: 3px;
+      transition: background-color 150ms ease, color 150ms ease;
+      cursor: help;
+      text-align: left;
+    }
+    .glossary-term:hover,
+    .glossary-term:focus-visible {
+      background-color: #e3ebe8;
+      color: #123a36;
+      outline: none;
+    }
+    #glossary-tooltip { transition: opacity 150ms ease, transform 150ms ease; }
+    #glossary-tooltip.hidden-tooltip { opacity: 0; pointer-events: none; transform: translateY(4px); }
+    #glossary-tooltip.visible-tooltip { opacity: 1; pointer-events: auto; transform: translateY(0); }
+    @media print {
+      aside, header, #mobile-drawer, #reading-progress, #glossary-tooltip, .no-print { display: none !important; }
+      body { background: #fff !important; color: #000 !important; }
+      main { max-width: 100% !important; }
+      section { break-inside: avoid-page; }
+    }
+    html.dark-mode body { background-color: #0b111e !important; color: #e2e8f0 !important; }
+    html.dark-mode header, html.dark-mode aside > div, html.dark-mode #mobile-drawer nav { background-color: #111827 !important; border-color: rgba(148,163,184,0.18) !important; }
+    html.dark-mode .bg-white { background-color: #111827 !important; border-color: rgba(148,163,184,0.18) !important; }
+    html.dark-mode .bg-stone-50, html.dark-mode .bg-stone-100, html.dark-mode .bg-stone-100\/80 { background-color: #1e293b !important; border-color: rgba(148,163,184,0.18) !important; }
+    html.dark-mode .bg-nordic-50, html.dark-mode .bg-nordic-50\/70 { background-color: rgba(16,185,129,0.1) !important; border-color: rgba(16,185,129,0.28) !important; }
+    html.dark-mode .bg-amber-50, html.dark-mode .bg-amber-50\/60, html.dark-mode .bg-amber-50\/70 { background-color: rgba(245,158,11,0.1) !important; border-color: rgba(245,158,11,0.28) !important; }
+    html.dark-mode .text-stone-900, html.dark-mode .text-stone-800 { color: #f1f5f9 !important; }
+    html.dark-mode .text-stone-700, html.dark-mode .text-stone-600 { color: #cbd5e1 !important; }
+    html.dark-mode .text-stone-500 { color: #94a3b8 !important; }
+    html.dark-mode .text-nordic-900, html.dark-mode .text-nordic-800, html.dark-mode .text-nordic-700 { color: #6ee7b7 !important; }
+    html.dark-mode .text-amber-950, html.dark-mode .text-amber-950\/90, html.dark-mode .text-amber-900 { color: #fde68a !important; }
+    html.dark-mode .glossary-term { color: #34d399 !important; border-bottom-color: #10b981 !important; }
+    html.dark-mode .glossary-term:hover { background-color: rgba(16,185,129,0.18) !important; }
+    html.dark-mode .border-stone-200, html.dark-mode .border-stone-200\/80, html.dark-mode .border-stone-200\/90 { border-color: rgba(148,163,184,0.18) !important; }
+    html.dark-mode table th { background-color: #1e293b !important; color: #f1f5f9 !important; }
+    html.dark-mode table td { border-color: rgba(148,163,184,0.18) !important; }
+  </style>
+</head>
+<body class="antialiased selection:bg-nordic-100 selection:text-nordic-900">
+
+  <!-- Top reading progress bar -->
+  <div class="fixed top-0 left-0 right-0 h-1 bg-stone-200 z-50">
+    <div id="reading-progress" class="h-full bg-nordic-600 transition-all duration-150" style="width: 0%"></div>
+  </div>
+
+  <!-- Mobile Header -->
+  <header class="lg:hidden sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-stone-200 px-4 py-3 flex items-center justify-between">
+    <div class="flex items-center gap-3">
+      <div class="w-8 h-8 rounded-lg bg-teal-400 text-stone-900 font-bold text-xs flex items-center justify-center tracking-tight shrink-0">NN</div>
+      <div>
+        <span class="text-[11px] font-semibold uppercase tracking-wider text-nordic-700 block">Nils sin samfunnsgeografi · 4.2</span>
+        <span class="font-serif font-bold text-lg text-stone-900 leading-tight block">Fra jordbruk til tjenester</span>
+      </div>
+    </div>
+    <div class="flex items-center gap-2">
+      <button type="button" onclick="toggleClassicTheme()" aria-label="Bytt mørk/lys modus" class="theme-toggle-btn p-1.5 rounded-lg border border-stone-300 text-sm hover:bg-stone-100">🌙</button>
+      <button id="mobile-menu-btn" type="button" aria-label="Åpne innholdsmeny" class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg border border-stone-300 text-sm font-medium text-stone-700 hover:bg-stone-100">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        Innhold
+      </button>
+    </div>
+  </header>
+
+  <!-- Mobile Drawer -->
+  <div id="mobile-drawer" class="lg:hidden fixed inset-0 z-50 hidden">
+    <div id="mobile-drawer-backdrop" class="absolute inset-0 bg-stone-900/40 backdrop-blur-xs"></div>
+    <nav class="relative w-72 max-w-[85vw] h-full bg-white border-r border-stone-200 p-6 overflow-y-auto shadow-xl"></nav>
+  </div>
+
+  <!-- Main Layout Wrapper -->
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 lg:py-12">
+    <div class="lg:grid lg:grid-cols-[295px_1fr] lg:gap-12 xl:gap-16 items-start">
+
+      <!-- Left Sticky Sidebar (populated by nav.js) -->
+      <aside class="hidden lg:block sticky top-5"></aside>
+
+      <!-- Main Article Content -->
+      <main class="max-w-3xl space-y-14">
+
+        <!-- 1. Innledning -->
+        <section id="innledning" class="scroll-mt-header">
+          <div class="bg-white border border-stone-200 rounded-2xl p-6 sm:p-10 shadow-xs">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+              <div class="flex flex-wrap items-center gap-2 text-xs font-medium text-nordic-700">
+                <span class="bg-nordic-50 border border-nordic-200/70 px-2.5 py-1 rounded-md">Samfunnsgeografi</span>
+                <span class="text-stone-400">/</span>
+                <span>Kapittel 4.2 · Velstand</span>
+              </div>
+              <button type="button" onclick="window.print()" class="no-print inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-nordic-700 hover:bg-nordic-800 text-xs font-semibold text-white transition-colors shadow-xs">
+                <span>📄 Last ned kapittel som PDF</span>
+              </button>
+            </div>
+
+            <h1 class="font-serif text-4xl sm:text-5xl font-bold tracking-tight text-stone-900 mb-4">Fra jordbruk til tjenester</h1>
+            <p class="text-lg sm:text-xl text-stone-600 leading-relaxed mb-6">
+              Industrialiseringen endrer ikke bare hvordan varer lages – den forandrer hele samfunnet. På 200 år har Norge gått fra et selvforsynt jordbrukssamfunn til et høyteknologisk tjeneste- og forbrukersamfunn.
+            </p>
+
+            <figure class="my-6 overflow-hidden rounded-xl border border-stone-200 bg-stone-50">
+              <img src="Images/tjenester-porsgrunn.jpg" alt="Utsikt over Porsgrunn sentrum med boliger, handel og Herøya industripark i bakgrunnen" class="w-full h-56 sm:h-64 object-cover" />
+              <figcaption class="px-4 py-2.5 text-xs text-stone-500 border-t border-stone-200/80">
+                Porsgrunn med handel, skoler og tjenester i forgrunnen – og industrien på Herøya bak. Industri og tjenestenæringer er tett vevd sammen i Grenland. Foto: Wikimedia Commons (CC BY-SA 4.0).
+              </figcaption>
+            </figure>
+
+            <p class="text-stone-700 leading-relaxed mb-6">
+              I <a href="velstand.html" class="underline decoration-nordic-600/60 hover:text-nordic-700 font-medium">delkapittel 4.1</a> så vi hvordan maskiner og vannkraft gjorde Norge rikt. I dette delkapittelet ser vi på hvordan sysselsettingen har flyttet seg fra jordbruk til industri og videre til tjenester – og hvorfor industribedrifter i <strong>Skien, Porsgrunn, Bamble og Telemark</strong> fortsatt utgjør et viktig næringsgrunnlag for skoler (som <strong>Hjalmar Johansen vgs</strong>), butikker og velferdstjenester.
+            </p>
+
+            <div class="grid sm:grid-cols-2 gap-4 mt-6">
+              <div class="bg-stone-50 border border-stone-200 rounded-xl p-5">
+                <h3 class="text-sm font-semibold uppercase tracking-wider text-stone-800 mb-3">Du skal lære om</h3>
+                <ul class="space-y-2 text-sm text-stone-700">
+                  <li class="flex items-start gap-2"><span class="text-nordic-600 font-bold">•</span><span>hva primær-, sekundær- og tertiærnæringene innebærer</span></li>
+                  <li class="flex items-start gap-2"><span class="text-nordic-600 font-bold">•</span><span>overgangen fra jordbrukssamfunn til industrisamfunn og tjenestesamfunn</span></li>
+                  <li class="flex items-start gap-2"><span class="text-nordic-600 font-bold">•</span><span>hvordan hjørnesteinsbedrifter skaper ringvirkninger i lokalsamfunn</span></li>
+                  <li class="flex items-start gap-2"><span class="text-nordic-600 font-bold">•</span><span>frihandel, globalisering, rammevilkår og lokaliseringsfaktorer</span></li>
+                </ul>
+              </div>
+
+              <div class="bg-amber-50/70 border border-amber-200 rounded-xl p-5">
+                <h3 class="text-sm font-semibold uppercase tracking-wider text-amber-900 mb-3">Tenk over</h3>
+                <ul class="space-y-2 text-sm text-amber-950/90">
+                  <li class="flex items-start gap-2"><span class="font-bold">1.</span><span>Hva legger du i begrepene jordbrukssamfunn, industrisamfunn og tjenestesamfunn?</span></li>
+                  <li class="flex items-start gap-2"><span class="font-bold">2.</span><span>Hvorfor jobber bare 2 % av nordmenn i jordbruk, skogbruk og fiske i dag, mot 80 % i 1814?</span></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. Jordbrukssamfunn, industrisamfunn og tjenestesamfunn -->
+        <section id="naeringene" class="scroll-mt-header space-y-6">
+          <div class="border-l-4 border-nordic-600 pl-4">
+            <span class="text-xs font-semibold uppercase tracking-wider text-nordic-700">Del 1</span>
+            <h2 class="font-serif text-3xl font-bold text-stone-900 mt-1">Jordbrukssamfunn, industrisamfunn og tjenestesamfunn</h2>
+          </div>
+
+          <div class="bg-white border border-stone-200 rounded-xl p-5 shadow-xs">
+            <p class="text-xs font-bold uppercase tracking-wider text-stone-500 mb-1.5">Kort fortalt</p>
+            <p class="text-stone-800 leading-relaxed">
+              Før industrialiseringen jobbet de fleste i <button type="button" class="glossary-term" data-term="primaernaering">primærnæringene</button>. Da maskiner overtok, vokste <button type="button" class="glossary-term" data-term="sekundaernaering">sekundærnæringene</button> (industri og bygg). Økende <button type="button" class="glossary-term" data-term="mekanisering">mekanisering</button> og automatisering gjør at stadig færre trengs til å lage varer – derfor jobber nesten 4 av 5 i <button type="button" class="glossary-term" data-term="tertiaernaering">tertiærnæringene</button> (tjenester) i dag.
+            </p>
+          </div>
+
+          <div class="grid sm:grid-cols-3 gap-3 text-xs">
+            <div class="bg-white border border-stone-200 rounded-xl p-4 space-y-1.5">
+              <p class="font-bold uppercase tracking-wider text-emerald-700">🌾 Primærnæringer</p>
+              <p class="text-stone-700 leading-relaxed">Henter råvarer direkte fra naturen: <strong>jordbruk, skogbruk og fiske</strong> (2 % av sysselsatte i Norge i dag).</p>
+            </div>
+            <div class="bg-white border border-stone-200 rounded-xl p-4 space-y-1.5">
+              <p class="font-bold uppercase tracking-wider text-amber-700">🏭 Sekundærnæringer</p>
+              <p class="text-stone-700 leading-relaxed">Bearbeider råvarer til varer: <strong>industri, bergverk, kraftforsyning og bygg/anlegg</strong> (20 % i dag).</p>
+            </div>
+            <div class="bg-white border border-stone-200 rounded-xl p-4 space-y-1.5">
+              <p class="font-bold uppercase tracking-wider text-sky-700">🏥 Tertiærnæringer</p>
+              <p class="text-stone-700 leading-relaxed">Produserer tjenester: <strong>helse, skole, handel, transport, IT og kultur</strong> (78 % i dag).</p>
+            </div>
+          </div>
+
+          <div class="grid sm:grid-cols-2 gap-4">
+            <figure class="overflow-hidden rounded-xl border border-stone-200 bg-white">
+              <img src="Images/tjenester-hesjing.jpg" alt="Tradisjonelt slåttearbeid og hesjing for hånd på norsk gård" class="w-full h-44 object-cover" />
+              <figcaption class="px-3.5 py-2 text-[11px] text-stone-500 border-t border-stone-200/80">
+                Før mekaniseringen krevde jordbruket enormt mange hender – i 1814 jobbet rundt 80 % i primærnæringene. Foto: Wikimedia Commons (CC BY-SA 4.0).
+              </figcaption>
+            </figure>
+            <figure class="overflow-hidden rounded-xl border border-stone-200 bg-white">
+              <img src="Images/tjenester-skurtresker.jpg" alt="Moderne skurtresker som høster korn på et stort jorde" class="w-full h-44 object-cover" />
+              <figcaption class="px-3.5 py-2 text-[11px] text-stone-500 border-t border-stone-200/80">
+                Med traktor, skurtresker og spesialisering produserer én bonde mat til mange flere enn før. Foto: Wikimedia Commons (CC BY-SA 4.0).
+              </figcaption>
+            </figure>
+          </div>
+
+          <div class="space-y-4 text-stone-700 leading-relaxed">
+            <p>
+              I et <button type="button" class="glossary-term" data-term="jordbrukssamfunn">jordbrukssamfunn</button> er arbeidsproduktiviteten lav, og nesten alle må bo på bygda for å produsere nok mat. Da maskiner først kom i tekstilindustrien og etter hvert i transport (dampskip, tog, biler), kunne bønder drive <button type="button" class="glossary-term" data-term="spesialisering">spesialisering</button>: dyrke det jorda passet best til, og kjøpe andre matvarer utenfra. Etter 1950 skjøt <button type="button" class="glossary-term" data-term="mekanisering">mekaniseringen</button> fart med traktorer, skogsmaskiner og motoriserte fiskebåter – og andelen sysselsatte i primærnæringene ble halvert omtrent hvert 20. år.
+            </p>
+          </div>
+
+          <!-- Sysselsetting tabell & grafisk oversikt (SSB) -->
+          <div class="bg-white border border-stone-200 rounded-2xl p-5 sm:p-6 space-y-4 shadow-xs">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h3 class="font-serif text-lg font-bold text-stone-900">Andel sysselsatte i Norge etter næring (1814–2020)</h3>
+              <span class="text-[11px] font-medium text-stone-500">Kilde: Statistisk sentralbyrå (SSB)</span>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-xs text-left border-collapse">
+                <thead>
+                  <tr class="bg-stone-100 text-stone-800">
+                    <th class="px-3 py-2 font-semibold border border-stone-200">Årstall</th>
+                    <th class="px-3 py-2 font-semibold border border-stone-200">Primærnæringer</th>
+                    <th class="px-3 py-2 font-semibold border border-stone-200">Sekundærnæringer</th>
+                    <th class="px-3 py-2 font-semibold border border-stone-200">Tertiærnæringer</th>
+                    <th class="px-3 py-2 font-semibold border border-stone-200 w-40 hidden sm:table-cell">Fordeling</th>
+                  </tr>
+                </thead>
+                <tbody class="text-stone-700">
+                  <tr>
+                    <td class="px-3 py-2 border border-stone-200 font-semibold">1814</td>
+                    <td class="px-3 py-2 border border-stone-200">ca. 80 %</td>
+                    <td class="px-3 py-2 border border-stone-200 text-stone-400">–</td>
+                    <td class="px-3 py-2 border border-stone-200 text-stone-400">–</td>
+                    <td class="px-3 py-2 border border-stone-200 hidden sm:table-cell"><div class="h-2.5 rounded-full overflow-hidden flex bg-stone-200"><div class="bg-emerald-500" style="width:80%"></div></div></td>
+                  </tr>
+                  <tr>
+                    <td class="px-3 py-2 border border-stone-200 font-semibold">1900</td>
+                    <td class="px-3 py-2 border border-stone-200">47 %</td>
+                    <td class="px-3 py-2 border border-stone-200">23 %</td>
+                    <td class="px-3 py-2 border border-stone-200">30 %</td>
+                    <td class="px-3 py-2 border border-stone-200 hidden sm:table-cell"><div class="h-2.5 rounded-full overflow-hidden flex"><div class="bg-emerald-500" style="width:47%"></div><div class="bg-amber-500" style="width:23%"></div><div class="bg-sky-500" style="width:30%"></div></div></td>
+                  </tr>
+                  <tr>
+                    <td class="px-3 py-2 border border-stone-200 font-semibold">1950</td>
+                    <td class="px-3 py-2 border border-stone-200">28 %</td>
+                    <td class="px-3 py-2 border border-stone-200">31 %</td>
+                    <td class="px-3 py-2 border border-stone-200">41 %</td>
+                    <td class="px-3 py-2 border border-stone-200 hidden sm:table-cell"><div class="h-2.5 rounded-full overflow-hidden flex"><div class="bg-emerald-500" style="width:28%"></div><div class="bg-amber-500" style="width:31%"></div><div class="bg-sky-500" style="width:41%"></div></div></td>
+                  </tr>
+                  <tr>
+                    <td class="px-3 py-2 border border-stone-200 font-semibold">1970</td>
+                    <td class="px-3 py-2 border border-stone-200">13 %</td>
+                    <td class="px-3 py-2 border border-stone-200">31 %</td>
+                    <td class="px-3 py-2 border border-stone-200">56 %</td>
+                    <td class="px-3 py-2 border border-stone-200 hidden sm:table-cell"><div class="h-2.5 rounded-full overflow-hidden flex"><div class="bg-emerald-500" style="width:13%"></div><div class="bg-amber-500" style="width:31%"></div><div class="bg-sky-500" style="width:56%"></div></div></td>
+                  </tr>
+                  <tr>
+                    <td class="px-3 py-2 border border-stone-200 font-semibold">1990</td>
+                    <td class="px-3 py-2 border border-stone-200">6 %</td>
+                    <td class="px-3 py-2 border border-stone-200">22 %</td>
+                    <td class="px-3 py-2 border border-stone-200">72 %</td>
+                    <td class="px-3 py-2 border border-stone-200 hidden sm:table-cell"><div class="h-2.5 rounded-full overflow-hidden flex"><div class="bg-emerald-500" style="width:6%"></div><div class="bg-amber-500" style="width:22%"></div><div class="bg-sky-500" style="width:72%"></div></div></td>
+                  </tr>
+                  <tr>
+                    <td class="px-3 py-2 border border-stone-200 font-semibold">2020</td>
+                    <td class="px-3 py-2 border border-stone-200">2 %</td>
+                    <td class="px-3 py-2 border border-stone-200">20 %</td>
+                    <td class="px-3 py-2 border border-stone-200 font-bold text-sky-700">78 %</td>
+                    <td class="px-3 py-2 border border-stone-200 hidden sm:table-cell"><div class="h-2.5 rounded-full overflow-hidden flex"><div class="bg-emerald-500" style="width:2%"></div><div class="bg-amber-500" style="width:20%"></div><div class="bg-sky-500" style="width:78%"></div></div></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="bg-nordic-50/70 border border-nordic-200 rounded-xl p-4 text-xs sm:text-sm text-nordic-900">
+            <p class="font-bold uppercase tracking-wider text-nordic-800 text-[11px] mb-1">⚡ Super-sammendrag · Næringsendring</p>
+            <p>Mekanisering i jordbruk, skogbruk og fiske gjorde at Norge gikk fra 80 % i primærnæringer i 1814 til 2 % i dag. Først økte industrien (industrisamfunnet på 1950–70-tallet), deretter tok tjenestenæringene over og utgjør nå nesten 80 % av arbeidsplassene.</p>
+          </div>
+        </section>
+
+        <!-- 3. Fra industrisamfunn til bærekraftig tjenestesamfunn -->
+        <section id="tjenestesamfunn" class="scroll-mt-header space-y-6">
+          <div class="border-l-4 border-nordic-600 pl-4">
+            <span class="text-xs font-semibold uppercase tracking-wider text-nordic-700">Del 2</span>
+            <h2 class="font-serif text-3xl font-bold text-stone-900 mt-1">Fra industrisamfunn til bærekraftig tjenestesamfunn</h2>
+          </div>
+
+          <div class="bg-white border border-stone-200 rounded-xl p-5 shadow-xs">
+            <p class="text-xs font-bold uppercase tracking-wider text-stone-500 mb-1.5">Kort fortalt</p>
+            <p class="text-stone-800 leading-relaxed">
+              Automatisering og reklame skapte et <button type="button" class="glossary-term" data-term="forbrukersamfunn">forbrukersamfunn</button>, men etter hvert tar tjenester over for vareproduksjon som arbeidsgiver. Mens <button type="button" class="glossary-term" data-term="digitalisering">digitalisering</button> reduserer antall jobber i bank, post og butikk, øker behovet for menneskelig arbeid i skole, helse og omsorg.
+            </p>
+          </div>
+
+          <div class="space-y-4 text-stone-700 leading-relaxed">
+            <p>
+              Rundt midten av 1900-tallet var Norge et typisk <button type="button" class="glossary-term" data-term="industrisamfunn">industrisamfunn</button>. Folk kjøpte kjøleskap, vaskemaskiner og støvsugere for første gang, og <button type="button" class="glossary-term" data-term="automatisering">automatisering</button> i fabrikkene økte vareproduksjonen voldsomt. Men det er grenser for hvor mye klær og møbler folk trenger. For å holde salget oppe bruker næringslivet reklame og <button type="button" class="glossary-term" data-term="planlagt-foreldelse">planlagt foreldelse</button> (at produkter eller programvare slutter å virke eller blir umoderne raskt). Slik oppsto et <button type="button" class="glossary-term" data-term="forbrukersamfunn">forbrukersamfunn</button> som legger stort press på naturressurser og klima (<a href="ressurser.html#baerekraft" class="underline decoration-nordic-600/60 hover:text-nordic-700 font-medium">se kapittel 3.1 om bærekraft og sirkulær økonomi →</a>).
+            </p>
+            <p>
+              Samtidig har produktivitetsveksten i industrien gjort at andelen industriansatte har falt fra 31 % i 1970 til 20 % i dag. Også i <button type="button" class="glossary-term" data-term="tertiaernaering">tertiærnæringene</button> skjer det digitalisering: Bankfilialer og postkontor er erstattet av nettbank, og selvbetjente kasser på kjøpesentre som <strong>Herkules og Arkaden i Skien</strong> gjør at kundene skanner varene selv.
+            </p>
+            <p>
+              Likevel fortsetter tjenestesektoren å vokse. Digitalisering kan ikke erstatte lærere (som ved <strong>Hjalmar Johansen vgs</strong>) eller sykepleiere og helsefagarbeidere (som ved <strong>Sykehuset Telemark</strong>). I tillegg kjøper folk flere nye tjenester, som trening, kultur og reiser. Fordi tjenester som barnehage, skole og eldreomsorg ikke øker forbruket av råvarer på samme måte som vareproduksjon, er overgangen til et <button type="button" class="glossary-term" data-term="tjenestesamfunn">tjenestesamfunn</button> også viktig for en mer bærekraftig utvikling.
+            </p>
+          </div>
+
+          <div class="bg-nordic-50/70 border border-nordic-200 rounded-xl p-4 text-xs sm:text-sm text-nordic-900">
+            <p class="font-bold uppercase tracking-wider text-nordic-800 text-[11px] mb-1">⚡ Super-sammendrag · Tjenestesamfunn og bærekraft</p>
+            <p>Automatisering og digitalisering fjerner rutinejobber i både industri, bank og butikk, mens menneskelige tjenester som skole og helse vokser. Et mer bærekraftig samfunn krever at vi demper overforbruk og planlagt foreldelse.</p>
+          </div>
+        </section>
+
+        <!-- 4. Næringsgrunnlag og ringvirkninger i lokalsamfunn -->
+        <section id="naeringsgrunnlag" class="scroll-mt-header space-y-6">
+          <div class="border-l-4 border-nordic-600 pl-4">
+            <span class="text-xs font-semibold uppercase tracking-wider text-nordic-700">Del 3</span>
+            <h2 class="font-serif text-3xl font-bold text-stone-900 mt-1">Næringsgrunnlag og ringvirkninger i lokalsamfunn</h2>
+          </div>
+
+          <div class="bg-white border border-stone-200 rounded-xl p-5 shadow-xs">
+            <p class="text-xs font-bold uppercase tracking-wider text-stone-500 mb-1.5">Kort fortalt</p>
+            <p class="text-stone-800 leading-relaxed">
+              Selv om flertallet i et <button type="button" class="glossary-term" data-term="lokalsamfunn">lokalsamfunn</button> jobber i tjenestenæringer, kan hele lokalsamfunnets <button type="button" class="glossary-term" data-term="naeringsgrunnlag">næringsgrunnlag</button> hvile på primær- og sekundærnæringer. Store bedrifter skaper <button type="button" class="glossary-term" data-term="ringvirkninger">ringvirkninger</button> for transport, butikker, skoler og barnehager.
+            </p>
+          </div>
+
+          <figure class="overflow-hidden rounded-xl border border-stone-200 bg-white">
+            <img src="Images/tjenester-sagbruk.jpg" alt="Norsk sagbruk og trelastindustri omgitt av skog og elv" class="w-full h-52 sm:h-60 object-cover" />
+            <figcaption class="px-4 py-2 text-xs text-stone-500 border-t border-stone-200/80">
+              Skogbruk og treforedling skaper lokale ringvirkninger langt utover selve fabrikken – som i Våler i Innlandet og historisk langs Telemarksvassdraget. Foto: Wikimedia Commons (CC BY-SA 3.0).
+            </figcaption>
+          </figure>
+
+          <div class="space-y-4 text-stone-700 leading-relaxed">
+            <p>
+              At nesten 80 % jobber med tjenester, betyr ikke at vi kan klare oss uten vareproduksjon. Et godt eksempel er <strong>Våler kommune i Innlandet</strong>: Her ligger sponplatefabrikken <strong>Forestia</strong> (ca. 230 ansatte) vegg i vegg med sagbruket <strong>Moelven Våler</strong> (ca. 100 ansatte). Sagbruket skjærer tømmer til planker, og flis og avfall går rett over til Forestia som lager sponplater. Til sammen står disse to bedriftene for rundt 85 % av alle industriansatte – og ca. 20 % av alle yrkesaktive i kommunen.
+            </p>
+            <p>
+              Hva med de resterende 80 prosentene som jobber i tjenestenæringer? Svært mange av dem er avhengige av <button type="button" class="glossary-term" data-term="ringvirkninger">ringvirkninger</button> fra skogbruket og treforedlingen: Lastebilsjåfører frakter tømmer inn og sponplater ut, lokale butikker og spisesteder lever av at arbeiderne handler, og skoler og barnehager trenger elever fra familiene som bor der. Forsvinner hjørnesteinsbedriftene, krymper hele lokalsamfunnet.
+            </p>
+          </div>
+
+          <!-- Lokal Grenland kobling -->
+          <div class="bg-nordic-50/70 border border-nordic-200 rounded-2xl p-6 space-y-3">
+            <span class="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-nordic-800 bg-nordic-100 px-3 py-1 rounded-full">
+              Lokalt perspektiv · Skien, Porsgrunn &amp; Bamble
+            </span>
+            <h3 class="font-serif text-xl font-bold text-stone-900">Grenland: Når industrien bærer tjenestenæringene</h3>
+            <p class="text-sm text-stone-700 leading-relaxed">
+              Akkurat som Våler er også Grenland et skoleeksempel på ringvirkninger. Selv om de aller fleste i Skien, Porsgrunn og Bamble i dag jobber i tjenesteyrker (helse, skole, handel, offentlig forvaltning), er <strong>Herøya Industripark</strong> (over 3 400 arbeidsplasser hos bl.a. Yara, Eramet og Vianode) og <strong>INEOS Rafnes</strong> i Bamble motoren i regionens næringsgrunnlag. De skaper tusenvis av oppdrag for lokale mekaniske verksteder, ingeniører, havne- og transportarbeidere, samt elevplasser og læreplasser ved videregående skoler som <strong>Hjalmar Johansen vgs</strong> og Porsgrunn vgs (<a href="velstand.html#vannkraft-og-industri" class="underline decoration-nordic-600/60 hover:text-nordic-700 font-medium">les mer om Grenlands industrihistorie i 4.1 →</a>).
+            </p>
+          </div>
+
+          <div class="bg-nordic-50/70 border border-nordic-200 rounded-xl p-4 text-xs sm:text-sm text-nordic-900">
+            <p class="font-bold uppercase tracking-wider text-nordic-800 text-[11px] mb-1">⚡ Super-sammendrag · Næringsgrunnlag</p>
+            <p>Et lokalsamfunns næringsgrunnlag handler om hvilke næringer som skaper grunnlag for bosetting og andre jobber. Hjørnesteinsbedrifter i Våler eller på Herøya og Rafnes skaper store ringvirkninger for transport, handel og offentlige tjenester.</p>
+          </div>
+        </section>
+
+        <!-- 5. Frihandel gir globalisering -->
+        <section id="globalisering" class="scroll-mt-header space-y-6">
+          <div class="border-l-4 border-nordic-600 pl-4">
+            <span class="text-xs font-semibold uppercase tracking-wider text-nordic-700">Del 4</span>
+            <h2 class="font-serif text-3xl font-bold text-stone-900 mt-1">Frihandel gir globalisering</h2>
+          </div>
+
+          <div class="bg-white border border-stone-200 rounded-xl p-5 shadow-xs">
+            <p class="text-xs font-bold uppercase tracking-wider text-stone-500 mb-1.5">Kort fortalt</p>
+            <p class="text-stone-800 leading-relaxed">
+              Proteksjonisme hindrer bedrifter i å vokse utover hjemmemarkedet og utnytte <button type="button" class="glossary-term" data-term="stordriftsfordeler">stordriftsfordeler</button>. Derfor har rike industriland siden 1960-tallet bygget ned tollmurer og gått over til <button type="button" class="glossary-term" data-term="frihandel">frihandel</button> – noe som har gjort økonomien <button type="button" class="glossary-term" data-term="globalisering">globalisert</button>.
+            </p>
+          </div>
+
+          <div class="space-y-4 text-stone-700 leading-relaxed">
+            <p>
+              Med moderne maskiner produserer bedrifter som Forestia i Våler eller Yara på Herøya langt flere varer enn det lille norske markedet kan kjøpe. Jo flere enheter en fabrikk produserer, desto lavere blir kostnaden per vare – dette kalles <button type="button" class="glossary-term" data-term="stordriftsfordeler">stordriftsfordeler</button>. For å selge overskuddet til utlandet trengs <button type="button" class="glossary-term" data-term="frihandel">frihandel</button> med lave tollsatser mellom land.
+            </p>
+            <p>
+              Overgangen fra proteksjonisme til frihandel etter 1960 har gjort norsk økonomi sterkt <button type="button" class="glossary-term" data-term="globalisering">globalisert</button>: Mer av det vi forbruker er importert, og mer av det vi produserer eksporteres. <strong>Landbruket er det store unntaket:</strong> Fordi Norge har kort vekstsesong og bratt terreng, kan ikke norske bønder konkurrere på pris med flate jordbruksland lenger sør. For å sikre norsk matproduksjon og levende bygder (også i jordbrukskommuner i Telemark som Midt-Telemark og Nome) er landbruket beskyttet med høy toll på import og statlige <button type="button" class="glossary-term" data-term="subsidier">subsidier</button>.
+            </p>
+          </div>
+
+          <div class="bg-nordic-50/70 border border-nordic-200 rounded-xl p-4 text-xs sm:text-sm text-nordic-900">
+            <p class="font-bold uppercase tracking-wider text-nordic-800 text-[11px] mb-1">⚡ Super-sammendrag · Frihandel og globalisering</p>
+            <p>Frihandel etter 1960 gjorde det mulig for norsk eksportindustri å utnytte stordriftsfordeler internasjonalt. Norsk jordbruk er unntaket og beskyttes fortsatt med toll og subsidier for å bevare egen matproduksjon.</p>
+          </div>
+        </section>
+
+        <!-- 6. Rammevilkår, innovasjon og lokaliseringsfaktorer -->
+        <section id="lokalisering" class="scroll-mt-header space-y-6">
+          <div class="border-l-4 border-nordic-600 pl-4">
+            <span class="text-xs font-semibold uppercase tracking-wider text-nordic-700">Del 5</span>
+            <h2 class="font-serif text-3xl font-bold text-stone-900 mt-1">Rammevilkår, innovasjon og lokaliseringsfaktorer</h2>
+          </div>
+
+          <div class="bg-white border border-stone-200 rounded-xl p-5 shadow-xs">
+            <p class="text-xs font-bold uppercase tracking-wider text-stone-500 mb-1.5">Kort fortalt</p>
+            <p class="text-stone-800 leading-relaxed">
+              I en global økonomi må bedrifter være konkurransedyktige. Det avhenger av <button type="button" class="glossary-term" data-term="rammevilkar">rammevilkår</button> (lønn, strømpris, skatt, miljøregler), evnen til <button type="button" class="glossary-term" data-term="innovasjon">innovasjon</button> og hvilke <button type="button" class="glossary-term" data-term="lokaliseringsfaktorer">lokaliseringsfaktorer</button> et sted kan tilby.
+            </p>
+          </div>
+
+          <div class="space-y-4 text-stone-700 leading-relaxed">
+            <p>
+              <strong>Rammevilkår</strong> er forhold utenfor bedriften som påvirker kostnadene: lønnsnivå, råvarepriser, strømpris og forurensningslover. I <a href="velstand.html#vannkraft-og-industri" class="underline decoration-nordic-600/60 hover:text-nordic-700 font-medium">delkapittel 4.1</a> så vi hvordan strømpris, nettkapasitet og stigende CO₂-avgifter avgjør rammevilkårene i Telemark i dag. Gjennom <strong>innovasjon</strong> (nye eller bedre produkter, eller mer effektive og utslippsfrie produksjonsmetoder) kan bedrifter likevel beholde konkurransekraften.
+            </p>
+            <p>
+              Når bedrifter skal velge hvor de vil plassere seg (<button type="button" class="glossary-term" data-term="lokaliseringsfaktorer">lokaliseringsfaktorer</button>), skiller vi ofte mellom fem typer næringer:
+            </p>
+          </div>
+
+          <div class="space-y-3 text-xs sm:text-sm">
+            <div class="bg-white border border-stone-200 rounded-xl p-4">
+              <p class="font-bold text-stone-900">1. Råvarebaserte næringer</p>
+              <p class="text-stone-700 mt-1">Må ligge der råvarene finnes eller nær dem for å unngå lang transport eller at ferskvarer ødelegges: landbruk, skogbruk, meierier, slakterier og gruvedrift (som <a href="mineraler.html#fensfeltet" class="underline text-nordic-700">Fensfeltet i Nome, Telemark</a>).</p>
+            </div>
+            <div class="bg-white border border-stone-200 rounded-xl p-4">
+              <p class="font-bold text-stone-900">2. Kraftkrevende næringer</p>
+              <p class="text-stone-700 mt-1">Krever store mengder stabil og rimelig elektrisitet, gjerne nær isfri havn: aluminiumsverk (Høyanger) og kjemisk industri (<strong>Yara og Eramet på Herøya i Porsgrunn</strong>).</p>
+            </div>
+            <div class="bg-white border border-stone-200 rounded-xl p-4">
+              <p class="font-bold text-stone-900">3. Arbeidsintensive næringer</p>
+              <p class="text-stone-700 mt-1">Trenger mye menneskelig arbeidskraft og har lave transportkostnader: produksjon av klær, leker, internasjonal skipsfart og engelskspråklig kundestøtte – ofte lagt til land med lavere lønninger.</p>
+            </div>
+            <div class="bg-white border border-stone-200 rounded-xl p-4">
+              <p class="font-bold text-stone-900">4. Kunnskapsintensive næringer</p>
+              <p class="text-stone-700 mt-1">Avhengige av spesialister og forskningsmiljøer, og samler seg ofte i klynger: IT, farmasi og ny grønn batteriteknologi (som <strong>Vianode på Herøya</strong> i samspill med USN i Porsgrunn).</p>
+            </div>
+            <div class="bg-white border border-stone-200 rounded-xl p-4">
+              <p class="font-bold text-stone-900">5. Kundenær virksomhet</p>
+              <p class="text-stone-700 mt-1">Må ligge fysisk nær kundene selv i en digital tid: bakerier, frisører, treningssentre, håndverkere og butikker i Skien og Porsgrunn.</p>
+            </div>
+          </div>
+
+          <div class="bg-nordic-50/70 border border-nordic-200 rounded-xl p-4 text-xs sm:text-sm text-nordic-900">
+            <p class="font-bold uppercase tracking-wider text-nordic-800 text-[11px] mb-1">⚡ Super-sammendrag · Lokalisering</p>
+            <p>Konkurranseevne i et frihandelsmarked styres av rammevilkår, innovasjon og fem lokaliseringsfaktorer: råvarer, kraft, arbeidskraft, kunnskap og nærhet til kunder.</p>
+          </div>
+        </section>
+
+        <!-- 7. Test deg selv & diskusjon -->
+        <section id="aktiviteter" class="scroll-mt-header space-y-6">
+          <div class="border-l-4 border-nordic-600 pl-4">
+            <span class="text-xs font-semibold uppercase tracking-wider text-nordic-700">Del 6</span>
+            <h2 class="font-serif text-3xl font-bold text-stone-900 mt-1">Test deg selv &amp; diskusjon</h2>
+          </div>
+
+          <div class="bg-white border border-stone-200 rounded-2xl p-6 sm:p-8 shadow-xs space-y-6">
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-stone-200">
+              <div>
+                <h3 class="font-serif text-xl font-bold text-stone-900">Flervalgsquiz</h3>
+                <p class="text-xs text-stone-500">Test forståelsen av næringsutvikling, ringvirkninger og lokalisering</p>
+              </div>
+              <span id="quiz-score" class="text-xs font-semibold px-3 py-1 rounded-full bg-nordic-50 text-nordic-800 border border-nordic-200">0 / 5 riktig</span>
+            </div>
+            <div id="quiz-container" class="space-y-6"></div>
+          </div>
+
+          <div class="bg-stone-100/80 border border-stone-200 rounded-2xl p-6 space-y-4">
+            <h3 class="font-serif text-xl font-bold text-stone-900">Diskusjonsoppgaver (Skien, Porsgrunn &amp; Bamble)</h3>
+            <ol class="list-decimal pl-5 space-y-3 text-sm text-stone-700 leading-relaxed">
+              <li><strong>Ringvirkninger i Grenland:</strong> Tenk på yrkene til foreldre eller bekjente i Skien, Porsgrunn og Bamble. Hvor mange jobber i tjenestenæringer (skole, helse, butikk, transport), og hvordan er jobbene deres knyttet til næringsgrunnlaget fra industrien på Herøya og Rafnes?</li>
+              <li><strong>Digitalisering og bærekraft:</strong> Hvilke jobber i Skien/Porsgrunn blir færre på grunn av digitalisering (f.eks. selvbetjente kasser), og hvilke tjenesteyrker kan ikke erstattes av skjermer?</li>
+              <li><strong>Lokaliseringsfaktorer i Telemark:</strong> Bruk de fem lokaliseringsfaktorene og plasser disse virksomhetene i riktig kategori: <em>Yara Porsgrunn</em>, <em>Fensfeltet (Nome)</em>, <em>Vianode (Herøya)</em>, <em>et lokalt bakeri i Skien</em> og <em>en klesfabrikk i Bangladesh</em>.</li>
+            </ol>
+          </div>
+        </section>
+
+        <!-- 8. Sammendrag & Ordliste -->
+        <section id="ordliste" class="scroll-mt-header space-y-6">
+          <div class="border-l-4 border-nordic-600 pl-4">
+            <span class="text-xs font-semibold uppercase tracking-wider text-nordic-700">Del 7</span>
+            <h2 class="font-serif text-3xl font-bold text-stone-900 mt-1">Sammendrag &amp; Ordliste</h2>
+          </div>
+
+          <div class="bg-white border border-stone-200 rounded-2xl p-6 space-y-3 text-sm text-stone-700 leading-relaxed">
+            <h3 class="font-serif text-lg font-bold text-stone-900">Hovedlinjer i delkapittelet</h3>
+            <p>
+              Norge har gått fra å være et jordbrukssamfunn (80 % i primærnæringer i 1814) til et industrisamfunn og videre til et globalisert tjenestesamfunn (78 % i tertiærnæringer i 2020). Likevel utgjør vareproduksjon i primær- og sekundærnæringene fortsatt det økonomiske næringsgrunnlaget og skaper avgjørende ringvirkninger i lokalsamfunn – fra Våler i Innlandet til Herøya og Rafnes i Grenland. I en verden preget av frihandel avgjøres konkurranseevnen av rammevilkår, innovasjon og fem ulike lokaliseringsfaktorer.
+            </p>
+          </div>
+
+          <div id="glossary-list" class="grid sm:grid-cols-2 gap-4"></div>
+        </section>
+
+        <!-- 9. Kilder -->
+        <section id="kilder" class="scroll-mt-header space-y-4">
+          <div class="border-l-4 border-nordic-600 pl-4">
+            <span class="text-xs font-semibold uppercase tracking-wider text-nordic-700">Del 8</span>
+            <h2 class="font-serif text-3xl font-bold text-stone-900 mt-1">Kilder</h2>
+          </div>
+          <div class="bg-white border border-stone-200 rounded-2xl p-6 text-xs sm:text-sm text-stone-700 space-y-2">
+            <ul class="list-disc pl-5 space-y-1.5">
+              <li><strong>Statistisk sentralbyrå (SSB):</strong> Nasjonalregnskap og historisk sysselsetting etter næring (1900–2020) – <a href="https://www.ssb.no" target="_blank" rel="noopener noreferrer" class="underline text-nordic-700">ssb.no</a></li>
+              <li><strong>Store norske leksikon (SNL):</strong> Artikler om <em>næringsliv i Norge</em>, <em>primær-/sekundær-/tertiærnæringer</em>, <em>globalisering</em>, <em>stordriftsfordeler</em> og <em>lokaliseringsfaktorer</em> – <a href="https://snl.no" target="_blank" rel="noopener noreferrer" class="underline text-nordic-700">snl.no</a></li>
+              <li><strong>Herøya Industripark &amp; Powered by Telemark:</strong> Sysselsetting, ringvirkninger og industri i Grenland – <a href="https://www.heroya-industripark.no" target="_blank" rel="noopener noreferrer" class="underline text-nordic-700">heroya-industripark.no</a></li>
+              <li><strong>Regjeringen.no:</strong> Norsk handelspolitikk, landbrukssubsidier og sirkulær økonomi – <a href="https://www.regjeringen.no" target="_blank" rel="noopener noreferrer" class="underline text-nordic-700">regjeringen.no</a></li>
+              <li><strong>Bilder (åpen lisens):</strong> Wikimedia Commons (Porsgrunn &amp; Herøya CC BY-SA 4.0, Slåttearbeid/hesjing CC BY-SA 4.0, Skurtresker CC BY-SA 4.0, Korsvegen sagbruk CC BY-SA 3.0).</li>
+            </ul>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- Floating Glossary Tooltip -->
+  <div id="glossary-tooltip" role="tooltip" class="hidden-tooltip fixed z-50 max-w-xs bg-stone-900 text-stone-100 text-xs rounded-xl p-3.5 shadow-xl border border-stone-700/80">
+    <div class="flex items-start justify-between gap-2 mb-1">
+      <span id="tooltip-title" class="font-bold text-teal-300"></span>
+      <button type="button" id="tooltip-close" aria-label="Lukk begrep" class="text-stone-400 hover:text-white leading-none">✕</button>
+    </div>
+    <p id="tooltip-body" class="leading-relaxed text-stone-200"></p>
+  </div>
+
+  <script>
+    const GLOSSARY = {
+      'primaernaering': { title: 'Primærnæringer', def: 'Næringer som henter råvarer direkte fra naturen: jordbruk, skogbruk og fiske.' },
+      'sekundaernaering': { title: 'Sekundærnæringer', def: 'Næringer som bearbeider råvarer til ferdige eller halvferdige produkter, som industri, bergverk, kraftforsyning og bygg/anlegg.' },
+      'tertiaernaering': { title: 'Tertiærnæringer', def: 'Tjenesteytende næringer som ikke produserer fysiske varer, som helse, skole, handel, transport, bank, IT og kultur.' },
+      'jordbrukssamfunn': { title: 'Jordbrukssamfunn', def: 'Et samfunn der det store flertallet bor på landsbygda og arbeider i jordbruket for å produsere nok mat.' },
+      'industrisamfunn': { title: 'Industrisamfunn', def: 'Et samfunn der mekanisert vareproduksjon (sekundærnæringene) har en sentral rolle i økonomi og sysselsetting.' },
+      'tjenestesamfunn': { title: 'Tjenestesamfunn', def: 'Et samfunn der flertallet av arbeidsplassene (i Norge nesten 80 %) ligger i tertiærnæringene.' },
+      'spesialisering': { title: 'Spesialisering', def: 'Når produsenter eller områder konsentrerer seg om det de har best forutsetninger for å lage, og bytter til seg andre varer.' },
+      'mekanisering': { title: 'Mekanisering', def: 'Overgangen fra manuelt arbeid til bruk av maskiner (f.eks. traktor, skogsmaskin eller fiskefartøy) for å øke produktiviteten.' },
+      'automatisering': { title: 'Automatisering', def: 'Når maskiner og datasystemer overtar hele arbeidsprosesser med lite eller ingen menneskelig styring.' },
+      'digitalisering': { title: 'Digitalisering', def: 'At informasjon lagres og behandles elektronisk, slik at tjenester kan utføres via nettet eller selvbetjening.' },
+      'forbrukersamfunn': { title: 'Forbrukersamfunn', def: 'Et samfunn der økonomi og livsstil preges av høyt forbruk av varer utover grunnleggende behov, ofte drevet av reklame og trender.' },
+      'planlagt-foreldelse': { title: 'Planlagt foreldelse', def: 'Når varer (som elektronikk eller klær) designes for å få kort levetid eller raskt bli utdaterte, slik at folk kjøper nytt.' },
+      'naeringsgrunnlag': { title: 'Næringsgrunnlag', def: 'De virksomhetene og ressursene som skaper inntekter, bosetting og andre arbeidsplasser på et sted.' },
+      'ringvirkninger': { title: 'Ringvirkninger', def: 'Når én bedrift eller næring skaper grunnlag for andre jobber og virksomheter i lokalsamfunnet (som transport, handel og skoler).' },
+      'lokalsamfunn': { title: 'Lokalsamfunn', def: 'Et avgrenset geografisk område der folk møtes i ulike roller og er gjensidig avhengige av hverandre.' },
+      'stordriftsfordeler': { title: 'Stordriftsfordeler', def: 'At produksjonskostnaden per vare synker jo større mengder som produseres i samme fabrikk.' },
+      'frihandel': { title: 'Frihandel', def: 'Handel på tvers av landegrenser uten eller med svært lav toll og få andre importrestriksjoner.' },
+      'globalisering': { title: 'Globalisering', def: 'At land og økonomier blir stadig tettere sammenvevd gjennom handel, investeringer, teknologi og kommunikasjon.' },
+      'subsidier': { title: 'Subsidier', def: 'Økonomisk støtte fra staten til en næring (for eksempel norsk landbruk) for å opprettholde produksjonen.' },
+      'rammevilkar': { title: 'Rammevilkår', def: 'Ytre forhold som påvirker en bedrifts kostnader og muligheter, som lønnsnivå, strømpris, skatt og miljøregler.' },
+      'innovasjon': { title: 'Innovasjon', def: 'Evnen til å utvikle nye produkter, tjenester eller smartere og mer miljøvennlige produksjonsmetoder.' },
+      'lokaliseringsfaktorer': { title: 'Lokaliseringsfaktorer', def: 'Forhold ved et sted som avgjør om det lønner seg å plassere en bestemt type bedrift der (f.eks. råvarer, kraft, arbeidskraft, kunnskap eller kunder).' }
+    };
+
+    const glossaryListEl = document.getElementById('glossary-list');
+    Object.entries(GLOSSARY).forEach(([key, item]) => {
+      const card = document.createElement('div');
+      card.className = 'bg-white border border-stone-200 rounded-xl p-4 space-y-1';
+      card.innerHTML = `<p class="font-bold text-sm text-nordic-800">${item.title}</p><p class="text-xs text-stone-600 leading-relaxed">${item.def}</p>`;
+      glossaryListEl.appendChild(card);
+    });
+
+    const tooltip = document.getElementById('glossary-tooltip');
+    const tooltipTitle = document.getElementById('tooltip-title');
+    const tooltipBody = document.getElementById('tooltip-body');
+    function hideTooltip() {
+      tooltip.classList.remove('visible-tooltip');
+      tooltip.classList.add('hidden-tooltip');
+    }
+    document.getElementById('tooltip-close').addEventListener('click', hideTooltip);
+    document.querySelectorAll('.glossary-term').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const item = GLOSSARY[btn.dataset.term];
+        if (!item) return;
+        tooltipTitle.textContent = item.title;
+        tooltipBody.textContent = item.def;
+        const rect = btn.getBoundingClientRect();
+        tooltip.style.left = `${Math.min(window.innerWidth - 330, Math.max(12, rect.left))}px`;
+        tooltip.style.top = `${Math.min(window.innerHeight - 140, rect.bottom + 8)}px`;
+        tooltip.classList.remove('hidden-tooltip');
+        tooltip.classList.add('visible-tooltip');
+      });
+    });
+    document.addEventListener('click', hideTooltip);
+
+    const QUIZ_QUESTIONS = [
+      {
+        q: '1. Næringslivet deles gjerne inn i tre hovednæringer – hvilke?',
+        options: [
+          'Helse og omsorg, oljenæringer og finans',
+          'Spesialiserte, automatiserte og digitaliserte næringer',
+          'Primærnæringer, sekundærnæringer og tertiærnæringer',
+          'Ressursnæringer, mekaniserte og kundenære næringer'
+        ],
+        correct: 2,
+        feedback: 'Riktig! Primærnæringer henter råvarer, sekundærnæringer bearbeider dem, og tertiærnæringer leverer tjenester.'
+      },
+      {
+        q: '2. Hva skjedde med andelen sysselsatte i primærnæringene i Norge fra 1814 til 2020?',
+        options: [
+          'Den økte fra 20 % til 80 %',
+          'Den falt fra rundt 80 % til 2 %',
+          'Den holdt seg stabilt på 40 %',
+          'Den forsvant helt allerede i 1900'
+        ],
+        correct: 1,
+        feedback: 'Riktig! Mekanisering og spesialisering gjorde at andelen sank fra ca. 80 % i 1814 til bare 2 % i 2020.'
+      },
+      {
+        q: '3. Hva menes med «ringvirkninger» i et lokalsamfunn som Våler eller Grenland?',
+        options: [
+          'At én næring eller bedrift skaper grunnlag for andre arbeidsplasser innen transport, handel, skole og service',
+          'At alle innbyggerne må jobbe i samme fabrikk',
+          'At forurensning sprer seg i vannet',
+          'At kommunen slutter å bruke strøm'
+        ],
+        correct: 0,
+        feedback: 'Riktig! Selv om flertallet jobber i tjenestenæringer, er mange av disse jobbene avhengige av vareproduksjon i nærmiljøet.'
+      },
+      {
+        q: '4. Hvorfor er norsk jordbruk fortsatt beskyttet med toll og subsidier, i motsetning til industrien?',
+        options: [
+          'Fordi Norge ikke har frihandelsavtaler for industri',
+          'Fordi kort vekstsesong og bratt terreng gjør det vanskelig å konkurrere på pris med utenlandsk landbruk',
+          'Fordi det jobber 80 % i norsk landbruk',
+          'Fordi norske bønder eksporterer mesteparten av kornet'
+        ],
+        correct: 1,
+        feedback: 'Riktig! Toll og subsidier sikrer norsk matproduksjon og bosetting til tross for tøffere naturforhold.'
+      },
+      {
+        q: '5. Hvilken lokaliseringsfaktor er viktigst for batteri- og materialteknologi som Vianode på Herøya i samspill med USN?',
+        options: [
+          'Lave lønninger (arbeidsintensiv)',
+          'Kundenær virksomhet for ferske bakevarer',
+          'Kunnskapsintensiv næring som trenger spesialister og forskningsmiljøer',
+          'Tropisk klima'
+        ],
+        correct: 2,
+        feedback: 'Riktig! Kunnskapsintensive bedrifter plasserer seg der det finnes høy kompetanse og teknologiske klynger.'
+      }
+    ];
+
+    const quizContainer = document.getElementById('quiz-container');
+    const quizScoreEl = document.getElementById('quiz-score');
+    const answeredState = {};
+
+    QUIZ_QUESTIONS.forEach((item, idx) => {
+      const block = document.createElement('div');
+      block.className = 'space-y-2.5';
+      block.innerHTML = `
+        <p class="font-semibold text-sm text-stone-900">${item.q}</p>
+        <div class="grid gap-2">
+          ${item.options.map((opt, i) => `
+            <button type="button" data-opt="${i}" class="quiz-opt text-left text-xs sm:text-sm px-4 py-2.5 rounded-xl border border-stone-200 hover:border-nordic-600/60 transition-colors text-stone-700">${opt}</button>
+          `).join('')}
+        </div>
+        <p class="quiz-feedback hidden text-xs rounded-lg px-3.5 py-2"></p>
+      `;
+      quizContainer.appendChild(block);
+
+      const opts = block.querySelectorAll('.quiz-opt');
+      const feedbackEl = block.querySelector('.quiz-feedback');
+      opts.forEach(btn => {
+        btn.addEventListener('click', () => {
+          const chosen = Number(btn.dataset.opt);
+          const isCorrect = chosen === item.correct;
+          answeredState[idx] = isCorrect;
+          opts.forEach((o, i) => {
+            o.classList.remove('border-nordic-600', 'bg-nordic-50', 'border-red-400', 'bg-red-50');
+            if (i === item.correct) o.classList.add('border-nordic-600', 'bg-nordic-50', 'font-medium');
+            else if (i === chosen && !isCorrect) o.classList.add('border-red-400', 'bg-red-50');
+          });
+          feedbackEl.classList.remove('hidden', 'bg-nordic-50', 'text-nordic-900', 'bg-red-50', 'text-red-900');
+          if (isCorrect) {
+            feedbackEl.classList.add('bg-nordic-50', 'text-nordic-900');
+            feedbackEl.textContent = item.feedback;
+          } else {
+            feedbackEl.classList.add('bg-red-50', 'text-red-900');
+            feedbackEl.textContent = 'Ikke helt riktig. Se det grønne alternativet over og prøv gjerne å lese avsnittet på nytt.';
+          }
+          const score = Object.values(answeredState).filter(Boolean).length;
+          quizScoreEl.textContent = `${score} / ${QUIZ_QUESTIONS.length} riktig`;
+        });
+      });
+    });
+
+    const mobileDrawer = document.getElementById('mobile-drawer');
+    const openDrawer = () => mobileDrawer.classList.remove('hidden');
+    const closeDrawer = () => mobileDrawer.classList.add('hidden');
+    document.getElementById('mobile-menu-btn').addEventListener('click', openDrawer);
+    document.getElementById('mobile-drawer-backdrop').addEventListener('click', closeDrawer);
+
+    if (new URLSearchParams(window.location.search).get('print') === '1') {
+      window.addEventListener('load', () => setTimeout(() => window.print(), 300));
+    }
+
+    function applyClassicTheme(dark) {
+      document.documentElement.classList.toggle('dark-mode', dark);
+      document.querySelectorAll('.theme-toggle-btn').forEach(b => b.textContent = dark ? '☀️' : '🌙');
+    }
+    function toggleClassicTheme() {
+      const next = !document.documentElement.classList.contains('dark-mode');
+      localStorage.setItem('samfgeo_classic_dark', next ? '1' : '0');
+      applyClassicTheme(next);
+    }
+    if (localStorage.getItem('samfgeo_classic_dark') === '1') applyClassicTheme(true);
+  </script>
+  <script src="nav.js"></script>
+</body>
+</html>

@@ -94,6 +94,21 @@
             { id: 'ordliste', label: '9. Sammendrag & Ordliste' },
             { id: 'kilder', label: '10. Kilder' }
           ]
+        },
+        {
+          title: '4.2 Fra jordbruk til tjenester',
+          href: 'fra-jordbruk-til-tjenester.html',
+          sections: [
+            { id: 'innledning', label: '1. Innledning' },
+            { id: 'naeringene', label: '2. Næringene (1814–2020)' },
+            { id: 'tjenestesamfunn', label: '3. Tjeneste- & forbrukersamfunn' },
+            { id: 'naeringsgrunnlag', label: '4. Næringsgrunnlag & ringvirkninger' },
+            { id: 'globalisering', label: '5. Frihandel & globalisering' },
+            { id: 'lokalisering', label: '6. Rammevilkår & lokalisering' },
+            { id: 'aktiviteter', label: '7. Test deg selv & diskusjon' },
+            { id: 'ordliste', label: '8. Sammendrag & Ordliste' },
+            { id: 'kilder', label: '9. Kilder' }
+          ]
         }
       ]
     }
