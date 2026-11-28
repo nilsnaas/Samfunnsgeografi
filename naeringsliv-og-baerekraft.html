@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="nb" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Velstand 4.3: Næringsliv og bærekraft – Samfunnsgeografi</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            serif: ['Source Serif 4', 'Georgia', 'serif'],
+          },
+          colors: {
+            nordic: {
+              50: '#f4f7f6',
+              100: '#e3ebe8',
+              200: '#c6d8d2',
+              600: '#1f6f66',
+              700: '#185952',
+              800: '#154742',
+              900: '#123a36',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #fafaf9;
+      color: #1c1917;
+      font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    }
+    .scroll-mt-header { scroll-margin-top: 2rem; }
+    .glossary-term {
+      font-weight: 700;
+      color: #185952;
+      border-bottom: 1.5px dotted #1f6f66;
+      padding: 0 2px;
+      border-radius: 3px;
+      transition: background-color 150ms ease, color 150ms ease;
+      cursor: help;
+      text-align: left;
+    }
+    .glossary-term:hover,
+    .glossary-term:focus-visible {
+      background-color: #e3ebe8;
+      color: #123a36;
+      outline: none;
+    }
+    #glossary-tooltip { transition: opacity 150ms ease, transform 150ms ease; }
+    #glossary-tooltip.hidden-tooltip { opacity: 0; pointer-events: none; transform: translateY(4px); }
+    #glossary-tooltip.visible-tooltip { opacity: 1; pointer-events: auto; transform: translateY(0); }
+    @media print {
+      aside, header, #mobile-drawer, #reading-progress, #glossary-tooltip, .no-print { display: none !important; }
+      body { background: #fff !important; color: #000 !important; }
+      main { max-width: 100% !important; }
+      section { break-inside: avoid-page; }
+    }
+    html.dark-mode body { background-color: #0b111e !important; color: #e2e8f0 !important; }
+    html.dark-mode header, html.dark-mode aside > div, html.dark-mode #mobile-drawer nav { background-color: #111827 !important; border-color: rgba(148,163,184,0.18) !important; }
+    html.dark-mode .bg-white { background-color: #111827 !important; border-color: rgba(148,163,184,0.18) !important; }
+    html.dark-mode .bg-stone-50, html.dark-mode .bg-stone-100, html.dark-mode .bg-stone-100\/80 { background-color: #1e293b !important; border-color: rgba(148,163,184,0.18) !important; }
+    html.dark-mode .bg-nordic-50, html.dark-mode .bg-nordic-50\/70 { background-color: rgba(16,185,129,0.1) !important; border-color: rgba(16,185,129,0.28) !important; }
+    html.dark-mode .bg-amber-50, html.dark-mode .bg-amber-50\/60, html.dark-mode .bg-amber-50\/70 { background-color: rgba(245,158,11,0.1) !important; border-color: rgba(245,158,11,0.28) !important; }
+    html.dark-mode .text-stone-900, html.dark-mode .text-stone-800 { color: #f1f5f9 !important; }
+    html.dark-mode .text-stone-700, html.dark-mode .text-stone-600 { color: #cbd5e1 !important; }
+    html.dark-mode .text-stone-500 { color: #94a3b8 !important; }
+    html.dark-mode .text-nordic-900, html.dark-mode .text-nordic-800, html.dark-mode .text-nordic-700 { color: #6ee7b7 !important; }
+    html.dark-mode .text-amber-950, html.dark-mode .text-amber-950\/90, html.dark-mode .text-amber-900 { color: #fde68a !important; }
+    html.dark-mode .glossary-term { color: #34d399 !important; border-bottom-color: #10b981 !important; }
+    html.dark-mode .glossary-term:hover { background-color: rgba(16,185,129,0.18) !important; }
+    html.dark-mode .border-stone-200, html.dark-mode .border-stone-200\/80, html.dark-mode .border-stone-200\/90 { border-color: rgba(148,163,184,0.18) !important; }
+  </style>
+</head>
+<body class="antialiased selection:bg-nordic-100 selection:text-nordic-900">
+
+  <!-- Top reading progress bar -->
+  <div class="fixed top-0 left-0 right-0 h-1 bg-stone-200 z-50">
+    <div id="reading-progress" class="h-full bg-nordic-600 transition-all duration-150" style="width: 0%"></div>
+  </div>
+
+  <!-- Mobile Header -->
+  <header class="lg:hidden sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-stone-200 px-4 py-3 flex items-center justify-between">
+    <div class="flex items-center gap-3">
+      <div class="w-8 h-8 rounded-lg bg-teal-400 text-stone-900 font-bold text-xs flex items-center justify-center tracking-tight shrink-0">NN</div>
+      <div>
+        <span class="text-[11px] font-semibold uppercase tracking-wider text-nordic-700 block">Nils sin samfunnsgeografi · 4.3</span>
+        <span class="font-serif font-bold text-lg text-stone-900 leading-tight block">Næringsliv og bærekraft</span>
+      </div>
+    </div>
+    <div class="flex items-center gap-2">
+      <button type="button" onclick="toggleClassicTheme()" aria-label="Bytt mørk/lys modus" class="theme-toggle-btn p-1.5 rounded-lg border border-stone-300 text-sm hover:bg-stone-100">🌙</button>
+      <button id="mobile-menu-btn" type="button" aria-label="Åpne innholdsmeny" class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg border border-stone-300 text-sm font-medium text-stone-700 hover:bg-stone-100">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        Innhold
+      </button>
+    </div>
+  </header>
+
+  <!-- Mobile Drawer -->
+  <div id="mobile-drawer" class="lg:hidden fixed inset-0 z-50 hidden">
+    <div id="mobile-drawer-backdrop" class="absolute inset-0 bg-stone-900/40 backdrop-blur-xs"></div>
+    <nav class="relative w-72 max-w-[85vw] h-full bg-white border-r border-stone-200 p-6 overflow-y-auto shadow-xl"></nav>
+  </div>
+
+  <!-- Main Layout Wrapper -->
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 lg:py-12">
+    <div class="lg:grid lg:grid-cols-[295px_1fr] lg:gap-12 xl:gap-16 items-start">
+
+      <!-- Left Sticky Sidebar (populated by nav.js) -->
+      <aside class="hidden lg:block sticky top-5"></aside>
+
+      <!-- Main Article Content -->
+      <main class="max-w-3xl space-y-14">
+
+        <!-- 1. Innledning -->
+        <section id="innledning" class="scroll-mt-header">
+          <div class="bg-white border border-stone-200 rounded-2xl p-6 sm:p-10 shadow-xs">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+              <div class="flex flex-wrap items-center gap-2 text-xs font-medium text-nordic-700">
+                <span class="bg-nordic-50 border border-nordic-200/70 px-2.5 py-1 rounded-md">Samfunnsgeografi</span>
+                <span class="text-stone-400">/</span>
+                <span>Kapittel 4.3 · Velstand</span>
+              </div>
+              <button type="button" onclick="window.print()" class="no-print inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-nordic-700 hover:bg-nordic-800 text-xs font-semibold text-white transition-colors shadow-xs">
+                <span>📄 Last ned kapittel som PDF</span>
+              </button>
+            </div>
+
+            <h1 class="font-serif text-4xl sm:text-5xl font-bold tracking-tight text-stone-900 mb-4">Næringsliv og bærekraft</h1>
+            <p class="text-lg sm:text-xl text-stone-600 leading-relaxed mb-6">
+              Kan Norges næringsgrunnlag sikre velstand og arbeidsplasser også i framtiden – uten å ødelegge klimaet, naturen og matjorda? Her ser vi på dilemmaene rundt olje, strøm, kjernekraft, jordvern og lakseoppdrett.
+            </p>
+
+            <figure class="my-6 overflow-hidden rounded-xl border border-stone-200 bg-stone-50">
+              <img src="Images/baerekraft-olje.jpg" alt="Oljeplattformen Statfjord A i Nordsjøen" class="w-full h-56 sm:h-64 object-cover" />
+              <figcaption class="px-4 py-2.5 text-xs text-stone-500 border-t border-stone-200/80">
+                Statfjord A i Nordsjøen. Olje og gass står for rundt halvparten av norsk eksport – men skaper også et stort klimadilemma. Foto: Wikimedia Commons (CC BY-SA 3.0).
+              </figcaption>
+            </figure>
+
+            <p class="text-stone-700 leading-relaxed mb-6">
+              I <a href="velstand.html" class="underline decoration-nordic-600/60 hover:text-nordic-700 font-medium">delkapittel 4.1</a> og <a href="fra-jordbruk-til-tjenester.html" class="underline decoration-nordic-600/60 hover:text-nordic-700 font-medium">4.2</a> har vi sett hvordan industrialisering, vannkraft og tjenestenæringer formet Norge. Nå stiller vi det viktigste framtidsspørsmålet: Hvordan skaper vi et <button type="button" class="glossary-term" data-term="baerekraftig-utvikling">bærekraftig</button> næringsgrunnlag? For elever ved <strong>Hjalmar Johansen vgs i Skien</strong> møter vi dette dilemmaet rett i nærmiljøet – fra jordvern på Gjerpen og strømpriser i Sør-Norge til omstillingen i Grenland-industrien.
+            </p>
+
+            <div class="grid sm:grid-cols-2 gap-4 mt-6">
+              <div class="bg-stone-50 border border-stone-200 rounded-xl p-5">
+                <h3 class="text-sm font-semibold uppercase tracking-wider text-stone-800 mb-3">Du skal lære om</h3>
+                <ul class="space-y-2 text-sm text-stone-700">
+                  <li class="flex items-start gap-2"><span class="text-nordic-600 font-bold">•</span><span>hvordan Norges næringsgrunnlag ser ut i dag og hva utflagging betyr</span></li>
+                  <li class="flex items-start gap-2"><span class="text-nordic-600 font-bold">•</span><span>dilemmaet rundt bruk eller avvikling av olje- og gassressurser</span></li>
+                  <li class="flex items-start gap-2"><span class="text-nordic-600 font-bold">•</span><span>utfordringer med strømeksport, vindkraft, bioenergi og kjernekraft</span></li>
+                  <li class="flex items-start gap-2"><span class="text-nordic-600 font-bold">•</span><span>selvforsyning, jordvern, lakseoppdrett og matsvinn</span></li>
+                </ul>
+              </div>
+
+              <div class="bg-amber-50/70 border border-amber-200 rounded-xl p-5">
+                <h3 class="text-sm font-semibold uppercase tracking-wider text-amber-900 mb-3">Tenk over</h3>
+                <ul class="space-y-2 text-sm text-amber-950/90">
+                  <li class="flex items-start gap-2"><span class="font-bold">1.</span><span>Hva mener du er den viktigste næringen i Norge – og i Telemark – i dag?</span></li>
+                  <li class="flex items-start gap-2"><span class="font-bold">2.</span><span>Hva må vi eventuelt ofre for å få et mer bærekraftig næringsgrunnlag?</span></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. Norges næringsgrunnlag i dag -->
+        <section id="naeringsgrunnlag-idag" class="scroll-mt-header space-y-6">
+          <div class="border-l-4 border-nordic-600 pl-4">
+            <span class="text-xs font-semibold uppercase tracking-wider text-nordic-700">Del 1</span>
+            <h2 class="font-serif text-3xl font-bold text-stone-900 mt-1">Norges næringsgrunnlag i dag</h2>
+          </div>
+
+          <div class="bg-white border border-stone-200 rounded-xl p-5 shadow-xs">
+            <p class="text-xs font-bold uppercase tracking-wider text-stone-500 mb-1.5">Kort fortalt</p>
+            <p class="text-stone-800 leading-relaxed">
+              Norges næringsgrunnlag i dag er sterkt basert på naturressurser: olje, gass og laks er de største eksportvarene, fulgt av aluminium, kunstgjødsel og skipsfart. Samtidig har arbeidsintensiv industri blitt flyttet ut gjennom <button type="button" class="glossary-term" data-term="utflagging">utflagging</button>, og norske bedrifter forsker mindre enn naboland som Sverige.
+            </p>
+          </div>
+
+          <div class="space-y-4 text-stone-700 leading-relaxed">
+            <p>
+              Selv om nesten 80 % jobber i tjenestenæringer, hviler mye av Norges økonomi på eksport fra primær- og sekundærnæringer. På 1960-tallet var internasjonal skipsfart en bærebjelke langs kysten; i dag er skipstransporttjenester fortsatt Norges tredje mest verdifulle eksportnæring, selv om skipene fra 1970-tallet ofte ble registrert i andre land for å ansette rimeligere utenlandske sjøfolk (<button type="button" class="glossary-term" data-term="utflagging">utflagging</button>). Begrepet brukes nå generelt om virksomheter som flytter til lavkostland – slik nesten all norsk klesproduksjon (inkludert Nydalens Compagnie i 1963) og produksjon av radioer og hvitevarer forsvant.
+            </p>
+            <p>
+              Norske bedrifter er flinke til å ta i bruk arbeidsbesparende teknologi, men bruker omtrent <strong>halvparten så mye på forskning og utvikling</strong> som svenske bedrifter. De største eksportnæringene våre i dag er <strong>olje og gass</strong> (gjennomsnittlig rundt 50 % av eksporten, over 60 % i 2021; ca. 170 000 sysselsatte inkludert rundt 86 000 i <button type="button" class="glossary-term" data-term="leverandorindustrien">leverandørindustrien</button>), <strong>lakseoppdrett</strong>, <strong>metaller/aluminium</strong> og <strong>kunstgjødsel/kjemikalier</strong> (der Yara og INEOS i Grenland spiller en hovedrolle). Av industri rettet mot norske forbrukere er det i hovedsak bare <button type="button" class="glossary-term" data-term="naeringsmiddelindustrien">næringsmiddelindustrien</button> igjen – beskyttet av tollmurer – og den er faktisk Norges største industrigren i antall ansatte.
+            </p>
+          </div>
+
+          <div class="bg-nordic-50/70 border border-nordic-200 rounded-xl p-4 text-xs sm:text-sm text-nordic-900">
+            <p class="font-bold uppercase tracking-wider text-nordic-800 text-[11px] mb-1">⚡ Super-sammendrag · Næringsgrunnlaget i dag</p>
+            <p>Norge eksporterer først og fremst råvare- og kraftbaserte varer (olje, gass, laks, aluminium, kunstgjødsel), mens arbeidsintensiv produksjon i stor grad er flagget ut og næringsmiddelindustrien beskyttes av toll.</p>
+          </div>
+        </section>
+
+        <!-- 3. Bør vi avvikle oljenæringen? -->
+        <section id="oljedilemmaet" class="scroll-mt-header space-y-6">
+          <div class="border-l-4 border-nordic-600 pl-4">
+            <span class="text-xs font-semibold uppercase tracking-wider text-nordic-700">Del 2</span>
+            <h2 class="font-serif text-3xl font-bold text-stone-900 mt-1">Bør vi avvikle oljenæringen?</h2>
+          </div>
+
+          <div class="bg-white border border-stone-200 rounded-xl p-5 shadow-xs">
+            <p class="text-xs font-bold uppercase tracking-wider text-stone-500 mb-1.5">Kort fortalt</p>
+            <p class="text-stone-800 leading-relaxed">
+              Rundt 6 % av sysselsatte jobber direkte i olje og gass, men inntektene finansierer både offentlig velferd og private tjenester. Striden står mellom gradvis utfasing til fordel for fornybar energi, og frykt for tapt verdiskaping og arbeidsledighet i verfts- og leverandørindustrien.
+            </p>
+          </div>
+
+          <div class="space-y-4 text-stone-700 leading-relaxed">
+            <p>
+              Hvert år siden 1977 har det blitt investert mer i olje og gass enn i all annen industri i Norge til sammen. Selv om bare rundt 6 % jobber direkte i næringen, bidrar skatteinntekter og Oljefondet til å finansiere skoler, sykehus og handel over hele landet (<a href="velstand.html#flaks-og-klokt" class="underline decoration-nordic-600/60 hover:text-nordic-700 font-medium">les om oljehistorien i 4.1 →</a>).
+            </p>
+          </div>
+
+          <div class="grid sm:grid-cols-2 gap-4 text-xs sm:text-sm">
+            <div class="bg-white border border-emerald-500/30 rounded-xl p-5 space-y-2">
+              <p class="font-bold text-emerald-800 uppercase tracking-wider text-xs">🌱 Argumenter for utfasing / stans i leting</p>
+              <ul class="list-disc pl-4 space-y-1.5 text-stone-700 leading-relaxed">
+                <li>Klimakrisen krever kutt i all fossil energi – også på norsk sokkel.</li>
+                <li>Investeringer og ingeniørkompetanse må flyttes over til fornybar energi, havvind og grønn industri nå.</li>
+                <li>Oljeproduksjon som fortsatt trengs en overgangstid, bør skje der utvinningen krever minst energi (og i land som trenger inntektene mer enn Norge).</li>
+              </ul>
+            </div>
+            <div class="bg-white border border-amber-500/30 rounded-xl p-5 space-y-2">
+              <p class="font-bold text-amber-800 uppercase tracking-wider text-xs">🛢️ Argumenter for videre satsing</p>
+              <ul class="list-disc pl-4 space-y-1.5 text-stone-700 leading-relaxed">
+                <li>Brå stopp kan koste titusenvis av de 86 000 arbeidsplassene i verfts- og leverandørindustrien langs kysten.</li>
+                <li>Norsk olje og gass har lavere utslipp ved utvinning enn kull, oljesand og skiferolje fra Canada og USA.</li>
+                <li>Hvis Norge kutter produksjonen uten at etterspørselen faller, kan andre land med skitnere produksjon ta over.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="bg-nordic-50/70 border border-nordic-200 rounded-xl p-4 text-xs sm:text-sm text-nordic-900">
+            <p class="font-bold uppercase tracking-wider text-nordic-800 text-[11px] mb-1">⚡ Super-sammendrag · Oljedilemmaet</p>
+            <p>Oljedebatten handler om balansen mellom klimaansvar og grønn omstilling på den ene siden, og arbeidsplasser, eksportinntekter og renere norsk produksjon enn kull og oljesand på den andre.</p>
+          </div>
+        </section>
+
+        <!-- 4. Strøm, kabler, vindkraft og kjernekraft -->
+        <section id="strom-og-energi" class="scroll-mt-header space-y-6">
+          <div class="border-l-4 border-nordic-600 pl-4">
+            <span class="text-xs font-semibold uppercase tracking-wider text-nordic-700">Del 3</span>
+            <h2 class="font-serif text-3xl font-bold text-stone-900 mt-1">Strøm, kabler, fornybar energi og kjernekraft</h2>
+          </div>
+
+          <div class="bg-white border border-stone-200 rounded-xl p-5 shadow-xs">
+            <p class="text-xs font-bold uppercase tracking-wider text-stone-500 mb-1.5">Kort fortalt</p>
+            <p class="text-stone-800 leading-relaxed">
+              Nye kraftkabler (som NordLink) og tilknytning til <button type="button" class="glossary-term" data-term="acer">ACER</button> gjør at norsk vannkraft fungerer som <button type="button" class="glossary-term" data-term="reservekraft">reservekraft</button> for europeisk sol og vind – men har også gitt høyere strømpriser i Sør-Norge. Å bygge ut ny fornybar energi eller kjernekraft skaper store konflikter om natur, sikkerhet og lønnsomhet.
+            </p>
+          </div>
+
+          <div class="space-y-4 text-stone-700 leading-relaxed">
+            <p>
+              Vind- og solkraft svinger med været. Europa trenger derfor rask regulerbar <button type="button" class="glossary-term" data-term="reservekraft">reservekraft</button>, og norsk vannkraft kan skrus av og på i løpet av minutter (i motsetning til kjernekraft). Med moderne sjøkabler – som den 516 km lange <strong>NordLink</strong> til Tyskland – utveksler Norge strøm med Europa. Da Russlands invasjon av Ukraina i 2022 kuttet gassleveransene til Europa, skjøt strømprisene i Sør-Norge (inkludert <strong>Skien, Porsgrunn og Bamble</strong> i prisområde NO2) i været, mens Nord-Norge hadde lave priser. Staten innførte strømstøtte, finansiert av de høye offentlige kraftinntektene.
+            </p>
+          </div>
+
+          <!-- Pedagogisk Infografikk: Norsk vannkraft som Europas batteri -->
+          <div class="bg-white border border-stone-200 rounded-2xl p-5 sm:p-6 space-y-4 shadow-xs">
+            <div class="border-b border-stone-200 pb-3">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-nordic-700 block">Infografikk · Kraftutveksling</span>
+              <h3 class="font-serif text-lg font-bold text-stone-900">Slik balanserer norsk vannkraft europeisk sol og vind</h3>
+            </div>
+            <div class="grid sm:grid-cols-2 gap-3 text-xs">
+              <div class="bg-amber-50/60 border border-amber-500/30 rounded-xl p-4 space-y-2">
+                <p class="font-bold text-amber-900">☀️💨 Mye sol &amp; vind i Europa</p>
+                <p class="text-stone-700">1. Lavt forbruk / overskudd av strøm i Tyskland og EU</p>
+                <p class="text-stone-700">2. Norge importerer billig <button type="button" class="glossary-term" data-term="overskuddsstrom">overskuddsstrøm</button></p>
+                <p class="font-semibold text-emerald-800">→ Vi stenger lukene og sparer vann i magasinene!</p>
+              </div>
+              <div class="bg-sky-50/60 dark:bg-sky-950/20 border border-sky-500/30 rounded-xl p-4 space-y-2">
+                <p class="font-bold text-sky-900">☁️❄️ Kaldt &amp; vindstille i Europa</p>
+                <p class="text-stone-700">1. Høyt forbruk og underskudd på strøm i Sentral-Europa</p>
+                <p class="text-stone-700">2. Strømprisene stiger, Norge eksporterer via sjøkabler</p>
+                <p class="font-semibold text-nordic-800">→ Norske kraftverk slipper ut vann og produserer for fullt!</p>
+              </div>
+            </div>
+            <p class="text-[11px] text-stone-500">
+              Samtidig øker elektrifiseringen av biler (Norge har flest elbiler per innbygger i verden), industri og datasentre behovet for mer strøm hjemme (<a href="velstand.html#vannkraft-og-industri" class="underline text-nordic-700">se Kraftklemma i Telemark i 4.1 →</a>).
+            </p>
+          </div>
+
+          <figure class="overflow-hidden rounded-xl border border-stone-200 bg-white">
+            <img src="Images/baerekraft-vind.jpg" alt="Vindkraftverk på Nygårdsfjellet i Nordland" class="w-full h-52 sm:h-60 object-cover" />
+            <figcaption class="px-4 py-2 text-xs text-stone-500 border-t border-stone-200/80">
+              Vindturbiner på Nygårdsfjellet. Vindkraft er rimelig å bygge ut på land, men skaper arealkonflikter i hele landet. Foto: Wikimedia Commons (CC BY-SA 4.0).
+            </figcaption>
+          </figure>
+
+          <div class="space-y-4 text-stone-700 leading-relaxed">
+            <h3 class="font-serif text-xl font-bold text-stone-900">Konflikter om ny fornybar energi</h3>
+            <p>
+              Rundt <strong>70 %</strong> av utbyggbare norske vassdrag er allerede bygget ut, mens resten er vernet etter harde strider (som <a href="samenes-hjemland.html#alta-aksjonen" class="underline decoration-nordic-600/60 hover:text-nordic-700 font-medium">Alta-aksjonen i kapittel 2 →</a>). Vindkraft på land er blant de billigste nye energikildene, men krever store arealer og veier, synes opptil 40–50 km unna, gir støy og truer fugleliv og reindrift – som i <a href="urfolk.html#fosen-saken" class="underline decoration-nordic-600/60 hover:text-nordic-700 font-medium">Fosen-saken (kapittel 1) →</a> og den lokale striden om vindkraft i <strong>Luksefjell i Skien</strong> (<a href="ressurser.html#paradokset" class="underline decoration-nordic-600/60 hover:text-nordic-700 font-medium">se kapittel 3.1 →</a>). Havvind og solenergi skaper færre landkonflikter, men er foreløpig dyrere. Bioenergi bruker i dag mest skogsavfall, men økt hogst kan true gammelskog og artsmangfold.
+            </p>
+          </div>
+
+          <div class="grid sm:grid-cols-[1fr_240px] gap-4 items-center bg-white border border-stone-200 rounded-2xl p-5 shadow-xs">
+            <div class="space-y-2.5 text-sm text-stone-700 leading-relaxed">
+              <h3 class="font-serif text-xl font-bold text-stone-900">Skal vi satse på kjernekraft?</h3>
+              <p>
+                <button type="button" class="glossary-term" data-term="kjernekraft">Kjernekraft</button> gir over to tredeler av strømmen i Frankrike og over 30 % i Sverige og Finland (Norge hadde små forskningsreaktorer i Halden og på Kjeller). I livsløpsregnskapet har kjernekraft svært lave klimagassutslipp og bruker lite areal.
+              </p>
+              <p>
+                Ulempene er høye kostnader for sikker utvinning av uran og lagring av radioaktivt avfall, samt risikoen ved ulykker og krig (Tsjernobyl 1986, Fukushima 2011, Zaporizhzhia 2022). Kjernekraftens andel av verdens strøm har derfor falt fra ca. 15 % til rundt 10 %, og den er for treg til å fungere som rask reservekraft for vind og sol.
+              </p>
+            </div>
+            <figure class="overflow-hidden rounded-xl border border-stone-200 bg-stone-50">
+              <img src="Images/baerekraft-kjernekraft.jpg" alt="Kjøletårn ved et kjernekraftverk" class="w-full h-44 object-cover" />
+              <figcaption class="px-2.5 py-1.5 text-[11px] text-stone-500 border-t border-stone-200/80">
+                Kjernekraft tar lite plass og gir lave utslipp, men er kostbart og omstridt. Foto: Wikimedia Commons (CC BY-SA 4.0).
+              </figcaption>
+            </figure>
+          </div>
+
+          <div class="bg-nordic-50/70 border border-nordic-200 rounded-xl p-4 text-xs sm:text-sm text-nordic-900">
+            <p class="font-bold uppercase tracking-wider text-nordic-800 text-[11px] mb-1">⚡ Super-sammendrag · Energi og kabler</p>
+            <p>Norsk vannkraft balanserer europeisk vind og sol, men økt elektrifisering og kabler presser prisene opp i Sør-Norge. Alle nye energiformer (vann, vind, bio, havvind, kjernekraft) krever vanskelige avveininger mellom pris, klima og naturinngrep.</p>
+          </div>
+        </section>
+
+        <!-- 5. Matforsyning, jordvern, oppdrett og matsvinn -->
+        <section id="mat-og-jordvern" class="scroll-mt-header space-y-6">
+          <div class="border-l-4 border-nordic-600 pl-4">
+            <span class="text-xs font-semibold uppercase tracking-wider text-nordic-700">Del 4</span>
+            <h2 class="font-serif text-3xl font-bold text-stone-900 mt-1">Matforsyning, jordvern, oppdrett og matsvinn</h2>
+          </div>
+
+          <div class="bg-white border border-stone-200 rounded-xl p-5 shadow-xs">
+            <p class="text-xs font-bold uppercase tracking-wider text-stone-500 mb-1.5">Kort fortalt</p>
+            <p class="text-stone-800 leading-relaxed">
+              Bare 3 % av Norge er dyrket mark, og vi importerer rundt halvparten av maten vi spiser. Samtidig presser bolig- og veibygging på matjorda (<button type="button" class="glossary-term" data-term="jordvern">jordvern</button>), mens lakseoppdrett gir store eksportinntekter men skaper miljøutfordringer for villaks og kyst.
+            </p>
+          </div>
+
+          <div class="space-y-4 text-stone-700 leading-relaxed">
+            <p>
+              Bør Norge beskytte eget landbruk med toll for å øke selvforsyningen i en urolig og varmere verden – eller bør vi åpne for mer frihandel med mat slik at fattige bønder i utviklingsland kan selge mer til oss, mens vi spesialiserer oss på fisk? Dette er en klassisk politisk konflikt. Samtidig ligger mye av Norges beste matjord rett utenfor byene – som på <strong>Gjerpen i Skien</strong> og langs nye vei- og jernbaneprosjekter i Grenland – slik at strengere <button type="button" class="glossary-term" data-term="jordvern">jordvern</button> ofte kolliderer med behovet for boliger og næringseiendommer.
+            </p>
+          </div>
+
+          <figure class="overflow-hidden rounded-xl border border-stone-200 bg-white">
+            <img src="Images/baerekraft-laks.jpg" alt="Laksemerder i sjøen i Lofoten, Nord-Norge" class="w-full h-52 sm:h-60 object-cover" />
+            <figcaption class="px-4 py-2 text-xs text-stone-500 border-t border-stone-200/80">
+              Lakseoppdrett gir rundt 65 milliarder kroner i eksportverdi, men skaper debatt om fôr, lakselus, rømming og lukkede anlegg. Foto: Wikimedia Commons (CC BY-SA 4.0).
+            </figcaption>
+          </figure>
+
+          <div class="grid sm:grid-cols-2 gap-4 text-xs sm:text-sm">
+            <div class="bg-white border border-stone-200 rounded-xl p-5 space-y-2">
+              <p class="font-bold text-stone-900">🐟 Utfordringer i lakseoppdrett</p>
+              <p class="text-stone-700 leading-relaxed">
+                Laksen fôres med soya (ofte fra Brasil) og ansjos (Peru) som også kunne vært menneskemat. Åpne merder gir store avføringsutslipp, lakselus og rømming som truer villaksen (et viktig tema også for laksefisket i Skienselva). Løsningen kan være lukkede anlegg – men da kan produksjonen like gjerne flyttes på land nærmere markedene i Europa og USA.
+              </p>
+            </div>
+            <div class="bg-white border border-stone-200 rounded-xl p-5 space-y-2">
+              <p class="font-bold text-stone-900">🥗 Matsvinn og kosthold</p>
+              <p class="text-stone-700 leading-relaxed">
+                En tredel av all mat i verden blir kastet, og i Norge står forbrukere for nær halvparten av svinnet (89 kg per innbygger i Oslo i 2018). I tillegg går 90 % av energien tapt for hvert ledd i næringskjeden: Korn brukt til dyrefôr krever ti ganger så stort areal som å spise kornet direkte. Å kutte matsvinn og velge «tre poteter og to kjøttkaker» i stedet for motsatt sparer både areal og klimagassutslipp.
+              </p>
+            </div>
+          </div>
+
+          <div class="bg-nordic-50/70 border border-nordic-200 rounded-xl p-4 text-xs sm:text-sm text-nordic-900">
+            <p class="font-bold uppercase tracking-wider text-nordic-800 text-[11px] mb-1">⚡ Super-sammendrag · Mat og bærekraft</p>
+            <p>Bærekraftig matforsyning krever balanse mellom selvforsyning og jordvern (bare 3 % dyrket mark), strengere miljøkrav i oppdrettsnæringen, mindre matsvinn og et mer plantebasert kosthold.</p>
+          </div>
+        </section>
+
+        <!-- 6. Test deg selv & diskusjon -->
+        <section id="aktiviteter" class="scroll-mt-header space-y-6">
+          <div class="border-l-4 border-nordic-600 pl-4">
+            <span class="text-xs font-semibold uppercase tracking-wider text-nordic-700">Del 5</span>
+            <h2 class="font-serif text-3xl font-bold text-stone-900 mt-1">Test deg selv &amp; diskusjon</h2>
+          </div>
+
+          <div class="bg-white border border-stone-200 rounded-2xl p-6 sm:p-8 shadow-xs space-y-6">
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-stone-200">
+              <div>
+                <h3 class="font-serif text-xl font-bold text-stone-900">Flervalgsquiz</h3>
+                <p class="text-xs text-stone-500">Test forståelsen av bærekraft, energi, olje og matforsyning</p>
+              </div>
+              <span id="quiz-score" class="text-xs font-semibold px-3 py-1 rounded-full bg-nordic-50 text-nordic-800 border border-nordic-200">0 / 5 riktig</span>
+            </div>
+            <div id="quiz-container" class="space-y-6"></div>
+          </div>
+
+          <div class="bg-stone-100/80 border border-stone-200 rounded-2xl p-6 space-y-4">
+            <h3 class="font-serif text-xl font-bold text-stone-900">Diskusjonsoppgaver (Skien, Porsgrunn &amp; Telemark)</h3>
+            <ol class="list-decimal pl-5 space-y-3 text-sm text-stone-700 leading-relaxed">
+              <li><strong>Olje og arbeidsplasser:</strong> Hva ville skjedd med norsk økonomi og arbeidsplasser dersom Norge stoppet oljeleting i morgen – og hva er risikoen dersom vi ikke omstiller oss raskt nok?</li>
+              <li><strong>Energi i Telemark:</strong> Hvis Grenland trenger mye ny strøm til industrien på Herøya og Rafnes, hvilket alternativ ville du valgt: mer vindkraft i Telemark (som i Luksefjell), solceller på næringsbygg, eller kjernekraft? Begrunn svaret.</li>
+              <li><strong>Jordvern vs. boligbygging:</strong> I Skien og Porsgrunn ligger god matjord (f.eks. på Gjerpen) rett ved byen. Hva bør veie tyngst når nye boliger, veier eller næringsområder skal bygges?</li>
+            </ol>
+          </div>
+        </section>
+
+        <!-- 7. Sammendrag & Ordliste -->
+        <section id="ordliste" class="scroll-mt-header space-y-6">
+          <div class="border-l-4 border-nordic-600 pl-4">
+            <span class="text-xs font-semibold uppercase tracking-wider text-nordic-700">Del 6</span>
+            <h2 class="font-serif text-3xl font-bold text-stone-900 mt-1">Sammendrag &amp; Ordliste</h2>
+          </div>
+
+          <div class="bg-white border border-stone-200 rounded-2xl p-6 space-y-3 text-sm text-stone-700 leading-relaxed">
+            <h3 class="font-serif text-lg font-bold text-stone-900">Hovedlinjer i delkapittelet</h3>
+            <p>
+              Norges næringsgrunnlag i dag er fortsatt sterkt knyttet til naturressurser som olje, gass, fisk, vannkraft, metaller og kjemikalier. Veien mot et mer bærekraftig samfunn innebærer krevende målkonflikter: mellom oljeinntekter og klimakutt, mellom strømeksport og rimelig industrikraft, mellom ny fornybar energi og urørt natur, og mellom jordvern, oppdrettsmiljø og matproduksjon.
+            </p>
+          </div>
+
+          <div id="glossary-list" class="grid sm:grid-cols-2 gap-4"></div>
+        </section>
+
+        <!-- 8. Kilder -->
+        <section id="kilder" class="scroll-mt-header space-y-4">
+          <div class="border-l-4 border-nordic-600 pl-4">
+            <span class="text-xs font-semibold uppercase tracking-wider text-nordic-700">Del 7</span>
+            <h2 class="font-serif text-3xl font-bold text-stone-900 mt-1">Kilder</h2>
+          </div>
+          <div class="bg-white border border-stone-200 rounded-2xl p-6 text-xs sm:text-sm text-stone-700 space-y-2">
+            <ul class="list-disc pl-5 space-y-1.5">
+              <li><strong>Norskpetroleum.no / Sokkeldirektoratet:</strong> Eksportverdi, sysselsetting og investeringer i olje og gass – <a href="https://www.norskpetroleum.no" target="_blank" rel="noopener noreferrer" class="underline text-nordic-700">norskpetroleum.no</a></li>
+              <li><strong>NVE &amp; Statnett:</strong> Vannkraft, utenlandskabler (NordLink), strømpriser og fornybar energi – <a href="https://www.nve.no" target="_blank" rel="noopener noreferrer" class="underline text-nordic-700">nve.no</a></li>
+              <li><strong>Statistisk sentralbyrå (SSB) &amp; Landbruksdirektoratet:</strong> Arealbruk, jordvern (3 % dyrket mark), sjømat og sysselsetting – <a href="https://www.ssb.no" target="_blank" rel="noopener noreferrer" class="underline text-nordic-700">ssb.no</a></li>
+              <li><strong>Matvett / Miljødirektoratet:</strong> Tall om matsvinn, kosthold og klimagassutslipp – <a href="https://www.miljodirektoratet.no" target="_blank" rel="noopener noreferrer" class="underline text-nordic-700">miljodirektoratet.no</a></li>
+              <li><strong>Bilder (åpen lisens):</strong> Wikimedia Commons (Statfjord A CC BY-SA 3.0, Nygårdsfjellet vindpark CC BY-SA 4.0, Kjernekraftverk CC BY-SA 4.0, Laksemerder i Lofoten CC BY-SA 4.0).</li>
+            </ul>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- Floating Glossary Tooltip -->
+  <div id="glossary-tooltip" role="tooltip" class="hidden-tooltip fixed z-50 max-w-xs bg-stone-900 text-stone-100 text-xs rounded-xl p-3.5 shadow-xl border border-stone-700/80">
+    <div class="flex items-start justify-between gap-2 mb-1">
+      <span id="tooltip-title" class="font-bold text-teal-300"></span>
+      <button type="button" id="tooltip-close" aria-label="Lukk begrep" class="text-stone-400 hover:text-white leading-none">✕</button>
+    </div>
+    <p id="tooltip-body" class="leading-relaxed text-stone-200"></p>
+  </div>
+
+  <script>
+    const GLOSSARY = {
+      'baerekraftig-utvikling': { title: 'Bærekraftig utvikling', def: 'En utvikling som dekker dagens behov uten å ødelegge mulighetene for at kommende generasjoner får dekket sine behov.' },
+      'utflagging': { title: 'Utflagging', def: 'Opprinnelig at skip registreres i andre land for å ansette billigere mannskap; brukes i dag generelt om bedrifter som flytter produksjon til lavkostland.' },
+      'leverandorindustrien': { title: 'Leverandørindustrien', def: 'Bedrifter og verft som bygger plattformer, rør og utstyr for olje- og gassvirksomheten (ca. 86 000 arbeidsplasser i Norge).' },
+      'naeringsmiddelindustrien': { title: 'Næringsmiddelindustrien', def: 'Industri som produserer mat og drikkevarer. Beskyttet av toll på landbruksvarer og størst i antall ansatte i norsk industri.' },
+      'acer': { title: 'ACER', def: 'EUs energibyrå som koordinerer det felles europeiske kraftmarkedet og overføringen av strøm mellom land.' },
+      'reservekraft': { title: 'Reservekraft', def: 'Kraftproduksjon som raskt kan skrus på når vind- og solkraft ikke leverer nok strøm – for eksempel norsk regulerbar vannkraft.' },
+      'overskuddsstrom': { title: 'Overskuddsstrøm', def: 'Strøm som produseres i perioder med mye sol og vind og lavt forbruk, og som kan eksporteres billig til naboland.' },
+      'kjernekraft': { title: 'Kjernekraft', def: 'Kraftproduksjon basert på spalting av uranatomer. Gir svært lave klimagassutslipp og bruker lite areal, men er kostbart og omstridt på grunn av avfall og ulykkesrisiko.' },
+      'jordvern': { title: 'Jordvern', def: 'Tiltak og regler for å hindre at dyrket og dyrkbar matjord bygges ned til boliger, veier eller næringsområder.' }
+    };
+
+    const glossaryListEl = document.getElementById('glossary-list');
+    Object.entries(GLOSSARY).forEach(([key, item]) => {
+      const card = document.createElement('div');
+      card.className = 'bg-white border border-stone-200 rounded-xl p-4 space-y-1';
+      card.innerHTML = `<p class="font-bold text-sm text-nordic-800">${item.title}</p><p class="text-xs text-stone-600 leading-relaxed">${item.def}</p>`;
+      glossaryListEl.appendChild(card);
+    });
+
+    // Tooltip logic (hover, focus & click)
+    const tooltip = document.getElementById('glossary-tooltip');
+    const tooltipTitle = document.getElementById('tooltip-title');
+    const tooltipBody = document.getElementById('tooltip-body');
+    let activeTrigger = null;
+    let hideTimeout = null;
+
+    function showTooltip(btn) {
+      clearTimeout(hideTimeout);
+      const item = GLOSSARY[btn.dataset.term];
+      if (!item) return;
+      activeTrigger = btn;
+      tooltipTitle.textContent = item.title;
+      tooltipBody.textContent = item.def;
+      tooltip.classList.remove('hidden-tooltip');
+      tooltip.classList.add('visible-tooltip');
+
+      const rect = btn.getBoundingClientRect();
+      const ttRect = tooltip.getBoundingClientRect();
+      const padding = 12;
+      let left = rect.left + rect.width / 2 - ttRect.width / 2;
+      left = Math.max(padding, Math.min(left, window.innerWidth - ttRect.width - padding));
+      let top = rect.top - ttRect.height - 10;
+      if (top < padding) top = rect.bottom + 10;
+      tooltip.style.left = `${left}px`;
+      tooltip.style.top = `${top}px`;
+    }
+
+    function hideTooltip() {
+      tooltip.classList.remove('visible-tooltip');
+      tooltip.classList.add('hidden-tooltip');
+      activeTrigger = null;
+    }
+
+    document.getElementById('tooltip-close').addEventListener('click', hideTooltip);
+    document.querySelectorAll('.glossary-term').forEach(btn => {
+      btn.addEventListener('mouseenter', () => showTooltip(btn));
+      btn.addEventListener('focus', () => showTooltip(btn));
+      btn.addEventListener('mouseleave', () => { hideTimeout = setTimeout(hideTooltip, 150); });
+      btn.addEventListener('blur', () => { hideTimeout = setTimeout(hideTooltip, 150); });
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        if (activeTrigger === btn && tooltip.classList.contains('visible-tooltip')) hideTooltip();
+        else showTooltip(btn);
+      });
+    });
+    tooltip.addEventListener('mouseenter', () => clearTimeout(hideTimeout));
+    tooltip.addEventListener('mouseleave', () => { hideTimeout = setTimeout(hideTooltip, 150); });
+    document.addEventListener('click', (e) => {
+      if (!tooltip.contains(e.target) && !e.target.classList.contains('glossary-term')) hideTooltip();
+    });
+
+    const QUIZ_QUESTIONS = [
+      {
+        q: '1. Hvilken industri i Norge har flest ansatte i dag?',
+        options: ['Oljeindustrien', 'Næringsmiddelindustrien (beskyttet av toll på matvarer)', 'Tekstilindustrien', 'Bilindustrien'],
+        correct: 1,
+        feedback: 'Riktig! Næringsmiddelindustrien sysselsetter flest i norsk industri, hjulpet av tollvernet rundt norsk landbruk.'
+      },
+      {
+        q: '2. Hvorfor kan norsk vannkraft fungere som reservekraft for europeisk vind- og solkraft?',
+        options: [
+          'Fordi vannkraftverk kan skrus raskt av og på ved å lagre eller slippe ut vann',
+          'Fordi det alltid blåser i Norge når det er vindstille i Tyskland',
+          'Fordi Norge bare bruker kjernekraft',
+          'Fordi sjøkabler ikke kan sende strøm til Europa'
+        ],
+        correct: 0,
+        feedback: 'Riktig! Regulerbare vannmagasiner gjør at produksjonen kan tilpasses raskt – i motsetning til kjernekraft.'
+      },
+      {
+        q: '3. Omtrent hvor stor andel av utbyggbare norske vassdrag er allerede bygget ut til vannkraft?',
+        options: ['Rundt 20 %', 'Rundt 40 %', 'Rundt 70 %', '100 %'],
+        correct: 2,
+        feedback: 'Riktig! Rundt 70 % er bygget ut, mens resten er vernet etter harde naturvern- og urfolksstrider.'
+      },
+      {
+        q: '4. Hvorfor tar det opp mot ti ganger så stort areal å produsere kjøtt som å spise kornet direkte?',
+        options: [
+          'Fordi 90 % av energien går tapt for hvert ledd oppover i næringskjeden',
+          'Fordi kyr ikke spiser korn',
+          'Fordi korn ikke vokser i Norge',
+          'Fordi poteter trenger mer vann enn kjøtt'
+        ],
+        correct: 0,
+        feedback: 'Riktig! Bare rundt 10 % av energien blir igjen når korn gjøres om til kjøtt gjennom husdyrhold.'
+      },
+      {
+        q: '5. Hvor stor andel av Norges landareal er dyrket mark (matjord)?',
+        options: ['Rundt 3 %', 'Rundt 18 %', 'Rundt 35 %', 'Rundt 50 %'],
+        correct: 0,
+        feedback: 'Riktig! Bare rundt 3 % av Norges areal er dyrket mark, noe som gjør jordvern til en viktig politisk sak.'
+      }
+    ];
+
+    const quizContainer = document.getElementById('quiz-container');
+    const quizScoreEl = document.getElementById('quiz-score');
+    const answeredState = {};
+
+    QUIZ_QUESTIONS.forEach((item, idx) => {
+      const block = document.createElement('div');
+      block.className = 'space-y-2.5';
+      block.innerHTML = `
+        <p class="font-semibold text-sm text-stone-900">${item.q}</p>
+        <div class="grid gap-2">
+          ${item.options.map((opt, i) => `
+            <button type="button" data-opt="${i}" class="quiz-opt text-left text-xs sm:text-sm px-4 py-2.5 rounded-xl border border-stone-200 hover:border-nordic-600/60 transition-colors text-stone-700">${opt}</button>
+          `).join('')}
+        </div>
+        <p class="quiz-feedback hidden text-xs rounded-lg px-3.5 py-2"></p>
+      `;
+      quizContainer.appendChild(block);
+
+      const opts = block.querySelectorAll('.quiz-opt');
+      const feedbackEl = block.querySelector('.quiz-feedback');
+      opts.forEach(btn => {
+        btn.addEventListener('click', () => {
+          const chosen = Number(btn.dataset.opt);
+          const isCorrect = chosen === item.correct;
+          answeredState[idx] = isCorrect;
+          opts.forEach((o, i) => {
+            o.classList.remove('border-nordic-600', 'bg-nordic-50', 'border-red-400', 'bg-red-50');
+            if (i === item.correct) o.classList.add('border-nordic-600', 'bg-nordic-50', 'font-medium');
+            else if (i === chosen && !isCorrect) o.classList.add('border-red-400', 'bg-red-50');
+          });
+          feedbackEl.classList.remove('hidden', 'bg-nordic-50', 'text-nordic-900', 'bg-red-50', 'text-red-900');
+          if (isCorrect) {
+            feedbackEl.classList.add('bg-nordic-50', 'text-nordic-900');
+            feedbackEl.textContent = item.feedback;
+          } else {
+            feedbackEl.classList.add('bg-red-50', 'text-red-900');
+            feedbackEl.textContent = 'Ikke helt riktig. Se det grønne alternativet over og prøv gjerne å lese avsnittet på nytt.';
+          }
+          const score = Object.values(answeredState).filter(Boolean).length;
+          quizScoreEl.textContent = `${score} / ${QUIZ_QUESTIONS.length} riktig`;
+        });
+      });
+    });
+
+    const mobileDrawer = document.getElementById('mobile-drawer');
+    const openDrawer = () => mobileDrawer.classList.remove('hidden');
+    const closeDrawer = () => mobileDrawer.classList.add('hidden');
+    document.getElementById('mobile-menu-btn').addEventListener('click', openDrawer);
+    document.getElementById('mobile-drawer-backdrop').addEventListener('click', closeDrawer);
+
+    if (new URLSearchParams(window.location.search).get('print') === '1') {
+      window.addEventListener('load', () => setTimeout(() => window.print(), 300));
+    }
+
+    function applyClassicTheme(dark) {
+      document.documentElement.classList.toggle('dark-mode', dark);
+      document.querySelectorAll('.theme-toggle-btn').forEach(b => b.textContent = dark ? '☀️' : '🌙');
+    }
+    function toggleClassicTheme() {
+      const next = !document.documentElement.classList.contains('dark-mode');
+      localStorage.setItem('samfgeo_classic_dark', next ? '1' : '0');
+      applyClassicTheme(next);
+    }
+    if (localStorage.getItem('samfgeo_classic_dark') === '1') applyClassicTheme(true);
+  </script>
+  <script src="nav.js"></script>
+</body>
+</html>

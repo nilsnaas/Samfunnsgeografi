@@ -195,6 +195,9 @@
         <button type="button" data-filter="tjenester" class="chapter-pill px-3 py-1 rounded-full border border-slate-500/25 text-sec hover:border-slate-400/50 transition-colors flex items-center gap-1.5">
           <span class="w-2 h-2 rounded-full bg-sky-400"></span>4.2 Fra jordbruk til tjenester
         </button>
+        <button type="button" data-filter="baerekraft" class="chapter-pill px-3 py-1 rounded-full border border-slate-500/25 text-sec hover:border-slate-400/50 transition-colors flex items-center gap-1.5">
+          <span class="w-2 h-2 rounded-full bg-emerald-400"></span>4.3 Næringsliv &amp; bærekraft
+        </button>
       </div>
 
       <div class="flex flex-wrap items-center gap-1.5 text-[11px]">
@@ -203,6 +206,7 @@
         <span class="px-2.5 py-1 rounded-md bg-emerald-600 text-white font-semibold">🌳 Tre 2 (Kap. 4+)</span>
         <a href="velstand.html" class="elevated-surface border px-2.5 py-1 rounded-md hover:border-emerald-500/60 transition-colors font-medium">4.1 Velstand ↗</a>
         <a href="fra-jordbruk-til-tjenester.html" class="elevated-surface border px-2.5 py-1 rounded-md hover:border-emerald-500/60 transition-colors font-medium">4.2 Tjenester ↗</a>
+        <a href="naeringsliv-og-baerekraft.html" class="elevated-surface border px-2.5 py-1 rounded-md hover:border-emerald-500/60 transition-colors font-medium">4.3 Bærekraft ↗</a>
       </div>
     </div>
   </header>
@@ -698,6 +702,108 @@
         },
         reflection: 'Hvilken av de 5 lokaliseringsfaktorene er viktigst for din drømmejobb i fremtiden?',
         goal: 'Kunne bruke begrepene stordriftsfordeler, rammevilkår, innovasjon og de fem lokaliseringsfaktorene.'
+      },
+      {
+        id: 'v10',
+        chapter: 'baerekraft',
+        type: 'hovedstamme',
+        icon: '🛢️',
+        x: 500, y: 80,
+        parents: ['v6', 'v9'],
+        period: 'I dag',
+        part: 'Kapittel 4.3 · Næringsliv og bærekraft',
+        title: 'Oljedilemmaet & utflagging',
+        subtitle: 'Olje, gass, 86 000 verftsjobber, utflagging og behovet for grønn omstilling',
+        image: 'Images/baerekraft-olje.jpg',
+        caption: 'Statfjord A i Nordsjøen (CC BY-SA 3.0). Olje og gass gir store inntekter, men skaper et krevende klimadilemma.',
+        enkel: `
+          <p>Olje og gass står for ca. 50 % av norsk eksport og sysselsetter rundt 170 000 mennesker (inkl. 86 000 i leverandørindustrien). Striden står mellom utfasing for klimaet og arbeidsplasser langs kysten. <a href="naeringsliv-og-baerekraft.html" class="underline font-semibold text-emerald-400">Åpne kapittel 4.3 →</a></p>
+        `,
+        full: `
+          <p>Norges eksport hviler på olje, gass, laks, metaller og kjemikalier, mens arbeidsintensiv industri i stor grad er flagget ut. Siden 1977 har olje og gass fått mer investeringer enn all annen industri samlet. Tilhengere av videre drift peker på 86 000 verftsjobber og lavere utslipp ved norsk utvinning enn kull/oljesand, mens motstandere krever rask utfasing for å nå klimamålene. <a href="naeringsliv-og-baerekraft.html#oljedilemmaet" class="underline font-semibold text-emerald-400">Les hele delen →</a></p>
+        `,
+        caseHtml: `
+          <div class="elevated-surface border rounded-xl p-4 space-y-2 text-sm">
+            <p class="text-xs font-bold uppercase tracking-wider text-amber-400">Tall · Olje vs. annen industri</p>
+            <p><strong>6 %</strong> jobber direkte i olje/gass, men inntektene finansierer både velferd og private tjenester. Næringsmiddelindustrien (beskyttet av toll) er størst i antall ansatte.</p>
+          </div>
+        `,
+        quiz: {
+          q: 'Hvilken industri i Norge har flest ansatte i dag?',
+          options: ['Oljeindustrien', 'Næringsmiddelindustrien', 'Tekstilindustrien', 'Bilindustrien'],
+          correct: 1,
+          feedback: 'Riktig! Næringsmiddelindustrien er størst i antall ansatte.'
+        },
+        reflection: 'Hva må til for at norsk økonomi skal klare seg med mindre olje- og gassinntekter i framtiden?',
+        goal: 'Kunne drøfte argumenter for og mot videre norsk olje- og gassutvinning.'
+      },
+      {
+        id: 'v11',
+        chapter: 'baerekraft',
+        type: 'motperspektiv',
+        icon: '💨',
+        x: 210, y: 80,
+        parents: ['v5', 'v6'],
+        period: 'I dag',
+        part: 'Del 3 · Energi & bærekraft',
+        title: 'Kabler, vindkraft & kjernekraft',
+        subtitle: 'Norsk vannkraft som reservekraft for Europa, Luksefjell/Fosen og atomdebatten',
+        image: 'Images/baerekraft-vind.jpg',
+        caption: 'Vindturbiner i Norge (CC BY-SA 4.0). Ny energiutbygging skaper sterke arealkonflikter.',
+        enkel: `
+          <p>Norsk vannkraft balanserer europeisk sol og vind via kabler som NordLink, men har økt strømprisene i Sør-Norge. Ny vindkraft møter motstand (Fosen, Luksefjell), og kjernekraft er dyrt og omstridt. <a href="naeringsliv-og-baerekraft.html#strom-og-energi" class="underline font-semibold text-emerald-400">Les mer →</a></p>
+        `,
+        full: `
+          <p>70 % av utbyggbare vassdrag er allerede utbygd. Vindkraft er billigst å bygge ut på land, men skaper konflikter om natur og urfolksrettigheter (Fosen, Luksefjell i Skien). Kjernekraft gir lave utslipp og lite arealbruk, men er dyrt, omstridt (Tsjernobyl, Fukushima) og for tregt til å fungere som reservekraft for vind og sol. <a href="naeringsliv-og-baerekraft.html#strom-og-energi" class="underline font-semibold text-emerald-400">Les hele delen →</a></p>
+        `,
+        caseHtml: `
+          <div class="elevated-surface border rounded-xl p-4 space-y-2 text-sm">
+            <p class="text-xs font-bold uppercase tracking-wider text-rose-400">Krysser kapitlene</p>
+            <p>Se koblingen til <a href="urfolk.html#fosen-saken" class="underline text-emerald-400">Fosen-saken (kap. 1)</a> og <a href="ressurser.html#paradokset" class="underline text-emerald-400">Luksefjell i Skien (kap. 3.1)</a>.</p>
+          </div>
+        `,
+        quiz: {
+          q: 'Hvor stor andel av utbyggbare norske vassdrag er allerede bygget ut?',
+          options: ['20 %', '45 %', 'Rundt 70 %', '100 %'],
+          correct: 2,
+          feedback: 'Riktig! Rundt 70 % er bygget ut, mens resten er vernet.'
+        },
+        reflection: 'Hvilken energikilde mener du er minst konfliktfylt hvis Norge trenger mer strøm?',
+        goal: 'Sammenligne fordeler og ulemper ved vannkraft, vindkraft, bioenergi og kjernekraft.'
+      },
+      {
+        id: 'v12',
+        chapter: 'baerekraft',
+        type: 'fordypning',
+        icon: '🐟',
+        x: 1120, y: 80,
+        parents: ['v8', 'v9'],
+        period: 'I dag',
+        part: 'Del 4 · Mat & jordvern',
+        title: 'Matforsyning, jordvern & laks',
+        subtitle: '3 % dyrket mark, Gjerpen i Skien, lakseoppdrett og matsvinn',
+        image: 'Images/baerekraft-laks.jpg',
+        caption: 'Laksemerder i Lofoten (CC BY-SA 4.0). Oppdrett er viktig for eksport, men utfordrer miljø og villaks.',
+        enkel: `
+          <p>Norge importerer ca. 50 % av maten og bare 3 % av landet er dyrket mark. Jordvern på steder som Gjerpen i Skien, miljøkrav i lakseoppdrett og kutt i matsvinn er avgjørende for bærekraftig matforsyning. <a href="naeringsliv-og-baerekraft.html#mat-og-jordvern" class="underline font-semibold text-emerald-400">Les mer →</a></p>
+        `,
+        full: `
+          <p>Striden står mellom selvforsyning med tollvern vs. frihandel og spesialisering på laks (65 mrd. kr i eksportverdi). Lakseoppdrett sliter med fôrimport (soya/ansjos), lakselus og rømming. Samtidig kastes 1/3 av verdens mat, og kjøttproduksjon krever opptil ti ganger mer areal enn å spise korn direkte. <a href="naeringsliv-og-baerekraft.html#mat-og-jordvern" class="underline font-semibold text-emerald-400">Les hele delen →</a></p>
+        `,
+        caseHtml: `
+          <div class="elevated-surface border rounded-xl p-4 space-y-2 text-sm">
+            <p class="text-xs font-bold uppercase tracking-wider text-emerald-400">Telemark · Jordvern &amp; villaks</p>
+            <p>God matjord rett utenfor Skien (Gjerpen) er under press fra bolig og vei, samtidig som villaksen i Skienselva er sårbar for sykdom og rømming.</p>
+          </div>
+        `,
+        quiz: {
+          q: 'Hvor stor andel av Norges landareal er dyrket mark?',
+          options: ['Rundt 3 %', 'Rundt 20 %', 'Rundt 40 %', 'Rundt 60 %'],
+          correct: 0,
+          feedback: 'Riktig! Bare rundt 3 % er dyrket mark.'
+        },
+        reflection: 'Hva veier tyngst når byer som Skien og Porsgrunn vokser: jordvern eller nye boliger og veier?',
+        goal: 'Forstå dilemmaene rundt selvforsyning, jordvern, oppdrett og matsvinn.'
       }
     ];
 
@@ -1017,6 +1123,7 @@
         renderTree();
         if (activeFilter === 'velstand') selectNode('v1');
         if (activeFilter === 'tjenester') selectNode('v7');
+        if (activeFilter === 'baerekraft') selectNode('v10');
         if (activeFilter === 'all') fitOverview();
       });
     });

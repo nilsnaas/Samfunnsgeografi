@@ -109,6 +109,20 @@
             { id: 'ordliste', label: '8. Sammendrag & Ordliste' },
             { id: 'kilder', label: '9. Kilder' }
           ]
+        },
+        {
+          title: '4.3 Næringsliv og bærekraft',
+          href: 'naeringsliv-og-baerekraft.html',
+          sections: [
+            { id: 'innledning', label: '1. Innledning' },
+            { id: 'naeringsgrunnlag-idag', label: '2. Næringsgrunnlaget i dag' },
+            { id: 'oljedilemmaet', label: '3. Oljedilemmaet' },
+            { id: 'strom-og-energi', label: '4. Strøm, kabler & kjernekraft' },
+            { id: 'mat-og-jordvern', label: '5. Mat, jordvern & oppdrett' },
+            { id: 'aktiviteter', label: '6. Test deg selv & diskusjon' },
+            { id: 'ordliste', label: '7. Sammendrag & Ordliste' },
+            { id: 'kilder', label: '8. Kilder' }
+          ]
         }
       ]
     }
