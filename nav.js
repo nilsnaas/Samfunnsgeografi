@@ -330,6 +330,9 @@
             <span>📄 PDF</span>
           </button>
         </div>
+        <a href="https://nilsnaas.github.io/Startside/" class="flex items-center justify-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-stone-200 hover:bg-stone-100 text-xs font-semibold text-stone-700 transition-colors">
+          <span>📚 Fagportal (velg fag/bok) ↗</span>
+        </a>
       </div>
     `;
   }
@@ -348,6 +351,16 @@
 
   function initSamfunnsgeografiNav() {
     injectStyles();
+
+    if (!document.getElementById('sg-portal-link')) {
+      const portalLink = document.createElement('a');
+      portalLink.id = 'sg-portal-link';
+      portalLink.href = 'https://nilsnaas.github.io/Startside/';
+      portalLink.title = 'Tilbake til portalen for å velge fag eller bok';
+      portalLink.className = 'no-print fixed top-3.5 right-4 z-40 hidden lg:inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-white/95 backdrop-blur border border-stone-200 hover:border-teal-500/60 text-xs font-semibold text-stone-800 shadow-xs transition-colors';
+      portalLink.innerHTML = '<span>📚 Fagportal</span><span class="text-stone-400">↗</span>';
+      document.body.appendChild(portalLink);
+    }
 
     const aside = document.querySelector('aside');
     if (aside) {
