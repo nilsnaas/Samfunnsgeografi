@@ -221,10 +221,21 @@
         color: #5eead4;
         font-weight: 700;
       }
-      html.dark-mode #sg-portal-link {
-        background: rgba(17, 24, 39, 0.92) !important;
+      .sg-portal-btn {
+        background-color: rgba(255, 255, 255, 0.95);
+        color: #1c1917;
+        border: 1px solid #e7e5e4;
+      }
+      .sg-portal-btn:hover {
+        border-color: #14b8a6;
+      }
+      html.dark-mode .sg-portal-btn {
+        background-color: #111827 !important;
         color: #f1f5f9 !important;
-        border-color: rgba(148, 163, 184, 0.24) !important;
+        border-color: rgba(148, 163, 184, 0.28) !important;
+      }
+      html.dark-mode .sg-portal-btn:hover {
+        border-color: rgba(45, 212, 191, 0.65) !important;
       }
     `;
     document.head.appendChild(style);
@@ -362,7 +373,7 @@
       portalLink.id = 'sg-portal-link';
       portalLink.href = 'https://nilsnaas.github.io/Startside/';
       portalLink.title = 'Tilbake til portalen for å velge fag eller bok';
-      portalLink.className = 'no-print fixed top-3.5 right-4 z-40 hidden lg:inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-white/95 backdrop-blur border border-stone-200 hover:border-teal-500/60 text-xs font-semibold text-stone-800 shadow-xs transition-colors';
+      portalLink.className = 'sg-portal-btn no-print fixed top-3.5 right-4 z-40 hidden lg:inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl backdrop-blur text-xs font-semibold shadow-xs transition-colors';
       portalLink.innerHTML = '<span>📚 Fagportal</span><span class="text-stone-400">↗</span>';
       document.body.appendChild(portalLink);
     }
