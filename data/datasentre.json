@@ -1,0 +1,148 @@
+{
+  "oppdatert": "2026-11-28",
+  "prosjekter": [
+    {
+      "navn": "Google (Gromstul)",
+      "kommune": "Skien",
+      "kjerneGrenland": true,
+      "grenlandInklDrangedal": true,
+      "tildeltMW": 240,
+      "totalMW": 720,
+      "bruttoTotalMW": 720,
+      "status": "I drift / under utbygging",
+      "kommentar": "240 MW tildelt (120 MW tilknyttet våren 2026). 480 MW i kø (720 MW ambisjon innen 2040)."
+    },
+    {
+      "navn": "Aker Nscale / Løvenskiold (Bolvik)",
+      "kommune": "Skien",
+      "kjerneGrenland": true,
+      "grenlandInklDrangedal": true,
+      "tildeltMW": 0,
+      "totalMW": 576,
+      "bruttoTotalMW": 576,
+      "status": "I kapasitetskø",
+      "kommentar": "576 MW omsøkt hos Statnett."
+    },
+    {
+      "navn": "BW Velora (Frier Vest)",
+      "kommune": "Bamble",
+      "kjerneGrenland": true,
+      "grenlandInklDrangedal": true,
+      "tildeltMW": 0,
+      "totalMW": 250,
+      "bruttoTotalMW": 250,
+      "status": "Planlagt / avtale signert",
+      "kommentar": "Utbygging over flere faser."
+    },
+    {
+      "navn": "Cloudberry (Kiseåsen)",
+      "kommune": "Skien",
+      "kjerneGrenland": true,
+      "grenlandInklDrangedal": true,
+      "tildeltMW": 0,
+      "totalMW": 160,
+      "bruttoTotalMW": 160,
+      "status": "Tidlig fase",
+      "kommentar": "Tre faser, tomta er ikke regulert."
+    },
+    {
+      "navn": "Aker Nscale (Gromstul)",
+      "kommune": "Skien",
+      "kjerneGrenland": true,
+      "grenlandInklDrangedal": true,
+      "tildeltMW": 0,
+      "totalMW": 96,
+      "bruttoTotalMW": 96,
+      "status": "I kapasitetskø",
+      "kommentar": "96 MW omsøkt."
+    },
+    {
+      "navn": "Polar DC (Herøya)",
+      "kommune": "Porsgrunn",
+      "kjerneGrenland": true,
+      "grenlandInklDrangedal": true,
+      "tildeltMW": 40,
+      "totalMW": 40,
+      "bruttoTotalMW": 40,
+      "status": "Under bygging",
+      "kommentar": "Overtar tidligere REC-kapasitet i fase 1."
+    },
+    {
+      "navn": "Polar DC (Tørdal)",
+      "kommune": "Drangedal",
+      "kjerneGrenland": false,
+      "grenlandInklDrangedal": true,
+      "tildeltMW": 12,
+      "totalMW": 52,
+      "bruttoTotalMW": 67,
+      "status": "I drift / utvider",
+      "kommentar": "12 MW IT i drift (DRA01) + 40 MW IT i byggetrinn 2 (DRA02). Brutto strømramme for byggetrinn 2 er 55 MW (~67 MW brutto totalt)."
+    },
+    {
+      "navn": "EdgeConneX",
+      "kommune": "Fyresdal",
+      "kjerneGrenland": false,
+      "grenlandInklDrangedal": false,
+      "tildeltMW": 140,
+      "totalMW": 365,
+      "bruttoTotalMW": 365,
+      "status": "Tildelt / i kø",
+      "kommentar": "140 MW tildelt, 225 MW i kø."
+    },
+    {
+      "navn": "Green Mountain (Rjukan)",
+      "kommune": "Tinn",
+      "kjerneGrenland": false,
+      "grenlandInklDrangedal": false,
+      "tildeltMW": 33,
+      "totalMW": 146,
+      "bruttoTotalMW": 146,
+      "status": "I drift / i kø",
+      "kommentar": "33 MW tilknyttet, 113 MW i kø."
+    },
+    {
+      "navn": "Bifrost Edge",
+      "kommune": "Vinje",
+      "kjerneGrenland": false,
+      "grenlandInklDrangedal": false,
+      "tildeltMW": 99,
+      "totalMW": 99,
+      "bruttoTotalMW": 99,
+      "status": "Tildelt",
+      "kommentar": "Tildelt 99 MW fra Statnett (Vesås koblingsstasjon). Erstatter eldre tall på 40 MW."
+    },
+    {
+      "navn": "Tinfos AS (Svelgfoss)",
+      "kommune": "Notodden",
+      "kjerneGrenland": false,
+      "grenlandInklDrangedal": false,
+      "tildeltMW": 0,
+      "totalMW": 80,
+      "bruttoTotalMW": 80,
+      "status": "Planlagt",
+      "kommentar": "Planlagt byggestart 2028."
+    },
+    {
+      "navn": "Data Energy (Dalen)",
+      "kommune": "Tokke",
+      "kjerneGrenland": false,
+      "grenlandInklDrangedal": false,
+      "tildeltMW": 0,
+      "totalMW": 50,
+      "bruttoTotalMW": 50,
+      "status": "I kapasitetskø",
+      "kommentar": "50 MW omsøkt på Vistadmoen."
+    },
+    {
+      "navn": "Fossefall AS",
+      "kommune": "Fyresdal",
+      "kjerneGrenland": false,
+      "grenlandInklDrangedal": false,
+      "tildeltMW": 9,
+      "totalMW": 9,
+      "bruttoTotalMW": 9,
+      "status": "Under bygging",
+      "kommentar": "Over 9 MW under bygging (oppstart 1. halvår 2027), mulig utvidelse mot 18 MW."
+    }
+  ]
+}
