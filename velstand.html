@@ -477,23 +477,61 @@
                 </div>
               </div>
 
-              <!-- Visual Balance Bar: Available Surplus vs. Demand -->
-              <div class="bg-stone-50 border border-stone-200 rounded-xl p-4 space-y-2.5">
+              <!-- Visual Balance Bar: Available Surplus vs. Demand (40 TWh shared scale) -->
+              <div class="bg-stone-50 border border-stone-200 rounded-xl p-4 space-y-3">
                 <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
                   <span class="font-bold text-stone-900">⚖️ Regnestykket: Dagens overskudd vs. nye ønsker</span>
-                  <span class="text-[11px] font-semibold text-rose-700">Etterspørselen sprenger overskuddet</span>
+                  <div class="bg-stone-200/80 p-0.5 rounded-lg inline-flex flex-wrap gap-0.5 text-[11px]" role="group" aria-label="Velg scenario for kraftbehov">
+                    <button type="button" id="dc-toggle-yara" class="px-2.5 py-1 rounded-md font-semibold bg-white text-stone-900 shadow-xs transition-colors cursor-pointer">
+                      Yara + alle datasentre i Telemark
+                    </button>
+                    <button type="button" id="dc-toggle-full" class="px-2.5 py-1 rounded-md font-semibold text-stone-600 hover:text-stone-900 transition-colors cursor-pointer">
+                      Full industriomstilling + alle datasentre
+                    </button>
+                  </div>
                 </div>
-                <div class="space-y-1.5 text-[11px]">
-                  <p class="text-stone-600 font-medium">Tilgjengelig i Telemark (13,5 TWh normalår · NVE):</p>
-                  <div class="w-full h-5 rounded-lg overflow-hidden flex border border-stone-200">
-                    <div class="bg-sky-500 text-white font-semibold flex items-center justify-center text-[10px]" style="width: 44.4%">Forbruk ~6 TWh</div>
-                    <div class="bg-emerald-500 text-white font-semibold flex items-center justify-center text-[10px]" style="width: 55.6%">Kraftoverskudd ~7,5 TWh</div>
+
+                <div class="relative pt-7 pb-1 text-[11px]">
+                  <!-- Vertical dashed reference line at 13.5 TWh (13.5 / 40 = 33.75%) -->
+                  <div class="absolute top-0 bottom-5 pointer-events-none z-10" style="left: 33.75%;">
+                    <div class="relative -translate-x-1/2 whitespace-nowrap text-[10px] font-bold text-emerald-700 bg-stone-50 px-1.5 py-0.5 rounded border border-emerald-300 shadow-2xs">
+                      Kraftproduksjon Telemark (13,5 TWh)
+                    </div>
+                    <div class="w-0 h-[calc(100%-1.25rem)] border-l-2 border-dashed border-emerald-600/80 mx-auto"></div>
                   </div>
-                  <p class="text-stone-600 font-medium pt-1">Nye ønsker alene (Yara elektrifisering + datasentre i Kjerne-Grenland):</p>
-                  <div class="w-full h-5 rounded-lg overflow-hidden flex border border-stone-200 bg-stone-100">
-                    <div class="bg-teal-600 text-white font-semibold flex items-center justify-center text-[10px]" style="width: 26%">Yara ~4,5 TWh</div>
-                    <div id="dc-balance-grenland" class="bg-rose-600 text-white font-semibold flex items-center justify-center text-[10px]" style="width: 74%">Datasentre Kjerne-Grenland ~12,9 TWh (1 842 MW)</div>
+
+                  <div class="space-y-2.5">
+                    <div>
+                      <p class="text-stone-600 font-medium mb-1">Tilgjengelig kraft i Telemark (13,5 TWh normalår · NVE):</p>
+                      <div class="w-full h-6 rounded-lg overflow-hidden flex border border-stone-200 bg-stone-100">
+                        <div class="bg-sky-500 text-white font-semibold flex items-center justify-center text-[10px] whitespace-nowrap overflow-hidden px-1" style="width: 15%" title="Dagens forbruk ~6 TWh">Dagens forbruk ~6 TWh</div>
+                        <div class="bg-emerald-500 text-white font-semibold flex items-center justify-center text-[10px] whitespace-nowrap overflow-hidden px-1" style="width: 18.75%" title="Dagens overskudd ~7,5 TWh">Dagens overskudd ~7,5 TWh</div>
+                      </div>
+                    </div>
+
+                    <div>
+                      <p id="dc-bar2-label" class="text-stone-600 font-medium mb-1">Samlet behov i Telemark (Yara + alle datasentre):</p>
+                      <div class="w-full h-6 rounded-lg overflow-hidden flex border border-stone-200 bg-stone-100">
+                        <div class="bg-sky-500 text-white font-semibold flex items-center justify-center text-[10px] whitespace-nowrap overflow-hidden px-1" style="width: 15%" title="Dagens forbruk ~6 TWh">Forbruk ~6 TWh</div>
+                        <div class="bg-teal-600 text-white font-semibold flex items-center justify-center text-[10px] whitespace-nowrap overflow-hidden px-1" style="width: 11.25%" title="Yara ~4,5 TWh">Yara ~4,5 TWh</div>
+                        <div id="dc-bar-industry" class="bg-amber-500 text-white font-semibold flex items-center justify-center text-[10px] whitespace-nowrap overflow-hidden transition-all duration-300" style="width: 0%" title="Øvrig industriomstilling i Grenland ~9,5 TWh"></div>
+                        <div id="dc-bar-datacenter" class="bg-rose-600 text-white font-semibold flex items-center justify-center text-[10px] whitespace-nowrap overflow-hidden px-1 transition-all duration-300" style="width: 46.5%" title="Alle datasentre i Telemark">Alle datasentre i Telemark ~18,6 TWh</div>
+                      </div>
+                    </div>
                   </div>
+
+                  <!-- Common 0–40 TWh scale ticks -->
+                  <div class="flex justify-between text-[10px] text-stone-400 font-medium pt-1.5">
+                    <span>0 TWh</span>
+                    <span>10 TWh</span>
+                    <span>20 TWh</span>
+                    <span>30 TWh</span>
+                    <span>40 TWh (felles skala)</span>
+                  </div>
+                </div>
+
+                <div id="dc-deficit-badge" class="bg-rose-50 border border-rose-200 text-rose-800 rounded-lg px-3 py-2 text-xs font-bold">
+                  Kraftunderskudd: −15,6 TWh/år (totalt behov 29,1 TWh vs. 13,5 TWh produksjon)
                 </div>
               </div>
 
@@ -1056,8 +1094,59 @@
       setTxt('dc-table-count', String(list.length));
       setTxt('dc-force-tm', `${fmtNum(tmBrutto)} MW`);
 
-      const balEl = document.getElementById('dc-balance-grenland');
-      if (balEl) balEl.textContent = `Datasentre Kjerne-Grenland ${fmtTwh(kjerneTotal)} (${fmtNum(kjerneTotal)} MW)`;
+      const tmTwhRounded = Math.round(mwToTwh(tmBrutto) * 10) / 10;
+      const fmtDec = (v) => v.toFixed(1).replace('.', ',');
+      const maxTotalTwh = 40;
+
+      const btnYara = document.getElementById('dc-toggle-yara');
+      const btnFull = document.getElementById('dc-toggle-full');
+      const barIndustry = document.getElementById('dc-bar-industry');
+      const barDc = document.getElementById('dc-bar-datacenter');
+      const bar2Label = document.getElementById('dc-bar2-label');
+      const deficitBadge = document.getElementById('dc-deficit-badge');
+
+      function updateBalance(mode) {
+        const includeIndustry = mode === 'full';
+        const industryTwh = includeIndustry ? 9.5 : 0;
+        const totalNeed = Math.round((6 + 4.5 + industryTwh + tmTwhRounded) * 10) / 10;
+        const deficit = Math.round((totalNeed - 13.5) * 10) / 10;
+
+        if (barIndustry) {
+          barIndustry.style.width = includeIndustry ? '23.75%' : '0%';
+          barIndustry.style.paddingLeft = includeIndustry ? '0.25rem' : '0';
+          barIndustry.style.paddingRight = includeIndustry ? '0.25rem' : '0';
+          barIndustry.textContent = includeIndustry ? 'Øvrig industriomstilling ~9,5 TWh' : '';
+        }
+        if (barDc) {
+          const dcPct = ((tmTwhRounded / maxTotalTwh) * 100).toFixed(2);
+          barDc.style.width = `${dcPct}%`;
+          barDc.textContent = `Alle datasentre i Telemark ~${fmtDec(tmTwhRounded)} TWh`;
+        }
+        if (bar2Label) {
+          bar2Label.textContent = includeIndustry
+            ? 'Samlet behov i Telemark (full industriomstilling + alle datasentre):'
+            : 'Samlet behov i Telemark (Yara + alle datasentre):';
+        }
+        if (deficitBadge) {
+          deficitBadge.textContent = `Kraftunderskudd: −${fmtDec(deficit)} TWh/år (totalt behov ${fmtDec(totalNeed)} TWh vs. 13,5 TWh produksjon)`;
+        }
+        if (btnYara && btnFull) {
+          const activeCls = 'px-2.5 py-1 rounded-md font-semibold bg-white text-stone-900 shadow-xs transition-colors cursor-pointer';
+          const idleCls = 'px-2.5 py-1 rounded-md font-semibold text-stone-600 hover:text-stone-900 transition-colors cursor-pointer';
+          btnYara.className = includeIndustry ? idleCls : activeCls;
+          btnFull.className = includeIndustry ? activeCls : idleCls;
+        }
+      }
+
+      if (btnYara && !btnYara.dataset.bound) {
+        btnYara.dataset.bound = '1';
+        btnYara.addEventListener('click', () => updateBalance('yara'));
+      }
+      if (btnFull && !btnFull.dataset.bound) {
+        btnFull.dataset.bound = '1';
+        btnFull.addEventListener('click', () => updateBalance('full'));
+      }
+      updateBalance('yara');
 
       const maxScaleTwh = 20;
       const pct = (mw) => Math.min(100, (mwToTwh(mw) / maxScaleTwh) * 100).toFixed(1) + '%';
