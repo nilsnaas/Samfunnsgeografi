@@ -128,7 +128,7 @@
     }
   ];
 
-  const currentFile = (window.location.pathname.split('/').pop() || 'urfolk.html').toLowerCase();
+  const currentFile = (window.location.pathname.split('/').pop() || 'index.html').toLowerCase();
 
   function isChapterActive(ch) {
     if (ch.parts) {
