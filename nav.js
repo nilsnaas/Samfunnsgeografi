@@ -141,7 +141,7 @@
     if (document.getElementById('samfgeo-nav-styles')) return;
     const style = document.createElement('style');
     style.id = 'samfgeo-nav-styles';
-    style.textContent = `
+    style.textContent = String.raw`
       .sg-sidebar-shell {
         background: #ffffff;
         border: 1px solid #e7e5e4;
