@@ -237,6 +237,113 @@
       html.dark-mode .sg-portal-btn:hover {
         border-color: rgba(45, 212, 191, 0.65) !important;
       }
+      /* Global dark-mode surface & contrast overrides across all chapters */
+      html.dark-mode .bg-white,
+      html.dark-mode .bg-white\/90,
+      html.dark-mode .bg-white\/95 {
+        background-color: #111827 !important;
+        border-color: rgba(148, 163, 184, 0.18) !important;
+      }
+      html.dark-mode .bg-stone-50,
+      html.dark-mode .bg-stone-50\/70,
+      html.dark-mode .bg-stone-100,
+      html.dark-mode .bg-stone-100\/70,
+      html.dark-mode .bg-stone-100\/80,
+      html.dark-mode .bg-slate-50 {
+        background-color: #1e293b !important;
+        border-color: rgba(148, 163, 184, 0.18) !important;
+      }
+      html.dark-mode .bg-stone-200,
+      html.dark-mode .bg-stone-200\/70,
+      html.dark-mode .bg-stone-200\/80 {
+        background-color: #334155 !important;
+        border-color: rgba(148, 163, 184, 0.22) !important;
+      }
+      html.dark-mode .hover\:bg-stone-100:hover,
+      html.dark-mode .hover\:bg-stone-50:hover {
+        background-color: #334155 !important;
+      }
+      html.dark-mode .bg-nordic-50,
+      html.dark-mode .bg-nordic-50\/70,
+      html.dark-mode .bg-emerald-50,
+      html.dark-mode .bg-emerald-50\/40,
+      html.dark-mode .bg-emerald-50\/70 {
+        background-color: rgba(16, 185, 129, 0.12) !important;
+        border-color: rgba(16, 185, 129, 0.28) !important;
+      }
+      html.dark-mode .bg-nordic-100,
+      html.dark-mode .bg-nordic-200 {
+        background-color: rgba(16, 185, 129, 0.2) !important;
+        border-color: rgba(16, 185, 129, 0.34) !important;
+      }
+      html.dark-mode .bg-teal-50,
+      html.dark-mode .bg-teal-50\/40 {
+        background-color: rgba(20, 184, 166, 0.12) !important;
+        border-color: rgba(20, 184, 166, 0.28) !important;
+      }
+      html.dark-mode .bg-amber-50,
+      html.dark-mode .bg-amber-50\/40,
+      html.dark-mode .bg-amber-50\/60,
+      html.dark-mode .bg-amber-50\/70,
+      html.dark-mode .bg-orange-50 {
+        background-color: rgba(245, 158, 11, 0.12) !important;
+        border-color: rgba(245, 158, 11, 0.28) !important;
+      }
+      html.dark-mode .bg-amber-100,
+      html.dark-mode .bg-amber-200 {
+        background-color: rgba(245, 158, 11, 0.2) !important;
+        border-color: rgba(245, 158, 11, 0.35) !important;
+      }
+      html.dark-mode .bg-red-50,
+      html.dark-mode .bg-rose-50,
+      html.dark-mode .bg-rose-50\/40,
+      html.dark-mode .bg-rose-50\/70 {
+        background-color: rgba(244, 63, 94, 0.12) !important;
+        border-color: rgba(244, 63, 94, 0.32) !important;
+      }
+      html.dark-mode .bg-sky-50,
+      html.dark-mode .bg-sky-50\/40,
+      html.dark-mode .bg-sky-50\/60 {
+        background-color: rgba(14, 165, 233, 0.12) !important;
+        border-color: rgba(14, 165, 233, 0.28) !important;
+      }
+      html.dark-mode .text-stone-900,
+      html.dark-mode .text-stone-800 { color: #f1f5f9 !important; }
+      html.dark-mode .text-stone-700,
+      html.dark-mode .text-stone-600 { color: #cbd5e1 !important; }
+      html.dark-mode .text-stone-500 { color: #94a3b8 !important; }
+      html.dark-mode .text-nordic-900,
+      html.dark-mode .text-nordic-900\/80,
+      html.dark-mode .text-nordic-800,
+      html.dark-mode .text-nordic-700,
+      html.dark-mode .text-emerald-900,
+      html.dark-mode .text-emerald-800,
+      html.dark-mode .text-emerald-700 { color: #6ee7b7 !important; }
+      html.dark-mode .text-teal-900,
+      html.dark-mode .text-teal-800,
+      html.dark-mode .text-teal-700 { color: #5eead4 !important; }
+      html.dark-mode .text-sky-900,
+      html.dark-mode .text-sky-700 { color: #7dd3fc !important; }
+      html.dark-mode .text-amber-950,
+      html.dark-mode .text-amber-950\/90,
+      html.dark-mode .text-amber-900,
+      html.dark-mode .text-amber-900\/80,
+      html.dark-mode .text-amber-800,
+      html.dark-mode .text-amber-700 { color: #fde68a !important; }
+      html.dark-mode .text-orange-800,
+      html.dark-mode .text-orange-700 { color: #fdba74 !important; }
+      html.dark-mode .text-red-900,
+      html.dark-mode .text-rose-800,
+      html.dark-mode .text-rose-700 { color: #fda4af !important; }
+      html.dark-mode .border-nordic-200,
+      html.dark-mode .border-nordic-200\/80 { border-color: rgba(16, 185, 129, 0.28) !important; }
+      html.dark-mode .border-amber-200,
+      html.dark-mode .border-amber-300 { border-color: rgba(245, 158, 11, 0.3) !important; }
+      html.dark-mode .border-rose-200,
+      html.dark-mode .border-red-200 { border-color: rgba(244, 63, 94, 0.3) !important; }
+      html.dark-mode .border-emerald-200,
+      html.dark-mode .border-emerald-300 { border-color: rgba(16, 185, 129, 0.3) !important; }
+      html.dark-mode .border-sky-200 { border-color: rgba(14, 165, 233, 0.3) !important; }
     `;
     document.head.appendChild(style);
   }
