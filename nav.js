@@ -31,6 +31,7 @@
         { id: 'alta-aksjonen', label: '5. Alta-aksjonen' },
         { id: 'sametinget-og-finnmarksloven', label: '6. Sametinget & Finnmarksloven' },
         { id: 'vindmoller', label: '7. En kamp mot vindmøller' },
+        { id: 'repparfjorden', label: '↳ Repparfjorden & kobbergruve', sub: true },
         { id: 'natur-og-rovdyr', label: '8. Natur, rovdyr & laksefiske' },
         { id: 'aktiviteter', label: '9. Test deg selv & diskusjon' },
         { id: 'ordliste', label: '10. Sammendrag & Ordliste' },
