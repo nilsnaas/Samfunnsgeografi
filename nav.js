@@ -126,6 +126,31 @@
           ]
         }
       ]
+    },
+    {
+      num: '5',
+      title: 'Utvikling og industrialisering',
+      href: 'utviklingsteorier.html',
+      parts: [
+        {
+          title: '5.1 Utviklingsteorier',
+          href: 'utviklingsteorier.html',
+          sections: [
+            { id: 'innledning', label: '1. Innledning' },
+            { id: 'male-utvikling', label: '2. Hvordan måler vi utvikling?' },
+            { id: 'kolonitiden', label: '3. Arven fra kolonitiden' },
+            { id: 'modernisering-og-strukturalisme', label: '4. Modernisering & strukturalisme' },
+            { id: 'krig-og-konflikt', label: '5. Krig & konflikt' },
+            { id: 'nyklassisk-teori', label: '6. Nyklassisk teori & frihandel' },
+            { id: 'kina-og-bangladesh', label: '7. Kina & Bangladesh' },
+            { id: 'dr-kongo-og-kenya', label: '8. DR Kongo (MUL) & Kenya' },
+            { id: 'bistand', label: '9. Bistand eller blindvei?' },
+            { id: 'aktiviteter', label: '10. Test deg selv & diskusjon' },
+            { id: 'ordliste', label: '11. Sammendrag & Ordliste' },
+            { id: 'kilder', label: '12. Kilder' }
+          ]
+        }
+      ]
     }
   ];
 

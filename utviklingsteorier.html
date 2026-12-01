@@ -1,0 +1,919 @@
+<!DOCTYPE html>
+<html lang="nb" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Utvikling og industrialisering 5.1: Utviklingsteorier – Samfunnsgeografi</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            serif: ['Source Serif 4', 'Georgia', 'serif'],
+          },
+          colors: {
+            nordic: {
+              50: '#f4f7f6',
+              100: '#e3ebe8',
+              200: '#c6d8d2',
+              600: '#1f6f66',
+              700: '#185952',
+              800: '#154742',
+              900: '#123a36',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #fafaf9;
+      color: #1c1917;
+      font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    }
+    .scroll-mt-header { scroll-margin-top: 2rem; }
+    .glossary-term {
+      font-weight: 700;
+      color: #185952;
+      border-bottom: 1.5px dotted #1f6f66;
+      padding: 0 2px;
+      border-radius: 3px;
+      transition: background-color 150ms ease, color 150ms ease;
+      cursor: help;
+      text-align: left;
+    }
+    .glossary-term:hover,
+    .glossary-term:focus-visible {
+      background-color: #e3ebe8;
+      color: #123a36;
+      outline: none;
+    }
+    #glossary-tooltip { transition: opacity 150ms ease, transform 150ms ease; }
+    #glossary-tooltip.hidden-tooltip { opacity: 0; pointer-events: none; transform: translateY(4px); }
+    #glossary-tooltip.visible-tooltip { opacity: 1; pointer-events: auto; transform: translateY(0); }
+    @media print {
+      aside, header, #mobile-drawer, #reading-progress, #glossary-tooltip, .no-print { display: none !important; }
+      body { background: #fff !important; color: #000 !important; }
+      main { max-width: 100% !important; }
+      section { break-inside: avoid-page; }
+    }
+    html.dark-mode body { background-color: #0b111e !important; color: #e2e8f0 !important; }
+    html.dark-mode header, html.dark-mode aside > div, html.dark-mode #mobile-drawer nav { background-color: #111827 !important; border-color: rgba(148,163,184,0.18) !important; }
+    html.dark-mode .glossary-term { color: #34d399 !important; border-bottom-color: #10b981 !important; }
+    html.dark-mode .glossary-term:hover { background-color: rgba(16,185,129,0.18) !important; }
+    html.dark-mode .border-stone-200, html.dark-mode .border-stone-200\/80, html.dark-mode .border-stone-200\/90 { border-color: rgba(148,163,184,0.18) !important; }
+    html.dark-mode table th { background-color: #1e293b !important; color: #f1f5f9 !important; }
+    html.dark-mode table td { border-color: rgba(148,163,184,0.18) !important; }
+  </style>
+</head>
+<body class="antialiased selection:bg-nordic-100 selection:text-nordic-900">
+
+  <!-- Top reading progress bar -->
+  <div class="fixed top-0 left-0 right-0 h-1 bg-stone-200 z-50">
+    <div id="reading-progress" class="h-full bg-nordic-600 transition-all duration-150" style="width: 0%"></div>
+  </div>
+
+  <!-- Mobile Header -->
+  <header class="lg:hidden sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-stone-200 px-4 py-3 flex items-center justify-between">
+    <div class="flex items-center gap-3">
+      <div class="w-8 h-8 rounded-lg bg-teal-400 text-stone-900 font-bold text-xs flex items-center justify-center tracking-tight shrink-0">NN</div>
+      <div>
+        <span class="text-[11px] font-semibold uppercase tracking-wider text-nordic-700 block">Nils sin samfunnsgeografi · 5.1</span>
+        <span class="font-serif font-bold text-lg text-stone-900 leading-tight block">Utviklingsteorier</span>
+      </div>
+    </div>
+    <div class="flex items-center gap-2">
+      <button type="button" onclick="toggleClassicTheme()" aria-label="Bytt mørk/lys modus" class="theme-toggle-btn p-1.5 rounded-lg border border-stone-300 text-sm hover:bg-stone-100">🌙</button>
+      <button id="mobile-menu-btn" type="button" aria-label="Åpne innholdsmeny" class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg border border-stone-300 text-sm font-medium text-stone-700 hover:bg-stone-100">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        Innhold
+      </button>
+    </div>
+  </header>
+
+  <!-- Mobile Drawer -->
+  <div id="mobile-drawer" class="lg:hidden fixed inset-0 z-50 hidden">
+    <div id="mobile-drawer-backdrop" class="absolute inset-0 bg-stone-900/40 backdrop-blur-xs"></div>
+    <nav class="relative w-72 max-w-[85vw] h-full bg-white border-r border-stone-200 p-6 overflow-y-auto shadow-xl"></nav>
+  </div>
+
+  <!-- Main Layout Wrapper -->
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 lg:py-12">
+    <div class="lg:grid lg:grid-cols-[295px_1fr] lg:gap-12 xl:gap-16 items-start">
+
+      <!-- Left Sticky Sidebar (populated by nav.js) -->
+      <aside class="hidden lg:block sticky top-5"></aside>
+
+      <!-- Main Article Content -->
+      <main class="max-w-3xl space-y-14">
+
+        <!-- 1. Innledning -->
+        <section id="innledning" class="scroll-mt-header">
+          <div class="bg-white border border-stone-200 rounded-2xl p-6 sm:p-10 shadow-xs">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+              <div class="flex flex-wrap items-center gap-2 text-xs font-medium text-nordic-700">
+                <span class="bg-nordic-50 border border-nordic-200/70 px-2.5 py-1 rounded-md">Samfunnsgeografi</span>
+                <span class="text-stone-400">/</span>
+                <span>Kapittel 5.1 · Utvikling og industrialisering</span>
+              </div>
+              <button type="button" onclick="window.print()" class="no-print inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-nordic-700 hover:bg-nordic-800 text-xs font-semibold text-white transition-colors shadow-xs">
+                <span>📄 Last ned kapittel som PDF</span>
+              </button>
+            </div>
+
+            <h1 class="font-serif text-4xl sm:text-5xl font-bold tracking-tight text-stone-900 mb-4">Utviklingsteorier</h1>
+            <p class="text-lg sm:text-xl text-stone-600 leading-relaxed mb-6">
+              Hvorfor har noen land blitt rike industrisamfunn, mens andre fortsatt preges av fattigdom? Her ser vi på hvordan vi måler utvikling, arven fra kolonitiden og de viktigste teoriene om veien ut av fattigdom.
+            </p>
+
+            <figure class="my-6 overflow-hidden rounded-xl border border-stone-200 bg-stone-50">
+              <img src="Images/utvikling-kina.jpg" alt="Moderne containerterminal i Zhengzhou i Kina" class="w-full h-auto" />
+              <figcaption class="px-4 py-2.5 text-xs text-stone-500 border-t border-stone-200/80">
+                Containerterminal i Zhengzhou i Kina. Siden 1980 har Kina gått fra å være et fattig jordbruksland til verdens største industrinasjon, mens andre tidligere kolonier har hatt en helt annen utvikling. Foto: Wikimedia Commons (CC BY-SA 4.0).
+              </figcaption>
+            </figure>
+
+            <div class="bg-stone-50 border border-stone-200/90 rounded-xl p-5 space-y-2 text-sm text-stone-700">
+              <p class="font-semibold text-stone-900">Dette lærer du i delkapittel 5.1:</p>
+              <ul class="grid sm:grid-cols-2 gap-x-6 gap-y-1.5 list-disc pl-4">
+                <li>Hvordan vi måler utvikling (BNP per innbygger, HDI og lykke)</li>
+                <li>Hvordan kolonitiden formet verdensøkonomien</li>
+                <li>Moderniseringsteori, strukturalisme og nyklassisk teori</li>
+                <li>Hvorfor Kina, Bangladesh, Kenya og DR Kongo utviklet seg ulikt</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. Hvordan måler vi utvikling? -->
+        <section id="male-utvikling" class="scroll-mt-header space-y-6">
+          <div class="border-l-4 border-nordic-600 pl-4">
+            <span class="text-xs font-semibold uppercase tracking-wider text-nordic-700">Del 1</span>
+            <h2 class="font-serif text-3xl font-bold text-stone-900 mt-1">Hvordan måler vi utvikling?</h2>
+          </div>
+
+          <div class="bg-white border border-stone-200 rounded-xl p-5 shadow-xs">
+            <p class="text-xs font-bold uppercase tracking-wider text-stone-500 mb-1.5">Kort fortalt</p>
+            <p class="text-stone-800 leading-relaxed">
+              Utvikling handler om endringer som gjør livet bedre for flere. En vanlig måte å måle det på er <button type="button" class="glossary-term" data-term="bnp">brutto nasjonalprodukt (BNP)</button> per innbygger, mens <button type="button" class="glossary-term" data-term="hdi">HDI</button> kombinerer inntekt, utdanning og forventet levealder for å gi et mer dekkende bilde av levekårene.
+            </p>
+          </div>
+
+          <div class="space-y-4 text-stone-700 leading-relaxed">
+            <p>
+              Når vi snakker om utvikling, mener vi endringer til det bedre – altså endringer som gjør livet tryggere og rikere for flere. Å ha det bra handler ikke bare om penger og varer, men også om trygg tilhørighet, fritid, kultur og natur. Det lille landet <strong>Bhutan</strong> i Himalaya har gjort dette til sitt offisielle mål gjennom begrepet <em>bruttonasjonallykke</em>, og FN vedtok en lignende helhetlig forståelse i 2011.
+            </p>
+            <p>
+              Likevel er slike psykologiske og personlige forhold vanskelige å måle likt på tvers av land. Derfor legger internasjonal statistikk størst vekt på <strong>materiell levestandard</strong>: tilgang på nok mat, rent vann, klær, bolig, strøm, helse og utdanning.
+            </p>
+
+            <h3 class="font-serif text-xl font-bold text-stone-900 pt-2">Brutto nasjonalprodukt (BNP) per innbygger</h3>
+            <p>
+              <strong>BNP</strong> er summen av alle varer og tjenester som produseres i et land i løpet av ett år. Deler vi tallet på innbyggertallet, får vi <strong>BNP per innbygger</strong>. I industrialiserte land brukes avanserte maskiner og teknologi, slik at hver arbeider skaper store verdier.
+            </p>
+            <p>
+              Men BNP har to viktige svakheter: For det første kan råvarerike land (som oljeland) ha høyt BNP per innbygger selv om resten av økonomien er lite utviklet. For det andre sier gjennomsnittet ingenting om <strong>fordelingen</strong> – et mindretall kan sitte på rikdommen mens flertallet lever i fattigdom.
+            </p>
+
+            <h3 class="font-serif text-xl font-bold text-stone-900 pt-2">Human Development Index (HDI)</h3>
+            <p>
+              For å fange opp levekårene bedre bruker FN <button type="button" class="glossary-term" data-term="hdi">HDI (Human Development Index)</button>, som går fra <strong>0 til 1</strong> og måler tre dimensjoner:
+            </p>
+            <ul class="list-disc pl-5 space-y-1 text-sm">
+              <li><strong>Inntekt:</strong> Bruttonasjonalinntekt (BNI) per innbygger (justert for kjøpekraft).</li>
+              <li><strong>Utdanning:</strong> Gjennomsnittlig og forventet antall år med skolegang.</li>
+              <li><strong>Helse:</strong> Forventet levealder ved fødsel – som henger tett sammen med <button type="button" class="glossary-term" data-term="spedbarnsdodelighet">spedbarnsdødelighet</button> (promille barn som dør før fylte ett år), rent vann, vaksiner og sykehus.</li>
+            </ul>
+          </div>
+
+          <!-- Infografikk: BNP per innbygger vs HDI (2024/2025) -->
+          <div class="bg-white border border-stone-200 rounded-2xl p-5 sm:p-6 space-y-4 shadow-xs">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-stone-200 pb-3">
+              <div>
+                <span class="text-[11px] font-bold uppercase tracking-wider text-nordic-700 block">Infografikk · Oppdaterte tall (2024–2025)</span>
+                <h4 class="font-serif text-xl font-bold text-stone-900">BNP per innbygger vs. HDI i seks utvalgte land</h4>
+              </div>
+              <span class="text-[11px] font-medium px-2.5 py-1 rounded-full bg-stone-100 text-stone-600">Kilder: Verdensbanken (2024), UNDP HDR (2025)</span>
+            </div>
+
+            <div class="space-y-3 text-xs">
+              <div class="space-y-1">
+                <div class="flex justify-between font-semibold text-stone-800">
+                  <span>🇳🇴 Norge</span>
+                  <span>89 684 USD · HDI 0,970</span>
+                </div>
+                <div class="grid grid-cols-2 gap-2">
+                  <div class="h-2.5 rounded-full bg-stone-100 overflow-hidden"><div class="h-full bg-emerald-600 rounded-full" style="width: 100%"></div></div>
+                  <div class="h-2.5 rounded-full bg-stone-100 overflow-hidden"><div class="h-full bg-sky-600 rounded-full" style="width: 97%"></div></div>
+                </div>
+              </div>
+
+              <div class="space-y-1">
+                <div class="flex justify-between font-semibold text-stone-800">
+                  <span>🇸🇪 Sverige</span>
+                  <span>57 223 USD · HDI 0,959</span>
+                </div>
+                <div class="grid grid-cols-2 gap-2">
+                  <div class="h-2.5 rounded-full bg-stone-100 overflow-hidden"><div class="h-full bg-emerald-600 rounded-full" style="width: 63.8%"></div></div>
+                  <div class="h-2.5 rounded-full bg-stone-100 overflow-hidden"><div class="h-full bg-sky-600 rounded-full" style="width: 95.9%"></div></div>
+                </div>
+              </div>
+
+              <div class="space-y-1">
+                <div class="flex justify-between font-semibold text-stone-800">
+                  <span>🇨🇳 Kina</span>
+                  <span>13 136 USD · HDI 0,797</span>
+                </div>
+                <div class="grid grid-cols-2 gap-2">
+                  <div class="h-2.5 rounded-full bg-stone-100 overflow-hidden"><div class="h-full bg-emerald-600 rounded-full" style="width: 14.6%"></div></div>
+                  <div class="h-2.5 rounded-full bg-stone-100 overflow-hidden"><div class="h-full bg-sky-600 rounded-full" style="width: 79.7%"></div></div>
+                </div>
+              </div>
+
+              <div class="space-y-1">
+                <div class="flex justify-between font-semibold text-stone-800">
+                  <span>🇧🇩 Bangladesh</span>
+                  <span>2 593 USD · HDI 0,685</span>
+                </div>
+                <div class="grid grid-cols-2 gap-2">
+                  <div class="h-2.5 rounded-full bg-stone-100 overflow-hidden"><div class="h-full bg-emerald-600 rounded-full" style="width: 2.9%"></div></div>
+                  <div class="h-2.5 rounded-full bg-stone-100 overflow-hidden"><div class="h-full bg-sky-600 rounded-full" style="width: 68.5%"></div></div>
+                </div>
+              </div>
+
+              <div class="space-y-1">
+                <div class="flex justify-between font-semibold text-stone-800">
+                  <span>🇰🇪 Kenya</span>
+                  <span>2 132 USD · HDI 0,628</span>
+                </div>
+                <div class="grid grid-cols-2 gap-2">
+                  <div class="h-2.5 rounded-full bg-stone-100 overflow-hidden"><div class="h-full bg-emerald-600 rounded-full" style="width: 2.4%"></div></div>
+                  <div class="h-2.5 rounded-full bg-stone-100 overflow-hidden"><div class="h-full bg-sky-600 rounded-full" style="width: 62.8%"></div></div>
+                </div>
+              </div>
+
+              <div class="space-y-1">
+                <div class="flex justify-between font-semibold text-stone-800">
+                  <span>🇨🇩 DR Kongo</span>
+                  <span>693 USD · HDI 0,522</span>
+                </div>
+                <div class="grid grid-cols-2 gap-2">
+                  <div class="h-2.5 rounded-full bg-stone-100 overflow-hidden"><div class="h-full bg-emerald-600 rounded-full" style="width: 1%"></div></div>
+                  <div class="h-2.5 rounded-full bg-stone-100 overflow-hidden"><div class="h-full bg-sky-600 rounded-full" style="width: 52.2%"></div></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap gap-4 text-[11px] text-stone-500 pt-1">
+              <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-emerald-600 inline-block"></span> BNP per innbygger (USD)</span>
+              <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-sky-600 inline-block"></span> HDI (0–1, utdanning + helse + inntekt)</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- 3. Arven fra kolonitiden -->
+        <section id="kolonitiden" class="scroll-mt-header space-y-6">
+          <div class="border-l-4 border-nordic-600 pl-4">
+            <span class="text-xs font-semibold uppercase tracking-wider text-nordic-700">Del 2</span>
+            <h2 class="font-serif text-3xl font-bold text-stone-900 mt-1">Arven fra kolonitiden</h2>
+          </div>
+
+          <div class="bg-white border border-stone-200 rounded-xl p-5 shadow-xs">
+            <p class="text-xs font-bold uppercase tracking-wider text-stone-500 mb-1.5">Kort fortalt</p>
+            <p class="text-stone-800 leading-relaxed">
+              Mens de fleste landene i Europa ble industrialisert fra midten av 1800-tallet til midten av 1900-tallet, var de fleste landene i Afrika og Asia europeiske kolonier. De tidligere koloniene har hatt en svært ulik utvikling etter uavhengigheten.
+            </p>
+          </div>
+
+          <div class="space-y-4 text-stone-700 leading-relaxed">
+            <p>
+              <strong>Bangladesh</strong> kom under britisk kontroll på midten av 1700-tallet og var en del av Britisk India til 1947, da landet ble Øst-Pakistan. Etter en blodig uavhengighetskrig mot Vest-Pakistan ble Bangladesh selvstendig i <strong>1971</strong>. <strong>Kenya</strong> var britisk koloni fra 1895 til <strong>1963</strong>, mens <strong>DR Kongo</strong> var kong Leopold av Belgias personlige eiendom fra 1885 til 1908 og deretter belgisk koloni fram til <strong>1960</strong>.
+            </p>
+            <p>
+              <strong>Kina</strong> ble aldri formelt kolonisert, men etter å ha tapt kriger mot Storbritannia på 1800-tallet mistet keiseren mye makt til vestlige handelsinteresser. Keiserdømmet falt i 1911, og etter en lang borgerkrig tok Det kinesiske kommunistpartiet kontroll over hele fastlands-Kina i <strong>1949</strong>.
+            </p>
+          </div>
+
+          <!-- Infografikk: Tidslinje -->
+          <div class="bg-white border border-stone-200 rounded-2xl p-5 sm:p-6 space-y-4 shadow-xs">
+            <div class="border-b border-stone-200 pb-3">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-nordic-700 block">Infografikk · Historisk tidslinje</span>
+              <h4 class="font-serif text-xl font-bold text-stone-900">Fra kolonistyre og keiserdømme til selvstendighet</h4>
+            </div>
+
+            <div class="space-y-3 text-xs">
+              <div class="bg-stone-50 border border-stone-200 rounded-xl p-3.5">
+                <p class="font-bold text-stone-900 mb-2">🇧🇩 Bangladesh</p>
+                <div class="grid sm:grid-cols-3 gap-2">
+                  <div class="bg-white border border-stone-200 rounded-lg p-2.5"><span class="font-bold text-amber-700">1757</span><p class="text-stone-600 mt-0.5">Blir britisk koloni (del av Britisk India)</p></div>
+                  <div class="bg-white border border-stone-200 rounded-lg p-2.5"><span class="font-bold text-amber-700">1947</span><p class="text-stone-600 mt-0.5">Blir Øst-Pakistan ved Indias deling</p></div>
+                  <div class="bg-white border border-stone-200 rounded-lg p-2.5"><span class="font-bold text-emerald-700">1971</span><p class="text-stone-600 mt-0.5">Vinner frigjøringskrig og blir Bangladesh</p></div>
+                </div>
+              </div>
+
+              <div class="bg-stone-50 border border-stone-200 rounded-xl p-3.5">
+                <p class="font-bold text-stone-900 mb-2">🇰🇪 Kenya</p>
+                <div class="grid sm:grid-cols-2 gap-2">
+                  <div class="bg-white border border-stone-200 rounded-lg p-2.5"><span class="font-bold text-amber-700">1895</span><p class="text-stone-600 mt-0.5">Blir britisk koloni (protektorat)</p></div>
+                  <div class="bg-white border border-stone-200 rounded-lg p-2.5"><span class="font-bold text-emerald-700">1963</span><p class="text-stone-600 mt-0.5">Blir en selvstendig stat</p></div>
+                </div>
+              </div>
+
+              <div class="bg-stone-50 border border-stone-200 rounded-xl p-3.5">
+                <p class="font-bold text-stone-900 mb-2">🇨🇩 DR Kongo</p>
+                <div class="grid sm:grid-cols-3 gap-2">
+                  <div class="bg-white border border-stone-200 rounded-lg p-2.5"><span class="font-bold text-amber-700">1885</span><p class="text-stone-600 mt-0.5">Kong Leopolds personlige eiendom</p></div>
+                  <div class="bg-white border border-stone-200 rounded-lg p-2.5"><span class="font-bold text-amber-700">1908</span><p class="text-stone-600 mt-0.5">Blir belgisk koloni</p></div>
+                  <div class="bg-white border border-stone-200 rounded-lg p-2.5"><span class="font-bold text-emerald-700">1960</span><p class="text-stone-600 mt-0.5">Blir en selvstendig stat</p></div>
+                </div>
+              </div>
+
+              <div class="bg-stone-50 border border-stone-200 rounded-xl p-3.5">
+                <p class="font-bold text-stone-900 mb-2">🇨🇳 Kina</p>
+                <div class="grid sm:grid-cols-2 gap-2">
+                  <div class="bg-white border border-stone-200 rounded-lg p-2.5"><span class="font-bold text-amber-700">1911</span><p class="text-stone-600 mt-0.5">Keiserdømmet styrtes</p></div>
+                  <div class="bg-white border border-stone-200 rounded-lg p-2.5"><span class="font-bold text-emerald-700">1949</span><p class="text-stone-600 mt-0.5">Kommunistpartiet vinner kontroll over fastlands-Kina</p></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Oppdatert tabell 1960–2024 -->
+          <div class="bg-white border border-stone-200 rounded-2xl p-5 sm:p-6 space-y-3 shadow-xs">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h3 class="font-serif text-lg font-bold text-stone-900">Utvikling i seks land fra 1960 til i dag (oppdaterte tall)</h3>
+              <span class="text-[11px] text-stone-500">Verdensbanken · Our World in Data · UNDP</span>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-xs text-left border-collapse">
+                <thead>
+                  <tr class="bg-stone-100 text-stone-800 border-b border-stone-200">
+                    <th class="py-2 px-2.5 font-bold">Indikator</th>
+                    <th class="py-2 px-2 font-bold">År</th>
+                    <th class="py-2 px-2 font-bold text-right">Norge</th>
+                    <th class="py-2 px-2 font-bold text-right">Sverige</th>
+                    <th class="py-2 px-2 font-bold text-right">Kina</th>
+                    <th class="py-2 px-2 font-bold text-right">Bangladesh</th>
+                    <th class="py-2 px-2 font-bold text-right">Kenya</th>
+                    <th class="py-2 px-2 font-bold text-right">DR Kongo</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-stone-200 text-stone-700">
+                  <tr><td class="py-1.5 px-2.5 font-semibold" rowspan="4">BNP per innb.<br><span class="font-normal text-[10px] text-stone-500">(USD, løpende)</span></td><td class="py-1.5 px-2">1960</td><td class="py-1.5 px-2 text-right">1 442</td><td class="py-1.5 px-2 text-right">2 114</td><td class="py-1.5 px-2 text-right">90</td><td class="py-1.5 px-2 text-right">89</td><td class="py-1.5 px-2 text-right">97</td><td class="py-1.5 px-2 text-right">220</td></tr>
+                  <tr><td class="py-1.5 px-2">1980</td><td class="py-1.5 px-2 text-right">15 772</td><td class="py-1.5 px-2 text-right">17 097</td><td class="py-1.5 px-2 text-right">195</td><td class="py-1.5 px-2 text-right">228</td><td class="py-1.5 px-2 text-right">443</td><td class="py-1.5 px-2 text-right">546</td></tr>
+                  <tr><td class="py-1.5 px-2">2000</td><td class="py-1.5 px-2 text-right">38 132</td><td class="py-1.5 px-2 text-right">29 625</td><td class="py-1.5 px-2 text-right">959</td><td class="py-1.5 px-2 text-right">418</td><td class="py-1.5 px-2 text-right">398</td><td class="py-1.5 px-2 text-right">405</td></tr>
+                  <tr class="bg-nordic-50/40 font-semibold"><td class="py-1.5 px-2">2024</td><td class="py-1.5 px-2 text-right">89 684</td><td class="py-1.5 px-2 text-right">57 223</td><td class="py-1.5 px-2 text-right">13 136</td><td class="py-1.5 px-2 text-right">2 593</td><td class="py-1.5 px-2 text-right">2 132</td><td class="py-1.5 px-2 text-right">693</td></tr>
+
+                  <tr><td class="py-1.5 px-2.5 font-semibold" rowspan="4">Tonn CO₂<br><span class="font-normal text-[10px] text-stone-500">(per innb.)</span></td><td class="py-1.5 px-2">1960</td><td class="py-1.5 px-2 text-right">3,7</td><td class="py-1.5 px-2 text-right">6,6</td><td class="py-1.5 px-2 text-right">1,2</td><td class="py-1.5 px-2 text-right">0,3</td><td class="py-1.5 px-2 text-right">0,3</td><td class="py-1.5 px-2 text-right">0,2</td></tr>
+                  <tr><td class="py-1.5 px-2">1980</td><td class="py-1.5 px-2 text-right">9,3</td><td class="py-1.5 px-2 text-right">8,6</td><td class="py-1.5 px-2 text-right">1,5</td><td class="py-1.5 px-2 text-right">0,1</td><td class="py-1.5 px-2 text-right">0,4</td><td class="py-1.5 px-2 text-right">0,1</td></tr>
+                  <tr><td class="py-1.5 px-2">2000</td><td class="py-1.5 px-2 text-right">7,6</td><td class="py-1.5 px-2 text-right">6,0</td><td class="py-1.5 px-2 text-right">2,6</td><td class="py-1.5 px-2 text-right">0,2</td><td class="py-1.5 px-2 text-right">0,3</td><td class="py-1.5 px-2 text-right">0,0</td></tr>
+                  <tr class="bg-nordic-50/40 font-semibold"><td class="py-1.5 px-2">2023</td><td class="py-1.5 px-2 text-right">6,7</td><td class="py-1.5 px-2 text-right">3,6</td><td class="py-1.5 px-2 text-right">8,4</td><td class="py-1.5 px-2 text-right">0,6</td><td class="py-1.5 px-2 text-right">0,4</td><td class="py-1.5 px-2 text-right">0,04</td></tr>
+
+                  <tr><td class="py-1.5 px-2.5 font-semibold" rowspan="4">Forventet<br>levealder (år)</td><td class="py-1.5 px-2">1960</td><td class="py-1.5 px-2 text-right">73,6</td><td class="py-1.5 px-2 text-right">73,0</td><td class="py-1.5 px-2 text-right">43,7</td><td class="py-1.5 px-2 text-right">45,3</td><td class="py-1.5 px-2 text-right">46,8</td><td class="py-1.5 px-2 text-right">41,1</td></tr>
+                  <tr><td class="py-1.5 px-2">1980</td><td class="py-1.5 px-2 text-right">75,7</td><td class="py-1.5 px-2 text-right">75,7</td><td class="py-1.5 px-2 text-right">66,8</td><td class="py-1.5 px-2 text-right">52,9</td><td class="py-1.5 px-2 text-right">57,9</td><td class="py-1.5 px-2 text-right">46,4</td></tr>
+                  <tr><td class="py-1.5 px-2">2000</td><td class="py-1.5 px-2 text-right">78,6</td><td class="py-1.5 px-2 text-right">79,6</td><td class="py-1.5 px-2 text-right">71,4</td><td class="py-1.5 px-2 text-right">65,4</td><td class="py-1.5 px-2 text-right">50,9</td><td class="py-1.5 px-2 text-right">50,0</td></tr>
+                  <tr class="bg-nordic-50/40 font-semibold"><td class="py-1.5 px-2">2024</td><td class="py-1.5 px-2 text-right">83,3</td><td class="py-1.5 px-2 text-right">83,3</td><td class="py-1.5 px-2 text-right">78,2</td><td class="py-1.5 px-2 text-right">74,7</td><td class="py-1.5 px-2 text-right">63,6</td><td class="py-1.5 px-2 text-right">61,9</td></tr>
+
+                  <tr><td class="py-1.5 px-2.5 font-semibold" rowspan="2">Sysselsatt i<br>landbruk (%)</td><td class="py-1.5 px-2">2000</td><td class="py-1.5 px-2 text-right">4,3</td><td class="py-1.5 px-2 text-right">2,9</td><td class="py-1.5 px-2 text-right">50,0</td><td class="py-1.5 px-2 text-right">64,8</td><td class="py-1.5 px-2 text-right">48,7</td><td class="py-1.5 px-2 text-right">73,5</td></tr>
+                  <tr class="bg-nordic-50/40 font-semibold"><td class="py-1.5 px-2">2023</td><td class="py-1.5 px-2 text-right">2,4</td><td class="py-1.5 px-2 text-right">1,8</td><td class="py-1.5 px-2 text-right">22,8</td><td class="py-1.5 px-2 text-right">45,4</td><td class="py-1.5 px-2 text-right">47,2</td><td class="py-1.5 px-2 text-right">59,5</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="text-xs text-stone-600 leading-relaxed pt-1">
+              Merk hvorfor tallene må tolkes kritisk: Selvbergingsjordbruk (mat man dyrker selv) fanges i liten grad opp av BNP. I 1960 hadde DR Kongo mer enn dobbelt så høyt BNP per innbygger som Bangladesh, Kenya og Kina på grunn av kobberutvinning – men verdiene gikk til belgiske selskaper, og levealderen var lavest av alle. Samtidig hadde Kina <button type="button" class="glossary-term" data-term="planokonomi">planøkonomi</button> i 1960, noe som gjør BNP vanskelig å måle; der avslører CO₂-utslippet per innbygger at Kina brukte mer maskiner enn de andre allerede da.
+            </p>
+          </div>
+        </section>
+
+        <!-- 4. Moderniseringsteori og strukturalisme -->
+        <section id="modernisering-og-strukturalisme" class="scroll-mt-header space-y-6">
+          <div class="border-l-4 border-nordic-600 pl-4">
+            <span class="text-xs font-semibold uppercase tracking-wider text-nordic-700">Del 3</span>
+            <h2 class="font-serif text-3xl font-bold text-stone-900 mt-1">Moderniseringsteori og strukturalisme</h2>
+          </div>
+
+          <div class="bg-white border border-stone-200 rounded-xl p-5 shadow-xs">
+            <p class="text-xs font-bold uppercase tracking-wider text-stone-500 mb-1.5">Kort fortalt</p>
+            <p class="text-stone-800 leading-relaxed">
+              Tilhengere av <button type="button" class="glossary-term" data-term="moderniseringsteori">moderniseringsteori</button> mener alle land kan utvikle seg gjennom de samme stadiene til rike industrisamfunn. <button type="button" class="glossary-term" data-term="strukturalisme">Strukturalister</button> mener derimot at fattige land holdes nede i en skjev verdensøkonomi der de kun leverer billige råvarer til de rike landene.
+            </p>
+          </div>
+
+          <div class="grid sm:grid-cols-[240px_1fr] gap-5 items-start">
+            <figure class="overflow-hidden rounded-xl border border-stone-200 bg-white">
+              <img src="Images/utvikling-rostow.jpg" alt="Walt W. Rostow, amerikansk økonom og moderniseringsteoretiker" class="w-full h-auto" />
+              <figcaption class="px-3 py-2 text-[11px] text-stone-500 border-t border-stone-200/80">
+                Walt W. Rostow (1916–2003). Foto: Yoichi Okamoto / NARA (Public Domain).
+              </figcaption>
+            </figure>
+            <div class="space-y-3 text-stone-700 leading-relaxed text-sm sm:text-base">
+              <h3 class="font-serif text-xl font-bold text-stone-900">Moderniseringsteori</h3>
+              <p>
+                Begrepet «utviklingsland» springer ut av en optimistisk tro på at alle land kan gjennomgå de samme stadiene fra tradisjonelt jordbrukssamfunn til velstående industrisamfunn. Økonomen <strong>Walt W. Rostow</strong> mente nøkkelen var å løfte <button type="button" class="glossary-term" data-term="investeringsrate">investeringsraten</button> til over <strong>10 %</strong> (f.eks. ved å satse tungt på én eller to industrisektorer) i en <button type="button" class="glossary-term" data-term="markedsokonomi">kapitalistisk markedsøkonomi</button> med stabile institusjoner, der staten bygger infrastruktur og utdanning.
+              </p>
+            </div>
+          </div>
+
+          <div class="space-y-4 text-stone-700 leading-relaxed">
+            <h3 class="font-serif text-xl font-bold text-stone-900">Strukturalisme og importsubstitusjon (ISI)</h3>
+            <p>
+              Den argentinske økonomen <strong>Raul Prebisch</strong> og strukturalistene så verdensøkonomien annerledes: Industrilandene ligger i <strong>sentrum</strong> og produserer lønnsomme ferdigvarer, mens tidligere kolonier ligger i <strong>periferien</strong> som råvareleverandører. Fordi teknologisk utvikling presser råvareprisene ned mens ferdigvarer holder seg dyre, mener strukturalistene (og <button type="button" class="glossary-term" data-term="avhengighetsteori">avhengighetsteorien</button>) at fattige land må bryte ut av denne strukturen.
+            </p>
+            <p>
+              Derfor forsøkte mange nye stater – inkludert DR Kongo, Kenya og Bangladesh – strategien <button type="button" class="glossary-term" data-term="isi">importsubstitusjonsindustrialisering (ISI)</button>: De innførte høye tollmurer, importkvoter og politisk fastsatt høy valutakurs for å beskytte egen nystartet industri og gjøre import av maskiner og mat billigere.
+            </p>
+          </div>
+
+          <!-- Infografikk: Modernisering vs Strukturalisme -->
+          <div class="grid sm:grid-cols-2 gap-4 text-xs">
+            <div class="bg-emerald-50/70 border border-emerald-200 rounded-2xl p-4 space-y-2">
+              <p class="font-bold uppercase tracking-wider text-emerald-800">📈 Moderniseringsteori (Rostow)</p>
+              <ul class="space-y-1 text-stone-700 list-disc pl-4">
+                <li><strong>Årsak til fattigdom:</strong> Manglende teknologi, kapital og investeringer internt i landet.</li>
+                <li><strong>Løsning:</strong> Øk investeringsraten over 10 %, sats på markedsøkonomi, utdanning og infrastruktur.</li>
+                <li><strong>Syn på handel:</strong> Åpen verdenshandel hjelper alle land opp stigen.</li>
+              </ul>
+            </div>
+            <div class="bg-amber-50/70 border border-amber-200 rounded-2xl p-4 space-y-2">
+              <p class="font-bold uppercase tracking-wider text-amber-800">🏛️ Strukturalisme (Prebisch)</p>
+              <ul class="space-y-1 text-stone-700 list-disc pl-4">
+                <li><strong>Årsak til fattigdom:</strong> Skjev arbeidsdeling fra kolonitiden (sentrum vs. periferi).</li>
+                <li><strong>Løsning:</strong> Bryt ut av råvarefellen med statlig styring, tollvern og egen industri (ISI).</li>
+                <li><strong>Syn på handel:</strong> Uregulert handel låser fattige land fast som råvareleverandører.</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- 5. Krig og konflikt hemmer utvikling -->
+        <section id="krig-og-konflikt" class="scroll-mt-header space-y-6">
+          <div class="border-l-4 border-nordic-600 pl-4">
+            <span class="text-xs font-semibold uppercase tracking-wider text-nordic-700">Del 4</span>
+            <h2 class="font-serif text-3xl font-bold text-stone-900 mt-1">Krig og konflikt hemmer utvikling</h2>
+          </div>
+
+          <div class="bg-white border border-stone-200 rounded-xl p-5 shadow-xs">
+            <p class="text-xs font-bold uppercase tracking-wider text-stone-500 mb-1.5">Kort fortalt</p>
+            <p class="text-stone-800 leading-relaxed">
+              De fleste land ga opp ISI-strategien før 1980-tallet fordi resultatene uteble. I DR Kongo og Bangladesh ødela krig, nasjonalisering og tap av ekspertise industrien, mens Kenya manglet stort nok hjemmemarked og investeringer.
+            </p>
+          </div>
+
+          <figure class="overflow-hidden rounded-xl border border-stone-200 bg-white">
+            <img src="Images/utvikling-kongo.jpg" alt="Ødeleggelser etter konflikt i Kitshanga i Øst-Kongo" class="w-full h-auto" />
+            <figcaption class="px-4 py-2.5 text-xs text-stone-500 border-t border-stone-200/80">
+              Kitshanga i Øst-Kongo. Kampen om kontroll over rike mineralressurser har skapt krig og ustabilitet i DR Kongo helt siden uavhengigheten i 1960. Foto: MONUSCO / Sylvain Liechti (CC BY-SA 2.0).
+            </figcaption>
+          </figure>
+
+          <div class="space-y-4 text-stone-700 leading-relaxed">
+            <p>
+              <strong>DR Kongo:</strong> Rett etter uavhengigheten i 1960 støttet det belgiskeide gruveselskapet opprørere i den mineralrike Katanga-provinsen. Hærsjefen <strong>Mobutu Sese Seko</strong> tok makten ved militærkupp og <button type="button" class="glossary-term" data-term="nasjonalisere">nasjonaliserte</button> gruvene i 1967. Da ble alle belgiske eksperter trukket ut, tidligere eiere nektet å videreselge kongolesisk kobber, og eksporten stoppet nesten helt opp. Samtidig gikk store verdier til luksusforbruk og korrupsjon for Mobutus familie og venner.
+            </p>
+            <p>
+              <strong>Bangladesh og Kenya:</strong> I Bangladesh var de viktige tekstilfabrikkene eid av vest-pakistanske forretningsmenn og ble nasjonalisert etter krigen i 1971 – med tap av både kompetanse og eksportmarked. Kenya unngikk borgerkrig og fikk noe industri med ISI, men mangel på nye investeringer og et for lite hjemmemarked gjorde at veksten stoppet opp.
+            </p>
+          </div>
+        </section>
+
+        <!-- 6. Nyklassisk økonomisk teori -->
+        <section id="nyklassisk-teori" class="scroll-mt-header space-y-6">
+          <div class="border-l-4 border-nordic-600 pl-4">
+            <span class="text-xs font-semibold uppercase tracking-wider text-nordic-700">Del 5</span>
+            <h2 class="font-serif text-3xl font-bold text-stone-900 mt-1">Nyklassisk økonomisk teori</h2>
+          </div>
+
+          <div class="bg-white border border-stone-200 rounded-xl p-5 shadow-xs">
+            <p class="text-xs font-bold uppercase tracking-wider text-stone-500 mb-1.5">Kort fortalt</p>
+            <p class="text-stone-800 leading-relaxed">
+              <button type="button" class="glossary-term" data-term="nyklassisk">Nyklassisk økonomisk teori</button> mener staten bør blande seg minst mulig inn, og at <button type="button" class="glossary-term" data-term="frihandel">frihandel</button> og spesialisering etter <button type="button" class="glossary-term" data-term="komparative-fortrinn">komparative fortrinn</button> gjør alle land rikere.
+            </p>
+          </div>
+
+          <div class="space-y-4 text-stone-700 leading-relaxed">
+            <p>
+              Som reaksjon på at ISI feilet, fikk nyklassisk teori stort gjennomslag fra 1980-tallet – bygget på ideene til <strong>Adam Smith</strong> (markedet regulerer seg selv gjennom tilbud og etterspørsel) og <strong>David Ricardo</strong>.
+            </p>
+            <p>
+              Ricardos berømte eksempel med <strong>England og Portugal</strong> viser hvorfor alle tjener på frihandel: Selv om Portugal kan produsere både vin og hvete mer effektivt enn England, er forspranget størst på vin. Hvis Portugal spesialiserer seg på vin og England på hvete, øker den samlede produksjonen!
+            </p>
+          </div>
+
+          <!-- Infografikk: Komparative fortrinn -->
+          <div class="bg-white border border-stone-200 rounded-2xl p-5 sm:p-6 space-y-4 shadow-xs">
+            <div class="border-b border-stone-200 pb-3">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-nordic-700 block">Infografikk · David Ricardos modell</span>
+              <h4 class="font-serif text-xl font-bold text-stone-900">Teorien om komparative fortrinn (18 + 12 enheter arbeidskraft)</h4>
+            </div>
+            <div class="grid sm:grid-cols-2 gap-4 text-xs">
+              <div class="bg-stone-50 border border-stone-200 rounded-xl p-3.5 space-y-2">
+                <p class="font-bold text-stone-900">1. Uten spesialisering (lager begge varer)</p>
+                <table class="w-full text-left">
+                  <tr class="border-b border-stone-200 text-stone-500"><th class="py-1">Land</th><th class="py-1">Hvete</th><th class="py-1">Vin</th></tr>
+                  <tr class="border-b border-stone-200"><td class="py-1 font-medium">England (18 arb.)</td><td>8 (8 arb.)</td><td>5 (10 arb.)</td></tr>
+                  <tr class="border-b border-stone-200"><td class="py-1 font-medium">Portugal (12 arb.)</td><td>9 (6 arb.)</td><td>6 (6 arb.)</td></tr>
+                  <tr class="font-bold text-stone-900"><td class="py-1">Samlet</td><td>17</td><td>11</td></tr>
+                </table>
+              </div>
+              <div class="bg-emerald-50/70 border border-emerald-200 rounded-xl p-3.5 space-y-2">
+                <p class="font-bold text-emerald-900">2. Med spesialisering &amp; frihandel</p>
+                <table class="w-full text-left">
+                  <tr class="border-b border-emerald-200 text-emerald-800"><th class="py-1">Land</th><th class="py-1">Hvete</th><th class="py-1">Vin</th></tr>
+                  <tr class="border-b border-emerald-200"><td class="py-1 font-medium">England (18 arb.)</td><td class="font-semibold">18 (18 arb.)</td><td>0</td></tr>
+                  <tr class="border-b border-emerald-200"><td class="py-1 font-medium">Portugal (12 arb.)</td><td>0</td><td class="font-semibold">12 (12 arb.)</td></tr>
+                  <tr class="font-bold text-emerald-900"><td class="py-1">Samlet</td><td>18 (+1)</td><td>12 (+1)</td></tr>
+                </table>
+              </div>
+            </div>
+            <p class="text-xs text-stone-600 leading-relaxed">
+              De svenske økonomene <strong>Eli Heckscher og Bertil Ohlin</strong> utvidet teorien: Rike land bør spesialisere seg på <button type="button" class="glossary-term" data-term="kapitalintensiv">kapitalintensive</button> næringer (dyre maskiner og høy kompetanse), mens fattige land bør satse på <button type="button" class="glossary-term" data-term="arbeidsintensiv">arbeidsintensive</button> næringer (lave lønninger). Siden 1980-tallet har de fleste utviklingsland blitt med i <strong>Verdens handelsorganisasjon (WTO)</strong>, kuttet toll og gått bort fra faste valutakurser.
+            </p>
+          </div>
+        </section>
+
+        <!-- 7. Kina og Bangladesh på vei mot industrialisering -->
+        <section id="kina-og-bangladesh" class="scroll-mt-header space-y-6">
+          <div class="border-l-4 border-nordic-600 pl-4">
+            <span class="text-xs font-semibold uppercase tracking-wider text-nordic-700">Del 6</span>
+            <h2 class="font-serif text-3xl font-bold text-stone-900 mt-1">Kina og Bangladesh på vei mot industrialisering</h2>
+          </div>
+
+          <div class="bg-white border border-stone-200 rounded-xl p-5 shadow-xs">
+            <p class="text-xs font-bold uppercase tracking-wider text-stone-500 mb-1.5">Kort fortalt</p>
+            <p class="text-stone-800 leading-relaxed">
+              Kina har hatt en eksplosiv vekst siden 1980 og regnes i dag som et <button type="button" class="glossary-term" data-term="nic-land">NIC-land (nylig industrialisert land)</button>. Bangladesh har også bygget stor eksportindustri innen klær, men har fortsatt lav lønn, energimangel og lavere levestandard enn Kina.
+            </p>
+          </div>
+
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div class="bg-white border border-stone-200 rounded-2xl p-5 space-y-2.5">
+              <h3 class="font-serif text-lg font-bold text-stone-900">🇨🇳 Kina: Fra klær til høyteknologi</h3>
+              <p class="text-sm text-stone-700 leading-relaxed">
+                Kina hadde det laveste BNP per innbygger av de seks landene i 1980 (195 USD), men ligger i dag på <strong>13 136 USD</strong> (2024). Landet er ikke lenger bare verdens største produsent av klær og sko, men leder også innen <strong>solceller, elbiler, datamaskiner og aluminium</strong>. Det høye energiforbruket gjør at Kinas CO₂-utslipp per innbygger (~8,4 tonn) nå har passert Norge (~6,7 tonn).
+              </p>
+            </div>
+            <div class="bg-white border border-stone-200 rounded-2xl overflow-hidden flex flex-col">
+              <img src="Images/utvikling-bangladesh.jpg" alt="Tekstilarbeidere på klesfabrikk i Bangladesh" class="w-full h-48 object-cover" />
+              <div class="p-4 space-y-1.5 text-sm text-stone-700">
+                <h3 class="font-serif text-lg font-bold text-stone-900">🇧🇩 Bangladesh: Tekstileksport</h3>
+                <p class="text-xs leading-relaxed">
+                  Klær er den suverent viktigste eksportvaren i Bangladesh, basert på svært lave lønninger. Levealderen har økt kraftig til <strong>74,7 år</strong>, men industriveksten bremses av energimangel (rundt tre fjerdedeler av strømmen kommer fra importert naturgass), og levestandarden er fortsatt lav.
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 8. DR Kongo (MUL) og Kenya -->
+        <section id="dr-kongo-og-kenya" class="scroll-mt-header space-y-6">
+          <div class="border-l-4 border-nordic-600 pl-4">
+            <span class="text-xs font-semibold uppercase tracking-wider text-nordic-700">Del 7</span>
+            <h2 class="font-serif text-3xl font-bold text-stone-900 mt-1">DR Kongo (MUL-land) og Kenya – mangel på fortrinn</h2>
+          </div>
+
+          <div class="grid sm:grid-cols-2 gap-4">
+            <figure class="overflow-hidden rounded-xl border border-stone-200 bg-white">
+              <img src="Images/utvikling-mobutu.jpg" alt="Mobutu Sese Seko i 1969" class="w-full h-60 object-cover object-top" />
+              <figcaption class="px-3 py-2 text-xs text-stone-500 border-t border-stone-200/80">
+                Mobutu Sese Seko styrte DR Kongo (Zaire) fram til 1997. Foto: Wikimedia Commons (Attribution).
+              </figcaption>
+            </figure>
+            <figure class="overflow-hidden rounded-xl border border-stone-200 bg-white">
+              <img src="Images/utvikling-kenya.jpg" alt="Skylinjen i Nairobi, Kenya" class="w-full h-60 object-cover" />
+              <figcaption class="px-3 py-2 text-xs text-stone-500 border-t border-stone-200/80">
+                Nairobi i Kenya. Landet har hatt økonomisk vekst, men sliter med infrastruktur og industrialisering. Foto: Wikimedia Commons (CC BY 4.0).
+              </figcaption>
+            </figure>
+          </div>
+
+          <div class="space-y-4 text-stone-700 leading-relaxed">
+            <h3 class="font-serif text-xl font-bold text-stone-900">🇨🇩 DR Kongo: Et MUL-land i teknologisk revers</h3>
+            <p>
+              DR Kongo regnes som et av verdens <button type="button" class="glossary-term" data-term="mul-land">minst utviklede land (MUL-land)</button>. Levealderen har riktignok økt til <strong>61,9 år</strong> takket være vaksiner, medisiner og nødhjelp, men teknologisk har landet gått baklengs: Mens gruvene tidligere brukte maskiner, skjer utvinningen av gull, diamanter og <strong>tantal</strong> i dag i stor grad med håndkraft, og BNP per innbygger (693 USD) er lavt med CO₂-utslipp på bare 0,04 tonn per person.
+            </p>
+            <p>
+              DR Kongo har over halvparten av verdens <strong>tantal</strong> og <strong>kobolt</strong> (avgjørende for mobiltelefoner, batterier og våpenteknologi). Men i stedet for å skape velstand, har kampen om disse <strong>konfliktmineralene</strong> næret langvarige kriger etter Mobutus fall i 1997 – med nabostater som Rwanda og Uganda (og opprørsgruppa <strong>M23</strong> i øst-Kongo) involvert, mens stormakter som USA, Kina og Russland kjemper om innflytelse.
+            </p>
+
+            <h3 class="font-serif text-xl font-bold text-stone-900 pt-2">🇰🇪 Kenya: Hvorfor flytter ikke fabrikkene dit?</h3>
+            <p>
+              I Kenya falt levealderen kraftig på 1990-tallet på grunn av <strong>AIDS-epidemien</strong>, før nye HIV-medisiner løftet den opp igjen til <strong>63,6 år</strong>. Økonomien preges fortsatt av jordbruk (te, kaffe og prydblomster), og nesten halvparten (47 %) jobber i landbruket.
+            </p>
+            <p>
+              Selv om Kenya har en ung befolkning og lave lønninger, har ikke klesfabrikker flyttet fra Asia til Afrika. Årsaken er at dårlig <strong>strømforsyning og transport</strong> pluss mangel på <strong>teknisk kompetanse</strong> (som å reparere maskiner) gir bedriftene høyere totalkostnader. Samtidig viser Bangladesh at det er vanskelig å komme seg videre oppover kun ved å konkurrere på lav lønn.
+            </p>
+          </div>
+        </section>
+
+        <!-- 9. Bistand eller blindvei? -->
+        <section id="bistand" class="scroll-mt-header space-y-6">
+          <div class="border-l-4 border-nordic-600 pl-4">
+            <span class="text-xs font-semibold uppercase tracking-wider text-nordic-700">Del 8</span>
+            <h2 class="font-serif text-3xl font-bold text-stone-900 mt-1">Bistand eller blindvei?</h2>
+          </div>
+
+          <div class="bg-white border border-stone-200 rounded-xl p-5 shadow-xs space-y-3">
+            <p class="text-xs font-bold uppercase tracking-wider text-stone-500">Norsk bistand i tall (Norad / OECD, 2025)</p>
+            <p class="text-stone-800 leading-relaxed">
+              Norge har lenge hatt som mål å bruke <strong>1 % av BNI</strong> på bistand. Ifølge oppdaterte tall fra Norad ga Norge <strong>58,9 milliarder kroner</strong> i bistand i <strong>2025</strong> (<strong>1,03 % av BNI</strong>, opp fra 55,7 mrd. i 2024 og 58,6 mrd. i 2023) – og var dermed det eneste medlemslandet i OECDs utviklingskomité (DAC) som nådde 1 %-målet. Ukraina var det største mottakerlandet gjennom Nansen-programmet.
+            </p>
+          </div>
+
+          <div class="grid sm:grid-cols-2 gap-4 text-xs sm:text-sm">
+            <div class="bg-rose-50/70 border border-rose-200 rounded-2xl p-4 space-y-2">
+              <p class="font-bold text-rose-800">⚠️ Kritikk mot bistand</p>
+              <ul class="space-y-1.5 text-stone-700 list-disc pl-4">
+                <li><strong>Frihandelstilhengere &amp; avhengighetsteoretikere:</strong> Bistand kan holde korrupte regjeringer ved makten og brukes som unnskyldning for at rike land ikke fjerner toll på fattige lands landbruksvarer.</li>
+                <li><strong>Ineffektivitet:</strong> Penger kan gå til dyre administrasjonskostnader eller prosjekter uten varig effekt.</li>
+              </ul>
+            </div>
+            <div class="bg-emerald-50/70 border border-emerald-200 rounded-2xl p-4 space-y-2">
+              <p class="font-bold text-emerald-800">✅ Argumenter for bistand</p>
+              <ul class="space-y-1.5 text-stone-700 list-disc pl-4">
+                <li><strong>Helse &amp; infrastruktur:</strong> Har finansiert rent vann, kloakk, vaksiner og helsestasjoner – slik at langt færre barn og fødende kvinner dør.</li>
+                <li><strong>Næringsutvikling:</strong> Kan gi opplæring til lokale bedrifter slik at de klarer kvalitetskravene på eksportmarkedet.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="no-print bg-stone-50 border border-stone-200 rounded-xl p-4 flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <p class="text-xs font-bold uppercase tracking-wider text-nordic-700">📺 Se video på NRK Skole</p>
+              <p class="text-sm font-semibold text-stone-900">Norske oljeinteresser og bistand i Afrika (Ghana)</p>
+              <p class="text-xs text-stone-500">Diskuter hvilket bistandssyn som kommer fram i videoen.</p>
+            </div>
+            <a href="https://www.nrk.no/skole/?search=norske%20oljeinteresser%20i%20afrika" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-nordic-700 hover:bg-nordic-800 text-xs font-semibold text-white transition-colors shrink-0">
+              Søk på NRK Skole ↗
+            </a>
+          </div>
+        </section>
+
+        <!-- 10. Test deg selv & diskusjon -->
+        <section id="aktiviteter" class="scroll-mt-header space-y-6">
+          <div class="border-l-4 border-nordic-600 pl-4">
+            <span class="text-xs font-semibold uppercase tracking-wider text-nordic-700">Del 9</span>
+            <h2 class="font-serif text-3xl font-bold text-stone-900 mt-1">Test deg selv &amp; diskusjon</h2>
+          </div>
+
+          <div class="bg-white border border-stone-200 rounded-2xl p-6 space-y-6 shadow-xs">
+            <div class="flex items-center justify-between border-b border-stone-200 pb-3">
+              <h3 class="font-serif text-xl font-bold text-stone-900">Quiz: Utviklingsteorier</h3>
+              <span id="quiz-score" class="text-xs font-semibold px-2.5 py-1 rounded-full bg-nordic-50 text-nordic-800">0 / 6 riktig</span>
+            </div>
+            <div id="quiz-container" class="space-y-6"></div>
+          </div>
+
+          <div class="bg-nordic-50/70 border border-nordic-200 rounded-2xl p-6 space-y-3">
+            <h3 class="font-serif text-lg font-bold text-nordic-900">💬 Tenk over og diskuter</h3>
+            <ul class="space-y-2 text-sm text-stone-700 list-disc pl-5">
+              <li>Hvorfor gir HDI et bedre bilde av utvikling enn BNP per innbygger alene?</li>
+              <li>Sammenlign utviklingen i DR Kongo og Norge siden 1960: Hvorfor har rike naturressurser ført til velstand i Norge, men konflikt og tilbakegang i DR Kongo?</li>
+              <li>Hvilken utviklingsstrategi mener du forklarer Kinas vekst best – moderniseringsteori, strukturalisme eller nyklassisk frihandel?</li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- 11. Sammendrag & Ordliste -->
+        <section id="ordliste" class="scroll-mt-header space-y-6">
+          <div class="border-l-4 border-nordic-600 pl-4">
+            <span class="text-xs font-semibold uppercase tracking-wider text-nordic-700">Del 10</span>
+            <h2 class="font-serif text-3xl font-bold text-stone-900 mt-1">Sammendrag &amp; Ordliste</h2>
+          </div>
+
+          <div class="bg-white border border-stone-200 rounded-2xl p-6 space-y-4 shadow-xs">
+            <h3 class="font-serif text-xl font-bold text-stone-900">Sentrale begreper i kapittelet</h3>
+            <dl id="glossary-list" class="grid sm:grid-cols-2 gap-4 text-xs sm:text-sm"></dl>
+          </div>
+        </section>
+
+        <!-- 12. Kilder -->
+        <section id="kilder" class="scroll-mt-header space-y-4">
+          <div class="border-l-4 border-nordic-600 pl-4">
+            <span class="text-xs font-semibold uppercase tracking-wider text-nordic-700">Del 11</span>
+            <h2 class="font-serif text-3xl font-bold text-stone-900 mt-1">Kilder</h2>
+          </div>
+          <div class="bg-white border border-stone-200 rounded-2xl p-6 text-xs sm:text-sm text-stone-600 space-y-2">
+            <ul class="list-disc pl-5 space-y-1.5">
+              <li><strong>Cappelen Damm:</strong> <em>Samfunnsgeografi</em> – fagstoff om utviklingsteorier, kolonihistorie og landeksempler.</li>
+              <li><strong>Verdensbanken (2024):</strong> <em>World Development Indicators</em> – oppdaterte tall for BNP per innbygger (USD) og sysselsetting i landbruk (%).</li>
+              <li><strong>UNDP (2025):</strong> <em>Human Development Report</em> – oppdaterte tall for HDI og forventet levealder ved fødsel.</li>
+              <li><strong>Our World in Data / Global Carbon Project (2023):</strong> CO₂-utslipp per innbygger.</li>
+              <li><strong>Norad / OECD DAC (2025):</strong> Statistikk over norsk utviklingsbistand (58,9 mrd. kr / 1,03 % av BNI i 2025).</li>
+              <li><strong>Bilder:</strong> Wikimedia Commons (Public Domain / CC BY / CC BY-SA).</li>
+            </ul>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- Interactive Glossary Tooltip -->
+  <div id="glossary-tooltip" role="tooltip" class="hidden-tooltip fixed z-50 max-w-xs bg-stone-900 text-stone-100 text-xs rounded-xl p-3.5 shadow-xl border border-stone-700">
+    <div class="flex items-start justify-between gap-2 mb-1">
+      <strong id="tooltip-title" class="text-emerald-300 font-semibold"></strong>
+      <button type="button" id="tooltip-close" aria-label="Lukk begrep" class="text-stone-400 hover:text-white leading-none">✕</button>
+    </div>
+    <p id="tooltip-body" class="text-stone-200 leading-relaxed"></p>
+  </div>
+
+  <script>
+    const GLOSSARY = {
+      bnp: { title: 'Brutto nasjonalprodukt (BNP)', def: 'Summen av verdien av alle varer og tjenester som blir produsert i et land i løpet av ett år.' },
+      hdi: { title: 'HDI (Human Development Index)', def: 'FNs indeks for menneskelig utvikling (0–1), som kombinerer BNI per innbygger, utdanningsnivå og forventet levealder.' },
+      spedbarnsdodelighet: { title: 'Spedbarnsdødelighet', def: 'Hvor mange promille av levendefødte barn som dør før de fyller ett år.' },
+      planokonomi: { title: 'Planøkonomi', def: 'Økonomisk system der stat og myndigheter styrer hva som skal produseres og til hvilken pris, i stedet for markedet.' },
+      moderniseringsteori: { title: 'Moderniseringsteori', def: 'Teori om at alle land kan utvikle seg gjennom de samme stadiene fra jordbrukssamfunn til industrisamfunn ved økte investeringer og markedsøkonomi.' },
+      strukturalisme: { title: 'Strukturalisme', def: 'Utviklingsteori som hevder verdensøkonomien er skjevt bygd opp med rike industriland i sentrum og fattige råvareland i periferien.' },
+      investeringsrate: { title: 'Investeringsrate', def: 'Hvor stor prosentandel av verdiskapingen i et land som ikke forbrukes med en gang, men brukes til å kjøpe maskiner og bygge ny produksjon.' },
+      markedsokonomi: { title: 'Kapitalistisk markedsøkonomi', def: 'Økonomi der private eiere investerer i bedrifter og prisene styres av tilbud og etterspørsel.' },
+      avhengighetsteori: { title: 'Avhengighetsteori', def: 'Teori som bygger på strukturalismen og hevder at rike land aktivt utnytter og holder fattige land i et avhengighetsforhold.' },
+      isi: { title: 'Importsubstitusjonsindustrialisering (ISI)', def: 'Strategi der et land beskytter egen industri med toll og kvoter for å produsere forbruksvarer selv i stedet for å importere dem.' },
+      nasjonalisere: { title: 'Nasjonalisere', def: 'Når staten overtar eierskapet til private eller utenlandske bedrifter og ressurser.' },
+      nyklassisk: { title: 'Nyklassisk økonomisk teori', def: 'Økonomisk teori som mener staten bør gripe minst mulig inn, og at frihandel og konkurranse gir best utvikling.' },
+      frihandel: { title: 'Frihandel', def: 'Handel mellom land uten eller med svært lave tollmurer, importforbud og kvoter.' },
+      'komparative-fortrinn': { title: 'Komparative fortrinn', def: 'David Ricardos teori om at alle land tjener på å spesialisere seg på det de er relativt best på å produsere, og handle med resten.' },
+      kapitalintensiv: { title: 'Kapitalintensiv næring', def: 'Produksjon som krever store investeringer i avanserte maskiner, teknologi og energi, men relativt få arbeidere.' },
+      arbeidsintensiv: { title: 'Arbeidsintensiv næring', def: 'Produksjon som krever mye menneskelig arbeidskraft og mindre avanserte maskiner (f.eks. klesproduksjon).' },
+      'nic-land': { title: 'NIC-land', def: 'Newly Industrialized Countries – nylig industrialiserte land som har hatt svært rask industrivekst (f.eks. Kina).' },
+      'mul-land': { title: 'MUL-land', def: 'FNs betegnelse på verdens minst utviklede land, preget av svært lav inntekt, svak helse/utdanning og sårbar økonomi.' }
+    };
+
+    const glossaryListEl = document.getElementById('glossary-list');
+    Object.values(GLOSSARY).forEach(entry => {
+      const box = document.createElement('div');
+      box.className = 'bg-stone-50 border border-stone-200/80 rounded-xl p-3.5';
+      box.innerHTML = `<dt class="font-bold text-nordic-800">${entry.title}</dt><dd class="text-stone-600 mt-1 leading-relaxed">${entry.def}</dd>`;
+      glossaryListEl.appendChild(box);
+    });
+
+    const tooltip = document.getElementById('glossary-tooltip');
+    const tooltipTitle = document.getElementById('tooltip-title');
+    const tooltipBody = document.getElementById('tooltip-body');
+    let activeTermBtn = null;
+
+    function showTooltip(btn) {
+      const entry = GLOSSARY[btn.dataset.term];
+      if (!entry) return;
+      activeTermBtn = btn;
+      tooltipTitle.textContent = entry.title;
+      tooltipBody.textContent = entry.def;
+      tooltip.classList.remove('hidden-tooltip');
+      tooltip.classList.add('visible-tooltip');
+      const rect = btn.getBoundingClientRect();
+      const top = Math.min(window.innerHeight - tooltip.offsetHeight - 16, rect.bottom + 8);
+      const left = Math.max(12, Math.min(window.innerWidth - tooltip.offsetWidth - 12, rect.left));
+      tooltip.style.top = `${Math.max(12, top)}px`;
+      tooltip.style.left = `${left}px`;
+    }
+    function hideTooltip() {
+      tooltip.classList.add('hidden-tooltip');
+      tooltip.classList.remove('visible-tooltip');
+      activeTermBtn = null;
+    }
+    document.querySelectorAll('.glossary-term').forEach(btn => {
+      btn.addEventListener('click', e => {
+        e.stopPropagation();
+        if (activeTermBtn === btn) hideTooltip(); else showTooltip(btn);
+      });
+    });
+    document.getElementById('tooltip-close').addEventListener('click', hideTooltip);
+    document.addEventListener('click', e => { if (!tooltip.contains(e.target)) hideTooltip(); });
+
+    const QUIZ_QUESTIONS = [
+      {
+        q: '1. Hvilke tre dimensjoner måler FNs utviklingsindeks (HDI)?',
+        options: [
+          'Inntekt (BNI/innb.), utdanning og forventet levealder',
+          'BNP, CO₂-utslipp og antall fabrikker',
+          'Tollmurer, valutakurs og eksportverdi'
+        ],
+        correct: 0,
+        feedback: 'Riktig! HDI kombinerer inntekt, utdanningsnivå og forventet levealder på en skala fra 0 til 1.'
+      },
+      {
+        q: '2. Hva mente strukturalisten Raul Prebisch var hovedårsaken til fattigdom i utviklingsland?',
+        options: [
+          'At fattige land har for lite demokrati',
+          'At verdensøkonomien låser dem fast som råvareleverandører i periferien mens rike land i sentrum selger ferdigvarer',
+          'At lønningene er for høye i jordbruket'
+        ],
+        correct: 1,
+        feedback: 'Riktig! Strukturalister peker på at koloniale handelsmønstre mellom sentrum og periferi holder fattige land nede.'
+      },
+      {
+        q: '3. Hva var målet med strategien importsubstitusjonsindustrialisering (ISI)?',
+        options: [
+          'Å fjerne all toll så raskt som mulig',
+          'Å beskytte egen industri med toll og kvoter for å produsere forbruksvarer selv i stedet for å importere',
+          'Å nasjonalisere utenlandske banker i Europa'
+        ],
+        correct: 1,
+        feedback: 'Riktig! ISI skulle gjøre det lønnsomt å bygge opp egen industri for hjemmemarkedet.'
+      },
+      {
+        q: '4. Hva sier David Ricardos teori om komparative fortrinn?',
+        options: [
+          'At bare det mest effektive landet tjener på handel',
+          'At alle land tjener på å spesialisere seg på varene de produserer relativt mest effektivt, og handle med resten',
+          'At land alltid bør produsere all mat og alle varer selv'
+        ],
+        correct: 1,
+        feedback: 'Riktig! Selv om Portugal var bedre enn England i både vin og hvete, tjente begge på spesialisering og frihandel.'
+      },
+      {
+        q: '5. Hvorfor har ikke klesfabrikker flyttet i stor skala fra Asia til Kenya, selv om lønningene er lave i Kenya?',
+        options: [
+          'Fordi Kenya har for mye vannkraft',
+          'Fordi svak infrastruktur (strøm/transport) og mangel på teknisk kompetanse gir høyere totalkostnader',
+          'Fordi Kenya ikke er medlem i WTO'
+        ],
+        correct: 1,
+        feedback: 'Riktig! Lønnskostnader alene er ikke nok når strøm, transport og teknisk kompetanse mangler.'
+      },
+      {
+        q: '6. Hvor mye norsk bistand ble gitt i 2025 ifølge Norad?',
+        options: [
+          '21 milliarder kroner (0,4 % av BNI)',
+          '41 milliarder kroner (0,8 % av BNI)',
+          '58,9 milliarder kroner (1,03 % av BNI)'
+        ],
+        correct: 2,
+        feedback: 'Riktig! Norge ga 58,9 milliarder kroner (1,03 % av BNI) i 2025 og var det eneste OECD-landet over 1 %-målet.'
+      }
+    ];
+
+    const quizContainer = document.getElementById('quiz-container');
+    const quizScoreEl = document.getElementById('quiz-score');
+    const answeredState = {};
+
+    QUIZ_QUESTIONS.forEach((item, idx) => {
+      const block = document.createElement('div');
+      block.className = 'space-y-2.5';
+      block.innerHTML = `
+        <p class="font-semibold text-sm text-stone-900">${item.q}</p>
+        <div class="grid gap-2">
+          ${item.options.map((opt, i) => `
+            <button type="button" data-opt="${i}" class="quiz-opt text-left text-xs sm:text-sm px-4 py-2.5 rounded-xl border border-stone-200 hover:border-nordic-600/60 transition-colors text-stone-700">${opt}</button>
+          `).join('')}
+        </div>
+        <p class="quiz-feedback hidden text-xs rounded-lg px-3.5 py-2"></p>
+      `;
+      quizContainer.appendChild(block);
+
+      const opts = block.querySelectorAll('.quiz-opt');
+      const feedbackEl = block.querySelector('.quiz-feedback');
+      opts.forEach(btn => {
+        btn.addEventListener('click', () => {
+          const chosen = Number(btn.dataset.opt);
+          const isCorrect = chosen === item.correct;
+          answeredState[idx] = isCorrect;
+          opts.forEach((o, i) => {
+            o.classList.remove('border-nordic-600', 'bg-nordic-50', 'border-red-400', 'bg-red-50');
+            if (i === item.correct) o.classList.add('border-nordic-600', 'bg-nordic-50', 'font-medium');
+            else if (i === chosen && !isCorrect) o.classList.add('border-red-400', 'bg-red-50');
+          });
+          feedbackEl.classList.remove('hidden', 'bg-nordic-50', 'text-nordic-900', 'bg-red-50', 'text-red-900');
+          if (isCorrect) {
+            feedbackEl.classList.add('bg-nordic-50', 'text-nordic-900');
+            feedbackEl.textContent = item.feedback;
+          } else {
+            feedbackEl.classList.add('bg-red-50', 'text-red-900');
+            feedbackEl.textContent = 'Ikke helt riktig. Se det grønne alternativet over og prøv gjerne å lese avsnittet på nytt.';
+          }
+          const score = Object.values(answeredState).filter(Boolean).length;
+          quizScoreEl.textContent = `${score} / ${QUIZ_QUESTIONS.length} riktig`;
+        });
+      });
+    });
+
+    const mobileDrawer = document.getElementById('mobile-drawer');
+    const openDrawer = () => mobileDrawer.classList.remove('hidden');
+    const closeDrawer = () => mobileDrawer.classList.add('hidden');
+    document.getElementById('mobile-menu-btn').addEventListener('click', openDrawer);
+    document.getElementById('mobile-drawer-backdrop').addEventListener('click', closeDrawer);
+
+    if (new URLSearchParams(window.location.search).get('print') === '1') {
+      window.addEventListener('load', () => setTimeout(() => window.print(), 300));
+    }
+
+    function applyClassicTheme(dark) {
+      document.documentElement.classList.toggle('dark-mode', dark);
+      document.querySelectorAll('.theme-toggle-btn').forEach(b => b.textContent = dark ? '☀️' : '🌙');
+    }
+    function toggleClassicTheme() {
+      const next = !document.documentElement.classList.contains('dark-mode');
+      localStorage.setItem('samfgeo_classic_dark', next ? '1' : '0');
+      applyClassicTheme(next);
+    }
+    if (localStorage.getItem('samfgeo_classic_dark') === '1') applyClassicTheme(true);
+  </script>
+  <script src="nav.js"></script>
+</body>
+</html>
