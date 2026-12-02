@@ -149,6 +149,19 @@
             { id: 'ordliste', label: '11. Sammendrag & Ordliste' },
             { id: 'kilder', label: '12. Kilder' }
           ]
+        },
+        {
+          title: '5.2 Kina',
+          href: 'kina.html',
+          sections: [
+            { id: 'innledning', label: '1. Innledning' },
+            { id: 'avhengighetsteori-og-planokonomi', label: '2. Avhengighetsteori & planøkonomi' },
+            { id: 'det-store-spranget', label: '3. «Det store spranget»' },
+            { id: 'verdensokonomien', label: '4. Inn i verdensøkonomien' },
+            { id: 'aktiviteter', label: '5. Test deg selv & diskusjon' },
+            { id: 'ordliste', label: '6. Sammendrag & Ordliste' },
+            { id: 'kilder', label: '7. Kilder' }
+          ]
         }
       ]
     }

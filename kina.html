@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="nb" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Utvikling og industrialisering 5.2: Kina – Samfunnsgeografi</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            serif: ['Source Serif 4', 'Georgia', 'serif'],
+          },
+          colors: {
+            nordic: {
+              50: '#f4f7f6',
+              100: '#e3ebe8',
+              200: '#c6d8d2',
+              600: '#1f6f66',
+              700: '#185952',
+              800: '#154742',
+              900: '#123a36',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #fafaf9;
+      color: #1c1917;
+      font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    }
+    .scroll-mt-header { scroll-margin-top: 2rem; }
+    .glossary-term {
+      font-weight: 700;
+      color: #185952;
+      border-bottom: 1.5px dotted #1f6f66;
+      padding: 0 2px;
+      border-radius: 3px;
+      transition: background-color 150ms ease, color 150ms ease;
+      cursor: help;
+      text-align: left;
+    }
+    .glossary-term:hover,
+    .glossary-term:focus-visible {
+      background-color: #e3ebe8;
+      color: #123a36;
+      outline: none;
+    }
+    #glossary-tooltip { transition: opacity 150ms ease, transform 150ms ease; }
+    #glossary-tooltip.hidden-tooltip { opacity: 0; pointer-events: none; transform: translateY(4px); }
+    #glossary-tooltip.visible-tooltip { opacity: 1; pointer-events: auto; transform: translateY(0); }
+    @media print {
+      aside, header, #mobile-drawer, #reading-progress, #glossary-tooltip, .no-print { display: none !important; }
+      body { background: #fff !important; color: #000 !important; }
+      main { max-width: 100% !important; }
+      section { break-inside: avoid-page; }
+    }
+    html.dark-mode body { background-color: #0b111e !important; color: #e2e8f0 !important; }
+    html.dark-mode header, html.dark-mode aside > div, html.dark-mode #mobile-drawer nav { background-color: #111827 !important; border-color: rgba(148,163,184,0.18) !important; }
+    html.dark-mode .glossary-term { color: #34d399 !important; border-bottom-color: #10b981 !important; }
+    html.dark-mode .glossary-term:hover { background-color: rgba(16,185,129,0.18) !important; }
+    html.dark-mode .border-stone-200, html.dark-mode .border-stone-200\/80, html.dark-mode .border-stone-200\/90, html.dark-mode .border-stone-300 { border-color: rgba(148,163,184,0.18) !important; }
+  </style>
+</head>
+<body class="antialiased selection:bg-nordic-100 selection:text-nordic-900">
+
+  <!-- Top reading progress bar -->
+  <div class="fixed top-0 left-0 right-0 h-1 bg-stone-200 z-50">
+    <div id="reading-progress" class="h-full bg-nordic-600 transition-all duration-150" style="width: 0%"></div>
+  </div>
+
+  <!-- Mobile Header -->
+  <header class="lg:hidden sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-stone-200 px-4 py-3 flex items-center justify-between">
+    <div class="flex items-center gap-3">
+      <div class="w-8 h-8 rounded-lg font-bold text-xs flex items-center justify-center tracking-tight shrink-0" style="background:#2dd4bf;color:#0b1316;">NN</div>
+      <div>
+        <span class="text-[11px] font-semibold uppercase tracking-wider text-nordic-700 block">Nils sin samfunnsgeografi · 5.2</span>
+        <span class="font-serif font-bold text-lg text-stone-900 leading-tight block">Kina</span>
+      </div>
+    </div>
+    <div class="flex items-center gap-2">
+      <button type="button" onclick="toggleClassicTheme()" aria-label="Bytt mørk/lys modus" class="theme-toggle-btn p-1.5 rounded-lg border border-stone-300 text-sm hover:bg-stone-100">🌙</button>
+      <button id="mobile-menu-btn" type="button" aria-label="Åpne innholdsmeny" class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg border border-stone-300 text-sm font-medium text-stone-700 hover:bg-stone-100">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        Innhold
+      </button>
+    </div>
+  </header>
+
+  <!-- Mobile Drawer -->
+  <div id="mobile-drawer" class="lg:hidden fixed inset-0 z-50 hidden">
+    <div id="mobile-drawer-backdrop" class="absolute inset-0 bg-stone-900/40 backdrop-blur-xs"></div>
+    <nav class="relative w-72 max-w-[85vw] h-full bg-white border-r border-stone-200 p-6 overflow-y-auto shadow-xl"></nav>
+  </div>
+
+  <!-- Main Layout Wrapper -->
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 lg:py-12">
+    <div class="lg:grid lg:grid-cols-[295px_1fr] lg:gap-12 xl:gap-16 items-start">
+
+      <!-- Left Sticky Sidebar (populated by nav.js) -->
+      <aside class="hidden lg:block sticky top-5"></aside>
+
+      <!-- Main Article Content -->
+      <main class="max-w-3xl space-y-14">
+
+        <!-- 1. Innledning -->
+        <section id="innledning" class="scroll-mt-header">
+          <div class="bg-white border border-stone-200 rounded-2xl p-6 sm:p-10 shadow-xs">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+              <div class="flex flex-wrap items-center gap-2 text-xs font-medium text-nordic-700">
+                <span class="bg-nordic-50 border border-nordic-200/70 px-2.5 py-1 rounded-md">Samfunnsgeografi</span>
+                <span class="text-stone-400">/</span>
+                <span>Kapittel 5.2 · Utvikling og industrialisering</span>
+              </div>
+              <button type="button" onclick="window.print()" class="no-print inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-nordic-700 hover:bg-nordic-800 text-xs font-semibold text-white transition-colors shadow-xs">
+                <span>📄 Last ned kapittel som PDF</span>
+              </button>
+            </div>
+
+            <h1 class="font-serif text-4xl sm:text-5xl font-bold tracking-tight text-stone-900 mb-4">Kina</h1>
+            <p class="text-lg sm:text-xl text-stone-600 leading-relaxed mb-6">
+              Verken DR Kongo, Kenya eller Bangladesh har klart å nå samme industrinivå som vestlige land. Hvordan klarte kommuniststyrte Kina å gå fra ekstrem fattigdom og sultkatastrofer til å bli verdens største industrinasjon?
+            </p>
+
+            <figure class="my-6 overflow-hidden rounded-xl border border-stone-200 bg-stone-50">
+              <img src="Images/kina-shanghai.jpg" alt="Travel handlegate med neonlys i Shanghai på kveldstid" class="w-full h-auto" />
+              <figcaption class="px-4 py-2.5 text-xs text-stone-500 border-t border-stone-200/80">
+                East Nanjing Road i Shanghai. Kina har kombinert statlig styring og markedsøkonomi i en historisk rask industrialisering. Foto: Wikimedia Commons (CC BY-SA 4.0).
+              </figcaption>
+            </figure>
+
+            <div class="grid sm:grid-cols-2 gap-4">
+              <div class="bg-stone-50 border border-stone-200/90 rounded-xl p-5 space-y-2 text-sm text-stone-700">
+                <p class="font-semibold text-stone-900">Du skal lære:</p>
+                <ul class="space-y-1.5 list-disc pl-4 text-xs sm:text-sm">
+                  <li>Hva kommuniststyret i Kina har hatt å si for industrialiseringen</li>
+                  <li>Hva planøkonomi er, og hvordan Kina brukte det på 1950–60-tallet</li>
+                  <li>Hva som kjennetegner kinesisk industri i dag</li>
+                </ul>
+              </div>
+              <div class="bg-amber-50/70 border border-amber-200 rounded-xl p-5 space-y-2 text-sm text-amber-950">
+                <p class="font-semibold text-amber-900">💭 Tenk over:</p>
+                <ol class="space-y-1.5 list-decimal pl-4 text-xs sm:text-sm text-amber-900">
+                  <li>Hva forbinder du med kinesisk industri i dag?</li>
+                  <li>Bruker du produkter fra kinesiske selskaper (som klær, telefoner, PC eller elbil)?</li>
+                </ol>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. Avhengighetsteori og planøkonomi -->
+        <section id="avhengighetsteori-og-planokonomi" class="scroll-mt-header space-y-6">
+          <div class="border-l-4 border-nordic-600 pl-4">
+            <span class="text-xs font-semibold uppercase tracking-wider text-nordic-700">Del 1</span>
+            <h2 class="font-serif text-3xl font-bold text-stone-900 mt-1">Avhengighetsteori og planøkonomi</h2>
+          </div>
+
+          <div class="bg-white border border-stone-200 rounded-xl p-5 shadow-xs">
+            <p class="text-xs font-bold uppercase tracking-wider text-stone-500 mb-1.5">Kort fortalt</p>
+            <p class="text-stone-800 leading-relaxed">
+              Kommunisme bygger på teoriene til <strong>Karl Marx</strong> om at arbeiderne bør overta eierskapet til produksjonen, og på <button type="button" class="glossary-term" data-term="avhengighetsteori">avhengighetsteori</button> som hevder rike land tar overskuddet fra fattige land. <button type="button" class="glossary-term" data-term="planokonomi">Planøkonomi</button> innebærer at staten eier og styrer all industri for å bruke overskuddet til helse, infrastruktur og basisindustri.
+            </p>
+          </div>
+
+          <div class="space-y-4 text-stone-700 leading-relaxed">
+            <p>
+              Kina har vært styrt av Kinas kommunistparti siden <strong>1949</strong>. Kommunismen bygger på den tyske 1800-tallsfilosofen <strong>Karl Marx</strong>. Sentralt hos Marx er begrepet <button type="button" class="glossary-term" data-term="utbytting">utbytting</button> – at verdier skapt av én klasse går til en annen. Marx mente velstand for alle først oppstår når arbeiderne tar makta gjennom en <button type="button" class="glossary-term" data-term="sosialistisk-revolusjon">sosialistisk revolusjon</button> og overfører <button type="button" class="glossary-term" data-term="produksjonsmidler">produksjonsmidlene</button> (fabrikker, maskiner) til arbeiderstaten.
+            </p>
+            <p>
+              Marx trodde revolusjonen først ville skje i rike industriland. Da det ikke skjedde, forklarte russiske <strong>Vladimir Lenin</strong> det med <button type="button" class="glossary-term" data-term="imperialisme">imperialisme</button>: Industrilandene la under seg kolonier og brukte overskuddet derfra til å roe ned arbeiderne hjemme.
+            </p>
+          </div>
+
+          <div class="grid sm:grid-cols-2 gap-4">
+            <figure class="overflow-hidden rounded-xl border border-stone-200 bg-white">
+              <img src="Images/kina-marx.jpg" alt="Portrett av filosofen Karl Marx" class="w-full h-64 object-contain bg-stone-100" />
+              <figcaption class="px-3 py-2 text-xs text-stone-500 border-t border-stone-200/80">
+                Karl Marx (1818–1883). Foto: Wikimedia Commons (Public Domain).
+              </figcaption>
+            </figure>
+            <figure class="overflow-hidden rounded-xl border border-stone-200 bg-white">
+              <img src="Images/kina-lenin.jpg" alt="Portrett av Vladimir Lenin i 1920" class="w-full h-64 object-contain bg-stone-100" />
+              <figcaption class="px-3 py-2 text-xs text-stone-500 border-t border-stone-200/80">
+                Vladimir Lenin (1870–1924). Foto: Pavel Zhukov / Wikimedia Commons (Public Domain).
+              </figcaption>
+            </figure>
+          </div>
+
+          <div class="space-y-4 text-stone-700 leading-relaxed">
+            <p>
+              Lenins idé ble kombinert med strukturalisme til <strong>avhengighetsteori</strong>. I motsetning til strukturalistene mener avhengighetsteoretikere at kapitalismen faktisk <em>kan</em> skape industri i fattige periferiland (slik som klesfabrikker i Bangladesh), men at overskuddet (<button type="button" class="glossary-term" data-term="merverdi">merverdien</button>) strømmer ut til rike sentrumsland. Den egyptiske teoretikeren <strong>Samir Amin</strong> kalte dette <button type="button" class="glossary-term" data-term="superutbytting">superutbytting</button>, fordi arbeidere i periferiland hindres i å organisere seg – og kapitalistene kan flytte produksjonen videre hvis lønningene stiger.
+            </p>
+          </div>
+
+          <!-- Infografikk: Veien til planøkonomi -->
+          <div class="bg-white border border-stone-200 rounded-2xl p-5 sm:p-6 space-y-3 shadow-xs">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-nordic-700 block">Infografikk · Ideologisk bakgrunn</span>
+            <h4 class="font-serif text-lg font-bold text-stone-900">Fra Marx og Lenin til avhengighetsteori og planøkonomi</h4>
+            <div class="grid sm:grid-cols-4 gap-2.5 text-xs">
+              <div class="bg-stone-50 border border-stone-200 rounded-xl p-3 space-y-1">
+                <p class="font-bold text-stone-900">1. Karl Marx</p>
+                <p class="text-stone-600">Arbeiderne må overta produksjonsmidlene for å stanse utbytting.</p>
+              </div>
+              <div class="bg-stone-50 border border-stone-200 rounded-xl p-3 space-y-1">
+                <p class="font-bold text-stone-900">2. Vladimir Lenin</p>
+                <p class="text-stone-600">Imperialisme: Kolonier utbyttes for å sikre velstand i industriland.</p>
+              </div>
+              <div class="bg-amber-50/70 border border-amber-200 rounded-xl p-3 space-y-1">
+                <p class="font-bold text-amber-900">3. Avhengighetsteori</p>
+                <p class="text-stone-700">Superutbytting: Merverdien i fattige land havner hos selskaper i sentrum.</p>
+              </div>
+              <div class="bg-rose-50/70 border border-rose-200 rounded-xl p-3 space-y-1">
+                <p class="font-bold text-rose-800">4. Planøkonomi</p>
+                <p class="text-stone-700">Staten styrer all industri for å beholde overskuddet i landet.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 3. «Det store spranget» som feilet -->
+        <section id="det-store-spranget" class="scroll-mt-header space-y-6">
+          <div class="border-l-4 border-nordic-600 pl-4">
+            <span class="text-xs font-semibold uppercase tracking-wider text-nordic-700">Del 2</span>
+            <h2 class="font-serif text-3xl font-bold text-stone-900 mt-1">«Det store spranget» som feilet</h2>
+          </div>
+
+          <div class="bg-white border border-stone-200 rounded-xl p-5 shadow-xs">
+            <p class="text-xs font-bold uppercase tracking-wider text-stone-500 mb-1.5">Kort fortalt</p>
+            <p class="text-stone-800 leading-relaxed">
+              Etter 1949 fulgte Kina først sovjetisk planøkonomi med gode resultater for helse og basisindustri. Men i 1958 satte Mao Zedong i gang «Det store spranget», som førte til ubrukelig jern, forsømt jordbruk og en enorm sultkatastrofe før kursen ble lagt om mot 1980.
+            </p>
+          </div>
+
+          <figure class="overflow-hidden rounded-xl border border-stone-200 bg-white">
+            <img src="Images/kina-tiananmen.jpg" alt="Den himmelske freds port i Beijing med portrett av Mao Zedong" class="w-full h-auto" />
+            <figcaption class="px-4 py-2.5 text-xs text-stone-500 border-t border-stone-200/80">
+              Den himmelske freds port (Tiananmen) i Beijing med portrett av Mao Zedong. Foto: Wikimedia Commons (CC BY-SA 4.0).
+            </figcaption>
+          </figure>
+
+          <div class="space-y-4 text-stone-700 leading-relaxed">
+            <p>
+              De første ni årene etter 1949 satset Kina på basisindustri, helse og utdanning etter sovjetisk modell. Barnedødeligheten sank og levealderen steg kraftig. Men partileder <strong>Mao Zedong</strong> mente veksten gikk for sakte og ville at Kina skulle stole på egne krefter.
+            </p>
+            <p>
+              I <strong>1958</strong> startet han <strong>«Det store spranget»</strong>: Mindre gårder ble slått sammen til enorme <em>folkekommuner</em> som både skulle dyrke mat og smelte jern i lokale bakgårdsovner. Resultatet ble katastrofalt: Jernet var stort sett ubrukelig, jordbruket ble forsømt, og kombinert med tørke og flom utløste det en ekstrem <strong>sultkatastrofe</strong> der titalls millioner døde og levealderen stupte.
+            </p>
+          </div>
+
+          <div class="grid sm:grid-cols-[240px_1fr] gap-5 items-center bg-stone-50 border border-stone-200 rounded-2xl p-4 sm:p-5">
+            <figure class="overflow-hidden rounded-xl border border-stone-200 bg-white">
+              <img src="Images/kina-pilfink.jpg" alt="Pilfink (spurvefugl) på en grein" class="w-full h-auto" />
+              <figcaption class="px-3 py-1.5 text-[11px] text-stone-500 border-t border-stone-200/80">
+                Pilfink (<em>Passer montanus</em>). Foto: Wikimedia Commons (CC BY-SA 4.0).
+              </figcaption>
+            </figure>
+            <div class="space-y-2 text-sm text-stone-700 leading-relaxed">
+              <p class="font-bold text-stone-900">🐦 Spurvekampanjen som slo tilbake</p>
+              <p>
+                Som del av «Det store spranget» lanserte Mao en kampanje for å utrydde pilfinker fordi de spiste korn. Men fuglene spiste også skadeinsekter. Da fuglene ble borte, økte insektplagene dramatisk og gjorde avlingssvikten og hungersnøden enda verre.
+              </p>
+            </div>
+          </div>
+
+          <p class="text-stone-700 leading-relaxed">
+            Etter katastrofen la Kina om kursen tilbake til matproduksjon og helse. I <strong>1980</strong> hadde folk flest tilgang til det mest nødvendige, og levealderen (66,8 år) lå langt over land som Bangladesh og Kenya – selv om inntektene fortsatt var svært lave.
+          </p>
+        </section>
+
+        <!-- 4. Inn i verdensøkonomien på egne vilkår -->
+        <section id="verdensokonomien" class="scroll-mt-header space-y-6">
+          <div class="border-l-4 border-nordic-600 pl-4">
+            <span class="text-xs font-semibold uppercase tracking-wider text-nordic-700">Del 3</span>
+            <h2 class="font-serif text-3xl font-bold text-stone-900 mt-1">Inn i verdensøkonomien på egne vilkår</h2>
+          </div>
+
+          <div class="bg-white border border-stone-200 rounded-xl p-5 shadow-xs">
+            <p class="text-xs font-bold uppercase tracking-wider text-stone-500 mb-1.5">Kort fortalt</p>
+            <p class="text-stone-800 leading-relaxed">
+              Fra 1980-tallet tok Kina i bruk prinsipper fra <button type="button" class="glossary-term" data-term="markedsokonomi">kapitalistisk markedsøkonomi</button> og ble med i WTO, samtidig som staten beholdt kontroll over basisindustri, banker og teknologiutvikling.
+            </p>
+          </div>
+
+          <div class="space-y-4 text-stone-700 leading-relaxed">
+            <p>
+              På 1980-tallet tillot kommunistpartiet private bedrifter og utenlandske investeringer, og i <strong>2001</strong> ble Kina medlem av <strong>Verdens handelsorganisasjon (WTO)</strong>. På overflaten kan Kina se ut som et skoleeksempel på <button type="button" class="glossary-term" data-term="komparative-fortrinn">komparative fortrinn</button>: Først tjente landet på billig arbeidskraft i kles- og skoproduksjon, før det klatret oppover til mer avansert teknologi.
+            </p>
+            <p>
+              Men Kina har samtidig beholdt sterke innslag av <strong>planøkonomi</strong>. Staten eier fortsatt banker og tungindustri, og har bygget ut verdens største produksjon av <strong>aluminium</strong> (som ellers krever enormt mye billig strøm ved foredling av <button type="button" class="glossary-term" data-term="bauksitt">bauksitt</button>) – ikke primært for å tjene penger på selve metallet, men for å gi kinesisk bil- og teknologiindustri billige og sikre råvarer.
+            </p>
+            <p>
+              Statlig støtte ligger også bak Kinas teknologiselskaper: Gjennom det statlige <em>Kinesiske vitenskapsakademiet</em> fikk forskere starte selskaper som <strong>Lenovo</strong> (grunnlagt 1984/PC-produksjon fra 1990), som i 2005 kjøpte opp IBMs PC-divisjon og ble verdens største PC-produsent. Samtidig har Kina stilt krav om teknologioverføring fra utenlandske selskaper, og kinesiske aktører har blitt kritisert for industrispionasje og patenttyveri.
+            </p>
+          </div>
+
+          <!-- Infografikk: Kinas globale industridominans (oppdaterte tall 2024-2025) -->
+          <div class="bg-white border border-stone-200 rounded-2xl p-5 sm:p-6 space-y-4 shadow-xs">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-stone-200 pb-3">
+              <div>
+                <span class="text-[11px] font-bold uppercase tracking-wider text-nordic-700 block">Infografikk · Oppdaterte tall (2024–2025)</span>
+                <h4 class="font-serif text-xl font-bold text-stone-900">Kinas andel av verdens produksjon i dag</h4>
+              </div>
+              <span class="text-[11px] font-medium px-2.5 py-1 rounded-full bg-stone-100 text-stone-600">Kilder: IEA/REN21, CRU, Statista, IDC/Gartner (2024–2025)</span>
+            </div>
+
+            <div class="space-y-3 text-xs">
+              <div>
+                <div class="flex justify-between font-semibold text-stone-800 mb-1">
+                  <span>☀️ Solceller og solmoduler</span>
+                  <span class="text-emerald-700">~80–85 % av verdens kapasitet</span>
+                </div>
+                <div class="h-3 rounded-full bg-stone-100 overflow-hidden"><div class="h-full bg-amber-500 rounded-full" style="width: 83%"></div></div>
+              </div>
+
+              <div>
+                <div class="flex justify-between font-semibold text-stone-800 mb-1">
+                  <span>🚗 Ladbare biler (NEV: elbiler + ladbare hybrider) – BYD ca. 4,6 mill. i 2025</span>
+                  <span class="text-emerald-700">&gt; 60 % av global produksjon</span>
+                </div>
+                <div class="h-3 rounded-full bg-stone-100 overflow-hidden"><div class="h-full bg-emerald-600 rounded-full" style="width: 62%"></div></div>
+              </div>
+
+              <div>
+                <div class="flex justify-between font-semibold text-stone-800 mb-1">
+                  <span>⚙️ Primæraluminium (~44–45 mill. tonn/år)</span>
+                  <span class="text-emerald-700">~57–59 % av verdens produksjon</span>
+                </div>
+                <div class="h-3 rounded-full bg-stone-100 overflow-hidden"><div class="h-full bg-sky-600 rounded-full" style="width: 58%"></div></div>
+              </div>
+
+              <div>
+                <div class="flex justify-between font-semibold text-stone-800 mb-1">
+                  <span>💻 Lenovo (global PC-markedsandel 2025)</span>
+                  <span class="text-emerald-700">~25–27 % (#1 i verden)</span>
+                </div>
+                <div class="h-3 rounded-full bg-stone-100 overflow-hidden"><div class="h-full bg-teal-600 rounded-full" style="width: 26%"></div></div>
+              </div>
+            </div>
+
+            <div class="bg-nordic-50/70 border border-nordic-200 rounded-xl p-3 text-[11px] text-nordic-900">
+              <strong>Kina-modellen oppsummert:</strong> Ikke ren planøkonomi og ikke ren markedsøkonomi – men en statlig styrt kombinasjon («sosialisme med kinesiske særtrekk») som bruker globale markeder til å bygge nasjonal industrimakt.
+            </div>
+          </div>
+        </section>
+
+        <!-- 5. Test deg selv & diskusjon -->
+        <section id="aktiviteter" class="scroll-mt-header space-y-6">
+          <div class="border-l-4 border-nordic-600 pl-4">
+            <span class="text-xs font-semibold uppercase tracking-wider text-nordic-700">Del 4</span>
+            <h2 class="font-serif text-3xl font-bold text-stone-900 mt-1">Test deg selv &amp; diskusjon</h2>
+          </div>
+
+          <div class="bg-white border border-stone-200 rounded-2xl p-6 space-y-6 shadow-xs">
+            <div class="flex items-center justify-between border-b border-stone-200 pb-3">
+              <h3 class="font-serif text-xl font-bold text-stone-900">Quiz: Kinas utvikling</h3>
+              <span id="quiz-score" class="text-xs font-semibold px-2.5 py-1 rounded-full bg-nordic-50 text-nordic-800">0 / 5 riktig</span>
+            </div>
+            <div id="quiz-container" class="space-y-6"></div>
+          </div>
+
+          <div class="bg-nordic-50/70 border border-nordic-200 rounded-2xl p-6 space-y-3">
+            <h3 class="font-serif text-lg font-bold text-nordic-900">💬 Tenk over og diskuter</h3>
+            <ul class="space-y-2 text-sm text-stone-700 list-disc pl-5">
+              <li>Hvorfor mener avhengighetsteoretikere som Samir Amin at fabrikker i fattige land kan føre til «superutbytting»?</li>
+              <li>Hva gikk galt under «Det store spranget» (1958), og hva forteller spurvekampanjen om risikoen ved toppstyrt planøkonomi?</li>
+              <li>Hvordan bryter Kinas aluminium- og elbilsatsing med den nyklassiske teorien om komparative fortrinn?</li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- 6. Sammendrag & Ordliste -->
+        <section id="ordliste" class="scroll-mt-header space-y-6">
+          <div class="border-l-4 border-nordic-600 pl-4">
+            <span class="text-xs font-semibold uppercase tracking-wider text-nordic-700">Del 5</span>
+            <h2 class="font-serif text-3xl font-bold text-stone-900 mt-1">Sammendrag &amp; Ordliste</h2>
+          </div>
+
+          <div class="bg-white border border-stone-200 rounded-2xl p-6 space-y-4 shadow-xs">
+            <h3 class="font-serif text-xl font-bold text-stone-900">Sentrale begreper i delkapittelet</h3>
+            <dl id="glossary-list" class="grid sm:grid-cols-2 gap-4 text-xs sm:text-sm"></dl>
+          </div>
+        </section>
+
+        <!-- 7. Kilder -->
+        <section id="kilder" class="scroll-mt-header space-y-4">
+          <div class="border-l-4 border-nordic-600 pl-4">
+            <span class="text-xs font-semibold uppercase tracking-wider text-nordic-700">Del 6</span>
+            <h2 class="font-serif text-3xl font-bold text-stone-900 mt-1">Kilder</h2>
+          </div>
+          <div class="bg-white border border-stone-200 rounded-2xl p-6 text-xs sm:text-sm text-stone-600 space-y-2">
+            <ul class="list-disc pl-5 space-y-1.5">
+              <li><strong>Cappelen Damm:</strong> <em>Samfunnsgeografi</em> – fagstoff om Kina, avhengighetsteori og planøkonomi.</li>
+              <li><strong>Verdensbanken / Our World in Data:</strong> Historisk og nyere statistikk for forventet levealder (bl.a. 66,8 år i 1980).</li>
+              <li><strong>CRU / Statista / Mysteel (2024–2025):</strong> Kinas andel av global aluminiumproduksjon (~57–59 %) og elbilsalg (BYD ~4,6 mill. NEV, over 2,2 mill. rene elbiler).</li>
+              <li><strong>IEA / REN21 / SNEC (2024–2025):</strong> Kinas globale kapasitet innen solceller (80–85 %).</li>
+              <li><strong>IDC / Gartner (2025):</strong> Lenovos globale markedsandel for PC-er (~25–27 %).</li>
+              <li><strong>Bilder:</strong> Wikimedia Commons (Public Domain / CC BY-SA 4.0).</li>
+            </ul>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- Interactive Glossary Tooltip -->
+  <div id="glossary-tooltip" role="tooltip" class="hidden-tooltip fixed z-50 max-w-xs bg-stone-900 text-stone-100 text-xs rounded-xl p-3.5 shadow-xl border border-stone-700">
+    <div class="flex items-start justify-between gap-2 mb-1">
+      <strong id="tooltip-title" class="text-emerald-300 font-semibold"></strong>
+      <button type="button" id="tooltip-close" aria-label="Lukk begrep" class="text-stone-400 hover:text-white leading-none">✕</button>
+    </div>
+    <p id="tooltip-body" class="text-stone-200 leading-relaxed"></p>
+  </div>
+
+  <script>
+    const GLOSSARY = {
+      utbytting: { title: 'Utbytting', def: 'At verdier som skapes gjennom arbeidet til én klasse eller gruppe i samfunnet går til en annen gruppe.' },
+      'sosialistisk-revolusjon': { title: 'Sosialistisk revolusjon', def: 'Omveltning der arbeiderklassen overtar statsmakten fra kapitaleierne.' },
+      produksjonsmidler: { title: 'Produksjonsmidler', def: 'Ressurser og utstyr som brukes til å lage varer og tjenester, som fabrikker, maskiner, verktøy og jord.' },
+      imperialisme: { title: 'Imperialisme', def: 'Når mektige stater legger under seg andre land som kolonier eller kontrollerer dem økonomisk og politisk.' },
+      avhengighetsteori: { title: 'Avhengighetsteori', def: 'Utviklingsteori som mener fattige periferiland holdes nede fordi overskuddet fra produksjonen strømmer til rike sentrumsland.' },
+      merverdi: { title: 'Merverdi', def: 'Overskuddet som blir igjen når man trekker arbeidernes lønn og kostnader fra verdien av det de har produsert.' },
+      superutbytting: { title: 'Superutbytting', def: 'Samir Amins begrep for at arbeidere i fattige land får så lav lønn at verdiskapingen nesten utelukkende øker velstanden i rike land.' },
+      planokonomi: { title: 'Planøkonomi', def: 'Økonomisk system der staten eier bedriftene og planlegger hva som skal produseres og til hvilken pris.' },
+      markedsokonomi: { title: 'Kapitalistisk markedsøkonomi', def: 'Økonomi der private eier bedriftene og tilbud og etterspørsel styrer produksjon og priser.' },
+      'komparative-fortrinn': { title: 'Komparative fortrinn', def: 'Teori om at alle land tjener på å spesialisere seg på det de produserer relativt mest effektivt.' },
+      bauksitt: { title: 'Bauksitt', def: 'Mineralråstoffet som brukes til å fremstille rent aluminium ved hjelp av store mengder elektrisk kraft.' }
+    };
+
+    const glossaryListEl = document.getElementById('glossary-list');
+    Object.values(GLOSSARY).forEach(entry => {
+      const box = document.createElement('div');
+      box.className = 'bg-stone-50 border border-stone-200/80 rounded-xl p-3.5';
+      box.innerHTML = `<dt class="font-bold text-nordic-800">${entry.title}</dt><dd class="text-stone-600 mt-1 leading-relaxed">${entry.def}</dd>`;
+      glossaryListEl.appendChild(box);
+    });
+
+    const tooltip = document.getElementById('glossary-tooltip');
+    const tooltipTitle = document.getElementById('tooltip-title');
+    const tooltipBody = document.getElementById('tooltip-body');
+    let activeTermBtn = null;
+
+    function showTooltip(btn) {
+      const entry = GLOSSARY[btn.dataset.term];
+      if (!entry) return;
+      activeTermBtn = btn;
+      tooltipTitle.textContent = entry.title;
+      tooltipBody.textContent = entry.def;
+      tooltip.classList.remove('hidden-tooltip');
+      tooltip.classList.add('visible-tooltip');
+      const rect = btn.getBoundingClientRect();
+      const top = Math.min(window.innerHeight - tooltip.offsetHeight - 16, rect.bottom + 8);
+      const left = Math.max(12, Math.min(window.innerWidth - tooltip.offsetWidth - 12, rect.left));
+      tooltip.style.top = `${Math.max(12, top)}px`;
+      tooltip.style.left = `${left}px`;
+    }
+    function hideTooltip() {
+      tooltip.classList.add('hidden-tooltip');
+      tooltip.classList.remove('visible-tooltip');
+      activeTermBtn = null;
+    }
+    document.querySelectorAll('.glossary-term').forEach(btn => {
+      btn.addEventListener('click', e => {
+        e.stopPropagation();
+        if (activeTermBtn === btn) hideTooltip(); else showTooltip(btn);
+      });
+    });
+    document.getElementById('tooltip-close').addEventListener('click', hideTooltip);
+    document.addEventListener('click', e => { if (!tooltip.contains(e.target)) hideTooltip(); });
+
+    const QUIZ_QUESTIONS = [
+      {
+        q: '1. Hva mener Samir Amin med begrepet «superutbytting»?',
+        options: [
+          'At arbeidere i fattige land får høyere lønn enn i rike land',
+          'At industrialisering i periferiland først og fremst øker velstanden i rike sentrumsland',
+          'At staten tar over alle fabrikker'
+        ],
+        correct: 1,
+        feedback: 'Riktig! Avhengighetsteoretikere mener overskuddet (merverdien) havner i sentrumslandene fordi arbeidere i periferien hindres i å organisere seg.'
+      },
+      {
+        q: '2. Hva førte Mao Zedongs plan «Det store spranget» (1958) til?',
+        options: [
+          'En ekstrem sultkatastrofe og ubrukelig jern fra lokale smelteverk',
+          'At Kina umiddelbart ble verdens rikeste land',
+          'At Kina innførte frihandel med USA'
+        ],
+        correct: 0,
+        feedback: 'Riktig! Jordbruket ble forsømt, spurvekampanjen økte insektplagene, og millioner sultet før kursen ble lagt om.'
+      },
+      {
+        q: '3. Når ble Kina medlem av Verdens handelsorganisasjon (WTO)?',
+        options: ['1978', '1989', '2001'],
+        correct: 2,
+        feedback: 'Riktig! Kina ble medlem av WTO i 2001, noe som ga kinesiske bedrifter langt bedre tilgang til verdensmarkedet.'
+      },
+      {
+        q: '4. Hvorfor er Kinas enorme aluminiumproduksjon et brudd med teorien om komparative fortrinn?',
+        options: [
+          'Fordi aluminium krever mye strøm, og Kina har lite strøm per innbygger sammenlignet med land som Norge og Island',
+          'Fordi Kina ikke eksporterer biler',
+          'Fordi aluminium bare lages av treverk'
+        ],
+        correct: 0,
+        feedback: 'Riktig! Kina bygde ut aluminium gjennom statlig planlegging for å gi bil- og teknologiindustrien billige råvarer.'
+      },
+      {
+        q: '5. Hvordan ble teknologiselskapet Lenovo til?',
+        options: [
+          'Det ble grunnlagt av amerikanske IBM og solgt til Kina',
+          'Det sprang ut fra det statlige Kinesiske vitenskapsakademiet og kjøpte senere IBMs PC-divisjon i 2005',
+          'Det startet som et lite kollektivbruk under «Det store spranget»'
+        ],
+        correct: 1,
+        feedback: 'Riktig! Statlig finansiering av forskning gjorde at forskere kunne starte Lenovo, som i dag er verdens største PC-produsent.'
+      }
+    ];
+
+    const quizContainer = document.getElementById('quiz-container');
+    const quizScoreEl = document.getElementById('quiz-score');
+    const answeredState = {};
+
+    QUIZ_QUESTIONS.forEach((item, idx) => {
+      const block = document.createElement('div');
+      block.className = 'space-y-2.5';
+      block.innerHTML = `
+        <p class="font-semibold text-sm text-stone-900">${item.q}</p>
+        <div class="grid gap-2">
+          ${item.options.map((opt, i) => `
+            <button type="button" data-opt="${i}" class="quiz-opt text-left text-xs sm:text-sm px-4 py-2.5 rounded-xl border border-stone-200 hover:border-nordic-600/60 transition-colors text-stone-700">${opt}</button>
+          `).join('')}
+        </div>
+        <p class="quiz-feedback hidden text-xs rounded-lg px-3.5 py-2"></p>
+      `;
+      quizContainer.appendChild(block);
+
+      const opts = block.querySelectorAll('.quiz-opt');
+      const feedbackEl = block.querySelector('.quiz-feedback');
+      opts.forEach(btn => {
+        btn.addEventListener('click', () => {
+          const chosen = Number(btn.dataset.opt);
+          const isCorrect = chosen === item.correct;
+          answeredState[idx] = isCorrect;
+          opts.forEach((o, i) => {
+            o.classList.remove('border-nordic-600', 'bg-nordic-50', 'border-red-400', 'bg-red-50');
+            if (i === item.correct) o.classList.add('border-nordic-600', 'bg-nordic-50', 'font-medium');
+            else if (i === chosen && !isCorrect) o.classList.add('border-red-400', 'bg-red-50');
+          });
+          feedbackEl.classList.remove('hidden', 'bg-nordic-50', 'text-nordic-900', 'bg-red-50', 'text-red-900');
+          if (isCorrect) {
+            feedbackEl.classList.add('bg-nordic-50', 'text-nordic-900');
+            feedbackEl.textContent = item.feedback;
+          } else {
+            feedbackEl.classList.add('bg-red-50', 'text-red-900');
+            feedbackEl.textContent = 'Ikke helt riktig. Se det grønne alternativet over og prøv gjerne å lese avsnittet på nytt.';
+          }
+          const score = Object.values(answeredState).filter(Boolean).length;
+          quizScoreEl.textContent = `${score} / ${QUIZ_QUESTIONS.length} riktig`;
+        });
+      });
+    });
+
+    const mobileDrawer = document.getElementById('mobile-drawer');
+    const openDrawer = () => mobileDrawer.classList.remove('hidden');
+    const closeDrawer = () => mobileDrawer.classList.add('hidden');
+    document.getElementById('mobile-menu-btn').addEventListener('click', openDrawer);
+    document.getElementById('mobile-drawer-backdrop').addEventListener('click', closeDrawer);
+
+    if (new URLSearchParams(window.location.search).get('print') === '1') {
+      window.addEventListener('load', () => setTimeout(() => window.print(), 300));
+    }
+
+    function applyClassicTheme(dark) {
+      document.documentElement.classList.toggle('dark-mode', dark);
+      document.querySelectorAll('.theme-toggle-btn').forEach(b => b.textContent = dark ? '☀️' : '🌙');
+    }
+    function toggleClassicTheme() {
+      const next = !document.documentElement.classList.contains('dark-mode');
+      localStorage.setItem('samfgeo_classic_dark', next ? '1' : '0');
+      applyClassicTheme(next);
+    }
+    if (localStorage.getItem('samfgeo_classic_dark') === '1') applyClassicTheme(true);
+  </script>
+  <script src="nav.js"></script>
+</body>
+</html>
