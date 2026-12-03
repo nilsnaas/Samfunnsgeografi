@@ -157,6 +157,7 @@
             { id: 'innledning', label: '1. Innledning' },
             { id: 'avhengighetsteori-og-planokonomi', label: '2. Avhengighetsteori & planøkonomi' },
             { id: 'det-store-spranget', label: '3. «Det store spranget»' },
+            { id: 'hungersnoden', label: '↳ Den store hungersnøden', sub: true },
             { id: 'verdensokonomien', label: '4. Inn i verdensøkonomien' },
             { id: 'belte-og-vei', label: '↳ Belte og vei (BRI)', sub: true },
             { id: 'aktiviteter', label: '5. Test deg selv & diskusjon' },
