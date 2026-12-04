@@ -237,12 +237,76 @@
 
           <div class="space-y-4 text-stone-700 leading-relaxed">
             <p>
-              Den tyske geografen <strong>Walter Christaller</strong> utviklet i 1933 <button type="button" class="glossary-term" data-term="sentralstedsteori">sentralstedsteorien</button> for å forklare hvordan større byer, mindre byer og små tettsteder danner et <strong>stedshierarki</strong> basert på hvilke <button type="button" class="glossary-term" data-term="sentrumsfunksjon">sentrumsfunksjoner</button> de tilbyr (oppgaver du ikke får gjort hjemme, men må reise til et sentrum for).
+              Den tyske geografen <strong>Walter Christaller</strong> utviklet i 1933 <button type="button" class="glossary-term" data-term="sentralstedsteori">sentralstedsteorien</button> for å forklare hvordan større byer, mindre byer og små tettsteder danner et <strong>stedshierarki</strong>. Teorien bygger på to enkle, men kraftfulle begreper fra økonomisk geografi:
             </p>
+            <div class="grid sm:grid-cols-2 gap-3 text-sm">
+              <div class="bg-sky-50/60 border border-sky-200 rounded-xl p-4 space-y-1">
+                <p class="font-bold text-sky-900">1. <button type="button" class="glossary-term" data-term="terskelverdi">Terskelverdi (kundegrunnlag)</button></p>
+                <p class="text-xs sm:text-sm text-stone-700">Det minste antallet kunder som trengs for at en butikk eller tjeneste skal gå rundt økonomisk. En dagligvarebutikk trenger få kunder; et universitetssykehus eller operahus trenger hundretusener.</p>
+              </div>
+              <div class="bg-amber-50/70 border border-amber-200 rounded-xl p-4 space-y-1">
+                <p class="font-bold text-amber-900">2. <button type="button" class="glossary-term" data-term="rekkevidde">Rekkevidde (reisevilje)</button></p>
+                <p class="text-xs sm:text-sm text-stone-700">Hvor langt folk er villige til å reise for å få tak i varen eller tjenesten. Du reiser sjelden langt for brød og melk (kort rekkevidde), men er villig til å reise langt for spesialbehandling eller konsert (lang rekkevidde).</p>
+              </div>
+            </div>
             <p>
-              I et flatt landskap med jevnt fordelte ressurser tenkte Christaller seg et sekskantet mønster. I Norge hindrer fjell, fjorder og kystbosetting slike perfekte sekskanter, men hierarkiet gjelder like fullt: Innbyggere på et lite sted som <strong>Hellvik</strong> drar daglig til nærbutikken, ukentlig til småbyen <strong>Egersund</strong>, og av og til til storbyen <strong>Stavanger–Sandnes</strong>. Tilsvarende ser vi i Telemark at folk fra mindre steder reiser til <strong>Porsgrunn/Skien</strong> for videregående skole, sykehus og større handel, og videre til <strong>Oslo</strong> for spesialisttjenester.
+              I et flatt landskap med jevnt fordelte ressurser tenkte Christaller seg et perfekt <strong>sekskantmønster</strong> (heksagoner) rundt byene, slik at ingen områder blir liggende utenfor rekkevidde. I Norge hindrer fjell, fjorder og kystbosetting slike perfekte sekskanter, men <strong>hierarkiet</strong> fungerer fortsatt på akkurat samme måte: Innbyggere på et lite sted som <strong>Hellvik</strong> drar daglig til nærbutikken, ukentlig til småbyen <strong>Egersund</strong>, og av og til til storbyen <strong>Stavanger–Sandnes</strong>. I Telemark ser vi det samme: mindre steder som Bø eller Lunde dekker hverdagsbehov, <strong>Porsgrunn/Skien</strong> har videregående skoler, sykehus og større kjøpesentre, mens <strong>Oslo</strong> ligger øverst i hierarkiet for nasjonale spesialfunksjoner.
             </p>
           </div>
+
+          <!-- Visuell SVG-illustrasjon: Christallers sekskant-modell -->
+          <div class="bg-white border border-stone-200 rounded-2xl p-6 shadow-xs space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-stone-200 pb-3">
+              <div>
+                <span class="text-[11px] font-bold uppercase tracking-wider text-nordic-700 block">Illustrasjon · Christaller (1933)</span>
+                <h3 class="font-serif text-lg font-bold text-stone-900">Sentralstedshierarkiet og sekskantmodellen</h3>
+              </div>
+              <span class="text-xs font-medium px-2.5 py-0.5 rounded-full bg-nordic-50 text-nordic-800 border border-nordic-200">Terskelverdi + rekkevidde</span>
+            </div>
+            <div class="grid md:grid-cols-12 gap-5 items-center">
+              <div class="md:col-span-6 flex justify-center">
+                <svg viewBox="0 0 320 270" class="w-full max-w-xs h-auto" role="img" aria-label="Diagram over Christallers sentralstedsteori med sekskantet omland og tre bynivåer">
+                  <!-- Ytre sekskant (større by omland) -->
+                  <polygon points="160,15 280,82 280,188 160,255 40,188 40,82" fill="#f4f7f6" stroke="#185952" stroke-width="2.5" />
+                  <!-- Indre forbindelseslinjer -->
+                  <line x1="160" y1="135" x2="160" y2="55" stroke="#c6d8d2" stroke-width="1.5" stroke-dasharray="4 3" />
+                  <line x1="160" y1="135" x2="230" y2="95" stroke="#c6d8d2" stroke-width="1.5" stroke-dasharray="4 3" />
+                  <line x1="160" y1="135" x2="230" y2="175" stroke="#c6d8d2" stroke-width="1.5" stroke-dasharray="4 3" />
+                  <line x1="160" y1="135" x2="160" y2="215" stroke="#c6d8d2" stroke-width="1.5" stroke-dasharray="4 3" />
+                  <line x1="160" y1="135" x2="90" y2="175" stroke="#c6d8d2" stroke-width="1.5" stroke-dasharray="4 3" />
+                  <line x1="160" y1="135" x2="90" y2="95" stroke="#c6d8d2" stroke-width="1.5" stroke-dasharray="4 3" />
+                  <!-- Små tettsteder (ytterst) -->
+                  <circle cx="160" cy="55" r="7" fill="#78716c" />
+                  <circle cx="230" cy="175" r="7" fill="#78716c" />
+                  <circle cx="90" cy="175" r="7" fill="#78716c" />
+                  <!-- Mindre byer -->
+                  <circle cx="230" cy="95" r="11" fill="#d97706" />
+                  <circle cx="160" cy="215" r="11" fill="#d97706" />
+                  <circle cx="90" cy="95" r="11" fill="#d97706" />
+                  <!-- Større by i sentrum -->
+                  <circle cx="160" cy="135" r="18" fill="#185952" />
+                  <text x="160" y="139" text-anchor="middle" fill="#ffffff" font-size="9" font-weight="bold">STORBY</text>
+                  <text x="230" y="79" text-anchor="middle" fill="#78350f" font-size="9" font-weight="bold">Mindre by</text>
+                  <text x="90" y="79" text-anchor="middle" fill="#78350f" font-size="9" font-weight="bold">Mindre by</text>
+                  <text x="160" y="42" text-anchor="middle" fill="#44403c" font-size="9" font-weight="bold">Tettsted</text>
+                </svg>
+              </div>
+              <div class="md:col-span-6 space-y-2.5 text-xs sm:text-sm text-stone-700">
+                <p><strong>Hvorfor sekskanter?</strong> Sirkler ville enten overlappe eller etterlate tomrom mellom byene. Sekskanter dekker hele kartet uten glipper.</p>
+                <p><strong>Hvorfor ser Norge annerledes ut?</strong> Fjell og fjorder gjør at folk i Norge bor langs kysten og i dalfører. Likevel ser vi fortsatt det samme hierarkiet av tjenester:</p>
+                <p class="text-xs text-stone-600 bg-stone-50 border border-stone-200 rounded-lg p-2.5">
+                  <strong>Eksempel:</strong> Hellvik (nærbutikk) → Egersund (skole, faghandel) → Stavanger–Sandnes (universitet, sykehus, flyplass).
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <figure class="overflow-hidden rounded-2xl border border-stone-200 bg-white shadow-xs">
+            <img src="Images/byer-egersund.jpg" alt="Egersund havn og småbybebyggelse i Rogaland" loading="lazy" decoding="async" class="w-full h-auto" />
+            <figcaption class="px-4 py-2.5 text-xs text-stone-500 border-t border-stone-200">
+              Småbyen Egersund i Rogaland fungerer som regionalt sentrum for tettsteder som Hellvik rundt, før større behov dekkes i Stavanger–Sandnes. Foto: Wikimedia Commons (CC BY-SA 4.0).
+            </figcaption>
+          </figure>
 
           <div class="grid md:grid-cols-3 gap-4 text-xs sm:text-sm">
             <div class="bg-stone-50 border border-stone-200 rounded-2xl p-5 space-y-1.5">
@@ -297,20 +361,45 @@
           </div>
         </section>
 
-        <!-- 6. Verdens megabyer & to vekstmodeller + GIS -->
+        <!-- 6. Verdens megabyer, gigabyer & to vekstmodeller + GIS -->
         <section id="megabyer" class="scroll-mt-header space-y-6">
           <div class="border-l-4 border-nordic-600 pl-4">
-            <span class="text-xs font-semibold uppercase tracking-wider text-nordic-700">Del 5 · Globale kontraster &amp; GIS</span>
-            <h2 class="font-serif text-3xl font-bold text-stone-900 mt-1">Verdens megabyer, vekstmodeller og GIS</h2>
+            <span class="text-xs font-semibold uppercase tracking-wider text-nordic-700">Del 5 · Globale kontraster, gigabyer &amp; GIS</span>
+            <h2 class="font-serif text-3xl font-bold text-stone-900 mt-1">Megabyer, gigabyer og GIS</h2>
           </div>
 
           <div class="space-y-4 text-stone-700 leading-relaxed">
             <p>
-              En <button type="button" class="glossary-term" data-term="megaby">megaby</button> er en metropol eller flerkjerneby med over <strong>10 millioner innbyggere</strong>. Hva som er «verdens største by» avhenger av hvor grensen trekkes: <strong>Tokyo</strong> (~37 mill. i hele byregionen, inkludert Yokohama, men «bare» ~14 mill. i Tokyo kommune), <strong>Delhi</strong> (~29+ mill., som ventes å passere Tokyo mot 2028) og <strong>Shanghai</strong> (24 mill. i selve byen, 26 mill. i byregionen). Bruker vi Verdensbankens brede definisjon, er flerkjernebyen langs <strong>Perleelvas delta</strong> i Sør-Kina (Hong Kong–Shenzhen–Guangzhou) verdens største med <strong>42–78 millioner innbyggere</strong>.
+              En <button type="button" class="glossary-term" data-term="megaby">megaby</button> er en metropol eller flerkjerneby med over <strong>10 millioner innbyggere</strong>. Hva som er «verdens største by» avhenger av hvor grensen trekkes: <strong>Tokyo</strong> (~37 mill. i hele byregionen, inkludert Yokohama, men «bare» ~14 mill. i Tokyo kommune), <strong>Delhi</strong> (~29+ mill., som ventes å passere Tokyo mot 2028) og <strong>Shanghai</strong> (24 mill. i selve byen, 26 mill. i byregionen).
+            </p>
+            <p>
+              Når flere storbyer og megabyer vokser sammen langs transportkorridorer og elvedeltaer til enorme sammenhengende bybelter på <strong>40–80+ millioner innbyggere</strong>, snakker geografer ofte om <button type="button" class="glossary-term" data-term="gigaby">gigabyer / megaregioner</button>. Slike gigaregioner fungerer som ett felles arbeids- og transportmarked på tvers av gamle bygrenser – som <strong>Perleelvas delta (Greater Bay Area)</strong> i Sør-Kina (Hong Kong, Shenzhen og Guangzhou: 42–78 mill. innb.) og <strong>Guineabukta-korridoren</strong> i Vest-Afrika (fra Abidjan til Lagos: over 80 mill. innb.).
             </p>
           </div>
 
-          <div class="grid md:grid-cols-2 gap-4">
+          <!-- Infografikk: Gigabyer i verden -->
+          <div class="bg-white border border-stone-200 rounded-2xl p-6 shadow-xs space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-stone-200 pb-3">
+              <h3 class="font-serif text-lg font-bold text-stone-900">Gigabyer: Når megabyer vokser sammen</h3>
+              <span class="text-xs font-medium px-2.5 py-0.5 rounded-full bg-nordic-50 text-nordic-800 border border-nordic-200">40–80+ millioner innbyggere</span>
+            </div>
+            <div class="grid sm:grid-cols-3 gap-3 text-xs">
+              <div class="bg-sky-50/60 border border-sky-200 rounded-xl p-4 space-y-1">
+                <p class="font-bold text-sky-900 text-sm">🇨🇳 Perleelvas delta (42–78 mill.)</p>
+                <p class="text-stone-700">Binder sammen <strong>Hong Kong, Shenzhen og Guangzhou</strong> med høyhastighetstog, broer og fabrikker (Verdensbankens største byområde).</p>
+              </div>
+              <div class="bg-rose-50/70 border border-rose-200 rounded-xl p-4 space-y-1">
+                <p class="font-bold text-rose-800 text-sm">🇳🇬 Guineabukta-korridoren (80+ mill.)</p>
+                <p class="text-stone-700">Strekker seg fra <strong>Abidjan</strong> (Elfenbenskysten) til <strong>Lagos</strong> (Nigeria). Raskest befolkningsvekst, men mangler ofte vei, vann og kloakk.</p>
+              </div>
+              <div class="bg-amber-50/70 border border-amber-200 rounded-xl p-4 space-y-1">
+                <p class="font-bold text-amber-900 text-sm">🇯🇵 Tokaido-korridoren (60+ mill.)</p>
+                <p class="text-stone-700">Japans industrielle ryggrad som knytter <strong>Tokyo–Yokohama</strong> sammen med Nagoya og Osaka via Shinkansen-hurtigtog.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid sm:grid-cols-2 gap-4">
             <figure class="overflow-hidden rounded-2xl border border-stone-200 bg-white shadow-xs flex flex-col">
               <img src="Images/byer-tokyo.jpg" alt="Tokyo skyline med Tokyo Tower" loading="lazy" decoding="async" class="w-full h-52 object-contain bg-stone-50 p-1" />
               <figcaption class="p-3.5 text-xs text-stone-600 border-t border-stone-200">
@@ -318,9 +407,21 @@
               </figcaption>
             </figure>
             <figure class="overflow-hidden rounded-2xl border border-stone-200 bg-white shadow-xs flex flex-col">
+              <img src="Images/byer-delhi.jpg" alt="Utsikt over Connaught Place og New Delhi i India" loading="lazy" decoding="async" class="w-full h-52 object-contain bg-stone-50 p-1" />
+              <figcaption class="p-3.5 text-xs text-stone-600 border-t border-stone-200">
+                <strong>Delhi (India):</strong> Over 29 millioner innbyggere og rask vekst – ventes å passere Tokyo som verdens folkerikeste metropol. Foto: Wikimedia Commons (CC BY-SA 4.0).
+              </figcaption>
+            </figure>
+            <figure class="overflow-hidden rounded-2xl border border-stone-200 bg-white shadow-xs flex flex-col">
+              <img src="Images/byer-lagos-skyline.jpg" alt="Moderne høyhus i Lagos, Nigeria" loading="lazy" decoding="async" class="w-full h-52 object-contain bg-stone-50 p-1" />
+              <figcaption class="p-3.5 text-xs text-stone-600 border-t border-stone-200">
+                <strong>Lagos – moderne finanssentrum:</strong> Del av den 80+ mill. store Guineabukta-korridoren, med gated communities og skyskrapere. Foto: Wikimedia Commons (CC BY-SA 2.0).
+              </figcaption>
+            </figure>
+            <figure class="overflow-hidden rounded-2xl border border-stone-200 bg-white shadow-xs flex flex-col">
               <img src="Images/byer-makoko.jpg" alt="Kanoer og uformell bebyggelse i Makoko, Lagos i Nigeria" loading="lazy" decoding="async" class="w-full h-52 object-contain bg-stone-50 p-1" />
               <figcaption class="p-3.5 text-xs text-stone-600 border-t border-stone-200">
-                <strong>Makoko i Lagos (Nigeria):</strong> Del av den raskt voksende Guineabukta-korridoren (80+ mill. innb. fra Abidjan til Lagos). Foto: Wikimedia Commons (CC BY-SA 4.0).
+                <strong>Makoko i Lagos:</strong> Ekstrem ulikhet i samme gigaby – uformell bebyggelse uten statlig planverk eller lukket kloakk. Foto: Wikimedia Commons (CC BY-SA 4.0).
               </figcaption>
             </figure>
           </div>
@@ -467,12 +568,15 @@
       'rural': { title: 'Rurale strøk', definition: 'Landsbygda – områder utenfor byer og tettsteder der folk bor mer spredt.' },
       'tettsted': { title: 'Tettsted (SSB)', definition: 'Hussamling med minst 200 bosatte og normalt maks 50 meter mellom husene (200 m for større bygg).' },
       'indre-differensiering': { title: 'Indre differensiering', definition: 'At ulike deler av en by har ulike funksjoner – som sentrum, boligstrøk og industriområder.' },
-      'sentralstedsteori': { title: 'Sentralstedsteori (Christaller)', definition: 'Teori om at byer og tettsteder danner et hierarki etter hvilke varer og tjenester de tilbyr.' },
+      'sentralstedsteori': { title: 'Sentralstedsteori (Christaller)', definition: 'Teori (1933) om at byer og tettsteder danner et hierarki basert på terskelverdi og rekkevidde for varer og tjenester.' },
+      'terskelverdi': { title: 'Terskelverdi', definition: 'Det minste kunde- eller befolkningsgrunnlaget som kreves for at en butikk eller tjeneste skal lønne seg økonomisk.' },
+      'rekkevidde': { title: 'Rekkevidde', definition: 'Hvor langt folk er villige til å reise for å skaffe en bestemt vare eller tjeneste (kort for dagligvarer, lang for spesialtilbud).' },
       'sentrumsfunksjon': { title: 'Sentrumsfunksjon', definition: 'Oppgave eller tjeneste vi må reise til et sentrum for å få gjort (butikk, frisør, kino, sykehus).' },
       'flerkjerneby': { title: 'Flerkjerneby (konurbasjon)', definition: 'To eller flere byer som vokser sammen til én byregion med flere sentre, som Porsgrunn–Skien.' },
       'metropol': { title: 'Metropol', definition: 'En storby som har vokst utover sine opprinnelige grenser og omsluttet mindre byer og tettsteder rundt (forsteder).' },
       'forstad': { title: 'Forstad', definition: 'Mindre tettsted eller boligområde i utkanten av en storby/metropol med stor grad av pendling inn til sentrum.' },
       'megaby': { title: 'Megaby', definition: 'En metropol eller flerkjerneby med over 10 millioner innbyggere.' },
+      'gigaby': { title: 'Gigaby / Megaregion', definition: 'Enorme sammenhengende bykorridorer på 40–80+ millioner innbyggere der flere storbyer og megabyer vokser sammen (som Perleelvas delta og Guineabukta).' },
       'gis': { title: 'GIS (Geografiske informasjonssystemer)', definition: 'Digitale kartverktøy som kombinerer satellittdata og ulike temalag (befolkning, infrastruktur, topografi) for planlegging.' }
     };
     const gg = document.getElementById('glossary-grid');
