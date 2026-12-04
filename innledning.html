@@ -134,8 +134,8 @@
     <div class="lg:grid lg:grid-cols-12 lg:gap-10">
 
       <!-- Desktop Sidebar -->
-      <aside class="hidden lg:block lg:col-span-3">
-        <div class="sticky top-8 bg-white border border-stone-200/90 rounded-2xl p-4 shadow-xs">
+      <aside class="hidden lg:block lg:col-span-3 sticky top-5 self-start">
+        <div class="bg-white border border-stone-200/90 rounded-2xl p-4 shadow-xs">
           <div class="flex items-center justify-between gap-2 pb-3 mb-3 border-b border-stone-200">
             <div class="flex items-center gap-2 min-w-0">
               <div class="w-7 h-7 rounded-md bg-teal-400 text-stone-900 font-bold text-[11px] flex items-center justify-center shrink-0">NN</div>
@@ -166,7 +166,7 @@
             </button>
             <div class="grid grid-cols-2 gap-1">
               <a href="index.html" class="flex items-center justify-center px-2 py-1.5 rounded-md bg-stone-900 hover:bg-stone-800 text-[11px] font-medium text-white transition-colors">🏠 Forside</a>
-              <a href="urfolk.html" class="flex items-center justify-center px-2 py-1.5 rounded-md bg-nordic-50 hover:bg-nordic-100 border border-nordic-200/80 text-[11px] font-medium text-nordic-800 transition-colors">Kap. 1: Urfolk →</a>
+              <a href="rom-og-sted.html" class="flex items-center justify-center px-2 py-1.5 rounded-md bg-nordic-50 hover:bg-nordic-100 border border-nordic-200/80 text-[11px] font-medium text-nordic-800 transition-colors">1. Rom &amp; sted →</a>
             </div>
           </div>
         </div>
@@ -196,7 +196,7 @@
 
           <figure class="overflow-hidden rounded-2xl border border-stone-200 bg-white shadow-xs">
             <div class="p-5 flex justify-center bg-stone-50">
-              <img src="Images/cover-samfunnsgeografi.jpg" alt="Bokcover til Nils sin samfunnsgeografi som viser samspillet mellom natur, byer, energi og mennesker" class="w-full max-w-xs h-auto rounded-xl shadow-sm" />
+              <img src="Images/cover-samfunnsgeografi.jpg" alt="Bokcover til Nils sin samfunnsgeografi som viser samspillet mellom natur, byer, energi og mennesker" fetchpriority="high" decoding="async" class="w-full max-w-xs h-auto rounded-xl shadow-sm" />
             </div>
             <figcaption class="px-4 py-2.5 text-xs text-stone-500 border-t border-stone-200">
               Samfunnsgeografi handler om samspillet mellom natur og samfunn – fra lokale planprosesser til globale ressurskjeder.
@@ -337,9 +337,9 @@
               <div class="flex flex-wrap items-center justify-between gap-2">
                 <h3 class="font-serif text-lg font-bold text-nordic-800">A. Urfolk, ressurser og bærekraft</h3>
                 <div class="flex flex-wrap gap-1.5 text-[11px] font-semibold">
-                  <a href="urfolk.html" class="px-2.5 py-0.5 rounded-full bg-nordic-50 text-nordic-800 border border-nordic-200 hover:bg-nordic-100">Kap. 1: Urfolk</a>
-                  <a href="samenes-hjemland.html" class="px-2.5 py-0.5 rounded-full bg-nordic-50 text-nordic-800 border border-nordic-200 hover:bg-nordic-100">Kap. 2: Norges urfolk</a>
-                  <a href="ressurser.html" class="px-2.5 py-0.5 rounded-full bg-nordic-50 text-nordic-800 border border-nordic-200 hover:bg-nordic-100">Kap. 3: Ressurser</a>
+                  <a href="urfolk.html" class="px-2.5 py-0.5 rounded-full bg-nordic-50 text-nordic-800 border border-nordic-200 hover:bg-nordic-100">Kap. 2: Urfolk</a>
+                  <a href="samenes-hjemland.html" class="px-2.5 py-0.5 rounded-full bg-nordic-50 text-nordic-800 border border-nordic-200 hover:bg-nordic-100">Kap. 3: Norges urfolk</a>
+                  <a href="ressurser.html" class="px-2.5 py-0.5 rounded-full bg-nordic-50 text-nordic-800 border border-nordic-200 hover:bg-nordic-100">Kap. 4: Ressurser</a>
                 </div>
               </div>
               <ul class="list-disc pl-5 space-y-1.5 text-sm text-stone-700">
@@ -354,9 +354,9 @@
               <div class="flex flex-wrap items-center justify-between gap-2">
                 <h3 class="font-serif text-lg font-bold text-nordic-800">B. Velstand, utvikling og global ulikhet</h3>
                 <div class="flex flex-wrap gap-1.5 text-[11px] font-semibold">
-                  <a href="velstand.html" class="px-2.5 py-0.5 rounded-full bg-nordic-50 text-nordic-800 border border-nordic-200 hover:bg-nordic-100">Kap. 4: Velstand</a>
-                  <a href="utviklingsteorier.html" class="px-2.5 py-0.5 rounded-full bg-nordic-50 text-nordic-800 border border-nordic-200 hover:bg-nordic-100">Kap. 5.1: Utviklingsteorier</a>
-                  <a href="kina.html" class="px-2.5 py-0.5 rounded-full bg-nordic-50 text-nordic-800 border border-nordic-200 hover:bg-nordic-100">Kap. 5.2: Kina</a>
+                  <a href="velstand.html" class="px-2.5 py-0.5 rounded-full bg-nordic-50 text-nordic-800 border border-nordic-200 hover:bg-nordic-100">Kap. 5: Velstand</a>
+                  <a href="utviklingsteorier.html" class="px-2.5 py-0.5 rounded-full bg-nordic-50 text-nordic-800 border border-nordic-200 hover:bg-nordic-100">Kap. 6.1: Utviklingsteorier</a>
+                  <a href="kina.html" class="px-2.5 py-0.5 rounded-full bg-nordic-50 text-nordic-800 border border-nordic-200 hover:bg-nordic-100">Kap. 6.2: Kina</a>
                 </div>
               </div>
               <ul class="list-disc pl-5 space-y-1.5 text-sm text-stone-700">
@@ -489,7 +489,7 @@
             <div class="flex flex-wrap items-center gap-2">
               <a href="index.html" class="px-3 py-1.5 rounded-lg bg-stone-900 hover:bg-stone-800 border border-stone-700/60 text-xs font-semibold text-white transition-colors">🏠 Forside</a>
               <span class="px-3 py-1.5 rounded-lg bg-nordic-100 text-xs font-semibold text-nordic-900">0. Innledning &amp; læreplan</span>
-              <a href="urfolk.html" class="px-3 py-1.5 rounded-lg bg-nordic-50 hover:bg-nordic-100 border border-nordic-200 text-xs font-semibold text-nordic-800 transition-colors">Kapittel 1: Urfolk →</a>
+              <a href="rom-og-sted.html" class="px-3 py-1.5 rounded-lg bg-nordic-50 hover:bg-nordic-100 border border-nordic-200 text-xs font-semibold text-nordic-800 transition-colors">Kapittel 1.1: Rom og sted →</a>
             </div>
             <button type="button" onclick="window.print()" class="px-3.5 py-1.5 rounded-lg bg-nordic-700 hover:bg-nordic-800 text-xs font-semibold text-white transition-colors">📄 Last ned som PDF</button>
           </div>

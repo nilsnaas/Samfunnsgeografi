@@ -17,6 +17,53 @@
     },
     {
       num: '1',
+      title: 'Rom, sted og identitet',
+      href: 'rom-og-sted.html',
+      parts: [
+        {
+          title: '1.1 Rom og sted',
+          href: 'rom-og-sted.html',
+          sections: [
+            { id: 'innledning', label: '1. Innledning' },
+            { id: 'rombegrepene', label: '2. De tre rombegrepene' },
+            { id: 'agnew-dimensjoner', label: '3. Stedets tre dimensjoner' },
+            { id: 'aktiviteter', label: '4. Test deg selv & oppgaver' },
+            { id: 'ordliste', label: '5. Sammendrag & Ordliste' },
+            { id: 'kilder', label: '6. Kilder' }
+          ]
+        },
+        {
+          title: '1.2 Stedsidentitet',
+          href: 'stedsidentitet.html',
+          sections: [
+            { id: 'innledning', label: '1. Identitet & stedsidentitet' },
+            { id: 'place-images', label: '2. Stedsforestillinger & merkevare' },
+            { id: 'rose-modeller', label: '3. Roses tre modeller' },
+            { id: 'innsidere-outsiders', label: '4. Innsidere & utenforstående' },
+            { id: 'aktiviteter', label: '5. Test deg selv & oppgaver' },
+            { id: 'ordliste', label: '6. Sammendrag & Ordliste' },
+            { id: 'kilder', label: '7. Kilder' }
+          ]
+        },
+        {
+          title: '1.3 Fire steder i Norge',
+          href: 'fire-steder.html',
+          sections: [
+            { id: 'innledning', label: '1. Innledning' },
+            { id: 'kragero', label: '2. Kragerø (kystbyen)' },
+            { id: 'gulset', label: '3. Gulset (drabantbyen)' },
+            { id: 'stabekk', label: '4. Stabekk (forstaden)' },
+            { id: 'karasjok', label: '5. Karasjok (samiske senteret)' },
+            { id: 'syntese', label: '6. Sammenligning & syntese' },
+            { id: 'aktiviteter', label: '7. Test deg selv & oppgaver' },
+            { id: 'ordliste', label: '8. Sammendrag & Ordliste' },
+            { id: 'kilder', label: '9. Kilder' }
+          ]
+        }
+      ]
+    },
+    {
+      num: '2',
       title: 'Urfolk',
       href: 'urfolk.html',
       sections: [
@@ -35,7 +82,7 @@
       ]
     },
     {
-      num: '2',
+      num: '3',
       title: 'Norges urfolk',
       href: 'samenes-hjemland.html',
       sections: [
@@ -55,12 +102,12 @@
       ]
     },
     {
-      num: '3',
+      num: '4',
       title: 'Ressurser og muligheter',
       href: 'ressurser.html',
       parts: [
         {
-          title: '3.1 Norges ressursparadoks',
+          title: '4.1 Norges ressursparadoks',
           href: 'ressurser.html',
           sections: [
             { id: 'innledning', label: '1. Ressurser & næringsliv' },
@@ -75,7 +122,7 @@
           ]
         },
         {
-          title: '3.2 Materialstormakt & mineraler',
+          title: '4.2 Materialstormakt & mineraler',
           href: 'mineraler.html',
           sections: [
             { id: 'innledning', label: '1. Innledning' },
@@ -92,12 +139,12 @@
       ]
     },
     {
-      num: '4',
+      num: '5',
       title: 'Velstand',
       href: 'velstand.html',
       parts: [
         {
-          title: '4.1 Hvorfor er vi rike i Norge?',
+          title: '5.1 Hvorfor er vi rike i Norge?',
           href: 'velstand.html',
           sections: [
             { id: 'innledning', label: '1. Innledning' },
@@ -113,7 +160,7 @@
           ]
         },
         {
-          title: '4.2 Fra jordbruk til tjenester',
+          title: '5.2 Fra jordbruk til tjenester',
           href: 'fra-jordbruk-til-tjenester.html',
           sections: [
             { id: 'innledning', label: '1. Innledning' },
@@ -128,7 +175,7 @@
           ]
         },
         {
-          title: '4.3 Næringsliv og bærekraft',
+          title: '5.3 Næringsliv og bærekraft',
           href: 'naeringsliv-og-baerekraft.html',
           sections: [
             { id: 'innledning', label: '1. Innledning' },
@@ -144,12 +191,12 @@
       ]
     },
     {
-      num: '5',
+      num: '6',
       title: 'Utvikling og industrialisering',
       href: 'utviklingsteorier.html',
       parts: [
         {
-          title: '5.1 Utviklingsteorier',
+          title: '6.1 Utviklingsteorier',
           href: 'utviklingsteorier.html',
           sections: [
             { id: 'innledning', label: '1. Innledning' },
@@ -167,7 +214,7 @@
           ]
         },
         {
-          title: '5.2 Kina',
+          title: '6.2 Kina',
           href: 'kina.html',
           sections: [
             { id: 'innledning', label: '1. Innledning' },
@@ -205,6 +252,18 @@
         border-radius: 1rem;
         padding: 1rem;
         box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+      }
+      @view-transition {
+        navigation: auto;
+      }
+      html {
+        color-scheme: light;
+      }
+      html.dark-mode {
+        color-scheme: dark;
+      }
+      h1, h2, h3 {
+        text-wrap: balance;
       }
       html.dark-mode .sg-sidebar-shell {
         background: #10171b !important;
@@ -320,6 +379,10 @@
       html.dark-mode .hover\:bg-stone-50:hover {
         background-color: #334155 !important;
       }
+      html.dark-mode .hover\:bg-nordic-50:hover,
+      html.dark-mode .hover\:bg-nordic-100:hover {
+        background-color: rgba(16, 185, 129, 0.22) !important;
+      }
       html.dark-mode .bg-nordic-50,
       html.dark-mode .bg-nordic-50\/70,
       html.dark-mode .bg-emerald-50,
@@ -380,6 +443,7 @@
       html.dark-mode .text-teal-800,
       html.dark-mode .text-teal-700 { color: #5eead4 !important; }
       html.dark-mode .text-sky-900,
+      html.dark-mode .text-sky-800,
       html.dark-mode .text-sky-700 { color: #7dd3fc !important; }
       html.dark-mode .text-amber-950,
       html.dark-mode .text-amber-950\/90,

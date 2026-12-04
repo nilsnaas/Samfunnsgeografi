@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="nb" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>1.3 Fire steder i Norge – Nils sin samfunnsgeografi</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'], serif: ['Source Serif 4', 'Georgia', 'serif'] },
+          colors: { nordic: { 50: '#f4f7f6', 100: '#e3ebe8', 200: '#c6d8d2', 600: '#1f6f66', 700: '#185952', 800: '#154742', 900: '#123a36' } }
+        }
+      }
+    }
+  </script>
+  <style>
+    body { background-color: #fafaf9; color: #1c1917; font-feature-settings: "cv02", "cv03", "cv04", "cv11"; }
+    .scroll-mt-header { scroll-margin-top: 2rem; }
+    .glossary-term { font-weight: 700; color: #185952; border-bottom: 1.5px dotted #1f6f66; padding: 0 2px; border-radius: 3px; cursor: help; text-align: left; }
+    .glossary-term:hover, .glossary-term:focus-visible { background-color: #e3ebe8; color: #123a36; outline: none; }
+    #glossary-tooltip { transition: opacity 150ms ease, transform 150ms ease; }
+    #glossary-tooltip.hidden-tooltip { opacity: 0; pointer-events: none; transform: translateY(4px); }
+    @media print { aside, header, #mobile-drawer, #reading-progress, #glossary-tooltip, .no-print { display: none !important; } body { background: #fff !important; color: #000 !important; } }
+    html.dark-mode body { background-color: #0b111e !important; color: #e2e8f0 !important; }
+    html.dark-mode header, html.dark-mode aside > div, html.dark-mode #mobile-drawer nav { background-color: #111827 !important; border-color: rgba(148,163,184,0.18) !important; }
+    html.dark-mode .bg-white { background-color: #111827 !important; border-color: rgba(148,163,184,0.18) !important; }
+    html.dark-mode .bg-stone-50, html.dark-mode .bg-stone-100 { background-color: #1e293b !important; border-color: rgba(148,163,184,0.18) !important; }
+    html.dark-mode .bg-nordic-50, html.dark-mode .bg-nordic-50\/70 { background-color: rgba(16,185,129,0.1) !important; border-color: rgba(16,185,129,0.28) !important; }
+    html.dark-mode .text-stone-900, html.dark-mode .text-stone-800 { color: #f1f5f9 !important; }
+    html.dark-mode .text-stone-700, html.dark-mode .text-stone-600 { color: #cbd5e1 !important; }
+    html.dark-mode .text-stone-500 { color: #94a3b8 !important; }
+    html.dark-mode .text-nordic-900, html.dark-mode .text-nordic-800, html.dark-mode .text-nordic-700 { color: #6ee7b7 !important; }
+    html.dark-mode .border-stone-200 { border-color: rgba(148,163,184,0.18) !important; }
+    html.dark-mode .glossary-term { color: #5eead4; border-bottom-color: #2dd4bf; }
+    html.dark-mode .glossary-term:hover { background-color: rgba(45,212,191,0.16); color: #99f6e4; }
+  </style>
+</head>
+<body class="antialiased selection:bg-nordic-100 selection:text-nordic-900">
+
+  <div class="fixed top-0 left-0 right-0 h-1 bg-stone-200 z-50">
+    <div id="reading-progress" class="h-full bg-nordic-600 transition-all duration-150" style="width: 0%"></div>
+  </div>
+
+  <header class="lg:hidden sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-stone-200 px-4 py-3 flex items-center justify-between">
+    <div class="flex items-center gap-3">
+      <div class="w-8 h-8 rounded-lg bg-teal-400 text-stone-900 font-bold text-xs flex items-center justify-center shrink-0">NN</div>
+      <div>
+        <span class="text-[11px] font-semibold uppercase tracking-wider text-nordic-700 block">Kapittel 1.3 · Rom, sted og identitet</span>
+        <span class="font-serif font-bold text-lg text-stone-900 leading-tight block">Fire steder i Norge</span>
+      </div>
+    </div>
+    <div class="flex items-center gap-2">
+      <button type="button" onclick="toggleClassicTheme()" aria-label="Bytt mørk/lys modus" class="theme-toggle-btn p-1.5 rounded-lg border border-stone-300 text-sm hover:bg-stone-100">🌙</button>
+      <button id="mobile-menu-btn" type="button" class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg border border-stone-300 text-sm font-medium text-stone-700 hover:bg-stone-100">Meny</button>
+    </div>
+  </header>
+
+  <div id="mobile-drawer" class="fixed inset-0 z-50 hidden lg:hidden">
+    <div id="mobile-drawer-backdrop" class="fixed inset-0 bg-stone-900/40 backdrop-blur-xs"></div>
+    <nav class="fixed top-0 left-0 bottom-0 w-72 bg-white shadow-xl p-6 overflow-y-auto">
+      <div class="flex items-center justify-between mb-6 pb-4 border-b border-stone-200">
+        <span class="font-serif font-bold text-base text-stone-900">1.3 Fire steder i Norge</span>
+        <button id="mobile-drawer-close" type="button" class="p-1.5 rounded-md text-stone-500">✕</button>
+      </div>
+      <ul id="mobile-nav-list" class="space-y-1 text-sm"></ul>
+    </nav>
+  </div>
+
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 lg:py-12">
+    <div class="lg:grid lg:grid-cols-12 lg:gap-10">
+
+      <aside class="hidden lg:block lg:col-span-3 sticky top-5 self-start">
+        <div class="bg-white border border-stone-200/90 rounded-2xl p-4 shadow-xs">
+          <nav aria-label="Innholdsfortegnelse">
+            <ul id="desktop-nav-list" class="space-y-0.5 text-xs">
+              <li><a href="#innledning" data-target="innledning" class="nav-link block px-2.5 py-1.5 rounded-md text-stone-600">1. Innledning</a></li>
+              <li><a href="#kragero" data-target="kragero" class="nav-link block px-2.5 py-1.5 rounded-md text-stone-600">2. Kragerø (kystbyen)</a></li>
+              <li><a href="#gulset" data-target="gulset" class="nav-link block px-2.5 py-1.5 rounded-md text-stone-600">3. Gulset (drabantbyen)</a></li>
+              <li><a href="#stabekk" data-target="stabekk" class="nav-link block px-2.5 py-1.5 rounded-md text-stone-600">4. Stabekk (forstaden)</a></li>
+              <li><a href="#karasjok" data-target="karasjok" class="nav-link block px-2.5 py-1.5 rounded-md text-stone-600">5. Karasjok (samiske senteret)</a></li>
+              <li><a href="#syntese" data-target="syntese" class="nav-link block px-2.5 py-1.5 rounded-md text-stone-600">6. Sammenligning &amp; syntese</a></li>
+              <li><a href="#aktiviteter" data-target="aktiviteter" class="nav-link block px-2.5 py-1.5 rounded-md text-stone-600">7. Test deg selv &amp; oppgaver</a></li>
+              <li><a href="#ordliste" data-target="ordliste" class="nav-link block px-2.5 py-1.5 rounded-md text-stone-600">8. Sammendrag &amp; Ordliste</a></li>
+              <li><a href="#kilder" data-target="kilder" class="nav-link block px-2.5 py-1.5 rounded-md text-stone-600">9. Kilder</a></li>
+            </ul>
+          </nav>
+        </div>
+      </aside>
+
+      <main class="lg:col-span-9 space-y-16">
+
+        <!-- 1. Innledning -->
+        <section id="innledning" class="scroll-mt-header space-y-6">
+          <div class="space-y-3">
+            <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-nordic-100 text-nordic-800">
+              Kapittel 1.3 · Casestudier &amp; komparativ samfunnsgeografi
+            </span>
+            <h1 class="font-serif text-4xl sm:text-5xl font-bold text-stone-900 tracking-tight leading-tight">
+              Fire steder i Norge: Kystby, drabantby, forstad og samisk senter
+            </h1>
+            <p class="text-lg text-stone-600 leading-relaxed max-w-2xl">
+              Hvordan former næringsliv, demografi og historie helt ulike stedsidentiteter? Her analyserer vi fire kontraster i Norge – med <strong>Kragerø</strong> og <strong>Gulset</strong> i Telemark som hovedeksempler på kystby og drabantby.
+            </p>
+          </div>
+
+          <div class="bg-nordic-50/70 border border-nordic-200 rounded-2xl p-5 space-y-2 text-sm text-stone-700">
+            <p class="text-xs font-bold uppercase tracking-wider text-nordic-800">Læringsmål for dette delkapittelet</p>
+            <ul class="list-disc pl-5 space-y-1">
+              <li>Kunne analysere og sammenligne hvordan fire ulike steder i Norge preges av ulik næring, demografi og stedsidentitet.</li>
+              <li>Kunne bruke teoriene fra 1.1 og 1.2 på konkrete eksempler i Telemark og resten av Norge.</li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- 2. Kragerø -->
+        <section id="kragero" class="scroll-mt-header space-y-6">
+          <div class="border-l-4 border-nordic-600 pl-4">
+            <span class="text-xs font-semibold uppercase tracking-wider text-nordic-700">Sted 1 · Kystbyen i Telemark</span>
+            <h2 class="font-serif text-3xl font-bold text-stone-900 mt-1">Kragerø – trelastby, skjærgård og kystkultur</h2>
+          </div>
+
+          <figure class="overflow-hidden rounded-2xl border border-stone-200 bg-white shadow-xs">
+            <img src="Images/kragero.jpg" alt="Gamle Kragerø ved kaia i Kragerø havn" fetchpriority="high" decoding="async" class="w-full h-auto" />
+            <figcaption class="px-4 py-2.5 text-xs text-stone-500 border-t border-stone-200">
+              Kragerø havn med ferga «Gamle Kragerø». Maritim handel, øysamfunn og kystkultur preger byens identitet. Foto: Wikimedia Commons (CC BY-SA 3.0).
+            </figcaption>
+          </figure>
+
+          <div class="space-y-4 text-stone-700 leading-relaxed">
+            <p>
+              <strong>Kragerø</strong> er en tradisjonsrik kystby helt sør i Telemark, med <strong>10 378 innbyggere</strong> i kommunen ved inngangen til 2026 (rundt 5 500 i selve tettstedet, ifølge SSB). Byens plassering i en dyp og beskyttet skjærgård, der vassdragene fraktet tømmer ned fra de indre Telemarksskogene, gjorde Kragerø til en av Norges viktigste eksporthavner for trelast fra 1600-tallet og gjennom seilskutetiden.
+            </p>
+            <p>
+              Tømmeret ble skipet ut til Nederland, Storbritannia og Danmark, og velstanden la grunnlaget for den trange, hvitmalte trehusbebyggelsen, sjøbodene og bygårder som Tollboden og Wiborggården. I dag er tømmerhandelen historie, og stedet preges av tjenestenæringer, kystkultur og sterk sesongbasert sommerturisme – en tydelig illustrasjon på hvordan <button type="button" class="glossary-term" data-term="place-images">stedsforestillingen</button> som «sommeridyll» kan stå i kontrast til hverdagen for fastboende året rundt.
+            </p>
+          </div>
+        </section>
+
+        <!-- 3. Gulset -->
+        <section id="gulset" class="scroll-mt-header space-y-6">
+          <div class="border-l-4 border-nordic-600 pl-4">
+            <span class="text-xs font-semibold uppercase tracking-wider text-nordic-700">Sted 2 · Drabantbyen i Skien</span>
+            <h2 class="font-serif text-3xl font-bold text-stone-900 mt-1">Gulset – fra industridrabantby til flerkulturelt nærmiljø</h2>
+          </div>
+
+          <figure class="overflow-hidden rounded-2xl border border-stone-200 bg-white shadow-xs">
+            <img src="Images/gulset.jpg" alt="Boligblokk på Stigeråsen på Gulset i Skien" loading="lazy" decoding="async" class="w-full h-auto" />
+            <figcaption class="px-4 py-2.5 text-xs text-stone-500 border-t border-stone-200">
+              Blokkbebyggelse på Stigeråsen på Gulset i Skien. Bydelen ble planlagt og bygget ut i etterkrigstiden for industriarbeidere i Grenland. Foto: Wikimedia Commons (CC BY-SA 3.0).
+            </figcaption>
+          </figure>
+
+          <div class="space-y-4 text-stone-700 leading-relaxed">
+            <p>
+              <strong>Gulset</strong> ligger på en ås vest for Skien sentrum og er i dag byens folkerikeste bydel med rundt <strong>6 500–8 000+ innbyggere</strong> (avhengig av grunnkretsinndeling). Etter kommunesammenslåingen i 1964 vokste Gulset raskt fram gjennom 1960-, 70- og 80-tallet som Skiens store <button type="button" class="glossary-term" data-term="drabantby">drabantby</button> – med blokker, rekkehus, eneboliger og eget bydelssenter (Gulsetsenteret), skoler og kirke.
+            </p>
+            <p>
+              Veksten på Gulset var et direkte resultat av industrieventyret i Grenland: Tusenvis av arbeidere og funksjonærer ved <strong>Norsk Hydro på Herøya</strong> og papirfabrikken <strong>Union</strong> i Skien trengte moderne boliger. I de senere tiårene har demografien endret seg, og Gulset har – i likhet med drabantbyer som Furuset i Oslo – blitt et <strong>flerkulturelt boområde</strong> med høyere andel innbyggere med innvandrerbakgrunn enn snittet i Telemark.
+            </p>
+            <p>
+              Utad har drabantbyen tidvis møtt forenklede stedsforestillinger, men for innbyggerne selv fungerer hverdagsarenaer som <strong>Gulset Idrettsforening</strong>, <strong>Gulset Nærmiljøsenter</strong>, Gulset ungdomsskole (Grenlands største) og nærheten til Gulsetmarka som sterke kilder til trygghet og <button type="button" class="glossary-term" data-term="stedsfolelse">stedsfølelse</button>.
+            </p>
+          </div>
+        </section>
+
+        <!-- 4. Stabekk -->
+        <section id="stabekk" class="scroll-mt-header space-y-6">
+          <div class="border-l-4 border-nordic-600 pl-4">
+            <span class="text-xs font-semibold uppercase tracking-wider text-nordic-700">Sted 3 · Forstaden i Bærum</span>
+            <h2 class="font-serif text-3xl font-bold text-stone-900 mt-1">Stabekk – et velstående strøk vest for Oslo</h2>
+          </div>
+
+          <figure class="overflow-hidden rounded-2xl border border-stone-200 bg-white shadow-xs">
+            <img src="Images/stabekk.jpg" alt="Stabekk sentrum i Bærum kommune" loading="lazy" decoding="async" class="w-full h-auto" />
+            <figcaption class="px-4 py-2.5 text-xs text-stone-500 border-t border-stone-200">
+              Stabekk i Bærum. Jernbanen fra 1870-tallet gjorde området til en pendlerforstad med store villaer og høy sosioøkonomisk status. Foto: Public Domain / Wikimedia Commons.
+            </figcaption>
+          </figure>
+
+          <div class="space-y-4 text-stone-700 leading-relaxed">
+            <p>
+              <strong>Stabekk</strong> er et etablert forstadsområde i Bærum, rett vest for Oslo. Området skjøt fart etter åpningen av jernbanen på <strong>1870-tallet</strong>, som gjorde det mulig å pendle inn til hovedstaden – et klassisk eksempel på hvordan endret <button type="button" class="glossary-term" data-term="relativt-rom">relativ avstand</button> skaper nye boligstrøk.
+            </p>
+            <p>
+              Utbyggingen befestet det historiske skillet mellom Oslos østkant og vestkant, med store villaer og frodige hager. <strong>Stabekk videregående skole</strong> (grunnlagt 1923) har i over hundre år vært en viktig arena for å videreføre <button type="button" class="glossary-term" data-term="sosioekonomisk-status">sosioøkonomisk status</button> og kulturell kapital, samtidig som stedet møter nasjonale stereotypier som «bærumsungdom». I Grenland kan Stabekk sammenlignes med historisk ressurssterke villastrøk som <strong>Frogner</strong> og <strong>Falkum</strong> i Skien.
+            </p>
+          </div>
+        </section>
+
+        <!-- 5. Karasjok -->
+        <section id="karasjok" class="scroll-mt-header space-y-6">
+          <div class="border-l-4 border-nordic-600 pl-4">
+            <span class="text-xs font-semibold uppercase tracking-wider text-nordic-700">Sted 4 · Det samiske episenteret</span>
+            <h2 class="font-serif text-3xl font-bold text-stone-900 mt-1">Karasjok – politisk og kulturelt sentrum i Sápmi</h2>
+          </div>
+
+          <figure class="overflow-hidden rounded-2xl border border-stone-200 bg-white shadow-xs">
+            <img src="Images/sametinget.jpg" alt="Sametinget i Karasjok med sin lavvu-inspirerte arkitektur" loading="lazy" decoding="async" class="w-full h-auto" />
+            <figcaption class="px-4 py-2.5 text-xs text-stone-500 border-t border-stone-200">
+              Sametinget i Karasjok (åpnet 2000). Arkitekturen er inspirert av en tradisjonell samisk lavvu. Foto: Wikimedia Commons (åpen lisens).
+            </figcaption>
+          </figure>
+
+          <div class="space-y-4 text-stone-700 leading-relaxed">
+            <p>
+              <strong>Karasjok (Kárášjohka)</strong> på Finnmarksvidda har <strong>2 524 innbyggere</strong> ved inngangen til 2026 (SSB) og om lag 80 % nordsamiskspråklig befolkning. Med opprettelsen av Sametinget (1989) og parlamentsbygningen fra 2000 – samt NRK Sápmi og samiske skoler – har Karasjok befestet sin rolle som det politiske og kulturelle episenteret i Sápmi.
+            </p>
+            <p>
+              Tradisjonelle næringer som reindrift, laksefiske og utmarksbruk former den emosjonelle stedsfølelsen, sammen med joik og <em>duodji</em> (tradisjonelt håndverk). I Telemark kan Karasjok sammenlignes med rurale dalfører i Vest-Telemark – som <strong>Vinje, Tokke og Seljord</strong> – som også har en sterk distriktsidentitet knyttet til folkekultur, tradisjonsmusikk (slåttespill og kveding) og nynorsk skriftspråk.
+            </p>
+          </div>
+        </section>
+
+        <!-- 6. Sammenligning & syntese -->
+        <section id="syntese" class="scroll-mt-header space-y-6">
+          <div class="border-l-4 border-nordic-600 pl-4">
+            <span class="text-xs font-semibold uppercase tracking-wider text-nordic-700">Del 5 · Komparativ analyse</span>
+            <h2 class="font-serif text-3xl font-bold text-stone-900 mt-1">Sammenligning av de fire stedene</h2>
+          </div>
+
+          <!-- Infografikk 1.3: Fire kontraster i Norge -->
+          <div class="bg-white border border-stone-200 rounded-2xl p-6 shadow-xs space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-stone-200 pb-3">
+              <div>
+                <span class="text-[11px] font-bold uppercase tracking-wider text-nordic-700 block">Infografikk 1.3 · Visuell oversikt</span>
+                <h3 class="font-serif text-xl font-bold text-stone-900">Stedsidentitet: Fire kontraster i Norge</h3>
+              </div>
+              <span class="text-xs font-medium px-2.5 py-0.5 rounded-full bg-nordic-50 text-nordic-800 border border-nordic-200">Telemark + Norge</span>
+            </div>
+            <div class="grid sm:grid-cols-2 gap-3 text-xs">
+              <div class="bg-sky-50/60 border border-sky-200 rounded-xl p-4 space-y-1.5">
+                <p class="font-bold text-sky-900 text-sm">⚓ 1. Kragerø (Kystbyen)</p>
+                <p class="text-stone-700"><strong>Særpreg:</strong> Hvitmalt trehusbebyggelse, skjærgård og maritim havn.</p>
+                <p class="text-stone-700"><strong>Identitet:</strong> Fra tømmereksport til kystkultur og sommerturisme (10 378 innb.).</p>
+              </div>
+              <div class="bg-emerald-50/70 border border-emerald-200 rounded-xl p-4 space-y-1.5">
+                <p class="font-bold text-emerald-800 text-sm">🏘️ 2. Gulset (Drabantbyen)</p>
+                <p class="text-stone-700"><strong>Særpreg:</strong> Etterkrigsblokker, rekkehus og Gulsetmarka i Skien.</p>
+                <p class="text-stone-700"><strong>Identitet:</strong> Arbeiderhistorie (Hydro/Union), flerkulturelt mangfold og idrettslag.</p>
+              </div>
+              <div class="bg-amber-50/70 border border-amber-200 rounded-xl p-4 space-y-1.5">
+                <p class="font-bold text-amber-900 text-sm">🏡 3. Stabekk (Forstaden)</p>
+                <p class="text-stone-700"><strong>Særpreg:</strong> Herskapelige villaer langs jernbanen i Bærum (Oslo vest).</p>
+                <p class="text-stone-700"><strong>Identitet:</strong> Høy sosioøkonomisk status og kulturell kapital (jf. Frogner/Falkum i Skien).</p>
+              </div>
+              <div class="bg-rose-50/70 border border-rose-200 rounded-xl p-4 space-y-1.5">
+                <p class="font-bold text-rose-800 text-sm">🏛️ 4. Karasjok (Samiske senteret)</p>
+                <p class="text-stone-700"><strong>Særpreg:</strong> Finnmarksvidda, Sametinget (lavvu-arkitektur) og NRK Sápmi.</p>
+                <p class="text-stone-700"><strong>Identitet:</strong> Ca. 80 % nordsamiskspråklig, reindrift og duodji (jf. Vest-Telemark).</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="overflow-x-auto bg-white border border-stone-200 rounded-2xl shadow-xs">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+              <thead>
+                <tr class="bg-stone-50 border-b border-stone-200 text-stone-800">
+                  <th class="p-4 font-bold">Sted</th>
+                  <th class="p-4 font-bold">Type og folketall</th>
+                  <th class="p-4 font-bold">Dominerende arenaer</th>
+                  <th class="p-4 font-bold">Stedsidentitet / symboler</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-stone-200 text-stone-700">
+                <tr>
+                  <td class="p-4 font-semibold text-nordic-800">Kragerø</td>
+                  <td class="p-4">Kystby i Telemark. 10 378 innb. i kommunen (2026).</td>
+                  <td class="p-4">Havna, skjærgården, småbåt- og turistnæring, historisk trehussentrum.</td>
+                  <td class="p-4">Tømmer- og seilskutehistorie, hvitmalte trehus, maritim kystkultur og sommeridyll.</td>
+                </tr>
+                <tr>
+                  <td class="p-4 font-semibold text-nordic-800">Gulset</td>
+                  <td class="p-4">Drabantby i Skien. Ca. 6 500–8 000+ innb.</td>
+                  <td class="p-4">Gulsetsenteret, Gulset IF, nærmiljøsenteret, skolene og Gulsetmarka.</td>
+                  <td class="p-4">Arbeiderhistorie (Hydro/Union), flerkulturelt mangfold, sterkt idretts- og nærmiljøsamhold.</td>
+                </tr>
+                <tr>
+                  <td class="p-4 font-semibold text-nordic-800">Stabekk</td>
+                  <td class="p-4">Velstående forstad i Bærum, Oslo vest.</td>
+                  <td class="p-4">Stabekk VGS, villahager, jernbanestasjonen, Stabekk kino, nærliggende Nadderud stadion.</td>
+                  <td class="p-4">Høy sosioøkonomisk status, kulturell kapital, forstadsidyll og nasjonale stereotypier.</td>
+                </tr>
+                <tr>
+                  <td class="p-4 font-semibold text-nordic-800">Karasjok</td>
+                  <td class="p-4">Samisk kommunesenter i Finnmark. 2 524 innb. (2026).</td>
+                  <td class="p-4">Sametinget, NRK Sápmi, reinbeiteområder, Kárášjohka-elva.</td>
+                  <td class="p-4">Nordsamisk språk (ca. 80 %), lavvu-arkitektur, kofte, joik, duodji og samisk selvstyre.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- 7. Test deg selv & oppgaver -->
+        <section id="aktiviteter" class="scroll-mt-header space-y-6">
+          <div class="border-l-4 border-nordic-600 pl-4">
+            <span class="text-xs font-semibold uppercase tracking-wider text-nordic-700">Del 6 · Aktiv læring</span>
+            <h2 class="font-serif text-3xl font-bold text-stone-900 mt-1">Test deg selv og diskusjon</h2>
+          </div>
+
+          <div class="bg-white border border-stone-200 rounded-2xl p-6 sm:p-8 shadow-xs space-y-6">
+            <h3 class="font-serif text-xl font-bold text-stone-900">Quiz: Fire steder i Norge</h3>
+            <div id="quiz-container" class="space-y-6"></div>
+          </div>
+
+          <div class="bg-nordic-50/70 border border-nordic-200 rounded-2xl p-6 sm:p-8 space-y-3">
+            <h3 class="font-serif text-xl font-bold text-nordic-900">Refleksjonsspørsmål</h3>
+            <ol class="list-decimal list-inside space-y-2 text-sm text-stone-700 leading-relaxed">
+              <li>Hvordan har endringer i <strong>næringslivet</strong> formet både Kragerø (fra tømmer til turisme) og Gulset (fra industriboliger for Hydro/Union til flerkulturell bydel)?</li>
+              <li>Sammenlign <strong>Stabekk</strong> og <strong>Gulset</strong> ved hjelp av Rob Shields' begrep <em>place-images</em>: Hvilke stereotypier møter de to stedene utenfra, og hvordan skiller de seg fra innsidernes opplevelse?</li>
+            </ol>
+          </div>
+        </section>
+
+        <!-- 8. Ordliste -->
+        <section id="ordliste" class="scroll-mt-header space-y-6">
+          <div class="border-l-4 border-nordic-600 pl-4">
+            <span class="text-xs font-semibold uppercase tracking-wider text-nordic-700">Del 7 · Ordliste</span>
+            <h2 class="font-serif text-3xl font-bold text-stone-900 mt-1">Viktige begreper</h2>
+          </div>
+          <div id="glossary-grid" class="grid sm:grid-cols-2 gap-4"></div>
+        </section>
+
+        <!-- 9. Kilder -->
+        <section id="kilder" class="scroll-mt-header pb-16 space-y-6">
+          <div class="no-print bg-white border border-stone-200 rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex flex-wrap items-center gap-2">
+              <a href="stedsidentitet.html" class="px-3 py-1.5 rounded-lg bg-nordic-50 hover:bg-nordic-100 border border-nordic-200 text-xs font-semibold text-nordic-800">← 1.2 Stedsidentitet</a>
+              <span class="px-3 py-1.5 rounded-lg bg-nordic-100 text-xs font-semibold text-nordic-900">1.3 Fire steder i Norge</span>
+              <a href="urfolk.html" class="px-3 py-1.5 rounded-lg bg-nordic-50 hover:bg-nordic-100 border border-nordic-200 text-xs font-semibold text-nordic-800">Kapittel 2: Urfolk →</a>
+            </div>
+            <button type="button" onclick="window.print()" class="px-3.5 py-1.5 rounded-lg bg-nordic-700 hover:bg-nordic-800 text-xs font-semibold text-white">📄 Last ned som PDF</button>
+          </div>
+          <div class="bg-stone-100 border border-stone-200 rounded-2xl p-6 text-xs text-stone-600 space-y-1.5">
+            <h2 class="font-serif text-xl font-bold text-stone-900 mb-2">Kilder</h2>
+            <ul class="list-disc list-inside space-y-1">
+              <li>Naas, Nils (2026). <em>Rom, sted og identitet – En innføring i samfunnsgeografisk tenkning</em>. Hjalmar Johansen VGS, Skien.</li>
+              <li>Statistisk sentralbyrå (SSB, 2025–2026) – innbyggertall for Kragerø (10 378) og Karasjok (2 524).</li>
+              <li>Store norske leksikon / Skiensatlas / Herøya Industripark – bakgrunn om Kragerø, Gulset, Norsk Hydro og Union.</li>
+              <li>Bilder: Wikimedia Commons (Public Domain / CC BY-SA 3.0 / åpen lisens).</li>
+            </ul>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <div id="glossary-tooltip" role="tooltip" class="hidden-tooltip fixed z-50 max-w-xs bg-stone-900 text-stone-100 text-xs rounded-xl p-3.5 shadow-xl border border-stone-700">
+    <div class="flex items-start justify-between gap-2 mb-1">
+      <strong id="tooltip-title" class="text-emerald-300 font-semibold"></strong>
+      <button type="button" id="tooltip-close" aria-label="Lukk begrep" class="text-stone-400 hover:text-white leading-none">✕</button>
+    </div>
+    <p id="tooltip-body" class="text-stone-200 leading-relaxed"></p>
+  </div>
+
+  <script>
+    const GLOSSARY = {
+      'place-images': { title: 'Stedsforestillinger (Place-images)', definition: 'Mentale bilder og stereotypier av steder formet gjennom medier, rykter og kultur (Rob Shields).' },
+      'drabantby': { title: 'Drabantby', definition: 'En planlagt boligbydel eller forstad utenfor bykjernen, ofte bygget i etterkrigstiden med blokker, grøntområder og eget lokalsenter.' },
+      'stedsfolelse': { title: 'Stedsfølelse (Sense of Place)', definition: 'Den emosjonelle tilknytningen, tryggheten og tilhørigheten mennesker opplever til et sted.' },
+      'relativt-rom': { title: 'Relativt rom', definition: 'Avstander målt i reisetid, kostnad og tilgjengelighet – som jernbanen fra Stabekk inn til Oslo.' },
+      'sosioekonomisk-status': { title: 'Sosioøkonomisk status', definition: 'En gruppes eller et områdes posisjon i samfunnet basert på inntekt, utdanning og yrke.' }
+    };
+    const gg = document.getElementById('glossary-grid');
+    Object.values(GLOSSARY).forEach(item => {
+      const c = document.createElement('div'); c.className = 'bg-white border border-stone-200 rounded-xl p-5 shadow-xs';
+      c.innerHTML = `<dt class="font-serif font-bold text-lg text-nordic-800 mb-1.5">${item.title}</dt><dd class="text-sm text-stone-700 leading-relaxed">${item.definition}</dd>`;
+      gg.appendChild(c);
+    });
+    const tooltip = document.getElementById('glossary-tooltip'), tt = document.getElementById('tooltip-title'), tb = document.getElementById('tooltip-body');
+    function showTooltip(btn) {
+      const d = GLOSSARY[btn.dataset.term]; if (!d) return;
+      tt.textContent = d.title; tb.textContent = d.definition; tooltip.classList.remove('hidden-tooltip');
+      const r = btn.getBoundingClientRect(), tr = tooltip.getBoundingClientRect();
+      let top = r.bottom + 8, left = Math.min(Math.max(12, r.left), window.innerWidth - tr.width - 12);
+      if (top + tr.height > window.innerHeight - 12) top = r.top - tr.height - 8;
+      tooltip.style.top = `${top}px`; tooltip.style.left = `${left}px`;
+    }
+    document.querySelectorAll('.glossary-term').forEach(b => b.addEventListener('click', e => { e.stopPropagation(); showTooltip(b); }));
+    document.getElementById('tooltip-close').addEventListener('click', () => tooltip.classList.add('hidden-tooltip'));
+    document.addEventListener('click', e => { if (!tooltip.contains(e.target) && !e.target.classList.contains('glossary-term')) tooltip.classList.add('hidden-tooltip'); });
+
+    const QUIZ = [
+      { q: '1. Hvilken næring la historisk grunnlaget for den hvitmalte trehusbebyggelsen i Kragerø?', options: ['Oljeraffineri', 'Tømmereksport og seilskutefart', 'Jernbanedrift'], correct: 1, feedback: 'Riktig! Tømmereksport til bl.a. Nederland og Storbritannia skapte stor velstand i Kragerø.' },
+      { q: '2. Hvorfor ble drabantbyen Gulset i Skien bygget ut så raskt fra 1960-tallet?', options: ['For å huse industriarbeidere og familier knyttet til bl.a. Norsk Hydro og Union', 'Som ferieområde for turister fra Oslo', 'På grunn av gullfunn i Telemark'], correct: 0, feedback: 'Riktig! Industriekspansjonen i Grenland skapte stort behov for nye boligfelt på Gulset.' }
+    ];
+    const qc = document.getElementById('quiz-container');
+    QUIZ.forEach(item => {
+      const wrap = document.createElement('div'); wrap.className = 'border border-stone-200 rounded-xl p-4 space-y-3 bg-stone-50/70';
+      wrap.innerHTML = `<p class="font-semibold text-sm text-stone-900">${item.q}</p>`;
+      const opts = document.createElement('div'); opts.className = 'space-y-2';
+      const fb = document.createElement('p'); fb.className = 'text-xs hidden pt-1 font-medium';
+      item.options.forEach((opt, i) => {
+        const btn = document.createElement('button'); btn.type = 'button';
+        btn.className = 'w-full text-left px-3.5 py-2 rounded-lg border border-stone-200 bg-white hover:bg-nordic-50 text-xs sm:text-sm text-stone-800 transition-colors';
+        btn.textContent = opt;
+        btn.addEventListener('click', () => {
+          opts.querySelectorAll('button').forEach((b, bi) => { b.disabled = true; if (bi === item.correct) b.classList.add('border-emerald-500', 'bg-emerald-50/70', 'font-semibold'); else if (bi === i) b.classList.add('border-rose-400', 'bg-rose-50/70'); });
+          fb.textContent = i === item.correct ? item.feedback : 'Ikke helt – se det grønne alternativet over.';
+          fb.classList.remove('hidden'); fb.classList.add(i === item.correct ? 'text-emerald-700' : 'text-rose-700');
+        });
+        opts.appendChild(btn);
+      });
+      wrap.appendChild(opts); wrap.appendChild(fb); qc.appendChild(wrap);
+    });
+
+    document.getElementById('mobile-nav-list').innerHTML = document.getElementById('desktop-nav-list').innerHTML;
+    const md = document.getElementById('mobile-drawer');
+    document.getElementById('mobile-menu-btn').addEventListener('click', () => md.classList.remove('hidden'));
+    document.getElementById('mobile-drawer-close').addEventListener('click', () => md.classList.add('hidden'));
+    document.getElementById('mobile-drawer-backdrop').addEventListener('click', () => md.classList.add('hidden'));
+    function applyClassicTheme(d) { document.documentElement.classList.toggle('dark-mode', d); document.querySelectorAll('.theme-toggle-btn').forEach(b => b.textContent = d ? '☀️' : '🌙'); }
+    function toggleClassicTheme() { const n = !document.documentElement.classList.contains('dark-mode'); localStorage.setItem('samfgeo_classic_dark', n ? '1' : '0'); applyClassicTheme(n); }
+    if (localStorage.getItem('samfgeo_classic_dark') === '1') applyClassicTheme(true);
+  </script>
+  <script src="nav.js"></script>
+</body>
+</html>

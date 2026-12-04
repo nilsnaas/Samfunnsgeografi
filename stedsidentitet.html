@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="nb" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>1.2 Stedsidentitet – Nils sin samfunnsgeografi</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'], serif: ['Source Serif 4', 'Georgia', 'serif'] },
+          colors: { nordic: { 50: '#f4f7f6', 100: '#e3ebe8', 200: '#c6d8d2', 600: '#1f6f66', 700: '#185952', 800: '#154742', 900: '#123a36' } }
+        }
+      }
+    }
+  </script>
+  <style>
+    body { background-color: #fafaf9; color: #1c1917; font-feature-settings: "cv02", "cv03", "cv04", "cv11"; }
+    .scroll-mt-header { scroll-margin-top: 2rem; }
+    .glossary-term { font-weight: 700; color: #185952; border-bottom: 1.5px dotted #1f6f66; padding: 0 2px; border-radius: 3px; cursor: help; text-align: left; }
+    .glossary-term:hover, .glossary-term:focus-visible { background-color: #e3ebe8; color: #123a36; outline: none; }
+    #glossary-tooltip { transition: opacity 150ms ease, transform 150ms ease; }
+    #glossary-tooltip.hidden-tooltip { opacity: 0; pointer-events: none; transform: translateY(4px); }
+    @media print { aside, header, #mobile-drawer, #reading-progress, #glossary-tooltip, .no-print { display: none !important; } body { background: #fff !important; color: #000 !important; } }
+    html.dark-mode body { background-color: #0b111e !important; color: #e2e8f0 !important; }
+    html.dark-mode header, html.dark-mode aside > div, html.dark-mode #mobile-drawer nav { background-color: #111827 !important; border-color: rgba(148,163,184,0.18) !important; }
+    html.dark-mode .bg-white { background-color: #111827 !important; border-color: rgba(148,163,184,0.18) !important; }
+    html.dark-mode .bg-stone-50, html.dark-mode .bg-stone-100 { background-color: #1e293b !important; border-color: rgba(148,163,184,0.18) !important; }
+    html.dark-mode .bg-nordic-50, html.dark-mode .bg-nordic-50\/70 { background-color: rgba(16,185,129,0.1) !important; border-color: rgba(16,185,129,0.28) !important; }
+    html.dark-mode .text-stone-900, html.dark-mode .text-stone-800 { color: #f1f5f9 !important; }
+    html.dark-mode .text-stone-700, html.dark-mode .text-stone-600 { color: #cbd5e1 !important; }
+    html.dark-mode .text-stone-500 { color: #94a3b8 !important; }
+    html.dark-mode .text-nordic-900, html.dark-mode .text-nordic-800, html.dark-mode .text-nordic-700 { color: #6ee7b7 !important; }
+    html.dark-mode .border-stone-200 { border-color: rgba(148,163,184,0.18) !important; }
+    html.dark-mode .glossary-term { color: #5eead4; border-bottom-color: #2dd4bf; }
+    html.dark-mode .glossary-term:hover { background-color: rgba(45,212,191,0.16); color: #99f6e4; }
+  </style>
+</head>
+<body class="antialiased selection:bg-nordic-100 selection:text-nordic-900">
+
+  <div class="fixed top-0 left-0 right-0 h-1 bg-stone-200 z-50">
+    <div id="reading-progress" class="h-full bg-nordic-600 transition-all duration-150" style="width: 0%"></div>
+  </div>
+
+  <header class="lg:hidden sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-stone-200 px-4 py-3 flex items-center justify-between">
+    <div class="flex items-center gap-3">
+      <div class="w-8 h-8 rounded-lg bg-teal-400 text-stone-900 font-bold text-xs flex items-center justify-center shrink-0">NN</div>
+      <div>
+        <span class="text-[11px] font-semibold uppercase tracking-wider text-nordic-700 block">Kapittel 1.2 · Rom, sted og identitet</span>
+        <span class="font-serif font-bold text-lg text-stone-900 leading-tight block">Stedsidentitet</span>
+      </div>
+    </div>
+    <div class="flex items-center gap-2">
+      <button type="button" onclick="toggleClassicTheme()" aria-label="Bytt mørk/lys modus" class="theme-toggle-btn p-1.5 rounded-lg border border-stone-300 text-sm hover:bg-stone-100">🌙</button>
+      <button id="mobile-menu-btn" type="button" class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg border border-stone-300 text-sm font-medium text-stone-700 hover:bg-stone-100">Meny</button>
+    </div>
+  </header>
+
+  <div id="mobile-drawer" class="fixed inset-0 z-50 hidden lg:hidden">
+    <div id="mobile-drawer-backdrop" class="fixed inset-0 bg-stone-900/40 backdrop-blur-xs"></div>
+    <nav class="fixed top-0 left-0 bottom-0 w-72 bg-white shadow-xl p-6 overflow-y-auto">
+      <div class="flex items-center justify-between mb-6 pb-4 border-b border-stone-200">
+        <span class="font-serif font-bold text-base text-stone-900">1.2 Stedsidentitet</span>
+        <button id="mobile-drawer-close" type="button" class="p-1.5 rounded-md text-stone-500">✕</button>
+      </div>
+      <ul id="mobile-nav-list" class="space-y-1 text-sm"></ul>
+    </nav>
+  </div>
+
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 lg:py-12">
+    <div class="lg:grid lg:grid-cols-12 lg:gap-10">
+
+      <aside class="hidden lg:block lg:col-span-3 sticky top-5 self-start">
+        <div class="bg-white border border-stone-200/90 rounded-2xl p-4 shadow-xs">
+          <nav aria-label="Innholdsfortegnelse">
+            <ul id="desktop-nav-list" class="space-y-0.5 text-xs">
+              <li><a href="#innledning" data-target="innledning" class="nav-link block px-2.5 py-1.5 rounded-md text-stone-600">1. Identitet &amp; stedsidentitet</a></li>
+              <li><a href="#place-images" data-target="place-images" class="nav-link block px-2.5 py-1.5 rounded-md text-stone-600">2. Stedsforestillinger &amp; merkevare</a></li>
+              <li><a href="#rose-modeller" data-target="rose-modeller" class="nav-link block px-2.5 py-1.5 rounded-md text-stone-600">3. Roses tre modeller</a></li>
+              <li><a href="#innsidere-outsiders" data-target="innsidere-outsiders" class="nav-link block px-2.5 py-1.5 rounded-md text-stone-600">4. Innsidere &amp; utenforstående</a></li>
+              <li><a href="#aktiviteter" data-target="aktiviteter" class="nav-link block px-2.5 py-1.5 rounded-md text-stone-600">5. Test deg selv &amp; oppgaver</a></li>
+              <li><a href="#ordliste" data-target="ordliste" class="nav-link block px-2.5 py-1.5 rounded-md text-stone-600">6. Sammendrag &amp; Ordliste</a></li>
+              <li><a href="#kilder" data-target="kilder" class="nav-link block px-2.5 py-1.5 rounded-md text-stone-600">7. Kilder</a></li>
+            </ul>
+          </nav>
+        </div>
+      </aside>
+
+      <main class="lg:col-span-9 space-y-16">
+
+        <!-- 1. Identitet & stedsidentitet -->
+        <section id="innledning" class="scroll-mt-header space-y-6">
+          <div class="space-y-3">
+            <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-nordic-100 text-nordic-800">
+              Kapittel 1.2 · Rom, sted og identitet
+            </span>
+            <h1 class="font-serif text-4xl sm:text-5xl font-bold text-stone-900 tracking-tight leading-tight">
+              Stedsidentitet: Forestillinger, maktforhold og tilknytning
+            </h1>
+            <p class="text-lg text-stone-600 leading-relaxed max-w-2xl">
+              Hvorfor kan det samme stedet oppleves som trygt og hjemmekoselig for én person, og trangt eller fremmedgjørende for en annen?
+            </p>
+          </div>
+
+          <div class="bg-nordic-50/70 border border-nordic-200 rounded-2xl p-5 space-y-2 text-sm text-stone-700">
+            <p class="text-xs font-bold uppercase tracking-wider text-nordic-800">Læringsmål for dette delkapittelet</p>
+            <ul class="list-disc pl-5 space-y-1">
+              <li>Forstå hvordan personlig identitet og <button type="button" class="glossary-term" data-term="stedsidentitet">stedsidentitet</button> henger sammen.</li>
+              <li>Kunne forklare forskjellen på Rob Shields' <button type="button" class="glossary-term" data-term="place-images">stedsforestillinger (place-images)</button>, <button type="button" class="glossary-term" data-term="place-branding">merkevarebygging</button> og Gillian Roses stedsfølelsesmodeller.</li>
+            </ul>
+          </div>
+
+          <div class="bg-white border border-stone-200 rounded-2xl p-6 shadow-xs space-y-4 text-stone-700 leading-relaxed">
+            <h2 class="font-serif text-2xl font-bold text-stone-900">1. Hva er identitet og stedsidentitet?</h2>
+            <p>
+              <strong>Identitet</strong> beskriver en persons eller et fellesskaps egen oppfatning av hvem man er – en kombinasjon av medfødte grupper (som nasjonalitet og etnisitet) og selvvalgte roller (som idrettsutøver, musiker eller samfunnsgeograf).
+            </p>
+            <p>
+              <button type="button" class="glossary-term" data-term="stedsidentitet">Stedsidentitet</button> beskriver kjennetegnene som gjør et bestemt sted unikt. Det viktigste ved stedsidentiteten er at den er <button type="button" class="glossary-term" data-term="intersubjektiv">intersubjektiv</button>: Den er ikke oppfunnet av én person eller vedtatt i et kommunestyre, men oppstår som en felles, delt oppfatning i en større gruppe gjennom hverdagsliv og felles praksis.
+            </p>
+            <p class="text-sm text-stone-600">
+              Holdningen vår til et sted endrer seg ofte gjennom <strong>livsfasene</strong>: For en ungdom kan hjembygda føles trang og fattig på muligheter, mens når den samme personen stifter familie som voksen, blir trygghet, natur og rimelige boliger plutselig det ideelle utgangspunktet for det gode liv.
+            </p>
+          </div>
+        </section>
+
+        <!-- 2. Stedsforestillinger & merkevare -->
+        <section id="place-images" class="scroll-mt-header space-y-6">
+          <div class="border-l-4 border-nordic-600 pl-4">
+            <span class="text-xs font-semibold uppercase tracking-wider text-nordic-700">Del 1 · Rob Shields &amp; Place Branding</span>
+            <h2 class="font-serif text-3xl font-bold text-stone-900 mt-1">Stedsforestillinger og steder som merkevare</h2>
+          </div>
+
+          <div class="space-y-4 text-stone-700 leading-relaxed">
+            <p>
+              Sosiologen <strong>Rob Shields</strong> utviklet begrepet <button type="button" class="glossary-term" data-term="place-images">«place-images» (stedsforestillinger)</button> om de mentale bildene vi danner oss av steder – ofte uten å ha vært der selv. Slike bilder bygges ofte på forenklinger og stereotypier i medier og popkultur (for eksempel «trendy» New York, «regntunge» Bergen eller Drammens gamle stempel som grå industriby).
+            </p>
+          </div>
+
+          <!-- Case-studie: Bø -->
+          <div class="bg-amber-50/70 border border-amber-200 rounded-2xl p-6 space-y-4">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-amber-800">Case-studie · Telemark</span>
+              <h3 class="font-serif text-xl font-bold text-amber-900 mt-0.5">Rånekulturen i Bø i Telemark</h3>
+            </div>
+            <figure class="overflow-hidden rounded-xl border border-amber-200 bg-white">
+              <img src="Images/ranekultur-volvo.jpg" alt="Klassisk Volvo 240 – et symbol på norsk bil- og rånekultur" fetchpriority="high" decoding="async" class="w-full h-auto" />
+              <figcaption class="px-3.5 py-2 text-xs text-stone-500 border-t border-stone-200">
+                Klassisk Volvo 240 – et av de sterkeste symbolene på norsk råne- og bilkultur, kjent fra bl.a. Bø i Telemark og TV-serien <em>Rådebank</em>. Foto: Wikimedia Commons (CC BY-SA 4.0).
+              </figcaption>
+            </figure>
+            <p class="text-sm text-stone-700 leading-relaxed">
+              Bø har lenge hatt en sterk stedsforestilling som Norges «rånehovedstad», forsterket gjennom TV-serien <em>Rådebank</em>. Denne kulturen oppleves helt ulikt fra to perspektiver:
+            </p>
+            <div class="grid md:grid-cols-2 gap-3 text-sm">
+              <div class="bg-white border border-amber-200 rounded-xl p-4">
+                <p class="font-bold text-stone-900 mb-1">Innsiderperspektivet (Insiders)</p>
+                <p class="text-stone-600 text-xs sm:text-sm">For «rånerne» gir bilkulturen tilhørighet, frihet og sosial trygghet – de mestrer spillereglene og eier gatene.</p>
+              </div>
+              <div class="bg-white border border-amber-200 rounded-xl p-4">
+                <p class="font-bold text-stone-900 mb-1">Utenforståendeperspektivet (Outsiders)</p>
+                <p class="text-stone-600 text-xs sm:text-sm">For barnefamilier eller studenter og forskere ved USN kan råningen oppleves som sjenerende støy og forsøpling som legger beslag på det offentlige rommet.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-white border border-stone-200 rounded-2xl p-6 shadow-xs space-y-4 text-stone-700 leading-relaxed">
+            <h3 class="font-serif text-xl font-bold text-stone-900">Steder som merkevare (Place Branding)</h3>
+            <p>
+              For å snu negative stedsforestillinger eller tiltrekke seg innbyggere og næringsliv satser mange kommuner på <button type="button" class="glossary-term" data-term="place-branding">merkevarebygging (place branding)</button>. Nasjonalt markedsfører Innovasjon Norge «merkevaren Norge» med fjorder, nordlys og urørt natur.
+            </p>
+            <figure class="overflow-hidden rounded-xl border border-stone-200 bg-stone-50">
+              <img src="Images/klosteroya.jpg" alt="Klosterøya vest i Skien ved Telemarkskanalen" loading="lazy" decoding="async" class="w-full h-auto" />
+              <figcaption class="px-3.5 py-2 text-xs text-stone-500 border-t border-stone-200">
+                Klosterøya i Skien: Fra gammel papirfabrikk (Union) til moderne kunnskaps-, bolig- og kulturbydel. Foto: Wikimedia Commons (CC BY-SA 3.0).
+              </figcaption>
+            </figure>
+            <p class="text-sm text-stone-600">
+              <strong>Lokalt eksempel – Klosterøya i Skien:</strong> Fra å være et støyende og forurenset industriområde preget av papirfabrikken Union, markedsføres Klosterøya i dag som en grønn, moderne og attraktiv bydel for kunnskapsarbeidere og kulturliv ved Telemarkskanalen.
+            </p>
+          </div>
+        </section>
+
+        <!-- 3. Gillian Roses tre modeller -->
+        <section id="rose-modeller" class="scroll-mt-header space-y-6">
+          <div class="border-l-4 border-nordic-600 pl-4">
+            <span class="text-xs font-semibold uppercase tracking-wider text-nordic-700">Del 2 · Gillian Rose</span>
+            <h2 class="font-serif text-3xl font-bold text-stone-900 mt-1">Tre forklaringsmodeller for stedsfølelse</h2>
+          </div>
+
+          <figure class="overflow-hidden rounded-2xl border border-stone-200 bg-white shadow-xs">
+            <img src="Images/notodden.jpg" alt="Notodden i Telemark" loading="lazy" decoding="async" class="w-full h-auto" />
+            <figcaption class="px-4 py-2.5 text-xs text-stone-500 border-t border-stone-200">
+              Notodden i Telemark. Hverdagsliv, bluesfestival og debatten om bruken av Storgata illustrerer Gillian Roses tre forklaringsmodeller for stedsfølelse. Foto: Wikimedia Commons (CC BY-SA 4.0).
+            </figcaption>
+          </figure>
+
+          <div class="grid md:grid-cols-3 gap-4 text-sm">
+            <div class="bg-emerald-50/70 border border-emerald-200 rounded-2xl p-5 space-y-2">
+              <span class="text-xs font-bold uppercase tracking-wider text-emerald-800">Modell 1</span>
+              <h3 class="font-serif text-lg font-bold text-emerald-800">Stedsfølelse som noe naturlig</h3>
+              <p class="text-stone-700 leading-relaxed">
+                Tilknytningen til bostedet sees som et medfødt, eksistensielt behov for å høre til. Å bo på Notodden, gå på Notodden VGS og oppleve <strong>Notodden Blues Festival</strong> gir dyp forankring og trygghet.
+              </p>
+            </div>
+            <div class="bg-rose-50/70 border border-rose-200 rounded-2xl p-5 space-y-2">
+              <span class="text-xs font-bold uppercase tracking-wider text-rose-800">Modell 2</span>
+              <h3 class="font-serif text-lg font-bold text-rose-800">Resultat av maktstrukturer</h3>
+              <p class="text-stone-700 leading-relaxed">
+                De som dominerer det offentlige rommet definerer «spillereglene». I debatten om <strong>Storgata på Notodden</strong> kjempet rånemiljøet mot beboere og næringsdrivende om hvem som hadde rett til å bruke gata.
+              </p>
+            </div>
+            <div class="bg-sky-50/60 border border-sky-200 rounded-2xl p-5 space-y-2">
+              <span class="text-xs font-bold uppercase tracking-wider text-sky-700">Modell 3</span>
+              <h3 class="font-serif text-lg font-bold text-sky-900">I kontrast til «de andre»</h3>
+              <p class="text-stone-700 leading-relaxed">
+                Vi skaper vår egen stedsfølelse ved å trekke sosiale og geografiske grenser mot andre – som når ungdom i Notodden sentrum markerer urban kafékultur i kontrast til ungdom fra bygda (Heddal og Gransherad).
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <!-- 4. Innsidere & utenforstående -->
+        <section id="innsidere-outsiders" class="scroll-mt-header space-y-6">
+          <div class="border-l-4 border-nordic-600 pl-4">
+            <span class="text-xs font-semibold uppercase tracking-wider text-nordic-700">Del 3 · Edward Relph &amp; Gillian Rose</span>
+            <h2 class="font-serif text-3xl font-bold text-stone-900 mt-1">Innsidere, utenforstående og identifikasjon</h2>
+          </div>
+
+          <p class="text-stone-700 leading-relaxed">
+            Geografen <strong>Edward Relph</strong> skiller mellom <button type="button" class="glossary-term" data-term="innsider">«insiders» (innsidere)</button> som føler seg trygge og inkludert, og <button type="button" class="glossary-term" data-term="utenforstaende">«outsiders» (utenforstående)</button> som opplever fremmedgjøring. Gillian Rose deler denne tilknytningen inn i tre former for identifikasjon:
+          </p>
+
+          <!-- Infografikk 1.2: Samspillet mellom menneske og sted -->
+          <div class="bg-white border border-stone-200 rounded-2xl p-6 shadow-xs space-y-5">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-stone-200 pb-3">
+              <div>
+                <span class="text-[11px] font-bold uppercase tracking-wider text-nordic-700 block">Infografikk 1.2 · Feedback-modell</span>
+                <h3 class="font-serif text-xl font-bold text-stone-900">Samspillet mellom menneske og sted</h3>
+              </div>
+              <span class="text-xs font-medium px-2.5 py-0.5 rounded-full bg-nordic-50 text-nordic-800 border border-nordic-200">Rose + Relph</span>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-3 text-xs">
+              <div class="bg-stone-50 border border-stone-200 rounded-xl p-4 space-y-1.5">
+                <p class="font-bold text-stone-900 text-sm">👤 Mennesket</p>
+                <ul class="list-disc pl-4 space-y-1 text-stone-600">
+                  <li>Identitet, roller og verdier</li>
+                  <li>Livsfase (ung vs. voksen)</li>
+                  <li>Personlige erfaringer og minner</li>
+                </ul>
+              </div>
+              <div class="bg-amber-50/70 border border-amber-200 rounded-xl p-4 space-y-1.5">
+                <p class="font-bold text-amber-900 text-sm">⇄ Tre prosesser (Rose)</p>
+                <ul class="list-disc pl-4 space-y-1 text-stone-700">
+                  <li><strong>1. Naturlig:</strong> Behov for trygghet (Notodden Blues)</li>
+                  <li><strong>2. Makt:</strong> Hvem setter reglene (Storgata)</li>
+                  <li><strong>3. Kontrast:</strong> By vs. bygd («de andre»)</li>
+                </ul>
+              </div>
+              <div class="bg-nordic-50/70 border border-nordic-200 rounded-xl p-4 space-y-1.5">
+                <p class="font-bold text-nordic-900 text-sm">📍 Stedet</p>
+                <ul class="list-disc pl-4 space-y-1 text-stone-700">
+                  <li>Fysiske hverdagsarenaer</li>
+                  <li>Place-images (forestillinger)</li>
+                  <li>Maktforhold og sosiale grenser</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="bg-stone-50 border border-stone-200 rounded-xl p-3 text-xs text-stone-700 text-center">
+              <strong>Edward Relphs tilknytningstilstander:</strong> <span class="text-emerald-800 font-semibold">Innsidere</span> (trygghet, tilhørighet og eierskap) ⇄ <span class="text-rose-800 font-semibold">Utenforstående</span> (fremmedgjøring og utenforskap)
+            </div>
+          </div>
+
+          <div class="overflow-x-auto bg-white border border-stone-200 rounded-2xl shadow-xs">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+              <thead>
+                <tr class="bg-stone-50 border-b border-stone-200 text-stone-800">
+                  <th class="p-4 font-bold">Identifikasjonsform</th>
+                  <th class="p-4 font-bold">Beskrivelse</th>
+                  <th class="p-4 font-bold">Lokalt eksempel i Telemark</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-stone-200 text-stone-700">
+                <tr>
+                  <td class="p-4 font-semibold text-emerald-800">Identifikasjon med et sted</td>
+                  <td class="p-4">Tilhørigheten til stedet er så sterk at stedets kultur blir en del av din egen selvforståelse.</td>
+                  <td class="p-4">En ungdom på Notodden som er aktiv i foreningslivet og stolt av byens industrihistorie og musikkultur.</td>
+                </tr>
+                <tr>
+                  <td class="p-4 font-semibold text-amber-900">Identifikasjon mot et sted</td>
+                  <td class="p-4">Identiteten skapes ved å ta aktiv avstand fra verdiene og livsstilen som dominerer på stedet.</td>
+                  <td class="p-4">En kreativ ungdom i Bø som ikke deler bilinteressen og planlegger å flytte til Oslo for et annet fellesskap.</td>
+                </tr>
+                <tr>
+                  <td class="p-4 font-semibold text-rose-800">Ingen identifikasjon (Fremmedgjøring)</td>
+                  <td class="p-4">Stedet oppleves som irrelevant for hvem du er – man føler seg som en fremmed på hjemstedet.</td>
+                  <td class="p-4">En nyinnflyttet eller tvangsflyttet person i Grenland som på grunn av språkbarrierer eller lite inkludering ikke føler tilknytning.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- 5. Test deg selv & oppgaver -->
+        <section id="aktiviteter" class="scroll-mt-header space-y-6">
+          <div class="border-l-4 border-nordic-600 pl-4">
+            <span class="text-xs font-semibold uppercase tracking-wider text-nordic-700">Del 4 · Aktiv læring</span>
+            <h2 class="font-serif text-3xl font-bold text-stone-900 mt-1">Test deg selv og arbeidsoppgaver</h2>
+          </div>
+
+          <div class="bg-white border border-stone-200 rounded-2xl p-6 sm:p-8 shadow-xs space-y-6">
+            <h3 class="font-serif text-xl font-bold text-stone-900">Quiz: Stedsidentitet</h3>
+            <div id="quiz-container" class="space-y-6"></div>
+          </div>
+
+          <div class="bg-nordic-50/70 border border-nordic-200 rounded-2xl p-6 sm:p-8 space-y-4">
+            <h3 class="font-serif text-xl font-bold text-nordic-900">Oppgaver: Grenland i teori og praksis</h3>
+            <ol class="list-decimal list-inside space-y-2.5 text-sm text-stone-700 leading-relaxed">
+              <li><strong>Analyse i par:</strong> Velg enten <em>Herkules kjøpesenter</em>, <em>Skien bibliotek / Ibsenhuset</em> eller <em>Bryggeparken</em>. Hvilke stedsforestillinger finnes om stedet, hvem har makten til å sette spillereglene, og hvem er innsidere/utenforstående?</li>
+              <li><strong>Postkort fra mitt sted:</strong> Skriv et kort postkort fra hjemstedet ditt i Telemark gjennom øynene til enten en stolt <em>innsider</em> eller en fremmedgjort <em>utenforstående</em>. Flett inn minst tre fagbegreper fra kapittelet.</li>
+            </ol>
+          </div>
+        </section>
+
+        <!-- 6. Ordliste -->
+        <section id="ordliste" class="scroll-mt-header space-y-6">
+          <div class="border-l-4 border-nordic-600 pl-4">
+            <span class="text-xs font-semibold uppercase tracking-wider text-nordic-700">Del 5 · Ordliste</span>
+            <h2 class="font-serif text-3xl font-bold text-stone-900 mt-1">Viktige begreper</h2>
+          </div>
+          <div id="glossary-grid" class="grid sm:grid-cols-2 gap-4"></div>
+        </section>
+
+        <!-- 7. Kilder -->
+        <section id="kilder" class="scroll-mt-header pb-16 space-y-6">
+          <div class="no-print bg-white border border-stone-200 rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex flex-wrap items-center gap-2">
+              <a href="rom-og-sted.html" class="px-3 py-1.5 rounded-lg bg-nordic-50 hover:bg-nordic-100 border border-nordic-200 text-xs font-semibold text-nordic-800">← 1.1 Rom og sted</a>
+              <span class="px-3 py-1.5 rounded-lg bg-nordic-100 text-xs font-semibold text-nordic-900">1.2 Stedsidentitet</span>
+              <a href="fire-steder.html" class="px-3 py-1.5 rounded-lg bg-nordic-50 hover:bg-nordic-100 border border-nordic-200 text-xs font-semibold text-nordic-800">1.3 Fire steder i Norge →</a>
+            </div>
+            <button type="button" onclick="window.print()" class="px-3.5 py-1.5 rounded-lg bg-nordic-700 hover:bg-nordic-800 text-xs font-semibold text-white">📄 Last ned som PDF</button>
+          </div>
+          <div class="bg-stone-100 border border-stone-200 rounded-2xl p-6 text-xs text-stone-600 space-y-1.5">
+            <h2 class="font-serif text-xl font-bold text-stone-900 mb-2">Kilder</h2>
+            <ul class="list-disc list-inside space-y-1">
+              <li>Naas, Nils (2026). <em>Rom, sted og identitet – En innføring i samfunnsgeografisk tenkning</em>. Hjalmar Johansen VGS, Skien.</li>
+              <li>Shields, Rob (1991) – <em>Places on the Margin</em> (place-images / stedsforestillinger).</li>
+              <li>Rose, Gillian (1995) – tre forklaringsmodeller og identifikasjonsformer for stedsfølelse.</li>
+              <li>Relph, Edward (1976) – <em>Place and Placelessness</em> (insiders / outsiders).</li>
+              <li>Bilde: Wikimedia Commons (CC BY-SA 4.0).</li>
+            </ul>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <div id="glossary-tooltip" role="tooltip" class="hidden-tooltip fixed z-50 max-w-xs bg-stone-900 text-stone-100 text-xs rounded-xl p-3.5 shadow-xl border border-stone-700">
+    <div class="flex items-start justify-between gap-2 mb-1">
+      <strong id="tooltip-title" class="text-emerald-300 font-semibold"></strong>
+      <button type="button" id="tooltip-close" aria-label="Lukk begrep" class="text-stone-400 hover:text-white leading-none">✕</button>
+    </div>
+    <p id="tooltip-body" class="text-stone-200 leading-relaxed"></p>
+  </div>
+
+  <script>
+    const GLOSSARY = {
+      'stedsidentitet': { title: 'Stedsidentitet', definition: 'De unike kjennetegnene som preger et sted. Den er intersubjektiv – formet som en delt oppfatning blant mennesker over tid.' },
+      'intersubjektiv': { title: 'Intersubjektiv', definition: 'Noe som ikke bare finnes inni hodet på én person, men som oppstår som en felles, delt forståelse mellom mennesker.' },
+      'place-images': { title: 'Stedsforestillinger (Place-images)', definition: 'Mentale bilder og stereotypier vi danner oss om steder gjennom medier, rykter og popkultur – ofte uten å ha vært der selv (Rob Shields).' },
+      'place-branding': { title: 'Merkevarebygging (Place branding)', definition: 'Planlagte strategier for å styre hvordan omverdenen oppfatter et sted, for eksempel for å tiltrekke innbyggere, turister eller bedrifter.' },
+      'innsider': { title: 'Innsider (Insider)', definition: 'En person som føler seg trygg, inkludert og hjemme i et steds normer og kultur (Edward Relph).' },
+      'utenforstaende': { title: 'Utenforstående (Outsider)', definition: 'En person som opplever fremmedgjøring og ekskludering fra et steds rådende normer og kultur (Edward Relph).' }
+    };
+    const gg = document.getElementById('glossary-grid');
+    Object.values(GLOSSARY).forEach(item => {
+      const c = document.createElement('div'); c.className = 'bg-white border border-stone-200 rounded-xl p-5 shadow-xs';
+      c.innerHTML = `<dt class="font-serif font-bold text-lg text-nordic-800 mb-1.5">${item.title}</dt><dd class="text-sm text-stone-700 leading-relaxed">${item.definition}</dd>`;
+      gg.appendChild(c);
+    });
+    const tooltip = document.getElementById('glossary-tooltip'), tt = document.getElementById('tooltip-title'), tb = document.getElementById('tooltip-body');
+    function showTooltip(btn) {
+      const d = GLOSSARY[btn.dataset.term]; if (!d) return;
+      tt.textContent = d.title; tb.textContent = d.definition; tooltip.classList.remove('hidden-tooltip');
+      const r = btn.getBoundingClientRect(), tr = tooltip.getBoundingClientRect();
+      let top = r.bottom + 8, left = Math.min(Math.max(12, r.left), window.innerWidth - tr.width - 12);
+      if (top + tr.height > window.innerHeight - 12) top = r.top - tr.height - 8;
+      tooltip.style.top = `${top}px`; tooltip.style.left = `${left}px`;
+    }
+    document.querySelectorAll('.glossary-term').forEach(b => b.addEventListener('click', e => { e.stopPropagation(); showTooltip(b); }));
+    document.getElementById('tooltip-close').addEventListener('click', () => tooltip.classList.add('hidden-tooltip'));
+    document.addEventListener('click', e => { if (!tooltip.contains(e.target) && !e.target.classList.contains('glossary-term')) tooltip.classList.add('hidden-tooltip'); });
+
+    const QUIZ = [
+      { q: '1. Hva betyr det at stedsidentiteten er «intersubjektiv»?', options: ['Den vedtas av kommunestyret hvert fjerde år', 'Den oppstår som en felles, delt oppfatning i en gruppe over tid', 'Den er helt lik for absolutt alle mennesker uansett alder'], correct: 1, feedback: 'Riktig! Stedsidentiteten forhandles og deles mellom mennesker i hverdagslivet.' },
+      { q: '2. Hvilken av Gillian Roses modeller forklarer konflikten om bruken av Storgata på Notodden?', options: ['Stedsfølelse som noe naturlig', 'Stedsfølelse som resultat av maktstrukturer', 'Stedsfølelse i kontrast til byen Oslo'], correct: 1, feedback: 'Riktig! Hvem som får bestemme spillereglene i det offentlige rommet handler om makt.' }
+    ];
+    const qc = document.getElementById('quiz-container');
+    QUIZ.forEach(item => {
+      const wrap = document.createElement('div'); wrap.className = 'border border-stone-200 rounded-xl p-4 space-y-3 bg-stone-50/70';
+      wrap.innerHTML = `<p class="font-semibold text-sm text-stone-900">${item.q}</p>`;
+      const opts = document.createElement('div'); opts.className = 'space-y-2';
+      const fb = document.createElement('p'); fb.className = 'text-xs hidden pt-1 font-medium';
+      item.options.forEach((opt, i) => {
+        const btn = document.createElement('button'); btn.type = 'button';
+        btn.className = 'w-full text-left px-3.5 py-2 rounded-lg border border-stone-200 bg-white hover:bg-nordic-50 text-xs sm:text-sm text-stone-800 transition-colors';
+        btn.textContent = opt;
+        btn.addEventListener('click', () => {
+          opts.querySelectorAll('button').forEach((b, bi) => { b.disabled = true; if (bi === item.correct) b.classList.add('border-emerald-500', 'bg-emerald-50/70', 'font-semibold'); else if (bi === i) b.classList.add('border-rose-400', 'bg-rose-50/70'); });
+          fb.textContent = i === item.correct ? item.feedback : 'Ikke helt – se det grønne alternativet over.';
+          fb.classList.remove('hidden'); fb.classList.add(i === item.correct ? 'text-emerald-700' : 'text-rose-700');
+        });
+        opts.appendChild(btn);
+      });
+      wrap.appendChild(opts); wrap.appendChild(fb); qc.appendChild(wrap);
+    });
+
+    document.getElementById('mobile-nav-list').innerHTML = document.getElementById('desktop-nav-list').innerHTML;
+    const md = document.getElementById('mobile-drawer');
+    document.getElementById('mobile-menu-btn').addEventListener('click', () => md.classList.remove('hidden'));
+    document.getElementById('mobile-drawer-close').addEventListener('click', () => md.classList.add('hidden'));
+    document.getElementById('mobile-drawer-backdrop').addEventListener('click', () => md.classList.add('hidden'));
+    function applyClassicTheme(d) { document.documentElement.classList.toggle('dark-mode', d); document.querySelectorAll('.theme-toggle-btn').forEach(b => b.textContent = d ? '☀️' : '🌙'); }
+    function toggleClassicTheme() { const n = !document.documentElement.classList.contains('dark-mode'); localStorage.setItem('samfgeo_classic_dark', n ? '1' : '0'); applyClassicTheme(n); }
+    if (localStorage.getItem('samfgeo_classic_dark') === '1') applyClassicTheme(true);
+  </script>
+  <script src="nav.js"></script>
+</body>
+</html>
