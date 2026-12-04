@@ -1,6 +1,21 @@
 (function () {
   const CHAPTERS = [
     {
+      num: '0',
+      title: 'Innledning & læreplan',
+      href: 'innledning.html',
+      sections: [
+        { id: 'innledning', label: '1. Hva er samfunnsgeografi?' },
+        { id: 'kjerneelementer', label: '2. De 4 kjerneelementene' },
+        { id: 'tverrfaglig-og-ferdigheter', label: '3. Tverrfaglige temaer & ferdigheter' },
+        { id: 'kompetansemal', label: '4. Kompetansemål: Hva skal du lære?' },
+        { id: 'vurdering', label: '5. Vurdering & eksamen' },
+        { id: 'aktiviteter', label: '6. Test deg selv & refleksjon' },
+        { id: 'ordliste', label: '7. Sammendrag & Ordliste' },
+        { id: 'kilder', label: '8. Kilder' }
+      ]
+    },
+    {
       num: '1',
       title: 'Urfolk',
       href: 'urfolk.html',

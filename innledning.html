@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="nb" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Innledning og læreplan (POS03-01) – Nils sin samfunnsgeografi</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            serif: ['Source Serif 4', 'Georgia', 'serif'],
+          },
+          colors: {
+            nordic: {
+              50: '#f4f7f6',
+              100: '#e3ebe8',
+              200: '#c6d8d2',
+              600: '#1f6f66',
+              700: '#185952',
+              800: '#154742',
+              900: '#123a36',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #fafaf9;
+      color: #1c1917;
+      font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    }
+    .scroll-mt-header {
+      scroll-margin-top: 2rem;
+    }
+    .glossary-term {
+      font-weight: 700;
+      color: #185952;
+      border-bottom: 1.5px dotted #1f6f66;
+      padding: 0 2px;
+      border-radius: 3px;
+      transition: background-color 150ms ease, color 150ms ease;
+      cursor: help;
+      text-align: left;
+    }
+    .glossary-term:hover,
+    .glossary-term:focus-visible {
+      background-color: #e3ebe8;
+      color: #123a36;
+      outline: none;
+    }
+    #glossary-tooltip {
+      transition: opacity 150ms ease, transform 150ms ease;
+    }
+    #glossary-tooltip.hidden-tooltip {
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(4px);
+    }
+    @media print {
+      aside, header, #mobile-drawer, #reading-progress, #glossary-tooltip, .no-print { display: none !important; }
+      body { background: #fff !important; color: #000 !important; }
+    }
+    html.dark-mode body { background-color: #0b111e !important; color: #e2e8f0 !important; }
+    html.dark-mode header, html.dark-mode aside > div, html.dark-mode #mobile-drawer nav { background-color: #111827 !important; border-color: rgba(148,163,184,0.18) !important; }
+    html.dark-mode .bg-white { background-color: #111827 !important; border-color: rgba(148,163,184,0.18) !important; }
+    html.dark-mode .bg-stone-50, html.dark-mode .bg-stone-100 { background-color: #1e293b !important; border-color: rgba(148,163,184,0.18) !important; }
+    html.dark-mode .bg-nordic-50, html.dark-mode .bg-nordic-50\/70 { background-color: rgba(16,185,129,0.1) !important; border-color: rgba(16,185,129,0.28) !important; }
+    html.dark-mode .text-stone-900, html.dark-mode .text-stone-800 { color: #f1f5f9 !important; }
+    html.dark-mode .text-stone-700, html.dark-mode .text-stone-600 { color: #cbd5e1 !important; }
+    html.dark-mode .text-stone-500 { color: #94a3b8 !important; }
+    html.dark-mode .text-nordic-900, html.dark-mode .text-nordic-800, html.dark-mode .text-nordic-700 { color: #6ee7b7 !important; }
+    html.dark-mode .border-stone-200 { border-color: rgba(148,163,184,0.18) !important; }
+    html.dark-mode .glossary-term { color: #5eead4; border-bottom-color: #2dd4bf; }
+    html.dark-mode .glossary-term:hover { background-color: rgba(45,212,191,0.16); color: #99f6e4; }
+  </style>
+</head>
+<body class="antialiased selection:bg-nordic-100 selection:text-nordic-900">
+
+  <div class="fixed top-0 left-0 right-0 h-1 bg-stone-200 z-50">
+    <div id="reading-progress" class="h-full bg-nordic-600 transition-all duration-150" style="width: 0%"></div>
+  </div>
+
+  <!-- Mobile Header -->
+  <header class="lg:hidden sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-stone-200 px-4 py-3 flex items-center justify-between">
+    <div class="flex items-center gap-3">
+      <div class="w-8 h-8 rounded-lg bg-teal-400 text-stone-900 font-bold text-xs flex items-center justify-center tracking-tight shrink-0">NN</div>
+      <div>
+        <span class="text-[11px] font-semibold uppercase tracking-wider text-nordic-700 block">Kapittel 0 · Læreplan</span>
+        <span class="font-serif font-bold text-lg text-stone-900 leading-tight block">Innledning &amp; POS03-01</span>
+      </div>
+    </div>
+    <div class="flex items-center gap-2">
+      <button type="button" onclick="toggleClassicTheme()" aria-label="Bytt mørk/lys modus" class="theme-toggle-btn p-1.5 rounded-lg border border-stone-300 text-sm hover:bg-stone-100">🌙</button>
+      <button id="mobile-menu-btn" type="button" aria-label="Åpne innholdsmeny" class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg border border-stone-300 text-sm font-medium text-stone-700 hover:bg-stone-100">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        Meny
+      </button>
+    </div>
+  </header>
+
+  <!-- Mobile Drawer -->
+  <div id="mobile-drawer" class="fixed inset-0 z-50 hidden lg:hidden">
+    <div id="mobile-drawer-backdrop" class="fixed inset-0 bg-stone-900/40 backdrop-blur-xs"></div>
+    <nav class="fixed top-0 left-0 bottom-0 w-72 bg-white shadow-xl p-6 overflow-y-auto flex flex-col justify-between">
+      <div>
+        <div class="flex items-center justify-between mb-6 pb-4 border-b border-stone-200">
+          <div class="flex items-center gap-2.5">
+            <div class="w-7 h-7 rounded-md bg-teal-400 text-stone-900 font-bold text-[11px] flex items-center justify-center shrink-0">NN</div>
+            <div>
+              <span class="text-xs font-semibold uppercase tracking-wider text-nordic-700 block">Samfunnsgeografi</span>
+              <span class="font-serif font-bold text-base text-stone-900">Innledning &amp; læreplan</span>
+            </div>
+          </div>
+          <button id="mobile-drawer-close" type="button" aria-label="Lukk meny" class="p-1.5 rounded-md text-stone-500 hover:bg-stone-100">✕</button>
+        </div>
+        <ul id="mobile-nav-list" class="space-y-1 text-sm"></ul>
+      </div>
+      <div class="pt-6 border-t border-stone-200 space-y-2">
+        <a href="index.html" class="block w-full text-center px-3 py-2 rounded-lg bg-stone-900 text-xs font-semibold text-white">🌳 Forside &amp; Kunnskapstre</a>
+        <button type="button" onclick="window.print()" class="w-full px-3 py-2 rounded-lg bg-nordic-700 text-xs font-semibold text-white">📄 Last ned som PDF</button>
+      </div>
+    </nav>
+  </div>
+
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 lg:py-12">
+    <div class="lg:grid lg:grid-cols-12 lg:gap-10">
+
+      <!-- Desktop Sidebar -->
+      <aside class="hidden lg:block lg:col-span-3">
+        <div class="sticky top-8 bg-white border border-stone-200/90 rounded-2xl p-4 shadow-xs">
+          <div class="flex items-center justify-between gap-2 pb-3 mb-3 border-b border-stone-200">
+            <div class="flex items-center gap-2 min-w-0">
+              <div class="w-7 h-7 rounded-md bg-teal-400 text-stone-900 font-bold text-[11px] flex items-center justify-center shrink-0">NN</div>
+              <div class="min-w-0">
+                <span class="text-[11px] font-semibold text-stone-800 block truncate">Nils sin samfunnsgeografi</span>
+                <span class="text-[10px] font-medium text-nordic-700 block">Kapittel 0 · Læreplan</span>
+              </div>
+            </div>
+            <button type="button" onclick="toggleClassicTheme()" title="Bytt mørk/lys modus" class="theme-toggle-btn p-1.5 rounded-md border border-stone-200 text-xs hover:bg-stone-100 shrink-0">🌙</button>
+          </div>
+
+          <nav aria-label="Innholdsfortegnelse">
+            <ul id="desktop-nav-list" class="space-y-0.5 text-xs">
+              <li><a href="#innledning" data-target="innledning" class="nav-link block px-2.5 py-1.5 rounded-md text-stone-600 hover:text-stone-900 hover:bg-stone-100/70 transition-colors">1. Hva er samfunnsgeografi?</a></li>
+              <li><a href="#kjerneelementer" data-target="kjerneelementer" class="nav-link block px-2.5 py-1.5 rounded-md text-stone-600 hover:text-stone-900 hover:bg-stone-100/70 transition-colors">2. De 4 kjerneelementene</a></li>
+              <li><a href="#tverrfaglig-og-ferdigheter" data-target="tverrfaglig-og-ferdigheter" class="nav-link block px-2.5 py-1.5 rounded-md text-stone-600 hover:text-stone-900 hover:bg-stone-100/70 transition-colors">3. Tverrfaglige temaer &amp; ferdigheter</a></li>
+              <li><a href="#kompetansemal" data-target="kompetansemal" class="nav-link block px-2.5 py-1.5 rounded-md text-stone-600 hover:text-stone-900 hover:bg-stone-100/70 transition-colors">4. Kompetansemål: Hva skal du lære?</a></li>
+              <li><a href="#vurdering" data-target="vurdering" class="nav-link block px-2.5 py-1.5 rounded-md text-stone-600 hover:text-stone-900 hover:bg-stone-100/70 transition-colors">5. Vurdering &amp; eksamen</a></li>
+              <li><a href="#aktiviteter" data-target="aktiviteter" class="nav-link block px-2.5 py-1.5 rounded-md text-stone-600 hover:text-stone-900 hover:bg-stone-100/70 transition-colors">6. Test deg selv &amp; refleksjon</a></li>
+              <li><a href="#ordliste" data-target="ordliste" class="nav-link block px-2.5 py-1.5 rounded-md text-stone-600 hover:text-stone-900 hover:bg-stone-100/70 transition-colors">7. Sammendrag &amp; Ordliste</a></li>
+              <li><a href="#kilder" data-target="kilder" class="nav-link block px-2.5 py-1.5 rounded-md text-stone-600 hover:text-stone-900 hover:bg-stone-100/70 transition-colors">8. Kilder</a></li>
+            </ul>
+          </nav>
+
+          <div class="mt-3 pt-2.5 border-t border-stone-200 space-y-1.5">
+            <button type="button" onclick="window.print()" class="w-full flex items-center justify-center gap-1.5 px-2.5 py-1.5 rounded-md bg-nordic-700 hover:bg-nordic-800 text-[11px] font-semibold text-white transition-colors">
+              <span>📄 Last ned som PDF</span>
+            </button>
+            <div class="grid grid-cols-2 gap-1">
+              <a href="index.html" class="flex items-center justify-center px-2 py-1.5 rounded-md bg-stone-900 hover:bg-stone-800 text-[11px] font-medium text-white transition-colors">🏠 Forside</a>
+              <a href="urfolk.html" class="flex items-center justify-center px-2 py-1.5 rounded-md bg-nordic-50 hover:bg-nordic-100 border border-nordic-200/80 text-[11px] font-medium text-nordic-800 transition-colors">Kap. 1: Urfolk →</a>
+            </div>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Main Content -->
+      <main class="lg:col-span-9 space-y-16">
+
+        <!-- 1. Hva er samfunnsgeografi? -->
+        <section id="innledning" class="scroll-mt-header space-y-6">
+          <div class="space-y-3">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-nordic-100 text-nordic-800">
+                Kapittel 0 · Læreplan (POS03-01)
+              </span>
+              <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-stone-100 text-stone-700">
+                Gjelder fra 01.08.2021 · Utdanningsdirektoratet
+              </span>
+            </div>
+            <h1 class="font-serif text-4xl sm:text-5xl font-bold text-stone-900 tracking-tight leading-tight">
+              Velkommen til samfunnsgeografi: Læreplan og læringsmål
+            </h1>
+            <p class="text-lg text-stone-600 leading-relaxed max-w-2xl">
+              Hvorfor krangler folk i Finnmark om eiendomsretten til vidda? Hvordan henger elbilen du kanskje kjører i Norge sammen med <a href="mineraler.html#fensfeltet" class="underline decoration-nordic-600/60 hover:text-nordic-700 font-medium">sjeldne jordarter på Fensfeltet her i Telemark</a>, kobber i Repparfjorden eller fabrikker i Kina? Dette kapittelet viser hva <button type="button" class="glossary-term" data-term="samfunnsgeografi">samfunnsgeografi</button> går ut på, og nøyaktig hva du skal lære gjennom året.
+            </p>
+          </div>
+
+          <figure class="overflow-hidden rounded-2xl border border-stone-200 bg-white shadow-xs">
+            <div class="p-5 flex justify-center bg-stone-50">
+              <img src="Images/cover-samfunnsgeografi.jpg" alt="Bokcover til Nils sin samfunnsgeografi som viser samspillet mellom natur, byer, energi og mennesker" class="w-full max-w-xs h-auto rounded-xl shadow-sm" />
+            </div>
+            <figcaption class="px-4 py-2.5 text-xs text-stone-500 border-t border-stone-200">
+              Samfunnsgeografi handler om samspillet mellom natur og samfunn – fra lokale planprosesser til globale ressurskjeder.
+            </figcaption>
+          </figure>
+
+          <div class="bg-white border border-stone-200 rounded-2xl p-6 shadow-xs space-y-3">
+            <p class="text-xs font-bold uppercase tracking-wider text-stone-500">Kort fortalt · Fagets relevans og sentrale verdier</p>
+            <p class="text-stone-800 leading-relaxed">
+              Ifølge læreplanen (<strong>POS03-01</strong>) handler samfunnsgeografi om <strong>samspillet mellom natur og samfunn</strong>, og hvordan sosiale, kulturelle, økonomiske og politiske prosesser virker inn på menneskers liv på <em>lokalt, nasjonalt og globalt nivå</em>. Faget skal utfordre deg til å tenke kritisk, ta etiske valg for en <button type="button" class="glossary-term" data-term="baerekraftig-utvikling">bærekraftig utvikling</button> og forstå hvordan du selv kan delta i og påvirke styringsprosesser i demokratiet.
+            </p>
+          </div>
+        </section>
+
+        <!-- 2. De 4 kjerneelementene -->
+        <section id="kjerneelementer" class="scroll-mt-header space-y-6">
+          <div class="border-l-4 border-nordic-600 pl-4">
+            <span class="text-xs font-semibold uppercase tracking-wider text-nordic-700">Del 1 · Fagets grunnpilarer</span>
+            <h2 class="font-serif text-3xl font-bold text-stone-900 mt-1">De fire kjerneelementene</h2>
+          </div>
+
+          <p class="text-stone-700 leading-relaxed">
+            Alt du jobber med i samfunnsgeografi bygger på fire <button type="button" class="glossary-term" data-term="kjerneelement">kjerneelementer</button>. Tenk på dem som fire briller du skal lære å se verden gjennom:
+          </p>
+
+          <div class="grid md:grid-cols-2 gap-4">
+            <div class="bg-white border border-stone-200 rounded-2xl p-5 shadow-xs space-y-2.5">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold uppercase tracking-wider text-sky-700 bg-sky-50/60 border border-sky-200 px-2.5 py-0.5 rounded-full">1 · Metode &amp; verktøy</span>
+                <span class="text-lg">🧭</span>
+              </div>
+              <h3 class="font-serif text-xl font-bold text-stone-900">Samfunnsgeografisk metode og teknologi</h3>
+              <p class="text-sm text-stone-600 leading-relaxed">
+                Du skal utforske og presentere hvordan samfunnet er utformet ved hjelp av <strong>feltarbeid</strong> og digitale verktøy (som <button type="button" class="glossary-term" data-term="gis">GIS</button>). Du skal også problematisere hvordan digitalisering og data påvirker hverdagen og samfunnsplanleggingen.
+              </p>
+            </div>
+
+            <div class="bg-white border border-stone-200 rounded-2xl p-5 shadow-xs space-y-2.5">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold uppercase tracking-wider text-amber-800 bg-amber-50/70 border border-amber-200 px-2.5 py-0.5 rounded-full">2 · Mennesker &amp; steder</span>
+                <span class="text-lg">👥</span>
+              </div>
+              <h3 class="font-serif text-xl font-bold text-stone-900">Befolkning og geografisk mobilitet</h3>
+              <p class="text-sm text-stone-600 leading-relaxed">
+                Handler om befolkningsutvikling, fødsels- og dødsrater, flytting og migrasjon – og hvordan mennesker skaper og endrer steder. Brå eller gradvise endringer i bosetting og næringsliv gir både muligheter og utfordringer.
+              </p>
+            </div>
+
+            <div class="bg-white border border-stone-200 rounded-2xl p-5 shadow-xs space-y-2.5">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold uppercase tracking-wider text-emerald-800 bg-emerald-50/70 border border-emerald-200 px-2.5 py-0.5 rounded-full">3 · Natur &amp; arealbruk</span>
+                <span class="text-lg">⛰️</span>
+              </div>
+              <h3 class="font-serif text-xl font-bold text-stone-900">Planlegging og ressursforvaltning</h3>
+              <p class="text-sm text-stone-600 leading-relaxed">
+                Hvordan planlegger vi samfunn og arealer for framtiden? Handler om naturgitte og menneskeskapte ressurser, hvordan de brukes (f.eks. vannkraft, vindkraft, gruver og matjord), og hva dette betyr for levestandard og livskvalitet.
+              </p>
+              <p class="text-xs font-medium text-nordic-700">→ Sentralt i Kap. 2, Kap. 3 og Kap. 4</p>
+            </div>
+
+            <div class="bg-white border border-stone-200 rounded-2xl p-5 shadow-xs space-y-2.5">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold uppercase tracking-wider text-rose-800 bg-rose-50/70 border border-rose-200 px-2.5 py-0.5 rounded-full">4 · Makt &amp; ulikhet</span>
+                <span class="text-lg">🌍</span>
+              </div>
+              <h3 class="font-serif text-xl font-bold text-stone-900">Globalisering og bærekraftig utvikling</h3>
+              <p class="text-sm text-stone-600 leading-relaxed">
+                Hvordan ulike land og samfunn er vevd sammen i et globalt system der makt og ressurser er skjevt fordelt – og spenningen mellom sosiale, miljømessige og økonomiske hensyn.
+              </p>
+              <p class="text-xs font-medium text-nordic-700">→ Sentralt i Kap. 1, 3, 4 og 5</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- 3. Tverrfaglige temaer & grunnleggende ferdigheter -->
+        <section id="tverrfaglig-og-ferdigheter" class="scroll-mt-header space-y-6">
+          <div class="border-l-4 border-nordic-600 pl-4">
+            <span class="text-xs font-semibold uppercase tracking-wider text-nordic-700">Del 2 · Verdigrunnlag &amp; verktøy</span>
+            <h2 class="font-serif text-3xl font-bold text-stone-900 mt-1">Tverrfaglige temaer og grunnleggende ferdigheter</h2>
+          </div>
+
+          <div class="grid md:grid-cols-2 gap-4">
+            <div class="bg-nordic-50/70 border border-nordic-200 rounded-2xl p-5 space-y-2">
+              <h3 class="font-serif text-lg font-bold text-nordic-900">🗳️ Demokrati og medborgerskap</h3>
+              <p class="text-sm text-stone-700 leading-relaxed">
+                Hvordan forvalter vi fellesskapets ressurser slik at både <strong>flertallets og mindretallets rettigheter</strong> blir ivaretatt? Gjelder lokale konflikter, forholdet mellom <strong>urfolk og storsamfunn</strong> (som Fosen, Finnmarksloven og Nussir), og maktbalansen mellom stater, internasjonale selskaper og organisasjoner.
+              </p>
+            </div>
+            <div class="bg-emerald-50/70 border border-emerald-200 rounded-2xl p-5 space-y-2">
+              <h3 class="font-serif text-lg font-bold text-emerald-800">🌱 Bærekraftig utvikling</h3>
+              <p class="text-sm text-stone-700 leading-relaxed">
+                Hvordan kan vi forvalte menneskelige ressurser og naturressurser slik at både dagens og framtidas behov blir dekket? Du skal utforske samspillet mellom <strong>sosiale, økonomiske og miljømessige forhold</strong> – og hvordan våre valg her hjemme påvirker verden rundt oss.
+              </p>
+            </div>
+          </div>
+
+          <div class="bg-white border border-stone-200 rounded-2xl p-6 shadow-xs space-y-4">
+            <h3 class="font-serif text-xl font-bold text-stone-900">Fem ferdigheter du skal trene på i faget</h3>
+            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3 text-xs sm:text-sm">
+              <div class="bg-stone-50 border border-stone-200 rounded-xl p-3.5 space-y-1">
+                <p class="font-bold text-stone-900">🗣️ Muntlige ferdigheter</p>
+                <p class="text-stone-600">Drøfte, lytte, bruke fagspråk, bygge argumenter og bruke etterprøvbare kilder i samtale og muntlig eksamen.</p>
+              </div>
+              <div class="bg-stone-50 border border-stone-200 rounded-xl p-3.5 space-y-1">
+                <p class="font-bold text-stone-900">✍️ Å kunne skrive</p>
+                <p class="text-stone-600">Utforme fagtekster med presist fagspråk, argumentasjon, kildekritikk og evne til å revidere egne tekster.</p>
+              </div>
+              <div class="bg-stone-50 border border-stone-200 rounded-xl p-3.5 space-y-1">
+                <p class="font-bold text-stone-900">📖 Å kunne lese</p>
+                <p class="text-stone-600">Finne både eksplisitt og implisitt informasjon, sammenligne ulike perspektiver og vurdere formålet med tekster.</p>
+              </div>
+              <div class="bg-stone-50 border border-stone-200 rounded-xl p-3.5 space-y-1">
+                <p class="font-bold text-stone-900">📊 Å kunne regne</p>
+                <p class="text-stone-600">Tolke tallmateriale i tabeller, statistikk og grafer (f.eks. BNP, GNI, klimautslipp, fødsels- og dødsrater) og vurdere resultater.</p>
+              </div>
+              <div class="bg-stone-50 border border-stone-200 rounded-xl p-3.5 space-y-1 sm:col-span-2 lg:col-span-2">
+                <p class="font-bold text-stone-900">💻 Digitale ferdigheter</p>
+                <p class="text-stone-600">Bruke digitale kart og ressurser (som GIS), sammenstille data kildekritisk og vise digital dømmekraft og etisk bevissthet rundt eierskap til data.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 4. Kompetansemål: Hva skal du lære? -->
+        <section id="kompetansemal" class="scroll-mt-header space-y-6">
+          <div class="border-l-4 border-nordic-600 pl-4">
+            <span class="text-xs font-semibold uppercase tracking-wider text-nordic-700">Del 3 · Veikartet gjennom boka</span>
+            <h2 class="font-serif text-3xl font-bold text-stone-900 mt-1">Kompetansemålene: Dette skal du lære</h2>
+          </div>
+
+          <p class="text-stone-700 leading-relaxed">
+            Læreplanen har <strong>14 <button type="button" class="glossary-term" data-term="kompetansemal">kompetansemål</button></strong>. Under ser du alle målene samlet i fire oversiktlige grupper, med lenker til hvor i boka du jobber med dem:
+          </p>
+
+          <div class="space-y-4">
+            <!-- Gruppe A -->
+            <div class="bg-white border border-stone-200 rounded-2xl p-5 shadow-xs space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <h3 class="font-serif text-lg font-bold text-nordic-800">A. Urfolk, ressurser og bærekraft</h3>
+                <div class="flex flex-wrap gap-1.5 text-[11px] font-semibold">
+                  <a href="urfolk.html" class="px-2.5 py-0.5 rounded-full bg-nordic-50 text-nordic-800 border border-nordic-200 hover:bg-nordic-100">Kap. 1: Urfolk</a>
+                  <a href="samenes-hjemland.html" class="px-2.5 py-0.5 rounded-full bg-nordic-50 text-nordic-800 border border-nordic-200 hover:bg-nordic-100">Kap. 2: Norges urfolk</a>
+                  <a href="ressurser.html" class="px-2.5 py-0.5 rounded-full bg-nordic-50 text-nordic-800 border border-nordic-200 hover:bg-nordic-100">Kap. 3: Ressurser</a>
+                </div>
+              </div>
+              <ul class="list-disc pl-5 space-y-1.5 text-sm text-stone-700">
+                <li><strong>Analysere samfunnsgeografiske forhold i urfolks bosettingsområder</strong> og reflektere over problemstillinger knyttet til ressursforvaltning i disse områdene.</li>
+                <li><strong>Gjøre rede for sammenhengen mellom ressurser, lokalisering av økonomisk aktivitet, globalisering og bærekraftig utvikling</strong>, og drøfte årsaker og konsekvenser av dette på ulike geografiske nivåer.</li>
+                <li><strong>Drøfte ulike konsekvenser av samfunnsutviklingen</strong> og utforske og vurdere tiltak for å håndtere ulike framtidsutfordringer.</li>
+              </ul>
+            </div>
+
+            <!-- Gruppe B -->
+            <div class="bg-white border border-stone-200 rounded-2xl p-5 shadow-xs space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <h3 class="font-serif text-lg font-bold text-nordic-800">B. Velstand, utvikling og global ulikhet</h3>
+                <div class="flex flex-wrap gap-1.5 text-[11px] font-semibold">
+                  <a href="velstand.html" class="px-2.5 py-0.5 rounded-full bg-nordic-50 text-nordic-800 border border-nordic-200 hover:bg-nordic-100">Kap. 4: Velstand</a>
+                  <a href="utviklingsteorier.html" class="px-2.5 py-0.5 rounded-full bg-nordic-50 text-nordic-800 border border-nordic-200 hover:bg-nordic-100">Kap. 5.1: Utviklingsteorier</a>
+                  <a href="kina.html" class="px-2.5 py-0.5 rounded-full bg-nordic-50 text-nordic-800 border border-nordic-200 hover:bg-nordic-100">Kap. 5.2: Kina</a>
+                </div>
+              </div>
+              <ul class="list-disc pl-5 space-y-1.5 text-sm text-stone-700">
+                <li><strong>Reflektere over hvordan lokale og globale forskjeller i levekår oppstår</strong>, og bruke utviklingsteorier til å drøfte ulike handlingsalternativer for utvikling av samfunn.</li>
+                <li><strong>Drøfte regionbegrepet</strong> og årsaker til regiondanning og regionale endringer på ulike geografiske nivåer.</li>
+              </ul>
+            </div>
+
+            <!-- Gruppe C -->
+            <div class="bg-white border border-stone-200 rounded-2xl p-5 shadow-xs space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <h3 class="font-serif text-lg font-bold text-nordic-800">C. Befolkning, flytting, byer og stedsidentitet</h3>
+                <span class="text-[11px] font-medium px-2.5 py-0.5 rounded-full bg-amber-50/70 text-amber-900 border border-amber-200">Kommende temaer + delvis i Kap. 4 &amp; 5</span>
+              </div>
+              <ul class="list-disc pl-5 space-y-1.5 text-sm text-stone-700">
+                <li><strong>Gjøre rede for demografiske forhold</strong> og bruke teorier og modeller for å drøfte sammenhenger mellom befolkningspolitikk, ressurser og bærekraft på ulike geografiske nivåer <em>(her kommer også Kinas befolkningspolitikk i eget kapittel)</em>.</li>
+                <li><strong>Gjøre rede for årsaker og endringer i bosetting og flyttemønstre</strong> nasjonalt og internasjonalt og drøfte muligheter, utfordringer og konsekvenser av migrasjon.</li>
+                <li><strong>Beskrive hvordan byer har utviklet seg i ulike deler av verden</strong>, og drøfte hvordan man planlegger bomiljøer for framtiden som sikrer gode sosiale, økonomiske og miljømessige forhold.</li>
+                <li><strong>Reflektere over hva sted og stedsidentitet er</strong>, og hvordan disse kan endre seg over tid.</li>
+              </ul>
+            </div>
+
+            <!-- Gruppe D -->
+            <div class="bg-white border border-stone-200 rounded-2xl p-5 shadow-xs space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <h3 class="font-serif text-lg font-bold text-nordic-800">D. Metode, feltarbeid, GIS og digitalisering</h3>
+                <span class="text-[11px] font-medium px-2.5 py-0.5 rounded-full bg-stone-100 text-stone-700">Gjennomgående i hele faget</span>
+              </div>
+              <ul class="list-disc pl-5 space-y-1.5 text-sm text-stone-700">
+                <li><strong>Finne og vurdere informasjon</strong> for å analysere faglige spørsmål og problemstillinger.</li>
+                <li><strong>Utforske, drøfte og presentere samfunnsgeografiske forhold og prosesser</strong> ved å bruke kvalitativ og kvantitativ informasjon og faglige metoder og teorier.</li>
+                <li><strong>Utforske et samfunnsgeografisk tema</strong> ved å lage problemstilling, og planlegge og gjennomføre et feltarbeid i lokalmiljøet.</li>
+                <li><strong>Forstå hvordan geografiske informasjonssystemer (GIS) brukes</strong> i lokale planprosesser, og reflektere over konsekvenser av planer og hvordan ulike aktører kan påvirke planprosesser.</li>
+                <li><strong>Drøfte hvordan digitalisering påvirker og endrer ulike sider av samfunnet</strong> på ulike geografiske nivåer, og reflektere over maktforhold knyttet til eierskap og forvaltning av egne og andres data.</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- 5. Vurdering & eksamen -->
+        <section id="vurdering" class="scroll-mt-header space-y-6">
+          <div class="border-l-4 border-nordic-600 pl-4">
+            <span class="text-xs font-semibold uppercase tracking-wider text-nordic-700">Del 4 · Vurderingsordning</span>
+            <h2 class="font-serif text-3xl font-bold text-stone-900 mt-1">Slik blir du vurdert – og slik blir eksamen</h2>
+          </div>
+
+          <div class="grid md:grid-cols-3 gap-4 text-sm">
+            <div class="bg-white border border-stone-200 rounded-2xl p-5 shadow-xs space-y-2">
+              <p class="text-xs font-bold uppercase tracking-wider text-nordic-700">Underveisvurdering</p>
+              <h3 class="font-serif text-lg font-bold text-stone-900">Læring &amp; elevmedvirkning</h3>
+              <p class="text-stone-600 leading-relaxed">
+                Du viser kompetanse når du bruker faglige metoder, modeller og teorier til å drøfte sammenhengen mellom natur og samfunn – muntlig, skriftlig og praktisk. Læreren skal legge til rette for elevmedvirkning og dialog om hva du får til og hva du kan utvikle videre.
+              </p>
+            </div>
+
+            <div class="bg-white border border-stone-200 rounded-2xl p-5 shadow-xs space-y-2">
+              <p class="text-xs font-bold uppercase tracking-wider text-nordic-700">Standpunktvurdering</p>
+              <h3 class="font-serif text-lg font-bold text-stone-900">Én standpunktkarakter</h3>
+              <p class="text-stone-600 leading-relaxed">
+                <button type="button" class="glossary-term" data-term="standpunktkarakter">Standpunktkarakteren</button> skal vise din samlede kompetanse ved slutten av faget – særlig evnen til forståelse, refleksjon og kritisk tenkning på tvers av temaer ved bruk av teorier og modeller.
+              </p>
+            </div>
+
+            <div class="bg-amber-50/70 border border-amber-200 rounded-2xl p-5 space-y-2">
+              <p class="text-xs font-bold uppercase tracking-wider text-amber-800">Eksamen</p>
+              <h3 class="font-serif text-lg font-bold text-amber-900">Muntlig med forberedelsesdel</h3>
+              <p class="text-stone-700 leading-relaxed">
+                I samfunnsgeografi kan elever trekkes ut til <strong>lokalt gitt muntlig eksamen</strong> (med forberedelsesdel). Privatister skal opp til muntlig eksamen (fylkeskommunen avgjør om privatister får forberedelsesdel).
+              </p>
+            </div>
+          </div>
+
+          <div class="bg-nordic-50/70 border border-nordic-200 rounded-xl p-4 text-xs sm:text-sm text-nordic-900">
+            <p class="font-bold uppercase tracking-wider text-nordic-800 text-[11px] mb-1">⚡ Tips til muntlig eksamen</p>
+            <p>Sensor ser etter at du klarer å koble konkrete eksempler (som Fosen, Finnmarksloven, Fensfeltet eller Kina) til teorier og modeller i faget – ikke bare å gjengi fakta.</p>
+          </div>
+        </section>
+
+        <!-- 6. Test deg selv & refleksjon -->
+        <section id="aktiviteter" class="scroll-mt-header space-y-6">
+          <div class="border-l-4 border-nordic-600 pl-4">
+            <span class="text-xs font-semibold uppercase tracking-wider text-nordic-700">Del 5 · Aktiv læring</span>
+            <h2 class="font-serif text-3xl font-bold text-stone-900 mt-1">Test deg selv og reflekter</h2>
+          </div>
+
+          <div class="bg-white border border-stone-200 rounded-2xl p-6 sm:p-8 shadow-xs space-y-6">
+            <div>
+              <h3 class="font-serif text-xl font-bold text-stone-900">Quiz: Kjenner du læreplanen?</h3>
+              <p class="text-sm text-stone-500 mt-1">Sjekk om du har oversikt over kjerneelementer, vurdering og kompetansemål.</p>
+            </div>
+            <div id="quiz-container" class="space-y-6"></div>
+          </div>
+
+          <div class="bg-nordic-50/70 border border-nordic-200 rounded-2xl p-6 sm:p-8 space-y-4">
+            <h3 class="font-serif text-xl font-bold text-nordic-900">Spørsmål til oppstart i klassen</h3>
+            <ol class="list-decimal list-inside space-y-3 text-sm text-stone-700 leading-relaxed">
+              <li>Hvilket av de fire <strong>kjerneelementene</strong> tror du blir viktigst for å forstå nyhetene i Norge og verden akkurat nå? Begrunn svaret.</li>
+              <li>Se på de 14 kompetansemålene i Del 3: Hvilke temaer gleder du deg mest til, og hva virker mest utfordrende?</li>
+              <li>Hvorfor tror du faget har <strong>muntlig eksamen</strong> i stedet for skriftlig? Hvilke ferdigheter fra Del 2 blir ekstra viktige da?</li>
+            </ol>
+          </div>
+        </section>
+
+        <!-- 7. Sammendrag & Ordliste -->
+        <section id="ordliste" class="scroll-mt-header space-y-6">
+          <div class="border-l-4 border-nordic-600 pl-4">
+            <span class="text-xs font-semibold uppercase tracking-wider text-nordic-700">Del 6 · Oppsummering</span>
+            <h2 class="font-serif text-3xl font-bold text-stone-900 mt-1">Sammendrag og ordliste</h2>
+          </div>
+
+          <div class="bg-white border border-stone-200 rounded-2xl p-6 sm:p-8 shadow-xs space-y-4">
+            <h3 class="font-serif text-xl font-bold text-stone-900">Kort oppsummert</h3>
+            <ul class="space-y-2.5 text-sm text-stone-700 leading-relaxed">
+              <li class="flex items-start gap-2.5"><span class="text-nordic-600 font-bold">✓</span><span><strong>Læreplan (POS03-01):</strong> Handler om samspillet mellom natur og samfunn på lokalt, nasjonalt og globalt nivå.</span></li>
+              <li class="flex items-start gap-2.5"><span class="text-nordic-600 font-bold">✓</span><span><strong>4 kjerneelementer:</strong> Metode/teknologi, befolkning/mobilitet, planlegging/ressursforvaltning og globalisering/bærekraft.</span></li>
+              <li class="flex items-start gap-2.5"><span class="text-nordic-600 font-bold">✓</span><span><strong>2 tverrfaglige temaer:</strong> Demokrati og medborgerskap + bærekraftig utvikling.</span></li>
+              <li class="flex items-start gap-2.5"><span class="text-nordic-600 font-bold">✓</span><span><strong>Vurdering:</strong> Én standpunktkarakter, og mulig uttrekk til lokalt gitt muntlig eksamen med forberedelsesdel.</span></li>
+            </ul>
+          </div>
+
+          <div>
+            <h3 class="font-serif text-2xl font-bold text-stone-900 mb-4">Viktige begreper (Ordliste)</h3>
+            <div id="glossary-grid" class="grid sm:grid-cols-2 gap-4"></div>
+          </div>
+        </section>
+
+        <!-- 8. Kilder -->
+        <section id="kilder" class="scroll-mt-header pb-16 space-y-6">
+          <div class="no-print bg-white border border-stone-200 rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex flex-wrap items-center gap-2">
+              <a href="index.html" class="px-3 py-1.5 rounded-lg bg-stone-900 hover:bg-stone-800 border border-stone-700/60 text-xs font-semibold text-white transition-colors">🏠 Forside</a>
+              <span class="px-3 py-1.5 rounded-lg bg-nordic-100 text-xs font-semibold text-nordic-900">0. Innledning &amp; læreplan</span>
+              <a href="urfolk.html" class="px-3 py-1.5 rounded-lg bg-nordic-50 hover:bg-nordic-100 border border-nordic-200 text-xs font-semibold text-nordic-800 transition-colors">Kapittel 1: Urfolk →</a>
+            </div>
+            <button type="button" onclick="window.print()" class="px-3.5 py-1.5 rounded-lg bg-nordic-700 hover:bg-nordic-800 text-xs font-semibold text-white transition-colors">📄 Last ned som PDF</button>
+          </div>
+          <div class="bg-stone-100 border border-stone-200 rounded-2xl p-6 sm:p-8 space-y-3 text-xs text-stone-600 leading-relaxed">
+            <h2 class="font-serif text-2xl font-bold text-stone-900">Kilder</h2>
+            <ul class="space-y-1.5 list-disc list-inside">
+              <li>Utdanningsdirektoratet (2021). <em>Læreplan i samfunnsgeografi (POS03-01)</em>, fastsatt som forskrift 24. mars 2021 (gjelder fra 01.08.2021). <a href="https://www.udir.no/lk20/POS03-01" target="_blank" rel="noopener noreferrer" class="underline text-nordic-800 hover:text-nordic-900">udir.no/lk20/POS03-01</a></li>
+            </ul>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- Floating Glossary Tooltip -->
+  <div id="glossary-tooltip" role="tooltip" class="hidden-tooltip fixed z-50 max-w-xs bg-stone-900 text-stone-100 text-xs rounded-xl p-3.5 shadow-xl border border-stone-700">
+    <div class="flex items-start justify-between gap-2 mb-1">
+      <strong id="tooltip-title" class="text-emerald-300 font-semibold"></strong>
+      <button type="button" id="tooltip-close" aria-label="Lukk begrep" class="text-stone-400 hover:text-white leading-none">✕</button>
+    </div>
+    <p id="tooltip-body" class="text-stone-200 leading-relaxed"></p>
+  </div>
+
+  <script>
+    const GLOSSARY = {
+      'samfunnsgeografi': {
+        title: 'Samfunnsgeografi',
+        definition: 'Studiet av samspillet mellom natur og samfunn, og hvordan sosiale, kulturelle, økonomiske og politiske prosesser former steder og menneskers liv på lokalt, nasjonalt og globalt nivå.'
+      },
+      'kjerneelement': {
+        title: 'Kjerneelement',
+        definition: 'Det mest sentrale faglige innholdet i læreplanen som elevene må lære for å kunne mestre og bruke faget (metode/teknologi, befolkning/mobilitet, planlegging/ressursforvaltning og globalisering/bærekraft).'
+      },
+      'baerekraftig-utvikling': {
+        title: 'Bærekraftig utvikling',
+        definition: 'Utvikling som imøtekommer dagens behov uten å ødelegge mulighetene for at kommende generasjoner skal få dekket sine behov – i balanse mellom sosiale, økonomiske og miljømessige forhold.'
+      },
+      'kompetansemal': {
+        title: 'Kompetansemål',
+        definition: 'Mål i læreplanen som beskriver hva eleven skal kunne ved slutten av opplæringen. I samfunnsgeografi (POS03-01) er det 14 kompetansemål.'
+      },
+      'gis': {
+        title: 'GIS (Geografiske informasjonssystemer)',
+        definition: 'Digitale verktøy for å samle inn, analysere og vise stedfestede data på kart – for eksempel brukt i arealplanlegging, naturvern og beredskap.'
+      },
+      'standpunktkarakter': {
+        title: 'Standpunktkarakter',
+        definition: 'Sluttkarakteren som settes ved avslutningen av faget basert på den samlede kompetansen eleven har vist over tid, inkludert forståelse, refleksjon og kritisk tenkning.'
+      }
+    };
+
+    const glossaryGrid = document.getElementById('glossary-grid');
+    Object.entries(GLOSSARY).forEach(([key, item]) => {
+      const card = document.createElement('div');
+      card.className = 'bg-white border border-stone-200 rounded-xl p-5 shadow-xs';
+      card.innerHTML = `
+        <dt class="font-serif font-bold text-lg text-nordic-800 mb-1.5">${item.title}</dt>
+        <dd class="text-sm text-stone-700 leading-relaxed">${item.definition}</dd>
+      `;
+      glossaryGrid.appendChild(card);
+    });
+
+    const tooltip = document.getElementById('glossary-tooltip');
+    const tooltipTitle = document.getElementById('tooltip-title');
+    const tooltipBody = document.getElementById('tooltip-body');
+    const tooltipClose = document.getElementById('tooltip-close');
+
+    function showTooltip(btn) {
+      const data = GLOSSARY[btn.dataset.term];
+      if (!data) return;
+      tooltipTitle.textContent = data.title;
+      tooltipBody.textContent = data.definition;
+      tooltip.classList.remove('hidden-tooltip');
+
+      const rect = btn.getBoundingClientRect();
+      const ttRect = tooltip.getBoundingClientRect();
+      let top = rect.bottom + 8;
+      let left = rect.left;
+      if (left + ttRect.width > window.innerWidth - 12) left = window.innerWidth - ttRect.width - 12;
+      if (left < 12) left = 12;
+      if (top + ttRect.height > window.innerHeight - 12) top = rect.top - ttRect.height - 8;
+      tooltip.style.top = `${top}px`;
+      tooltip.style.left = `${left}px`;
+    }
+
+    function hideTooltip() {
+      tooltip.classList.add('hidden-tooltip');
+    }
+
+    document.querySelectorAll('.glossary-term').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        showTooltip(btn);
+      });
+    });
+    tooltipClose.addEventListener('click', hideTooltip);
+    document.addEventListener('click', (e) => {
+      if (!tooltip.contains(e.target) && !e.target.classList.contains('glossary-term')) {
+        hideTooltip();
+      }
+    });
+
+    const QUIZ = [
+      {
+        q: '1. Hvilke to tverrfaglige temaer står sentralt i læreplanen for samfunnsgeografi (POS03-01)?',
+        options: [
+          'Folkehelse og livsmestring + økonomi',
+          'Demokrati og medborgerskap + bærekraftig utvikling',
+          'Teknologi og design + verdenshistorie'
+        ],
+        correct: 1,
+        feedback: 'Riktig! Læreplanen fremhever demokrati og medborgerskap (flertall vs. mindretall) og bærekraftig utvikling.'
+      },
+      {
+        q: '2. Hvor mange kompetansemål er det i læreplanen for samfunnsgeografi?',
+        options: [
+          '6 kompetansemål',
+          '14 kompetansemål',
+          '24 kompetansemål'
+        ],
+        correct: 1,
+        feedback: 'Riktig! Det er 14 kompetansemål som spenner fra feltarbeid og GIS til urfolk, ressurser, utvikling og byplanlegging.'
+      },
+      {
+        q: '3. Hvordan er eksamensordningen for elever i samfunnsgeografi?',
+        options: [
+          'Sentralt gitt skriftlig eksamen uten forberedelsesdel',
+          'Ingen eksamen, kun standpunktkarakter',
+          'Lokalt gitt muntlig eksamen med forberedelsesdel'
+        ],
+        correct: 2,
+        feedback: 'Riktig! Elever kan trekkes ut til lokalt gitt muntlig eksamen med forberedelsesdel, og får én standpunktkarakter.'
+      }
+    ];
+
+    const quizContainer = document.getElementById('quiz-container');
+    QUIZ.forEach((item, idx) => {
+      const wrap = document.createElement('div');
+      wrap.className = 'border border-stone-200 rounded-xl p-4 space-y-3 bg-stone-50/70';
+      wrap.innerHTML = `<p class="font-semibold text-sm text-stone-900">${item.q}</p>`;
+      const opts = document.createElement('div');
+      opts.className = 'space-y-2';
+      const fb = document.createElement('p');
+      fb.className = 'text-xs hidden pt-1 font-medium';
+
+      item.options.forEach((opt, oIdx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'w-full text-left px-3.5 py-2 rounded-lg border border-stone-200 bg-white hover:bg-nordic-50 text-xs sm:text-sm text-stone-800 transition-colors';
+        btn.textContent = opt;
+        btn.addEventListener('click', () => {
+          opts.querySelectorAll('button').forEach((b, bIdx) => {
+            b.disabled = true;
+            if (bIdx === item.correct) {
+              b.classList.add('border-emerald-500', 'bg-emerald-50/70', 'font-semibold');
+            } else if (bIdx === oIdx) {
+              b.classList.add('border-rose-400', 'bg-rose-50/70');
+            }
+          });
+          fb.textContent = oIdx === item.correct ? item.feedback : 'Ikke helt – se det grønne alternativet over.';
+          fb.classList.remove('hidden');
+          fb.classList.add(oIdx === item.correct ? 'text-emerald-700' : 'text-rose-700');
+        });
+        opts.appendChild(btn);
+      });
+
+      wrap.appendChild(opts);
+      wrap.appendChild(fb);
+      quizContainer.appendChild(wrap);
+    });
+
+    const desktopNavList = document.getElementById('desktop-nav-list');
+    const mobileNavList = document.getElementById('mobile-nav-list');
+    mobileNavList.innerHTML = desktopNavList.innerHTML;
+
+    const mobileDrawer = document.getElementById('mobile-drawer');
+    const openDrawer = () => mobileDrawer.classList.remove('hidden');
+    const closeDrawer = () => mobileDrawer.classList.add('hidden');
+    document.getElementById('mobile-menu-btn').addEventListener('click', openDrawer);
+    document.getElementById('mobile-drawer-close').addEventListener('click', closeDrawer);
+    document.getElementById('mobile-drawer-backdrop').addEventListener('click', closeDrawer);
+    mobileNavList.querySelectorAll('a').forEach(a => a.addEventListener('click', closeDrawer));
+
+    if (new URLSearchParams(window.location.search).get('print') === '1') {
+      window.addEventListener('load', () => setTimeout(() => window.print(), 300));
+    }
+
+    function applyClassicTheme(dark) {
+      document.documentElement.classList.toggle('dark-mode', dark);
+      document.querySelectorAll('.theme-toggle-btn').forEach(b => b.textContent = dark ? '☀️' : '🌙');
+    }
+    function toggleClassicTheme() {
+      const next = !document.documentElement.classList.contains('dark-mode');
+      localStorage.setItem('samfgeo_classic_dark', next ? '1' : '0');
+      applyClassicTheme(next);
+    }
+    if (localStorage.getItem('samfgeo_classic_dark') === '1') applyClassicTheme(true);
+  </script>
+  <script src="nav.js"></script>
+</body>
+</html>
