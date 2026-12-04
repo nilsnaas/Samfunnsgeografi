@@ -30,6 +30,7 @@
         { id: 'kolonisering', label: '4. Koloniseringen av Sápmi' },
         { id: 'alta-aksjonen', label: '5. Alta-aksjonen' },
         { id: 'sametinget-og-finnmarksloven', label: '6. Sametinget & Finnmarksloven' },
+        { id: 'finnmarksloven-i-dag', label: '↳ Finnmarksloven & dagens strid', sub: true },
         { id: 'vindmoller', label: '7. En kamp mot vindmøller' },
         { id: 'repparfjorden', label: '↳ Repparfjorden & kobbergruve', sub: true },
         { id: 'natur-og-rovdyr', label: '8. Natur, rovdyr & laksefiske' },
