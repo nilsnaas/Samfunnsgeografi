@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="nb" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2.1 Byer – Nils sin samfunnsgeografi</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'], serif: ['Source Serif 4', 'Georgia', 'serif'] },
+          colors: { nordic: { 50: '#f4f7f6', 100: '#e3ebe8', 200: '#c6d8d2', 600: '#1f6f66', 700: '#185952', 800: '#154742', 900: '#123a36' } }
+        }
+      }
+    }
+  </script>
+  <style>
+    body { background-color: #fafaf9; color: #1c1917; font-feature-settings: "cv02", "cv03", "cv04", "cv11"; }
+    .scroll-mt-header { scroll-margin-top: 2rem; }
+    .glossary-term { font-weight: 700; color: #185952; border-bottom: 1.5px dotted #1f6f66; padding: 0 2px; border-radius: 3px; cursor: help; text-align: left; }
+    .glossary-term:hover, .glossary-term:focus-visible { background-color: #e3ebe8; color: #123a36; outline: none; }
+    #glossary-tooltip { transition: opacity 150ms ease, transform 150ms ease; }
+    #glossary-tooltip.hidden-tooltip { opacity: 0; pointer-events: none; transform: translateY(4px); }
+    @media print { aside, header, #mobile-drawer, #reading-progress, #glossary-tooltip, .no-print { display: none !important; } body { background: #fff !important; color: #000 !important; } }
+    html.dark-mode body { background-color: #0b111e !important; color: #e2e8f0 !important; }
+    html.dark-mode header, html.dark-mode aside > div, html.dark-mode #mobile-drawer nav { background-color: #111827 !important; border-color: rgba(148,163,184,0.18) !important; }
+    html.dark-mode .bg-white { background-color: #111827 !important; border-color: rgba(148,163,184,0.18) !important; }
+    html.dark-mode .bg-stone-50, html.dark-mode .bg-stone-100 { background-color: #1e293b !important; border-color: rgba(148,163,184,0.18) !important; }
+    html.dark-mode .bg-nordic-50, html.dark-mode .bg-nordic-50\/70 { background-color: rgba(16,185,129,0.1) !important; border-color: rgba(16,185,129,0.28) !important; }
+    html.dark-mode .text-stone-900, html.dark-mode .text-stone-800 { color: #f1f5f9 !important; }
+    html.dark-mode .text-stone-700, html.dark-mode .text-stone-600 { color: #cbd5e1 !important; }
+    html.dark-mode .text-stone-500 { color: #94a3b8 !important; }
+    html.dark-mode .text-nordic-900, html.dark-mode .text-nordic-800, html.dark-mode .text-nordic-700 { color: #6ee7b7 !important; }
+    html.dark-mode .border-stone-200 { border-color: rgba(148,163,184,0.18) !important; }
+    html.dark-mode .glossary-term { color: #5eead4; border-bottom-color: #2dd4bf; }
+    html.dark-mode .glossary-term:hover { background-color: rgba(45,212,191,0.16); color: #99f6e4; }
+  </style>
+</head>
+<body class="antialiased selection:bg-nordic-100 selection:text-nordic-900">
+
+  <div class="fixed top-0 left-0 right-0 h-1 bg-stone-200 z-50">
+    <div id="reading-progress" class="h-full bg-nordic-600 transition-all duration-150" style="width: 0%"></div>
+  </div>
+
+  <header class="lg:hidden sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-stone-200 px-4 py-3 flex items-center justify-between">
+    <div class="flex items-center gap-3">
+      <div class="w-8 h-8 rounded-lg bg-teal-400 text-stone-900 font-bold text-xs flex items-center justify-center shrink-0">NN</div>
+      <div>
+        <span class="text-[11px] font-semibold uppercase tracking-wider text-nordic-700 block">Kapittel 2.1 · Bosetting og mønstre</span>
+        <span class="font-serif font-bold text-lg text-stone-900 leading-tight block">Byer</span>
+      </div>
+    </div>
+    <div class="flex items-center gap-2">
+      <button type="button" onclick="toggleClassicTheme()" aria-label="Bytt mørk/lys modus" class="theme-toggle-btn p-1.5 rounded-lg border border-stone-300 text-sm hover:bg-stone-100">🌙</button>
+      <button id="mobile-menu-btn" type="button" class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg border border-stone-300 text-sm font-medium text-stone-700 hover:bg-stone-100">Meny</button>
+    </div>
+  </header>
+
+  <div id="mobile-drawer" class="fixed inset-0 z-50 hidden lg:hidden">
+    <div id="mobile-drawer-backdrop" class="fixed inset-0 bg-stone-900/40 backdrop-blur-xs"></div>
+    <nav class="fixed top-0 left-0 bottom-0 w-72 bg-white shadow-xl p-6 overflow-y-auto">
+      <div class="flex items-center justify-between mb-6 pb-4 border-b border-stone-200">
+        <span class="font-serif font-bold text-base text-stone-900">2.1 Byer</span>
+        <button id="mobile-drawer-close" type="button" class="p-1.5 rounded-md text-stone-500">✕</button>
+      </div>
+      <ul id="mobile-nav-list" class="space-y-1 text-sm"></ul>
+    </nav>
+  </div>
+
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 lg:py-12">
+    <div class="lg:grid lg:grid-cols-12 lg:gap-10">
+
+      <aside class="hidden lg:block lg:col-span-3 sticky top-5 self-start">
+        <div class="bg-white border border-stone-200/90 rounded-2xl p-4 shadow-xs">
+          <nav aria-label="Innholdsfortegnelse">
+            <ul id="desktop-nav-list" class="space-y-0.5 text-xs">
+              <li><a href="#innledning" data-target="innledning" class="nav-link block px-2.5 py-1.5 rounded-md text-stone-600">1. Folk flest bor i byer</a></li>
+              <li><a href="#by-og-tettsted" data-target="by-og-tettsted" class="nav-link block px-2.5 py-1.5 rounded-md text-stone-600">2. By og tettsted</a></li>
+              <li><a href="#smabyer-og-storbyer" data-target="smabyer-og-storbyer" class="nav-link block px-2.5 py-1.5 rounded-md text-stone-600">3. Småbyer og storbyer</a></li>
+              <li><a href="#sentralstedsteori" data-target="sentralstedsteori" class="nav-link block px-2.5 py-1.5 rounded-md text-stone-600">4. Sentralstedsteori</a></li>
+              <li><a href="#flerkjernebyer-og-metropoler" data-target="flerkjernebyer-og-metropoler" class="nav-link block px-2.5 py-1.5 rounded-md text-stone-600">5. Flerkjernebyer &amp; metropoler</a></li>
+              <li><a href="#megabyer" data-target="megabyer" class="nav-link block px-2.5 py-1.5 rounded-md text-stone-600">6. Verdens megabyer &amp; GIS</a></li>
+              <li><a href="#fordeler-og-ulemper" data-target="fordeler-og-ulemper" class="nav-link block px-2.5 py-1.5 rounded-md text-stone-600">7. Småby vs. storby</a></li>
+              <li><a href="#aktiviteter" data-target="aktiviteter" class="nav-link block px-2.5 py-1.5 rounded-md text-stone-600">8. Test deg selv &amp; oppgaver</a></li>
+              <li><a href="#ordliste" data-target="ordliste" class="nav-link block px-2.5 py-1.5 rounded-md text-stone-600">9. Sammendrag &amp; Ordliste</a></li>
+              <li><a href="#kilder" data-target="kilder" class="nav-link block px-2.5 py-1.5 rounded-md text-stone-600">10. Kilder</a></li>
+            </ul>
+          </nav>
+        </div>
+      </aside>
+
+      <main class="lg:col-span-9 space-y-16">
+
+        <!-- 1. Innledning & Folk flest bor i byer -->
+        <section id="innledning" class="scroll-mt-header space-y-6">
+          <div class="space-y-3">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-nordic-100 text-nordic-800">
+                Kapittel 2.1 · Bosetting og mønstre
+              </span>
+              <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-stone-100 text-stone-700">
+                Oppdatert med SSB &amp; Verdensbanken (2025)
+              </span>
+            </div>
+            <h1 class="font-serif text-4xl sm:text-5xl font-bold text-stone-900 tracking-tight leading-tight">
+              Byer: Fra små tettsteder til verdens megaregioner
+            </h1>
+            <p class="text-lg text-stone-600 leading-relaxed max-w-2xl">
+              Siden 2007 har flertallet av verdens befolkning bodd i byer. Å bo i by kan bety alt fra en rolig norsk småby med noen få tusen innbyggere til raskt voksende megabyer i Asia og Vest-Afrika med titalls millioner mennesker.
+            </p>
+          </div>
+
+          <div class="bg-nordic-50/70 border border-nordic-200 rounded-2xl p-5 space-y-2 text-sm text-stone-700">
+            <p class="text-xs font-bold uppercase tracking-wider text-nordic-800">Du skal lære</p>
+            <ul class="list-disc pl-5 space-y-1">
+              <li>Hvordan byer har utviklet seg historisk, og hvorfor veksten skjer så ulikt i verden i dag.</li>
+              <li>Forskjellen på by og tettsted, sentralstedsteori, <button type="button" class="glossary-term" data-term="flerkjerneby">flerkjernebyer</button> og <button type="button" class="glossary-term" data-term="metropol">metropoler</button>.</li>
+              <li>Fordeler og ulemper ved spredtbygde strøk, småbyer og storbyer – og hvordan <button type="button" class="glossary-term" data-term="gis">GIS</button> brukes i byplanlegging.</li>
+            </ul>
+          </div>
+
+          <figure class="overflow-hidden rounded-2xl border border-stone-200 bg-white shadow-xs">
+            <img src="Images/byer-oslo.jpg" alt="Utsikt over Bjørvika og Oslo sentrum fra Ekeberg" fetchpriority="high" decoding="async" class="w-full max-h-96 object-contain bg-stone-50 p-2" />
+            <figcaption class="px-4 py-2.5 text-xs text-stone-500 border-t border-stone-200">
+              Oslo er Norges eneste metropol – tettstedet passerte 1,11 millioner innbyggere i 2025. Foto: Public Domain / Wikimedia Commons.
+            </figcaption>
+          </figure>
+
+          <div class="space-y-4 text-stone-700 leading-relaxed">
+            <h2 class="font-serif text-2xl font-bold text-stone-900">Folk flest bor i byer</h2>
+            <p>
+              Overgangen fra å produsere varer for hånd til å bruke maskiner – <strong>industrialisering</strong> – har vært hoveddrivkraften bak <button type="button" class="glossary-term" data-term="urbanisering">urbaniseringen</button> de siste to hundre årene. De første byene oppsto likevel langt tidligere: Arkeologiske utgravninger viser at bosettingen i <strong>Jeriko</strong> i Palestina vokste til en småby med 2 000–3 000 innbyggere allerede for 10 000–11 000 år siden, kort tid etter jordbrukets begynnelse.
+            </p>
+            <p>
+              Gjennom mesteparten av historien bodde likevel flertallet på landsbygda (<button type="button" class="glossary-term" data-term="rural">rurale strøk</button>), mens bare en liten andel bodde i byer (<button type="button" class="glossary-term" data-term="urban">urbane strøk</button>). <strong>Storbritannia</strong> ble rundt 1850 det første landet i verden der over halvparten bodde urbant. <strong>Norge</strong> passerte grensen i 1960, og i 2025 bodde <strong>83,45 %</strong> av Norges befolkning i tettbygde strøk (SSB). Globalt passerte verden 50 % i 2007, nådde rundt <strong>58 % i 2025</strong>, og anslås å passere to tredjedeler innen 2050.
+            </p>
+          </div>
+
+          <!-- Infografikk: Urbaniseringsreisen -->
+          <div class="bg-white border border-stone-200 rounded-2xl p-6 shadow-xs space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-stone-200 pb-3">
+              <h3 class="font-serif text-lg font-bold text-stone-900">Urbaniseringen i tall: Fra 1850 til 2050</h3>
+              <span class="text-xs font-medium px-2.5 py-0.5 rounded-full bg-nordic-50 text-nordic-800 border border-nordic-200">Kilder: SSB, FN &amp; Verdensbanken</span>
+            </div>
+            <div class="grid sm:grid-cols-4 gap-3 text-xs">
+              <div class="bg-stone-50 border border-stone-200 rounded-xl p-3.5">
+                <p class="font-bold text-stone-900 text-sm">1850 · Storbritannia</p>
+                <p class="text-stone-600 mt-1">Første land i verden med &gt;50 % urban befolkning (i dag ~84 %; Nederland 92 %).</p>
+              </div>
+              <div class="bg-stone-50 border border-stone-200 rounded-xl p-3.5">
+                <p class="font-bold text-stone-900 text-sm">1960 · Norge</p>
+                <p class="text-stone-600 mt-1">Passerte 50 % i 1960. I 2025 bor <strong>83,45 %</strong> i tettbygde strøk.</p>
+              </div>
+              <div class="bg-nordic-50/70 border border-nordic-200 rounded-xl p-3.5">
+                <p class="font-bold text-nordic-900 text-sm">2007 → 2025 · Verden</p>
+                <p class="text-stone-700 mt-1">Passerte 50 % i 2007 og nådde ca. <strong>58 % i 2025</strong> (Uganda lå på ~25 % i 2020).</p>
+              </div>
+              <div class="bg-amber-50/70 border border-amber-200 rounded-xl p-3.5">
+                <p class="font-bold text-amber-900 text-sm">Mot 2050 · Prognose</p>
+                <p class="text-stone-700 mt-1">Over <strong>2/3 av verdens befolkning</strong> ventes å bo i byer, med raskest vekst i Afrika og Asia.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. By og tettsted -->
+        <section id="by-og-tettsted" class="scroll-mt-header space-y-6">
+          <div class="border-l-4 border-nordic-600 pl-4">
+            <span class="text-xs font-semibold uppercase tracking-wider text-nordic-700">Del 1 · Definisjoner</span>
+            <h2 class="font-serif text-3xl font-bold text-stone-900 mt-1">By og tettsted</h2>
+          </div>
+
+          <div class="space-y-4 text-stone-700 leading-relaxed">
+            <p>
+              Ulike land definerer byer forskjellig. I Norge bruker Statistisk sentralbyrå (SSB) begrepene <strong>tettbygde</strong> og <strong>spredtbygde strøk</strong> i stedet for «urbane» og «rurale». Et <button type="button" class="glossary-term" data-term="tettsted">tettsted</button> er en hussamling der det bor <strong>minst 200 personer</strong>, og avstanden mellom husene normalt ikke overstiger <strong>50 meter</strong> (opptil 200 meter for blokker, industri, skoler og sykehus, og husklynger med minst 5 bygg inntil 400 meter fra kjernen).
+            </p>
+            <p>
+              Historisk handlet skillet mellom by og landsbygd likevel ikke bare om størrelse, men om <strong>funksjon</strong>: Byen var et senter for handel og styring der flertallet jobbet i sekundær- og tertiærnæringer, mens landsbygda var preget av primærnæringer. I land som India bor også mange bønder tett sammen i landsbyer med over 10 000 innbyggere – større enn mange norske «byer», uten at det regnes som byer der.
+            </p>
+            <p>
+              For å kunne sammenligne land har FN og Verdensbanken laget en felles definisjon: En by må ha minst <strong>5 000 innbyggere</strong> som bor samlet med en tetthet på minst <strong>300 per km²</strong>. I Norge kreves det at kommunen har minst 5 000 innbyggere og et bymessig tettsted med handels- og servicefunksjoner (som regel administrasjonssentrumet) for å ta bystatus – men gamle byprivilegier forsvant på 1800-tallet, så i praksis har tittelen ingen juridisk betydning i dag.
+            </p>
+            <p>
+              Det som virkelig skiller typiske byer fra mindre tettsteder er <button type="button" class="glossary-term" data-term="indre-differensiering">indre differensiering</button>: Ulike deler av byen har ulike funksjoner – et tydelig sentrum med butikker, kultur og administrasjon, egne boligstrøk utenfor kjernen, og separate områder for industri, verksteder og bilforhandlere.
+            </p>
+          </div>
+        </section>
+
+        <!-- 3. Småbyer og storbyer -->
+        <section id="smabyer-og-storbyer" class="scroll-mt-header space-y-6">
+          <div class="border-l-4 border-nordic-600 pl-4">
+            <span class="text-xs font-semibold uppercase tracking-wider text-nordic-700">Del 2 · Norske byområder (SSB 2025)</span>
+            <h2 class="font-serif text-3xl font-bold text-stone-900 mt-1">Småbyer og storbyer</h2>
+          </div>
+
+          <p class="text-stone-700 leading-relaxed">
+            FN og Verdensbanken skiller mellom <strong>småbyer (towns)</strong> med 5 000–50 000 innbyggere og <strong>storbyer (cities)</strong> med over 50 000 innbyggere. I Norge har vi elleve slike storbyområder. Når plass blir mangelvare i populære sentrumsområder, bygges det i høyden med høyhus og blokkbebyggelse for å få plass til både kontorer og boliger.
+          </p>
+
+          <div class="overflow-x-auto bg-white border border-stone-200 rounded-2xl shadow-xs">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+              <thead>
+                <tr class="bg-stone-50 border-b border-stone-200 text-stone-800">
+                  <th class="p-3.5 font-bold">Tettsted (SSB)</th>
+                  <th class="p-3.5 font-bold">Innbyggertall (2025/2026)</th>
+                  <th class="p-3.5 font-bold">Kommune(r)</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-stone-200 text-stone-700">
+                <tr><td class="p-3.5 font-semibold">Oslo</td><td class="p-3.5">1 110 887</td><td class="p-3.5">Oslo, Bærum, Asker, Lillestrøm, Lørenskog, Nordre Follo mfl.</td></tr>
+                <tr><td class="p-3.5 font-semibold">Bergen</td><td class="p-3.5">~274 600</td><td class="p-3.5">Bergen</td></tr>
+                <tr><td class="p-3.5 font-semibold">Stavanger/Sandnes</td><td class="p-3.5">~244 400</td><td class="p-3.5">Stavanger, Sandnes, Sola, Randaberg</td></tr>
+                <tr><td class="p-3.5 font-semibold">Trondheim</td><td class="p-3.5">~202 400</td><td class="p-3.5">Trondheim</td></tr>
+                <tr><td class="p-3.5 font-semibold">Drammen</td><td class="p-3.5">~126 200</td><td class="p-3.5">Drammen, Lier, Øvre Eiker, Asker, Holmestrand</td></tr>
+                <tr><td class="p-3.5 font-semibold">Fredrikstad/Sarpsborg</td><td class="p-3.5">~122 000</td><td class="p-3.5">Fredrikstad, Sarpsborg</td></tr>
+                <tr class="bg-nordic-50/70"><td class="p-3.5 font-bold text-nordic-900">Porsgrunn/Skien</td><td class="p-3.5 font-bold text-nordic-900">97 240</td><td class="p-3.5">Porsgrunn, Skien, Bamble</td></tr>
+                <tr><td class="p-3.5 font-semibold">Kristiansand (inkl. Korsvik*)</td><td class="p-3.5">~87 700</td><td class="p-3.5">Kristiansand</td></tr>
+                <tr><td class="p-3.5 font-semibold">Tromsø (inkl. Tromsdalen &amp; Kvaløysletta*)</td><td class="p-3.5">~70 500</td><td class="p-3.5">Tromsø</td></tr>
+                <tr><td class="p-3.5 font-semibold">Ålesund</td><td class="p-3.5">~56 000</td><td class="p-3.5">Ålesund, Sula</td></tr>
+                <tr><td class="p-3.5 font-semibold">Tønsberg</td><td class="p-3.5">~55 000</td><td class="p-3.5">Tønsberg, Færder</td></tr>
+              </tbody>
+            </table>
+            <p class="px-4 py-2.5 text-[11px] text-stone-500 border-t border-stone-200 bg-stone-50">* Merk: SSB regner statistisk Korsvik (19 794 innb.) og Tromsdalen/Kvaløysletta (18 371 + 8 741 innb.) som egne tettsteder på grunn av sundene, men i tabellen er de tatt med i sine funksjonelle byområder (se Del 4 under). Tall per 2025/2026.</p>
+          </div>
+        </section>
+
+        <!-- 4. Sentralstedsteori -->
+        <section id="sentralstedsteori" class="scroll-mt-header space-y-6">
+          <div class="border-l-4 border-nordic-600 pl-4">
+            <span class="text-xs font-semibold uppercase tracking-wider text-nordic-700">Del 3 · Walter Christaller (1933)</span>
+            <h2 class="font-serif text-3xl font-bold text-stone-900 mt-1">Sentralstedsteori</h2>
+          </div>
+
+          <div class="space-y-4 text-stone-700 leading-relaxed">
+            <p>
+              Den tyske geografen <strong>Walter Christaller</strong> utviklet i 1933 <button type="button" class="glossary-term" data-term="sentralstedsteori">sentralstedsteorien</button> for å forklare hvordan større byer, mindre byer og små tettsteder danner et <strong>stedshierarki</strong> basert på hvilke <button type="button" class="glossary-term" data-term="sentrumsfunksjon">sentrumsfunksjoner</button> de tilbyr (oppgaver du ikke får gjort hjemme, men må reise til et sentrum for).
+            </p>
+            <p>
+              I et flatt landskap med jevnt fordelte ressurser tenkte Christaller seg et sekskantet mønster. I Norge hindrer fjell, fjorder og kystbosetting slike perfekte sekskanter, men hierarkiet gjelder like fullt: Innbyggere på et lite sted som <strong>Hellvik</strong> drar daglig til nærbutikken, ukentlig til småbyen <strong>Egersund</strong>, og av og til til storbyen <strong>Stavanger–Sandnes</strong>. Tilsvarende ser vi i Telemark at folk fra mindre steder reiser til <strong>Porsgrunn/Skien</strong> for videregående skole, sykehus og større handel, og videre til <strong>Oslo</strong> for spesialisttjenester.
+            </p>
+          </div>
+
+          <div class="grid md:grid-cols-3 gap-4 text-xs sm:text-sm">
+            <div class="bg-stone-50 border border-stone-200 rounded-2xl p-5 space-y-1.5">
+              <p class="font-bold text-stone-900">🛒 1. Alle tettsteder</p>
+              <p class="text-stone-600">Varer og tjenester folk trenger ofte – som dagligvarebutikk, barnehage og barneskole.</p>
+            </div>
+            <div class="bg-amber-50/70 border border-amber-200 rounded-2xl p-5 space-y-1.5">
+              <p class="font-bold text-amber-900">🎬 2. Mindre byer</p>
+              <p class="text-stone-700">Kles- og skobutikker, frisør, kino, apotek og videregående skole for omlandet.</p>
+            </div>
+            <div class="bg-nordic-50/70 border border-nordic-200 rounded-2xl p-5 space-y-1.5">
+              <p class="font-bold text-nordic-900">🏛️ 3. Større byer</p>
+              <p class="text-stone-700">Sjeldne spesialfunksjoner folk reiser lenger for: teater, museum, universitet og spesialforretninger.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- 5. Flerkjernebyer, metropoler og kunstige skiller -->
+        <section id="flerkjernebyer-og-metropoler" class="scroll-mt-header space-y-6">
+          <div class="border-l-4 border-nordic-600 pl-4">
+            <span class="text-xs font-semibold uppercase tracking-wider text-nordic-700">Del 4 · Vekstformer &amp; grenser</span>
+            <h2 class="font-serif text-3xl font-bold text-stone-900 mt-1">Flerkjernebyer, metropoler og kunstige skiller</h2>
+          </div>
+
+          <div class="grid md:grid-cols-2 gap-4 text-sm">
+            <div class="bg-white border border-stone-200 rounded-2xl p-5 shadow-xs space-y-2">
+              <h3 class="font-serif text-lg font-bold text-nordic-800">Flerkjernebyer (konurbasjoner)</h3>
+              <p class="text-stone-700 leading-relaxed">
+                Når to eller flere jevnstore byer vokser sammen til én byregion med flere sentre, kalles det en <button type="button" class="glossary-term" data-term="flerkjerneby">flerkjerneby (konurbasjon)</button>. I Norge gjelder dette <strong>Stavanger–Sandnes</strong>, <strong>Fredrikstad–Sarpsborg</strong> og vårt eget <strong>Porsgrunn–Skien</strong>.
+              </p>
+            </div>
+            <div class="bg-white border border-stone-200 rounded-2xl p-5 shadow-xs space-y-2">
+              <h3 class="font-serif text-lg font-bold text-nordic-800">Metropoler og mindre sentre</h3>
+              <p class="text-stone-700 leading-relaxed">
+                En <button type="button" class="glossary-term" data-term="metropol">metropol</button> er én storby som vokser utover og omslutter mindre tettsteder (<button type="button" class="glossary-term" data-term="forstad">forsteder</button>) med sterk pendling inn til kjernebyen – som <strong>Oslo</strong>. Rundt Oslo finnes både gamle knutepunkter som <strong>Sandvika</strong> (administrasjonssentrum i Bærum kommune med ~132 000 innb.) og nyetablerte sentre som <strong>Lørenskog sentrum</strong> (bygget ved Kjenn fra 1967 langs motorvei og busskorridor).
+              </p>
+            </div>
+          </div>
+
+          <figure class="overflow-hidden rounded-2xl border border-stone-200 bg-white shadow-xs">
+            <img src="Images/byer-tromso.jpg" alt="Tromsøbrua som knytter Tromsøya sammen med Tromsdalen på fastlandet" loading="lazy" decoding="async" class="w-full h-auto" />
+            <figcaption class="px-4 py-2.5 text-xs text-stone-500 border-t border-stone-200">
+              Tromsøbrua mellom Tromsøya og Tromsdalen. På papiret regner SSB Tromsdalen og Kvaløysletta som egne tettsteder på grunn av sundene – i praksis er de bydeler i Tromsø. Foto: Wikimedia Commons (CC BY-SA 3.0).
+            </figcaption>
+          </figure>
+
+          <div class="bg-amber-50/70 border border-amber-200 rounded-2xl p-5 text-sm text-stone-700 space-y-2">
+            <p class="font-bold text-amber-900">Kunstige naturlige skiller: Teoretisk vs. funksjonelt tettsted</p>
+            <p>
+              Fordi SSBs 50-metersregel er streng, skaper elver og sund «kunstige» skiller på papiret: Frem til nylig var <strong>Bærums Verk og Lommedalen</strong> regnet som et eget tettsted på grunn av elva Lomma (før det i 2025 ble slått sammen med Oslo tettsted), selv om folk pendlet til Oslo som i Sandvika. I dag gjelder det samme fortsatt for <strong>Korsvik</strong> i Kristiansand og <strong>Tromsdalen / Kvaløysletta</strong> i Tromsø – uten dem ville Tromsø hatt færre enn 50 000 innbyggere (43 368 i 2025), og Bodø ville vært Nord-Norges største by på papiret.
+            </p>
+          </div>
+        </section>
+
+        <!-- 6. Verdens megabyer & to vekstmodeller + GIS -->
+        <section id="megabyer" class="scroll-mt-header space-y-6">
+          <div class="border-l-4 border-nordic-600 pl-4">
+            <span class="text-xs font-semibold uppercase tracking-wider text-nordic-700">Del 5 · Globale kontraster &amp; GIS</span>
+            <h2 class="font-serif text-3xl font-bold text-stone-900 mt-1">Verdens megabyer, vekstmodeller og GIS</h2>
+          </div>
+
+          <div class="space-y-4 text-stone-700 leading-relaxed">
+            <p>
+              En <button type="button" class="glossary-term" data-term="megaby">megaby</button> er en metropol eller flerkjerneby med over <strong>10 millioner innbyggere</strong>. Hva som er «verdens største by» avhenger av hvor grensen trekkes: <strong>Tokyo</strong> (~37 mill. i hele byregionen, inkludert Yokohama, men «bare» ~14 mill. i Tokyo kommune), <strong>Delhi</strong> (~29+ mill., som ventes å passere Tokyo mot 2028) og <strong>Shanghai</strong> (24 mill. i selve byen, 26 mill. i byregionen). Bruker vi Verdensbankens brede definisjon, er flerkjernebyen langs <strong>Perleelvas delta</strong> i Sør-Kina (Hong Kong–Shenzhen–Guangzhou) verdens største med <strong>42–78 millioner innbyggere</strong>.
+            </p>
+          </div>
+
+          <div class="grid md:grid-cols-2 gap-4">
+            <figure class="overflow-hidden rounded-2xl border border-stone-200 bg-white shadow-xs flex flex-col">
+              <img src="Images/byer-tokyo.jpg" alt="Tokyo skyline med Tokyo Tower" loading="lazy" decoding="async" class="w-full h-52 object-contain bg-stone-50 p-1" />
+              <figcaption class="p-3.5 text-xs text-stone-600 border-t border-stone-200">
+                <strong>Tokyo (Japan):</strong> Ca. 37 millioner i storbyområdet (14 mill. i Tokyo kommune). Foto: Wikimedia Commons (CC BY 4.0).
+              </figcaption>
+            </figure>
+            <figure class="overflow-hidden rounded-2xl border border-stone-200 bg-white shadow-xs flex flex-col">
+              <img src="Images/byer-makoko.jpg" alt="Kanoer og uformell bebyggelse i Makoko, Lagos i Nigeria" loading="lazy" decoding="async" class="w-full h-52 object-contain bg-stone-50 p-1" />
+              <figcaption class="p-3.5 text-xs text-stone-600 border-t border-stone-200">
+                <strong>Makoko i Lagos (Nigeria):</strong> Del av den raskt voksende Guineabukta-korridoren (80+ mill. innb. fra Abidjan til Lagos). Foto: Wikimedia Commons (CC BY-SA 4.0).
+              </figcaption>
+            </figure>
+          </div>
+
+          <!-- To vekstmodeller: Kina vs. Vest-Afrika -->
+          <div class="bg-white border border-stone-200 rounded-2xl p-6 shadow-xs space-y-4">
+            <h3 class="font-serif text-xl font-bold text-stone-900">To radikalt ulike vekstmodeller: Kina vs. Vest-Afrika</h3>
+            <div class="grid md:grid-cols-2 gap-4 text-xs sm:text-sm">
+              <div class="bg-sky-50/60 border border-sky-200 rounded-xl p-4 space-y-2">
+                <p class="font-bold text-sky-900">🏗️ Kina: Planstyrt vekst (Infrastruktur → Folk)</p>
+                <ul class="list-disc pl-4 space-y-1 text-stone-700">
+                  <li><strong>Drivkraft:</strong> Staten ruller ut jernbane, veier og boligblokker i forkant.</li>
+                  <li><strong>Hukou-systemet («den usynlige muren»):</strong> Knytter skole og helse til fødestedet, slik at millioner av rurale migrantarbeidere blir en underklasse uten fulle rettigheter i byene.</li>
+                  <li><strong>Miljø &amp; mat:</strong> Industrielt overforbruk (synkende grunnvann, kjemikalier) og sårbarhet i lange, globale forsyningskjeder.</li>
+                </ul>
+              </div>
+              <div class="bg-rose-50/70 border border-rose-200 rounded-xl p-4 space-y-2">
+                <p class="font-bold text-rose-800">🌊 Vest-Afrika / Guineabukta: Organisk vekst (Folk → Infrastruktur)</p>
+                <ul class="list-disc pl-4 space-y-1 text-stone-700">
+                  <li><strong>Drivkraft:</strong> Rask befolkningsvekst og rural–urban migrasjon fra Abidjan til Lagos (80+ mill.).</li>
+                  <li><strong>Uformell sektor (~70 %):</strong> Megaslummer som <em>Makoko</em> vokser frem ved siden av inngjerdede luksusområder (<em>gated communities</em>), uten arbeidskontrakt eller sikkerhetsnett.</li>
+                  <li><strong>Miljø &amp; mat:</strong> Infrastrukturkollaps (mangel på lukket kloakk → flom og kolera/tyfus) og manglende kjølelagring i uformelle matmarkeder.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- GIS i byplanlegging -->
+          <div class="bg-nordic-50/70 border border-nordic-200 rounded-2xl p-6 space-y-3 text-sm text-stone-700">
+            <p class="text-xs font-bold uppercase tracking-wider text-nordic-800">Geografens verktøy · Teknologi</p>
+            <h3 class="font-serif text-xl font-bold text-nordic-900">GIS og lag-på-lag-analyse i byplanlegging</h3>
+            <p>
+              Tradisjonelle trykte bykart er utdaterte før de er ferdig trykket i en gigaregion i konstant endring. Med <button type="button" class="glossary-term" data-term="gis">GIS (Geografiske informasjonssystemer)</button>, satellittdata og fjernmåling kan byplanleggere legge ulike kartlag oppå hverandre i sanntid:
+            </p>
+            <div class="grid sm:grid-cols-3 gap-3 text-xs pt-1">
+              <div class="bg-white border border-nordic-200 rounded-xl p-3"><strong>Lag 1: Befolkningstetthet</strong> – hvor bor folk tettest, og hvor vokser nye bosettinger?</div>
+              <div class="bg-white border border-nordic-200 rounded-xl p-3"><strong>Lag 2: Infrastruktur</strong> – hvor finnes veier, strøm, vann og kloakk (og hvor mangler det)?</div>
+              <div class="bg-white border border-nordic-200 rounded-xl p-3"><strong>Lag 3: Topografi &amp; vannveier</strong> – avdekker kritiske flaskehalser der neste flomkatastrofe rammer hardest.</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 7. Småbyens fordeler og ulemper -->
+        <section id="fordeler-og-ulemper" class="scroll-mt-header space-y-6">
+          <div class="border-l-4 border-nordic-600 pl-4">
+            <span class="text-xs font-semibold uppercase tracking-wider text-nordic-700">Del 6 · Hverdagsliv &amp; miljø</span>
+            <h2 class="font-serif text-3xl font-bold text-stone-900 mt-1">Fordeler og ulemper ved småbyer og storbyer</h2>
+          </div>
+
+          <div class="space-y-4 text-stone-700 leading-relaxed">
+            <p>
+              I Norge bor fortsatt drøyt <strong>16,5 %</strong> (16,55 % per 2025) i spredtbygde strøk, mens færre enn 3 % jobber i landbruket. Dermed må de fleste pendle til jobb, videregående skole og tjenester – og med lite trafikkgrunnlag for buss blir privatbilen ofte helt nødvendig. Også i metropoler blir transportbehovet stort fordi høye boligpriser i sentrum presser barnefamilier ut i forsteder.
+            </p>
+            <p>
+              <strong>Småbyer</strong> (5 000–50 000 innbyggere, som Namsos eller Kragerø) med eget næringsgrunnlag gir minst daglig transportbehov, korte gang- og sykkelavstander, nærhet til natur og høy opplevd trygghet. Baksiden kan være sterk <em>sosial kontroll</em> og mer begrenset kultur- og fritidstilbud, mens storbyer gir større anonymitet, frihet til å finne likesinnede og rikt kulturliv – men også kø, støy og dyrere boliger.
+            </p>
+          </div>
+        </section>
+
+        <!-- 8. Test deg selv & oppgaver -->
+        <section id="aktiviteter" class="scroll-mt-header space-y-6">
+          <div class="border-l-4 border-nordic-600 pl-4">
+            <span class="text-xs font-semibold uppercase tracking-wider text-nordic-700">Del 7 · Aktiv læring</span>
+            <h2 class="font-serif text-3xl font-bold text-stone-900 mt-1">Test deg selv og diskusjon</h2>
+          </div>
+
+          <div class="bg-white border border-stone-200 rounded-2xl p-6 sm:p-8 shadow-xs space-y-6">
+            <h3 class="font-serif text-xl font-bold text-stone-900">Quiz: Byer og urbanisering</h3>
+            <div id="quiz-container" class="space-y-6"></div>
+          </div>
+
+          <div class="bg-nordic-50/70 border border-nordic-200 rounded-2xl p-6 sm:p-8 space-y-3">
+            <h3 class="font-serif text-xl font-bold text-nordic-900">Drøftingsspørsmål</h3>
+            <ol class="list-decimal list-inside space-y-2.5 text-sm text-stone-700 leading-relaxed">
+              <li>Basert på styresett, uformell sektor og miljøutfordringer: Hvilken av de to gigaregionene – <strong>Kina</strong> (planstyrt) eller <strong>Vest-Afrika</strong> (organisk) – er mest sårbar i møte med klimaendringer og kriser?</li>
+              <li>Hva er forskjellen på et <em>teoretisk</em> og et <em>funksjonelt</em> tettsted i Norge? Bruk enten Tromsø (Tromsdalen) eller Bærums Verk som eksempel.</li>
+              <li>Hvilke fordeler og ulemper opplever du selv i ditt nærområde (Grenland/Telemark) når det gjelder transport, kulturtilbud og sosial kontroll?</li>
+            </ol>
+          </div>
+        </section>
+
+        <!-- 9. Sammendrag & Ordliste -->
+        <section id="ordliste" class="scroll-mt-header space-y-6">
+          <div class="border-l-4 border-nordic-600 pl-4">
+            <span class="text-xs font-semibold uppercase tracking-wider text-nordic-700">Del 8 · Oppsummering</span>
+            <h2 class="font-serif text-3xl font-bold text-stone-900 mt-1">Sammendrag og ordliste</h2>
+          </div>
+
+          <div class="bg-white border border-stone-200 rounded-2xl p-6 sm:p-8 shadow-xs space-y-3">
+            <h3 class="font-serif text-xl font-bold text-stone-900">Kort oppsummert</h3>
+            <ul class="space-y-2 text-sm text-stone-700 leading-relaxed">
+              <li class="flex items-start gap-2.5"><span class="text-nordic-600 font-bold">✓</span><span><strong>Urbanisering:</strong> Over 58 % av verden (2025) og 83,45 % av Norge bor i urbane/tettbygde strøk.</span></li>
+              <li class="flex items-start gap-2.5"><span class="text-nordic-600 font-bold">✓</span><span><strong>Tettsted &amp; by:</strong> SSB krever ≥200 innb. og maks 50 m mellom hus; FN definerer småby som 5 000–50 000 og storby som &gt;50 000.</span></li>
+              <li class="flex items-start gap-2.5"><span class="text-nordic-600 font-bold">✓</span><span><strong>Sentralstedsteori:</strong> Større byer tilbyr flest sentrumsfunksjoner og står øverst i stedshierarkiet (Christaller 1933).</span></li>
+              <li class="flex items-start gap-2.5"><span class="text-nordic-600 font-bold">✓</span><span><strong>Flerkjerneby vs. metropol:</strong> Porsgrunn–Skien er en flerkjerneby; Oslo er en metropol med forsteder.</span></li>
+              <li class="flex items-start gap-2.5"><span class="text-nordic-600 font-bold">✓</span><span><strong>Megabyer &amp; GIS:</strong> Kinas planstyrte vekst (Hukou) vs. Vest-Afrikas organiske vekst (Makoko/uformell sektor) – der GIS-laganalyse hjelper planleggere.</span></li>
+            </ul>
+          </div>
+
+          <div>
+            <h3 class="font-serif text-2xl font-bold text-stone-900 mb-4">Viktige begreper (Ordliste)</h3>
+            <div id="glossary-grid" class="grid sm:grid-cols-2 gap-4"></div>
+          </div>
+        </section>
+
+        <!-- 10. Kilder -->
+        <section id="kilder" class="scroll-mt-header pb-16 space-y-6">
+          <div class="no-print bg-white border border-stone-200 rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex flex-wrap items-center gap-2">
+              <a href="fire-steder.html" class="px-3 py-1.5 rounded-lg bg-nordic-50 hover:bg-nordic-100 border border-nordic-200 text-xs font-semibold text-nordic-800">← 1.3 Fire steder</a>
+              <span class="px-3 py-1.5 rounded-lg bg-nordic-100 text-xs font-semibold text-nordic-900">2.1 Byer</span>
+              <a href="urfolk.html" class="px-3 py-1.5 rounded-lg bg-nordic-50 hover:bg-nordic-100 border border-nordic-200 text-xs font-semibold text-nordic-800">Kapittel 3: Urfolk →</a>
+            </div>
+            <button type="button" onclick="window.print()" class="px-3.5 py-1.5 rounded-lg bg-nordic-700 hover:bg-nordic-800 text-xs font-semibold text-white">📄 Last ned som PDF</button>
+          </div>
+          <div class="bg-stone-100 border border-stone-200 rounded-2xl p-6 text-xs text-stone-600 space-y-1.5">
+            <h2 class="font-serif text-xl font-bold text-stone-900 mb-2">Kilder</h2>
+            <ul class="list-disc list-inside space-y-1">
+              <li>Cappelen Damm – <em>Samfunnsgeografi</em>: fagstoff om byer, urbanisering, tettsted, sentralstedsteori (Christaller 1933), flerkjernebyer, metropoler og megabyer.</li>
+              <li>Statistisk sentralbyrå (SSB, 2025/2026) – befolkning og areal i tettsteder (83,45 % i tettbygde strøk; Oslo 1 110 887, Porsgrunn/Skien 97 240 mfl.).</li>
+              <li>FN (UN DESA) &amp; Verdensbanken (2024–2025) – global urbaniseringsgrad (~58 %) og bydefinisjoner.</li>
+              <li>Faglig syntese om planstyrt vs. organisk byvekst (Kina / Hukou vs. Guineabukta / Makoko) og GIS-laganalyse.</li>
+              <li>Bilder: Wikimedia Commons (Public Domain / CC BY 4.0 / CC BY-SA 3.0 / CC BY-SA 4.0).</li>
+            </ul>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <div id="glossary-tooltip" role="tooltip" class="hidden-tooltip fixed z-50 max-w-xs bg-stone-900 text-stone-100 text-xs rounded-xl p-3.5 shadow-xl border border-stone-700">
+    <div class="flex items-start justify-between gap-2 mb-1">
+      <strong id="tooltip-title" class="text-emerald-300 font-semibold"></strong>
+      <button type="button" id="tooltip-close" aria-label="Lukk begrep" class="text-stone-400 hover:text-white leading-none">✕</button>
+    </div>
+    <p id="tooltip-body" class="text-stone-200 leading-relaxed"></p>
+  </div>
+
+  <script>
+    const GLOSSARY = {
+      'urbanisering': { title: 'Urbanisering', definition: 'Utviklingen mot at en stadig større andel av befolkningen bor i byer og tettsteder.' },
+      'urban': { title: 'Urbane strøk', definition: 'Byer og tettsteder med tett bebyggelse og hovedvekt på industri og tjenestenæringer.' },
+      'rural': { title: 'Rurale strøk', definition: 'Landsbygda – områder utenfor byer og tettsteder der folk bor mer spredt.' },
+      'tettsted': { title: 'Tettsted (SSB)', definition: 'Hussamling med minst 200 bosatte og normalt maks 50 meter mellom husene (200 m for større bygg).' },
+      'indre-differensiering': { title: 'Indre differensiering', definition: 'At ulike deler av en by har ulike funksjoner – som sentrum, boligstrøk og industriområder.' },
+      'sentralstedsteori': { title: 'Sentralstedsteori (Christaller)', definition: 'Teori om at byer og tettsteder danner et hierarki etter hvilke varer og tjenester de tilbyr.' },
+      'sentrumsfunksjon': { title: 'Sentrumsfunksjon', definition: 'Oppgave eller tjeneste vi må reise til et sentrum for å få gjort (butikk, frisør, kino, sykehus).' },
+      'flerkjerneby': { title: 'Flerkjerneby (konurbasjon)', definition: 'To eller flere byer som vokser sammen til én byregion med flere sentre, som Porsgrunn–Skien.' },
+      'metropol': { title: 'Metropol', definition: 'En storby som har vokst utover sine opprinnelige grenser og omsluttet mindre byer og tettsteder rundt (forsteder).' },
+      'forstad': { title: 'Forstad', definition: 'Mindre tettsted eller boligområde i utkanten av en storby/metropol med stor grad av pendling inn til sentrum.' },
+      'megaby': { title: 'Megaby', definition: 'En metropol eller flerkjerneby med over 10 millioner innbyggere.' },
+      'gis': { title: 'GIS (Geografiske informasjonssystemer)', definition: 'Digitale kartverktøy som kombinerer satellittdata og ulike temalag (befolkning, infrastruktur, topografi) for planlegging.' }
+    };
+    const gg = document.getElementById('glossary-grid');
+    Object.values(GLOSSARY).forEach(item => {
+      const c = document.createElement('div'); c.className = 'bg-white border border-stone-200 rounded-xl p-5 shadow-xs';
+      c.innerHTML = `<dt class="font-serif font-bold text-lg text-nordic-800 mb-1.5">${item.title}</dt><dd class="text-sm text-stone-700 leading-relaxed">${item.definition}</dd>`;
+      gg.appendChild(c);
+    });
+    const tooltip = document.getElementById('glossary-tooltip'), tt = document.getElementById('tooltip-title'), tb = document.getElementById('tooltip-body');
+    function showTooltip(btn) {
+      const d = GLOSSARY[btn.dataset.term]; if (!d) return;
+      tt.textContent = d.title; tb.textContent = d.definition; tooltip.classList.remove('hidden-tooltip');
+      const r = btn.getBoundingClientRect(), tr = tooltip.getBoundingClientRect();
+      let top = r.bottom + 8, left = Math.min(Math.max(12, r.left), window.innerWidth - tr.width - 12);
+      if (top + tr.height > window.innerHeight - 12) top = r.top - tr.height - 8;
+      tooltip.style.top = `${top}px`; tooltip.style.left = `${left}px`;
+    }
+    document.querySelectorAll('.glossary-term').forEach(b => b.addEventListener('click', e => { e.stopPropagation(); showTooltip(b); }));
+    document.getElementById('tooltip-close').addEventListener('click', () => tooltip.classList.add('hidden-tooltip'));
+    document.addEventListener('click', e => { if (!tooltip.contains(e.target) && !e.target.classList.contains('glossary-term')) tooltip.classList.add('hidden-tooltip'); });
+
+    const QUIZ = [
+      { q: '1. Hvor mange innbyggere kreves minst for at SSB skal definere en hussamling som et tettsted?', options: ['50 personer', '200 personer', '5 000 personer'], correct: 1, feedback: 'Riktig! SSB definerer tettsted som minst 200 bosatte med normalt maks 50 meter mellom husene.' },
+      { q: '2. Hvilket av disse norske byområdene er en flerkjerneby (konurbasjon)?', options: ['Porsgrunn–Skien', 'Oslo (som metropol)', 'Tromsø'], correct: 0, feedback: 'Riktig! Porsgrunn–Skien, Stavanger–Sandnes og Fredrikstad–Sarpsborg er norske flerkjernebyer.' },
+      { q: '3. Hva kjennetegner den kinesiske urbaniseringen sammenlignet med Vest-Afrika?', options: ['Infrastruktur bygges før folket flytter, men Hukou-systemet begrenser migranters rettigheter', 'Befolkningen flytter alltid før det finnes veier eller strøm', 'Det finnes ingen megabyer i Kina'], correct: 0, feedback: 'Riktig! Kina har planstyrt infrastrukturvekst kombinert med Hukou-registrering.' }
+    ];
+    const qc = document.getElementById('quiz-container');
+    QUIZ.forEach(item => {
+      const wrap = document.createElement('div'); wrap.className = 'border border-stone-200 rounded-xl p-4 space-y-3 bg-stone-50/70';
+      wrap.innerHTML = `<p class="font-semibold text-sm text-stone-900">${item.q}</p>`;
+      const opts = document.createElement('div'); opts.className = 'space-y-2';
+      const fb = document.createElement('p'); fb.className = 'text-xs hidden pt-1 font-medium';
+      item.options.forEach((opt, i) => {
+        const btn = document.createElement('button'); btn.type = 'button';
+        btn.className = 'w-full text-left px-3.5 py-2 rounded-lg border border-stone-200 bg-white hover:bg-nordic-50 text-xs sm:text-sm text-stone-800 transition-colors';
+        btn.textContent = opt;
+        btn.addEventListener('click', () => {
+          opts.querySelectorAll('button').forEach((b, bi) => { b.disabled = true; if (bi === item.correct) b.classList.add('border-emerald-500', 'bg-emerald-50/70', 'font-semibold'); else if (bi === i) b.classList.add('border-rose-400', 'bg-rose-50/70'); });
+          fb.textContent = i === item.correct ? item.feedback : 'Ikke helt – se det grønne alternativet over.';
+          fb.classList.remove('hidden'); fb.classList.add(i === item.correct ? 'text-emerald-700' : 'text-rose-700');
+        });
+        opts.appendChild(btn);
+      });
+      wrap.appendChild(opts); wrap.appendChild(fb); qc.appendChild(wrap);
+    });
+
+    document.getElementById('mobile-nav-list').innerHTML = document.getElementById('desktop-nav-list').innerHTML;
+    const md = document.getElementById('mobile-drawer');
+    document.getElementById('mobile-menu-btn').addEventListener('click', () => md.classList.remove('hidden'));
+    document.getElementById('mobile-drawer-close').addEventListener('click', () => md.classList.add('hidden'));
+    document.getElementById('mobile-drawer-backdrop').addEventListener('click', () => md.classList.add('hidden'));
+    function applyClassicTheme(d) { document.documentElement.classList.toggle('dark-mode', d); document.querySelectorAll('.theme-toggle-btn').forEach(b => b.textContent = d ? '☀️' : '🌙'); }
+    function toggleClassicTheme() { const n = !document.documentElement.classList.contains('dark-mode'); localStorage.setItem('samfgeo_classic_dark', n ? '1' : '0'); applyClassicTheme(n); }
+    if (localStorage.getItem('samfgeo_classic_dark') === '1') applyClassicTheme(true);
+  </script>
+  <script src="nav.js"></script>
+</body>
+</html>

@@ -64,6 +64,29 @@
     },
     {
       num: '2',
+      title: 'Bosetting og mønstre',
+      href: 'byer.html',
+      parts: [
+        {
+          title: '2.1 Byer',
+          href: 'byer.html',
+          sections: [
+            { id: 'innledning', label: '1. Folk flest bor i byer' },
+            { id: 'by-og-tettsted', label: '2. By og tettsted' },
+            { id: 'smabyer-og-storbyer', label: '3. Småbyer og storbyer' },
+            { id: 'sentralstedsteori', label: '4. Sentralstedsteori' },
+            { id: 'flerkjernebyer-og-metropoler', label: '5. Flerkjernebyer & metropoler' },
+            { id: 'megabyer', label: '6. Verdens megabyer & GIS' },
+            { id: 'fordeler-og-ulemper', label: '7. Småby vs. storby' },
+            { id: 'aktiviteter', label: '8. Test deg selv & oppgaver' },
+            { id: 'ordliste', label: '9. Sammendrag & Ordliste' },
+            { id: 'kilder', label: '10. Kilder' }
+          ]
+        }
+      ]
+    },
+    {
+      num: '3',
       title: 'Urfolk',
       href: 'urfolk.html',
       sections: [
@@ -82,7 +105,7 @@
       ]
     },
     {
-      num: '3',
+      num: '4',
       title: 'Norges urfolk',
       href: 'samenes-hjemland.html',
       sections: [
@@ -102,12 +125,12 @@
       ]
     },
     {
-      num: '4',
+      num: '5',
       title: 'Ressurser og muligheter',
       href: 'ressurser.html',
       parts: [
         {
-          title: '4.1 Norges ressursparadoks',
+          title: '5.1 Norges ressursparadoks',
           href: 'ressurser.html',
           sections: [
             { id: 'innledning', label: '1. Ressurser & næringsliv' },
@@ -122,7 +145,7 @@
           ]
         },
         {
-          title: '4.2 Materialstormakt & mineraler',
+          title: '5.2 Materialstormakt & mineraler',
           href: 'mineraler.html',
           sections: [
             { id: 'innledning', label: '1. Innledning' },
@@ -139,12 +162,12 @@
       ]
     },
     {
-      num: '5',
+      num: '6',
       title: 'Velstand',
       href: 'velstand.html',
       parts: [
         {
-          title: '5.1 Hvorfor er vi rike i Norge?',
+          title: '6.1 Hvorfor er vi rike i Norge?',
           href: 'velstand.html',
           sections: [
             { id: 'innledning', label: '1. Innledning' },
@@ -160,7 +183,7 @@
           ]
         },
         {
-          title: '5.2 Fra jordbruk til tjenester',
+          title: '6.2 Fra jordbruk til tjenester',
           href: 'fra-jordbruk-til-tjenester.html',
           sections: [
             { id: 'innledning', label: '1. Innledning' },
@@ -175,7 +198,7 @@
           ]
         },
         {
-          title: '5.3 Næringsliv og bærekraft',
+          title: '6.3 Næringsliv og bærekraft',
           href: 'naeringsliv-og-baerekraft.html',
           sections: [
             { id: 'innledning', label: '1. Innledning' },
@@ -191,12 +214,12 @@
       ]
     },
     {
-      num: '6',
+      num: '7',
       title: 'Utvikling og industrialisering',
       href: 'utviklingsteorier.html',
       parts: [
         {
-          title: '6.1 Utviklingsteorier',
+          title: '7.1 Utviklingsteorier',
           href: 'utviklingsteorier.html',
           sections: [
             { id: 'innledning', label: '1. Innledning' },
@@ -214,7 +237,7 @@
           ]
         },
         {
-          title: '6.2 Kina',
+          title: '7.2 Kina',
           href: 'kina.html',
           sections: [
             { id: 'innledning', label: '1. Innledning' },
@@ -465,6 +488,9 @@
       html.dark-mode .border-emerald-200,
       html.dark-mode .border-emerald-300 { border-color: rgba(16, 185, 129, 0.3) !important; }
       html.dark-mode .border-sky-200 { border-color: rgba(14, 165, 233, 0.3) !important; }
+      html.dark-mode .border-stone-300 { border-color: rgba(148, 163, 184, 0.28) !important; }
+      html.dark-mode .divide-stone-200 > :not([hidden]) ~ :not([hidden]) { border-color: rgba(148, 163, 184, 0.22) !important; }
+      html.dark-mode .bg-teal-400.text-stone-900 { color: #0b1316 !important; }
     `;
     document.head.appendChild(style);
   }
