@@ -1,0 +1,882 @@
+<!DOCTYPE html>
+<html lang="nb" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>8.1 Demografi og den demografiske overgangen – Nils sin samfunnsgeografi</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'], serif: ['Source Serif 4', 'Georgia', 'serif'] },
+          colors: { nordic: { 50: '#f4f7f6', 100: '#e3ebe8', 200: '#c6d8d2', 600: '#1f6f66', 700: '#185952', 800: '#154742', 900: '#123a36' } }
+        }
+      }
+    }
+  </script>
+  <style>
+    body { background-color: #fafaf9; color: #1c1917; font-feature-settings: "cv02", "cv03", "cv04", "cv11"; }
+    .scroll-mt-header { scroll-margin-top: 2rem; }
+    .glossary-term { font-weight: 700; color: #185952; border-bottom: 1.5px dotted #1f6f66; padding: 0 2px; border-radius: 3px; cursor: help; text-align: left; }
+    .glossary-term:hover, .glossary-term:focus-visible { background-color: #e3ebe8; color: #123a36; outline: none; }
+    #glossary-tooltip { transition: opacity 150ms ease, transform 150ms ease; }
+    #glossary-tooltip.hidden-tooltip { opacity: 0; pointer-events: none; transform: translateY(4px); }
+    .dtm-phase-btn.active-phase { background-color: #185952; color: #ffffff; border-color: #185952; }
+    @media print { aside, header, #mobile-drawer, #reading-progress, #glossary-tooltip, .no-print { display: none !important; } body { background: #fff !important; color: #000 !important; } }
+    html.dark-mode body { background-color: #0b111e !important; color: #e2e8f0 !important; }
+    html.dark-mode header, html.dark-mode aside > div, html.dark-mode #mobile-drawer nav { background-color: #111827 !important; border-color: rgba(148,163,184,0.18) !important; }
+    html.dark-mode .bg-white { background-color: #111827 !important; border-color: rgba(148,163,184,0.18) !important; }
+    html.dark-mode .bg-stone-50, html.dark-mode .bg-stone-50\/70, html.dark-mode .bg-stone-100, html.dark-mode .bg-stone-200 { background-color: #1e293b !important; border-color: rgba(148,163,184,0.18) !important; }
+    html.dark-mode .bg-nordic-50, html.dark-mode .bg-nordic-50\/70, html.dark-mode .bg-nordic-100 { background-color: rgba(16,185,129,0.12) !important; border-color: rgba(16,185,129,0.28) !important; }
+    html.dark-mode .bg-amber-50\/70, html.dark-mode .bg-amber-50 { background-color: rgba(245,158,11,0.12) !important; border-color: rgba(245,158,11,0.3) !important; }
+    html.dark-mode .bg-rose-50\/70 { background-color: rgba(244,63,94,0.12) !important; border-color: rgba(244,63,94,0.3) !important; }
+    html.dark-mode .bg-emerald-50\/70 { background-color: rgba(16,185,129,0.15) !important; border-color: rgba(16,185,129,0.35) !important; }
+    html.dark-mode .h-full.bg-nordic-700, html.dark-mode #reading-progress { background-color: #10b981 !important; }
+    html.dark-mode .bg-teal-400.text-stone-900 { color: #0f172a !important; }
+    html.dark-mode .text-stone-900, html.dark-mode .text-stone-800 { color: #f1f5f9 !important; }
+    html.dark-mode .text-stone-700, html.dark-mode .text-stone-600 { color: #cbd5e1 !important; }
+    html.dark-mode .text-stone-500 { color: #94a3b8 !important; }
+    html.dark-mode .text-nordic-900, html.dark-mode .text-nordic-800, html.dark-mode .text-nordic-700, html.dark-mode .text-nordic-600 { color: #6ee7b7 !important; }
+    html.dark-mode .text-amber-900, html.dark-mode .text-amber-800 { color: #fcd34d !important; }
+    html.dark-mode .text-rose-800, html.dark-mode .text-rose-700 { color: #fda4af !important; }
+    html.dark-mode .text-emerald-700 { color: #6ee7b7 !important; }
+    html.dark-mode .border-stone-200, html.dark-mode .border-stone-300 { border-color: rgba(148,163,184,0.22) !important; }
+    html.dark-mode .border-nordic-200 { border-color: rgba(16,185,129,0.28) !important; }
+    html.dark-mode .divide-stone-200 > :not([hidden]) ~ :not([hidden]) { border-color: rgba(148,163,184,0.22) !important; }
+    html.dark-mode .hover\:bg-stone-100:hover { background-color: #334155 !important; }
+    html.dark-mode .hover\:bg-nordic-50:hover, html.dark-mode .hover\:bg-nordic-100:hover { background-color: rgba(16,185,129,0.22) !important; }
+    html.dark-mode .glossary-term { color: #5eead4; border-bottom-color: #2dd4bf; }
+    html.dark-mode .glossary-term:hover { background-color: rgba(45,212,191,0.16); color: #99f6e4; }
+    html.dark-mode .dtm-phase-btn.active-phase { background-color: #10b981; color: #0f172a; border-color: #10b981; }
+    .svg-birth-curve { stroke: #185952; }
+    .svg-death-curve { stroke: #e11d48; }
+    .svg-pop-curve { stroke: #d97706; }
+    .svg-pyramid-sil { fill: #1f6f66; }
+    .svg-label-birth { fill: #185952; }
+    .svg-label-death { fill: #e11d48; }
+    .svg-label-pop { fill: #b45309; }
+    .svg-label-growth { fill: #065f46; }
+    .svg-label-decline { fill: #9f1239; }
+    .svg-label-phase { fill: #185952; }
+    .svg-muted { fill: #57534e; }
+    .svg-grid { stroke: #d6d3d1; }
+    .svg-axis { stroke: #44403c; }
+    html.dark-mode .svg-birth-curve { stroke: #34d399; }
+    html.dark-mode .svg-death-curve { stroke: #fb7185; }
+    html.dark-mode .svg-pop-curve { stroke: #fbbf24; }
+    html.dark-mode .svg-pyramid-sil { fill: #2dd4bf; }
+    html.dark-mode .svg-label-birth { fill: #6ee7b7; }
+    html.dark-mode .svg-label-death { fill: #fda4af; }
+    html.dark-mode .svg-label-pop { fill: #fcd34d; }
+    html.dark-mode .svg-label-growth { fill: #6ee7b7; }
+    html.dark-mode .svg-label-decline { fill: #fda4af; }
+    html.dark-mode .svg-label-phase { fill: #6ee7b7; }
+    html.dark-mode svg .svg-muted { fill: #cbd5e1; }
+    html.dark-mode svg .svg-grid { stroke: rgba(148,163,184,0.25); }
+    html.dark-mode svg .svg-axis { stroke: #cbd5e1; }
+  </style>
+</head>
+<body class="antialiased selection:bg-nordic-100 selection:text-nordic-900">
+
+  <div class="fixed top-0 left-0 right-0 h-1 bg-stone-200 z-50">
+    <div id="reading-progress" class="h-full bg-nordic-600 transition-all duration-150" style="width: 0%"></div>
+  </div>
+
+  <header class="lg:hidden sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-stone-200 px-4 py-3 flex items-center justify-between">
+    <div class="flex items-center gap-3">
+      <div class="w-8 h-8 rounded-lg bg-teal-400 text-stone-900 font-bold text-xs flex items-center justify-center shrink-0">NN</div>
+      <div>
+        <span class="text-[11px] font-semibold uppercase tracking-wider text-nordic-700 block">Kapittel 8.1 · Befolkning</span>
+        <span class="font-serif font-bold text-lg text-stone-900 leading-tight block">Demografi</span>
+      </div>
+    </div>
+    <div class="flex items-center gap-2">
+      <button type="button" onclick="toggleClassicTheme()" aria-label="Bytt mørk/lys modus" class="theme-toggle-btn p-1.5 rounded-lg border border-stone-300 text-sm hover:bg-stone-100">🌙</button>
+      <button id="mobile-menu-btn" type="button" class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg border border-stone-300 text-sm font-medium text-stone-700 hover:bg-stone-100">Meny</button>
+    </div>
+  </header>
+
+  <div id="mobile-drawer" class="fixed inset-0 z-50 hidden lg:hidden">
+    <div id="mobile-drawer-backdrop" class="fixed inset-0 bg-stone-900/40 backdrop-blur-xs"></div>
+    <nav class="fixed top-0 left-0 bottom-0 w-72 bg-white shadow-xl p-6 overflow-y-auto">
+      <div class="flex items-center justify-between mb-6 pb-4 border-b border-stone-200">
+        <span class="font-serif font-bold text-base text-stone-900">8.1 Demografi</span>
+        <button id="mobile-drawer-close" type="button" class="p-1.5 rounded-md text-stone-500">✕</button>
+      </div>
+      <ul id="mobile-nav-list" class="space-y-1 text-sm"></ul>
+    </nav>
+  </div>
+
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 lg:py-12">
+    <div class="lg:grid lg:grid-cols-12 lg:gap-10">
+
+      <aside class="hidden lg:block lg:col-span-3 sticky top-5 self-start">
+        <div class="bg-white border border-stone-200/90 rounded-2xl p-4 shadow-xs">
+          <nav aria-label="Innholdsfortegnelse">
+            <ul id="desktop-nav-list" class="space-y-0.5 text-xs">
+              <li><a href="#innledning" class="nav-link block px-2.5 py-1 rounded-md text-stone-600 hover:bg-stone-100">1. Hva er demografi?</a></li>
+              <li><a href="#grunnbegreper" class="nav-link block px-2.5 py-1 rounded-md text-stone-600 hover:bg-stone-100">2. Demografiske grunnbegreper</a></li>
+              <li><a href="#malthus" class="nav-link block px-2.5 py-1 rounded-md text-stone-600 hover:bg-stone-100">3. Malthus &amp; befolkningsvekst</a></li>
+              <li><a href="#overgangsmodellen" class="nav-link block px-2.5 py-1 rounded-md text-stone-600 hover:bg-stone-100">4. Den demografiske overgangen</a></li>
+              <li><a href="#variasjoner-og-pyramider" class="nav-link block px-2.5 py-1 rounded-md text-stone-600 hover:bg-stone-100">5. Variasjoner &amp; pyramider</a></li>
+              <li><a href="#matmangel-og-konflikt" class="nav-link block px-2.5 py-1 rounded-md text-stone-600 hover:bg-stone-100">6. Klima, konflikt &amp; matmangel</a></li>
+              <li><a href="#telemark-lokalt" class="nav-link block px-2.5 py-1 rounded-md text-stone-600 hover:bg-stone-100">7. Lokalt case: Telemark</a></li>
+              <li><a href="#aktiviteter" class="nav-link block px-2.5 py-1 rounded-md text-stone-600 hover:bg-stone-100">8. Quiz &amp; Oppgaver</a></li>
+              <li><a href="#ordliste" class="nav-link block px-2.5 py-1 rounded-md text-stone-600 hover:bg-stone-100">9. Sammendrag &amp; Ordliste</a></li>
+              <li><a href="#kilder" class="nav-link block px-2.5 py-1 rounded-md text-stone-600 hover:bg-stone-100">10. Kilder</a></li>
+            </ul>
+          </nav>
+        </div>
+      </aside>
+
+      <main class="lg:col-span-9 space-y-16">
+
+        <!-- 1. Innledning -->
+        <section id="innledning" class="scroll-mt-header space-y-8">
+          <div class="bg-white border border-stone-200 rounded-3xl p-6 sm:p-10 shadow-xs space-y-6">
+            <div class="flex flex-wrap items-center gap-2 text-xs font-medium text-nordic-700">
+              <a href="index.html" class="px-2.5 py-1 rounded-full bg-nordic-50 hover:bg-nordic-100 border border-nordic-200">← Kunnskapstreet</a>
+              <span class="px-2.5 py-1 rounded-full bg-nordic-50">Kapittel 8 · Del 8.1</span>
+              <span class="px-2.5 py-1 rounded-full bg-stone-100 text-stone-600">Demografi · Overgangsmodellen · Befolkningspyramider</span>
+            </div>
+
+            <div class="space-y-4">
+              <h1 class="font-serif text-3xl sm:text-5xl font-bold text-stone-900 tracking-tight leading-[1.12]">
+                Demografi og den demografiske overgangen
+              </h1>
+              <p class="text-lg sm:text-xl text-stone-600 leading-relaxed max-w-3xl">
+                For 10 000 år siden levde det antagelig rundt fem millioner mennesker på jorda – omtrent like mange som i Norge i dag. Siden den gang har verdens befolkning blitt mer enn tusendoblet, til over 8,2 milliarder mennesker.
+              </p>
+            </div>
+
+            <p class="text-stone-700 leading-relaxed">
+              Befolkningen i verden fortsetter å vokse, men veksten går langsommere enn før. I dag skjer befolkningsveksten først og fremst i de fattigste landene, der det ofte både er mangel på jord og mangel på arbeidsplasser. Hva kan forklare at folk likevel får mange barn der? Dette er ett av kjerne­spørsmålene i <button type="button" class="glossary-term" data-term="demografi">demografi</button> (av gresk <em>demos</em>, «folk», og <em>grafein</em>, «å beskrive») – vitenskapen om sammenhenger mellom fødsler, dødsfall, flytting og samfunnsforhold.
+            </p>
+
+            <div class="bg-nordic-50/70 border border-nordic-200 rounded-2xl p-6">
+              <h2 class="font-serif text-lg font-bold text-nordic-900 mb-3">Du skal lære</h2>
+              <ul class="space-y-2 text-sm text-stone-700 leading-relaxed">
+                <li class="flex items-start gap-2.5"><span class="text-nordic-700 font-bold">→</span><span>Hvilke faktorer som påvirker befolkningsvekst og -nedgang i et land (fødselsrate, dødsrate, fruktbarhet og migrasjon).</span></li>
+                <li class="flex items-start gap-2.5"><span class="text-nordic-700 font-bold">→</span><span>Hva de fem fasene i <strong>den demografiske overgangsmodellen</strong> innebærer, og hvorfor land beveger seg ulikt gjennom dem.</span></li>
+                <li class="flex items-start gap-2.5"><span class="text-nordic-700 font-bold">→</span><span>Hvordan vi leser <strong>befolkningspyramider</strong>, og hvilke økonomiske og sosiale utfordringer (som forsørgerbyrde og eldrebølge) som oppstår i de ulike fasene.</span></li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. Demografiske grunnbegreper -->
+        <section id="grunnbegreper" class="scroll-mt-header space-y-8">
+          <div class="border-l-4 border-nordic-600 pl-4">
+            <span class="text-xs font-semibold uppercase tracking-wider text-nordic-700">Del 1 · Verktøykassen</span>
+            <h2 class="font-serif text-3xl font-bold text-stone-900 mt-1">Demografiske grunnbegreper</h2>
+          </div>
+
+          <div class="bg-white border border-stone-200 rounded-2xl p-6 sm:p-8 shadow-xs space-y-5">
+            <p class="text-stone-700 leading-relaxed">
+              <button type="button" class="glossary-term" data-term="naturlig-tilvekst">Naturlig tilvekst</button> viser hvordan fødsler og dødsfall endrer folketallet i et land. Fødes det flere enn det dør i løpet av et år, har landet positiv naturlig tilvekst. Men absolutte tall kan lure oss: I India ble det i 2021 født rundt 23,1 millioner barn og døde 13,3 millioner (en tilvekst på ca. 9,8 millioner), mens det i Somalia ble født rundt 744 000 og døde 198 000 (tilvekst 546 000). Likevel vokser befolkningen <em>langt raskere</em> i Somalia enn i India!
+            </p>
+            <p class="text-stone-700 leading-relaxed">
+              For å sammenligne land med helt ulikt folketall bruker vi derfor <button type="button" class="glossary-term" data-term="fodselsrate">fødselsrate</button> og <button type="button" class="glossary-term" data-term="dodsrate">dødsrate</button> – altså antall fødte og døde per år per 1000 innbyggere (<strong>promille</strong>, ‰).
+            </p>
+
+            <!-- Regneeksempel-kort -->
+            <div class="bg-nordic-50/70 border border-nordic-200 rounded-xl p-5 space-y-3">
+              <h3 class="font-serif font-bold text-base text-nordic-900">Regneeksempel: Fødselsrate, dødsrate og naturlig tilvekst (2021)</h3>
+              <div class="grid md:grid-cols-2 gap-4 text-xs sm:text-sm">
+                <div class="bg-white border border-stone-200 rounded-lg p-4 space-y-1.5">
+                  <strong class="text-stone-900 block">🇮🇳 India (ca. 1 407,6 mill. innbyggere)</strong>
+                  <p class="text-stone-700">Fødselsrate: <code>23 114 000 × 1000 / 1 407 564 000 = <strong>16,4 ‰</strong></code></p>
+                  <p class="text-stone-700">Dødsrate: <code>13 300 000 × 1000 / 1 407 564 000 = <strong>9,4 ‰</strong></code></p>
+                  <p class="text-nordic-800 font-semibold pt-1">Naturlig tilvekst: 16,4 − 9,4 = 7,0 ‰ (= 0,70 % per år)</p>
+                </div>
+                <div class="bg-white border border-stone-200 rounded-lg p-4 space-y-1.5">
+                  <strong class="text-stone-900 block">🇸🇴 Somalia (ca. 17,1 mill. innbyggere)</strong>
+                  <p class="text-stone-700">Fødselsrate: <code>744 000 × 1000 / 17 066 000 = <strong>43,6 ‰</strong></code></p>
+                  <p class="text-stone-700">Dødsrate: <code>198 000 × 1000 / 17 066 000 = <strong>11,6 ‰</strong></code></p>
+                  <p class="text-nordic-800 font-semibold pt-1">Naturlig tilvekst: 43,6 − 11,6 = 32,0 ‰ (= 3,2 % per år)</p>
+                </div>
+              </div>
+            </div>
+
+            <p class="text-stone-700 leading-relaxed">
+              Befolkningsvekst styres også av flytting – <button type="button" class="glossary-term" data-term="nettomigrasjon">nettomigrasjon</button> (antall <button type="button" class="glossary-term" data-term="immigranter">immigranter</button> minus <button type="button" class="glossary-term" data-term="emigranter">emigranter</button> per 1000 innbyggere). Den samlede formelen for befolkningsvekst blir dermed:
+            </p>
+            <div class="bg-stone-50 border border-stone-200 rounded-xl p-4 text-center font-semibold text-sm text-stone-900">
+              Befolkningsvekst (‰) = (Fødselsrate − Dødsrate) + (Immigrasjonsrate − Emigrasjonsrate)
+            </div>
+
+            <p class="text-stone-700 leading-relaxed">
+              Fødselsraten henger tett sammen med <button type="button" class="glossary-term" data-term="samlet-fruktbarhetstall">samlet fruktbarhetstall (SFT)</button> – hvor mange barn kvinner i gjennomsnitt får i løpet av livet – mens dødsraten henger sammen med <button type="button" class="glossary-term" data-term="forventet-levealder">forventet levealder</button>. Men alders- og kjønnsfordelingen spiller også en avgjørende rolle!
+            </p>
+
+            <!-- Oppdatert tabell 2024/2025 -->
+            <div class="space-y-2">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <h3 class="font-serif font-bold text-lg text-stone-900">Demografiske nøkkeltall for utvalgte land (2024–2025)</h3>
+                <span class="text-[11px] font-medium px-2.5 py-0.5 rounded-full bg-nordic-50 text-nordic-800 border border-nordic-200">Kilder: SSB 2025 · Verdensbanken / FN WPP 2024–2025</span>
+              </div>
+              <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                  <thead>
+                    <tr class="border-b border-stone-300 bg-stone-50">
+                      <th class="p-2.5 font-semibold text-stone-900">Land</th>
+                      <th class="p-2.5 font-semibold text-stone-900">Fruktbarhetstall</th>
+                      <th class="p-2.5 font-semibold text-stone-900">Fødselsrate (‰)</th>
+                      <th class="p-2.5 font-semibold text-stone-900">Levealder (år)</th>
+                      <th class="p-2.5 font-semibold text-stone-900">Dødsrate (‰)</th>
+                      <th class="p-2.5 font-semibold text-stone-900">Over 65 år (%)</th>
+                      <th class="p-2.5 font-semibold text-stone-900">Menn / 100 kv.</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-stone-200 text-stone-700">
+                    <tr><td class="p-2.5 font-medium text-stone-900">Japan</td><td class="p-2.5">1,15</td><td class="p-2.5">6,0</td><td class="p-2.5">85,0</td><td class="p-2.5">13,0</td><td class="p-2.5">30 %</td><td class="p-2.5">94,6</td></tr>
+                    <tr class="bg-nordic-50/70"><td class="p-2.5 font-medium text-nordic-900">Norge</td><td class="p-2.5 font-semibold">1,48</td><td class="p-2.5">9,9</td><td class="p-2.5 font-semibold">83,2</td><td class="p-2.5">8,0</td><td class="p-2.5">19 %</td><td class="p-2.5">101,5</td></tr>
+                    <tr><td class="p-2.5 font-medium text-stone-900">Qatar</td><td class="p-2.5">1,7</td><td class="p-2.5">9,5</td><td class="p-2.5">82,4</td><td class="p-2.5">1,3</td><td class="p-2.5">2 %</td><td class="p-2.5">250+ (arbeidsinnv.)</td></tr>
+                    <tr><td class="p-2.5 font-medium text-stone-900">Colombia</td><td class="p-2.5">1,6</td><td class="p-2.5">13,5</td><td class="p-2.5">77,7</td><td class="p-2.5">5,5</td><td class="p-2.5">10 %</td><td class="p-2.5">97,3</td></tr>
+                    <tr><td class="p-2.5 font-medium text-stone-900">DR Kongo</td><td class="p-2.5">6,0</td><td class="p-2.5">41,0</td><td class="p-2.5">62,1</td><td class="p-2.5">9,0</td><td class="p-2.5">3 %</td><td class="p-2.5">98,6</td></tr>
+                    <tr><td class="p-2.5 font-medium text-stone-900">Djibouti</td><td class="p-2.5">2,6</td><td class="p-2.5">21,0</td><td class="p-2.5">66,0</td><td class="p-2.5">7,8</td><td class="p-2.5">5 %</td><td class="p-2.5">98,8</td></tr>
+                    <tr><td class="p-2.5 font-medium text-stone-900">Somalia</td><td class="p-2.5">6,0</td><td class="p-2.5">42,5</td><td class="p-2.5">59,0</td><td class="p-2.5">10,8</td><td class="p-2.5">3 %</td><td class="p-2.5">100,6</td></tr>
+                    <tr><td class="p-2.5 font-medium text-stone-900">Kina</td><td class="p-2.5">1,0</td><td class="p-2.5">6,8</td><td class="p-2.5">78,6</td><td class="p-2.5">7,8</td><td class="p-2.5">15 %</td><td class="p-2.5">104,2</td></tr>
+                    <tr><td class="p-2.5 font-medium text-stone-900">India</td><td class="p-2.5">2,0</td><td class="p-2.5">16,0</td><td class="p-2.5">72,0</td><td class="p-2.5">7,3</td><td class="p-2.5">7 %</td><td class="p-2.5">106,5</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <p class="text-xs text-stone-600 leading-relaxed pt-1">
+                <strong>Legg merke til paradoksene i tabellen:</strong> Japan har verdens høyeste levealder (~85 år), men høyere dødsrate enn DR Kongo fordi 30 % av japanerne er over 65 år. Colombia har omtrent samme fruktbarhetstall som Norge (~1,5–1,6), men høyere fødselsrate fordi en større andel av befolkningen er unge kvinner. Og Qatar har svært lav dødsrate (1,3 ‰) og lav fødselsrate fordi over 80 % av befolkningen er unge mannlige arbeidsinnvandrere.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <!-- 3. Malthus -->
+        <section id="malthus" class="scroll-mt-header space-y-8">
+          <div class="border-l-4 border-nordic-600 pl-4">
+            <span class="text-xs font-semibold uppercase tracking-wider text-nordic-700">Del 2 · Tidlig teori</span>
+            <h2 class="font-serif text-3xl font-bold text-stone-900 mt-1">Frykt for befolkningseksplosjon: Thomas Malthus</h2>
+          </div>
+
+          <div class="bg-white border border-stone-200 rounded-2xl p-6 sm:p-8 shadow-xs space-y-6">
+            <div class="grid md:grid-cols-3 gap-6 items-start">
+              <div class="md:col-span-2 space-y-4">
+                <p class="text-stone-700 leading-relaxed">
+                  Den britiske samfunnsøkonomen <strong>Thomas Malthus</strong> (1766–1834) var blant dem som grunnla demografi som fag. I boka <em>Om Befolkningslova</em> (<em>An Essay on the Principle of Population</em>, 1798) advarte han om at enhver bedring i levestandard ville bli spist opp av rask befolkningsvekst.
+                </p>
+                <p class="text-stone-700 leading-relaxed">
+                  Malthus hevdet at mens matproduksjonen bare kunne vokse <button type="button" class="glossary-term" data-term="lineaer-vekst">lineært</button> (med omtrent like mye hvert år), ville befolkningen vokse <button type="button" class="glossary-term" data-term="eksponentiell-vekst">eksponentielt</button> (fordoble seg raskere og raskere). Dermed ville befolkningen uunngåelig vokse forbi mattilgangen og utløse sultkatastrofer.
+                </p>
+                <p class="text-stone-700 leading-relaxed">
+                  Dette fikk krasse politiske følger: Malthus argumenterte for å avvikle de britiske fattiglovene, fordi han mente fattighjelp bare fikk fattige til å få enda flere barn. I stedet ville han ha <button type="button" class="glossary-term" data-term="antinatalistisk-politikk">antinatalistisk politikk</button> – i hans tid uten prevensjon betydde det streng seksuell avholdenhet før ekteskap og høyere giftealder.
+                </p>
+              </div>
+              <figure class="rounded-xl overflow-hidden border border-stone-200 bg-stone-50">
+                <img src="Images/malthus-portrett.jpg" alt="Portrett av Thomas Robert Malthus malt av John Linnell" loading="lazy" decoding="async" class="w-full max-h-96 object-contain bg-stone-50 p-2" />
+                <figcaption class="p-3 text-xs text-stone-600 bg-stone-50 border-t border-stone-200">
+                  <strong>Thomas Robert Malthus (1766–1834):</strong> Malt av John Linnell. Foto: Wikimedia Commons (Public Domain).
+                </figcaption>
+              </figure>
+            </div>
+
+            <!-- SVG-illustrasjon: Malthus lineær vs eksponentiell -->
+            <div class="bg-stone-50 border border-stone-200 rounded-xl p-5 space-y-3">
+              <h3 class="font-serif font-bold text-base text-stone-900">Malthus' modell vs. virkeligheten</h3>
+              <div class="grid md:grid-cols-2 gap-6 items-center">
+                <svg viewBox="0 0 360 200" class="w-full h-auto" role="img" aria-label="Graf som viser Malthus sin teori om eksponentiell befolkningsvekst mot lineær matproduksjon">
+                  <line x1="40" y1="20" x2="40" y2="170" class="svg-axis" stroke="#44403c" stroke-width="2" />
+                  <line x1="40" y1="170" x2="340" y2="170" class="svg-axis" stroke="#44403c" stroke-width="2" />
+                  <!-- Matproduksjon (lineær) -->
+                  <line x1="40" y1="145" x2="330" y2="65" class="svg-birth-curve" stroke-width="3" stroke-dasharray="6,4" />
+                  <text x="220" y="76" font-size="11" font-weight="700" class="svg-label-birth">Matproduksjon (lineær)</text>
+                  <!-- Befolkning (eksponentiell) -->
+                  <path d="M 40 160 Q 170 150, 235 92 T 315 24" fill="none" class="svg-death-curve" stroke-width="3.5" />
+                  <text x="195" y="34" font-size="11" font-weight="700" class="svg-label-death">Befolkning (eksponentiell)</text>
+                  <!-- Krisepunkt -->
+                  <circle cx="234" cy="92" r="5" fill="#d97706" />
+                  <text x="165" y="122" font-size="10" font-weight="600" class="svg-label-pop">«Malthusiansk krise»</text>
+                  <text x="180" y="190" font-size="11" class="svg-muted" fill="#57534e" text-anchor="middle">Tid →</text>
+                  <text x="16" y="95" font-size="11" class="svg-muted" fill="#57534e" transform="rotate(-90 16 95)" text-anchor="middle">Mengde</text>
+                </svg>
+                <div class="space-y-2 text-sm text-stone-700 leading-relaxed">
+                  <strong class="text-nordic-900 block">Hvorfor tok Malthus feil?</strong>
+                  <p>1. <strong>Teknologi:</strong> Kunstgjødsel, mekanisering, bedre såfrø og vanning gjorde at matproduksjonen vokste langt raskere enn befolkningen.</p>
+                  <p>2. <strong>Den demografiske overgangen:</strong> Bedre levekår og lavere barnedødelighet førte ikke til ukontrollert vekst, men til at familier begynte å få <em>færre</em> barn.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 4. Den demografiske overgangsmodellen -->
+        <section id="overgangsmodellen" class="scroll-mt-header space-y-8">
+          <div class="border-l-4 border-nordic-600 pl-4">
+            <span class="text-xs font-semibold uppercase tracking-wider text-nordic-700">Del 3 · Hovedmodellen</span>
+            <h2 class="font-serif text-3xl font-bold text-stone-900 mt-1">Den demografiske overgangsmodellen</h2>
+          </div>
+
+          <div class="bg-white border border-stone-200 rounded-2xl p-6 sm:p-8 shadow-xs space-y-6">
+            <p class="text-stone-700 leading-relaxed">
+              I 1929 påpekte den amerikanske demografen <strong>Warren Thompson</strong> et fast mønster i alle industrialiserte land, og i 1945 beskrev <strong>Frank Notestein</strong> de ulike fasene i <button type="button" class="glossary-term" data-term="demografisk-overgang">den demografiske overgangsmodellen</button>. Modellen viser hvordan både fødselsrate og dødsrate faller fra høye til lave nivåer når et samfunn går fra jordbrukssamfunn til moderne velferdssamfunn – og hvordan folketallet skyter i været i mellomfasen fordi dødsraten faller <em>før</em> fødselsraten.
+            </p>
+
+            <!-- Proff editorial illustrasjon -->
+            <figure class="rounded-xl overflow-hidden border border-stone-200 bg-stone-50">
+              <img src="Images/demografisk-overgang-illustrasjon.jpg" alt="Illustrasjon av de fem fasene i samfunnsutviklingen fra jordbrukssamfunn til aldrende velferdssamfunn" loading="lazy" decoding="async" class="w-full h-auto bg-stone-50" />
+              <figcaption class="p-3 text-xs text-stone-600 bg-stone-50 border-t border-stone-200">
+                <strong>Fra jordbruk til aldrende velferdssamfunn:</strong> Illustrasjon av hvordan helse, urbanisering, utdanning og velferd driver samfunn gjennom de fem fasene.
+              </figcaption>
+            </figure>
+
+            <!-- Proff, interaktiv SVG-modell av Den demografiske overgangen -->
+            <div class="bg-stone-50 border border-stone-200 rounded-2xl p-4 sm:p-6 space-y-4">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <h3 class="font-serif font-bold text-lg text-stone-900">Interaktiv modell: De fem fasene i den demografiske overgangen</h3>
+                <span class="text-xs text-stone-600">Klikk på en fase under grafen for detaljer</span>
+              </div>
+
+              <svg viewBox="0 0 820 390" class="w-full h-auto" role="img" aria-label="Den demografiske overgangsmodellen med fødselsrate, dødsrate, naturlig tilvekst og befolkningspyramider gjennom fem faser">
+                <defs>
+                  <linearGradient id="posGrowth" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#10b981" stop-opacity="0.32" />
+                    <stop offset="100%" stop-color="#10b981" stop-opacity="0.12" />
+                  </linearGradient>
+                  <linearGradient id="negGrowth" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#f43f5e" stop-opacity="0.32" />
+                    <stop offset="100%" stop-color="#f43f5e" stop-opacity="0.12" />
+                  </linearGradient>
+                </defs>
+
+                <!-- Bakgrunnsrutenett & Faseskiller -->
+                <g class="svg-grid" stroke="#d6d3d1" stroke-width="1" stroke-dasharray="4,4">
+                  <line x1="70" y1="60" x2="790" y2="60" />
+                  <line x1="70" y1="115" x2="790" y2="115" />
+                  <line x1="70" y1="170" x2="790" y2="170" />
+                  <line x1="70" y1="225" x2="790" y2="225" />
+                </g>
+                <g stroke="#a8a29e" stroke-width="1.2">
+                  <line x1="214" y1="30" x2="214" y2="280" />
+                  <line x1="358" y1="30" x2="358" y2="280" />
+                  <line x1="502" y1="30" x2="502" y2="280" />
+                  <line x1="646" y1="30" x2="646" y2="280" />
+                </g>
+
+                <!-- Fase-overskrifter -->
+                <g font-size="12" font-weight="700" class="svg-label-phase" text-anchor="middle">
+                  <text x="142" y="24">Fase 1</text>
+                  <text x="286" y="24">Fase 2</text>
+                  <text x="430" y="24">Fase 3</text>
+                  <text x="574" y="24">Fase 4</text>
+                  <text x="718" y="24">Fase 5</text>
+                </g>
+
+                <!-- Y-akse og X-akse -->
+                <line x1="70" y1="30" x2="70" y2="280" class="svg-axis" stroke="#44403c" stroke-width="2" />
+                <line x1="70" y1="280" x2="790" y2="280" class="svg-axis" stroke="#44403c" stroke-width="2" />
+                <g font-size="11" class="svg-muted" text-anchor="end">
+                  <text x="62" y="64">40 ‰</text>
+                  <text x="62" y="119">30 ‰</text>
+                  <text x="62" y="174">20 ‰</text>
+                  <text x="62" y="229">10 ‰</text>
+                  <text x="62" y="282">0 ‰</text>
+                </g>
+                <text x="22" y="155" font-size="11" font-weight="600" class="svg-muted" transform="rotate(-90 22 155)" text-anchor="middle">Per 1000 innbyggere (‰)</text>
+
+                <!-- Naturlig tilvekst-flate (Fase 1-4 positiv, Fase 5 negativ; krysser eksakt ved x=646, y=225) -->
+                <path d="M 70 72 C 110 66, 150 76, 214 70 C 260 66, 310 66, 358 76 C 415 88, 455 170, 502 205 C 550 222, 600 224, 646 225 L 646 225 C 600 229, 550 232, 502 224 C 455 218, 415 212, 358 195 C 310 175, 260 112, 214 82 C 150 92, 110 80, 70 84 Z" fill="url(#posGrowth)" />
+                <path d="M 646 225 C 695 220, 745 210, 790 202 L 790 238 C 745 234, 695 230, 646 225 Z" fill="url(#negGrowth)" />
+
+                <!-- Total befolkningskurve (amber, egen skala) -->
+                <path d="M 70 262 L 214 256 C 280 250, 320 225, 358 190 C 415 140, 455 100, 502 74 C 550 56, 600 50, 646 48 C 700 47, 745 55, 790 70" fill="none" class="svg-pop-curve" stroke-width="2.5" stroke-dasharray="6,3" />
+                <text x="574" y="42" font-size="10.5" font-weight="700" class="svg-label-pop" text-anchor="middle">Total befolkning (egen skala)</text>
+
+                <!-- Fødselsrate (grønn) -->
+                <path d="M 70 72 C 110 66, 150 76, 214 70 C 260 66, 310 66, 358 76 C 415 88, 455 170, 502 205 C 550 222, 600 224, 646 225 C 695 230, 745 234, 790 238" fill="none" class="svg-birth-curve" stroke-width="3.5" />
+                <text x="286" y="56" font-size="11" font-weight="700" class="svg-label-birth" text-anchor="middle">Fødselsrate</text>
+
+                <!-- Dødsrate (rødlig) -->
+                <path d="M 70 84 C 110 80, 150 92, 214 82 C 260 112, 310 175, 358 195 C 415 212, 455 218, 502 224 C 550 232, 600 229, 646 225 C 695 220, 745 210, 790 202" fill="none" class="svg-death-curve" stroke-width="3.5" />
+                <text x="275" y="182" font-size="11" font-weight="700" class="svg-label-death" text-anchor="middle">Dødsrate</text>
+
+                <!-- Skraveringstekst -->
+                <text x="305" y="128" font-size="10.5" font-weight="700" class="svg-label-growth" text-anchor="middle">Naturlig</text>
+                <text x="305" y="141" font-size="10.5" font-weight="700" class="svg-label-growth" text-anchor="middle">tilvekst (+)</text>
+                <text x="735" y="224" font-size="10" font-weight="700" class="svg-label-decline" text-anchor="middle">Nedgang (−)</text>
+
+                <!-- Små pyramidesilhuetter under grafen -->
+                <g transform="translate(0, 298)" class="svg-pyramid-sil" fill-opacity="0.82">
+                  <!-- Fase 1: konkav pyramide -->
+                  <polygon points="142,8 150,42 174,66 110,66 134,42" />
+                  <text x="142" y="80" font-size="10" class="svg-muted" fill="#57534e" text-anchor="middle">Bred base, spiss topp</text>
+                  <!-- Fase 2: klassisk pyramide -->
+                  <polygon points="286,8 318,66 254,66" />
+                  <text x="286" y="80" font-size="10" class="svg-muted" fill="#57534e" text-anchor="middle">Klassisk pyramide</text>
+                  <!-- Fase 3: tårn/klokke -->
+                  <polygon points="430,8 452,42 456,66 404,66 408,42" />
+                  <text x="430" y="80" font-size="10" class="svg-muted" fill="#57534e" text-anchor="middle">Smalere base</text>
+                  <!-- Fase 4: flaske/bikube -->
+                  <path d="M 574 8 C 594 12, 598 40, 594 66 L 554 66 C 550 40, 554 12, 574 8 Z" />
+                  <text x="574" y="80" font-size="10" class="svg-muted" fill="#57534e" text-anchor="middle">Jevn flaskeform</text>
+                  <!-- Fase 5: urne/kjeksis -->
+                  <polygon points="718,8 742,26 732,66 704,66 694,26" />
+                  <text x="718" y="80" font-size="10" class="svg-muted" fill="#57534e" text-anchor="middle">Smal base, bred topp</text>
+                </g>
+              </svg>
+
+              <!-- Interaktive faseknapper -->
+              <div class="flex flex-wrap gap-2 pt-1">
+                <button type="button" data-phase="1" class="dtm-phase-btn active-phase px-3 py-1.5 rounded-lg border border-stone-300 text-xs font-semibold transition-colors">Fase 1: Førindustriell</button>
+                <button type="button" data-phase="2" class="dtm-phase-btn px-3 py-1.5 rounded-lg border border-stone-300 bg-white text-stone-800 hover:bg-nordic-50 text-xs font-semibold transition-colors">Fase 2: Dødsraten faller</button>
+                <button type="button" data-phase="3" class="dtm-phase-btn px-3 py-1.5 rounded-lg border border-stone-300 bg-white text-stone-800 hover:bg-nordic-50 text-xs font-semibold transition-colors">Fase 3: Fødselsraten faller</button>
+                <button type="button" data-phase="4" class="dtm-phase-btn px-3 py-1.5 rounded-lg border border-stone-300 bg-white text-stone-800 hover:bg-nordic-50 text-xs font-semibold transition-colors">Fase 4: Lav likevekt</button>
+                <button type="button" data-phase="5" class="dtm-phase-btn px-3 py-1.5 rounded-lg border border-stone-300 bg-white text-stone-800 hover:bg-nordic-50 text-xs font-semibold transition-colors">Fase 5: Eldrebølge</button>
+              </div>
+              <div id="dtm-phase-detail" class="bg-white border border-stone-200 rounded-xl p-4 text-xs sm:text-sm text-stone-700 leading-relaxed"></div>
+            </div>
+
+            <!-- Detaljert tekst om alle 5 fasene -->
+            <div class="space-y-6 pt-2">
+              <div class="grid md:grid-cols-3 gap-6 items-start">
+                <div class="md:col-span-2 space-y-3">
+                  <h3 class="font-serif text-xl font-bold text-stone-900">Fase 1: Høy dødsrate og høy fødselsrate</h3>
+                  <p class="text-stone-700 leading-relaxed text-sm sm:text-base">
+                    Før moderne pensjons- og velferdsordninger var barn foreldrenes «alderdomsforsikring». I tradisjonelle <button type="button" class="glossary-term" data-term="patriarkalske-samfunn">patriarkalske samfunn</button> arvet sønnene jorda, mens døtre ble giftet bort. Foreldre måtte derfor få mange sønner for å sikre at minst én levde opp – særlig fordi mangel på rent vann, kloakk, medisiner og vaksiner ga svært høy barnedødelighet. I normalår vokste befolkningen, men krig, avlingssvikt og epidemier sendte dødsraten i været slik at veksten over tid ble langsom. Fase 1 er i dag en historisk fase.
+                  </p>
+                </div>
+                <figure class="rounded-xl overflow-hidden border border-stone-200 bg-stone-50">
+                  <img src="Images/norsk-bondefamilie-1860.jpg" alt="Historisk portrett av en norsk bondefamilie fra Bergens omegn på 1860-tallet med mange barn" loading="lazy" decoding="async" class="w-full h-auto bg-stone-50" />
+                  <figcaption class="p-2.5 text-xs text-stone-600 bg-stone-50 border-t border-stone-200">
+                    <strong>Norge på 1860-tallet:</strong> Tidlig i overgangen var barneflokkene store også i Norge. Foto: Marcus Selmer / Nasjonalbiblioteket (Wikimedia Commons).
+                  </figcaption>
+                </figure>
+              </div>
+
+              <div class="space-y-2">
+                <h3 class="font-serif text-xl font-bold text-stone-900">Fase 2: Dødsraten faller</h3>
+                <p class="text-stone-700 leading-relaxed text-sm sm:text-base">
+                  Verdens fattigste land – <button type="button" class="glossary-term" data-term="mul-land">MUL-landene</button> (som Somalia og DR Kongo) – befinner seg i fase 2. Internasjonal nødhjelp, mattransport ved avlingssvikt, vaksiner, såpe og medisiner (som innsatsen mot ebola i DR Kongo) hindrer at dødsraten sprenger fødselsraten slik som i fase 1. Likevel dør fortsatt over 50 per 1000 spedbarn av diaré, urent vann og malaria, og de fleste lever fortsatt av jordbruk der sønner er alderdomstrygghet. Dermed holder fødselsraten seg høy (~41–43 ‰) mens dødsraten synker (~9–11 ‰), som gir en eksplosiv naturlig tilvekst på over 3 % i året.
+                </p>
+              </div>
+
+              <div class="space-y-2">
+                <h3 class="font-serif text-xl font-bold text-stone-900">Fase 3: Fødselsraten faller</h3>
+                <p class="text-stone-700 leading-relaxed text-sm sm:text-base">
+                  Selv om kultur og religion kan gjøre prevensjon eller abort tabubelagt, viser forskning at levekår betyr langt mer enn religion alene. Både Somalia og nabolandet Djibouti er muslimske og kulturelt nære, mens DR Kongo er overveiende kristent – likevel har Djibouti halvert barnedødeligheten gjennom større stabilitet og dermed fått langt lavere fruktbarhetstall (~2,6) enn Somalia og DR Kongo (~6,0). Når foreldre opplever at barna faktisk vokser opp, faller fødselsraten raskt. De viktigste tiltakene for å bremse befolkningseksplosjonen er derfor fred, rent vann, ernæring, fødeklinikker og utdanning.
+                </p>
+              </div>
+
+              <div class="space-y-2">
+                <h3 class="font-serif text-xl font-bold text-stone-900">Fase 4: Dødsraten flater ut</h3>
+                <p class="text-stone-700 leading-relaxed text-sm sm:text-base">
+                  Når industrialisering, urbanisering og utdanning skyter fart, flytter unge fra storfamilien på bygda til byene. Kvinner tar utdanning og lønnsarbeid og kan selv forsørge foreldrene sine – dermed blir det ikke lenger avgjørende å få en sønn framfor en datter. Samtidig gjør lang skolegang at barn koster penger i mange år før de jobber. De fleste par nøyer seg med to barn eller færre, og samlet fruktbarhetstall synker under 2 (i Norge: 1,48 i 2025). Befolkningen fortsetter likevel å vokse en stund på grunn av mange unge voksne i fruktbar alder, før dødsraten flater ut og begynner å stige svakt når befolkningen eldes.
+                </p>
+              </div>
+
+              <div class="space-y-2">
+                <h3 class="font-serif text-xl font-bold text-stone-900">Fase 5: Dødsraten går over fødselsraten (<button type="button" class="glossary-term" data-term="eldrebolge">eldrebølge</button>)</h3>
+                <p class="text-stone-700 leading-relaxed text-sm sm:text-base">
+                  Tradisjonelt hadde modellen fire faser, men i dag anerkjennes en femte fase der andelen eldre blir så høy og andelen unge så lav at dødsraten overstiger fødselsraten (som i Japan og flere europeiske og østasiatiske land). Uten innvandring begynner folketallet å krympe, og samfunnet preges av en kraftig eldrebølge.
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 5. Variasjoner & Befolkningspyramider -->
+        <section id="variasjoner-og-pyramider" class="scroll-mt-header space-y-8">
+          <div class="border-l-4 border-nordic-600 pl-4">
+            <span class="text-xs font-semibold uppercase tracking-wider text-nordic-700">Del 4 · Mønstre og utfordringer</span>
+            <h2 class="font-serif text-3xl font-bold text-stone-900 mt-1">Variasjoner i overgangen og befolkningspyramider</h2>
+          </div>
+
+          <div class="bg-white border border-stone-200 rounded-2xl p-6 sm:p-8 shadow-xs space-y-6">
+            <h3 class="font-serif text-xl font-bold text-stone-900">Ikke alle følger Norges 1800-tallsrute</h3>
+            <p class="text-stone-700 leading-relaxed">
+              Mens Norge var godt i gang med industrialiseringen da landet gikk inn i fase 3 på slutten av 1800-tallet, skjer overgangen i dag ofte mye raskere og i land som fortsatt har lavt BNP per innbygger – fordi moderne medisinsk teknologi sprer seg raskt. <strong>Cuba</strong> er et klassisk eksempel på et lav-/mellominntektsland som har satset tungt på helsetjenester og jenters utdanning og yrkesdeltakelse, og derfor har en demografi som et fase 4-land. Motsatt har teknologisk rike <strong>Israel</strong> et fruktbarhetstall nær 3 på grunn av politiske og religiøse idealer om store familier.
+            </p>
+
+            <h3 class="font-serif text-xl font-bold text-stone-900 pt-2">Fire typiske <button type="button" class="glossary-term" data-term="befolkningspyramide">befolkningspyramider</button></h3>
+            <p class="text-stone-700 leading-relaxed text-sm sm:text-base">
+              En befolkningspyramide viser fordelingen av kvinner og menn i ulike aldersgrupper, og avslører umiddelbart hvilken fase et land er i:
+            </p>
+
+            <!-- 4 Proffe SVG-befolkningspyramider -->
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+              <!-- Somalia (Fase 2) -->
+              <div class="bg-stone-50 border border-stone-200 rounded-xl p-4 space-y-2 text-center">
+                <span class="text-xs font-bold uppercase tracking-wider text-rose-700 block">Fase 2 · Somalia</span>
+                <svg viewBox="0 0 190 155" class="w-full h-auto" role="img" aria-label="Befolkningspyramide for Somalia med aldersskala: bred base og smal topp">
+                  <line x1="102" y1="8" x2="102" y2="132" stroke="#94a3b8" stroke-width="1" />
+                  <g font-size="8" class="svg-muted" text-anchor="end"><text x="25" y="26">70+</text><text x="25" y="78">30–39</text><text x="25" y="124">0–9</text></g>
+                  <g fill="#2563eb"><rect x="34" y="116" width="68" height="12" /><rect x="44" y="102" width="58" height="12" /><rect x="54" y="88" width="48" height="12" /><rect x="65" y="74" width="37" height="12" /><rect x="75" y="60" width="27" height="12" /><rect x="84" y="46" width="18" height="12" /><rect x="91" y="32" width="11" height="12" /><rect x="97" y="18" width="5" height="12" /></g>
+                  <g fill="#e11d48"><rect x="102" y="116" width="67" height="12" /><rect x="102" y="102" width="57" height="12" /><rect x="102" y="88" width="48" height="12" /><rect x="102" y="74" width="37" height="12" /><rect x="102" y="60" width="27" height="12" /><rect x="102" y="46" width="18" height="12" /><rect x="102" y="32" width="12" height="12" /><rect x="102" y="18" width="6" height="12" /></g>
+                  <text x="64" y="148" font-size="8.5" class="svg-muted" text-anchor="middle">Menn (%)</text>
+                  <text x="140" y="148" font-size="8.5" class="svg-muted" text-anchor="middle">Kvinner (%)</text>
+                </svg>
+                <p class="text-xs text-stone-600"><strong>Klassisk pyramide:</strong> Svært mange barn, høy forsørgerbyrde.</p>
+              </div>
+              <!-- Djibouti (Fase 3) -->
+              <div class="bg-stone-50 border border-stone-200 rounded-xl p-4 space-y-2 text-center">
+                <span class="text-xs font-bold uppercase tracking-wider text-amber-800 block">Fase 3 · Djibouti</span>
+                <svg viewBox="0 0 190 155" class="w-full h-auto" role="img" aria-label="Befolkningspyramide for Djibouti med aldersskala: tårn med spir">
+                  <line x1="102" y1="8" x2="102" y2="132" stroke="#94a3b8" stroke-width="1" />
+                  <g font-size="8" class="svg-muted" text-anchor="end"><text x="25" y="26">70+</text><text x="25" y="78">30–39</text><text x="25" y="124">0–9</text></g>
+                  <g fill="#2563eb"><rect x="56" y="116" width="46" height="12" /><rect x="54" y="102" width="48" height="12" /><rect x="52" y="88" width="50" height="12" /><rect x="56" y="74" width="46" height="12" /><rect x="64" y="60" width="38" height="12" /><rect x="76" y="46" width="26" height="12" /><rect x="87" y="32" width="15" height="12" /><rect x="95" y="18" width="7" height="12" /></g>
+                  <g fill="#e11d48"><rect x="102" y="116" width="45" height="12" /><rect x="102" y="102" width="47" height="12" /><rect x="102" y="88" width="49" height="12" /><rect x="102" y="74" width="46" height="12" /><rect x="102" y="60" width="38" height="12" /><rect x="102" y="46" width="27" height="12" /><rect x="102" y="32" width="16" height="12" /><rect x="102" y="18" width="8" height="12" /></g>
+                  <text x="64" y="148" font-size="8.5" class="svg-muted" text-anchor="middle">Menn (%)</text>
+                  <text x="140" y="148" font-size="8.5" class="svg-muted" text-anchor="middle">Kvinner (%)</text>
+                </svg>
+                <p class="text-xs text-stone-600"><strong>Tårn med spir:</strong> Fødselstallene flater ut nederst; mange unge søker jobb.</p>
+              </div>
+              <!-- Norge (Fase 4) -->
+              <div class="bg-nordic-50/70 border border-nordic-200 rounded-xl p-4 space-y-2 text-center">
+                <span class="text-xs font-bold uppercase tracking-wider text-nordic-800 block">Fase 4 · Norge</span>
+                <svg viewBox="0 0 190 155" class="w-full h-auto" role="img" aria-label="Befolkningspyramide for Norge med aldersskala: jevn flaskeform">
+                  <line x1="102" y1="8" x2="102" y2="132" stroke="#94a3b8" stroke-width="1" />
+                  <g font-size="8" class="svg-muted" text-anchor="end"><text x="25" y="26">70+</text><text x="25" y="78">30–39</text><text x="25" y="124">0–9</text></g>
+                  <g fill="#2563eb"><rect x="70" y="116" width="32" height="12" /><rect x="66" y="102" width="36" height="12" /><rect x="62" y="88" width="40" height="12" /><rect x="58" y="74" width="44" height="12" /><rect x="60" y="60" width="42" height="12" /><rect x="64" y="46" width="38" height="12" /><rect x="74" y="32" width="28" height="12" /><rect x="88" y="18" width="14" height="12" /></g>
+                  <g fill="#e11d48"><rect x="102" y="116" width="30" height="12" /><rect x="102" y="102" width="34" height="12" /><rect x="102" y="88" width="38" height="12" /><rect x="102" y="74" width="42" height="12" /><rect x="102" y="60" width="41" height="12" /><rect x="102" y="46" width="38" height="12" /><rect x="102" y="32" width="30" height="12" /><rect x="102" y="18" width="18" height="12" /></g>
+                  <text x="64" y="148" font-size="8.5" class="svg-muted" text-anchor="middle">Menn (%)</text>
+                  <text x="140" y="148" font-size="8.5" class="svg-muted" text-anchor="middle">Kvinner (%)</text>
+                </svg>
+                <p class="text-xs text-stone-600"><strong>Flaskeform:</strong> Balanse mellom unge voksne (20-årene) og pensjonsnære (50–60).</p>
+              </div>
+              <!-- Japan (Fase 5) -->
+              <div class="bg-stone-50 border border-stone-200 rounded-xl p-4 space-y-2 text-center">
+                <span class="text-xs font-bold uppercase tracking-wider text-stone-900 block">Fase 5 · Japan</span>
+                <svg viewBox="0 0 190 155" class="w-full h-auto" role="img" aria-label="Befolkningspyramide for Japan med aldersskala: smal i bunnen og bredest under toppen">
+                  <line x1="102" y1="8" x2="102" y2="132" stroke="#94a3b8" stroke-width="1" />
+                  <g font-size="8" class="svg-muted" text-anchor="end"><text x="25" y="26">70+</text><text x="25" y="78">30–39</text><text x="25" y="124">0–9</text></g>
+                  <g fill="#2563eb"><rect x="78" y="116" width="24" height="12" /><rect x="74" y="102" width="28" height="12" /><rect x="68" y="88" width="34" height="12" /><rect x="62" y="74" width="40" height="12" /><rect x="56" y="60" width="46" height="12" /><rect x="54" y="46" width="48" height="12" /><rect x="58" y="32" width="44" height="12" /><rect x="74" y="18" width="28" height="12" /></g>
+                  <g fill="#e11d48"><rect x="102" y="116" width="23" height="12" /><rect x="102" y="102" width="27" height="12" /><rect x="102" y="88" width="33" height="12" /><rect x="102" y="74" width="39" height="12" /><rect x="102" y="60" width="46" height="12" /><rect x="102" y="46" width="50" height="12" /><rect x="102" y="32" width="48" height="12" /><rect x="102" y="18" width="36" height="12" /></g>
+                  <text x="64" y="148" font-size="8.5" class="svg-muted" text-anchor="middle">Menn (%)</text>
+                  <text x="140" y="148" font-size="8.5" class="svg-muted" text-anchor="middle">Kvinner (%)</text>
+                </svg>
+                <p class="text-xs text-stone-600"><strong>Kjeksis-form:</strong> Smal bunn, tung topp (30 % over 65 år) og eldrebølge.</p>
+              </div>
+            </div>
+
+            <h3 class="font-serif text-xl font-bold text-stone-900 pt-2"><button type="button" class="glossary-term" data-term="forsorgerbyrde">Forsørgerbyrde</button> i fase 2 vs. fase 5</h3>
+            <div class="grid md:grid-cols-2 gap-6 items-center">
+              <figure class="rounded-xl overflow-hidden border border-stone-200 bg-stone-50">
+                <img src="Images/forsorgerbyrde-illustrasjon.jpg" alt="Illustrasjon som sammenligner høy forsørgerbyrde av barn til venstre med høy forsørgerbyrde av eldre til høyre" loading="lazy" decoding="async" class="w-full h-auto bg-stone-50" />
+                <figcaption class="p-3 text-xs text-stone-600 bg-stone-50 border-t border-stone-200">
+                  <strong>To ulike forsørgerbyrder:</strong> I fase 2 må hver yrkesaktiv forsørge mange barn; i fase 5 må færre yrkesaktive bære pensjoner og eldreomsorg.
+                </figcaption>
+              </figure>
+              <div class="space-y-3 text-sm text-stone-700 leading-relaxed">
+                <p>
+                  <strong>Fase 2 (ung forsørgerbyrde):</strong> Når flertallet er under 25 år, må hver voksen i arbeidsfør alder livnære mange barn. Produksjonen «spises opp» i stedet for å investeres, og unge må tidlig ut i arbeid uten høyere utdanning.
+                </p>
+                <p>
+                  <strong>Fase 3 &amp; 4 (demografisk utbytte):</strong> Flest er i arbeidsfør alder (25–60 år) – lav forsørgerbyrde. I fase 3 må det skapes nok jobber til de unge (ellers blir det høy ungdomsarbeidsledighet og utvandring). I fase 4 prøver land å unngå fase 5 med <button type="button" class="glossary-term" data-term="pronatalistisk-politikk">pronatalistisk politikk</button> (barnehager, foreldrepermisjon, barnetrygd) eller innvandring.
+                </p>
+                <p>
+                  <strong>Fase 5 (eldrebølge):</strong> Flere over 60/65 år krever høyere utgifter til pensjon og helsevesen, samtidig som færre er i jobb. Høyere skatter og mangel på arbeidskraft kan svekke næringslivet og føre til langvarig økonomisk nedgang.
+                </p>
+              </div>
+            </div>
+
+            <div class="bg-amber-50/70 border border-amber-200 rounded-xl p-5 space-y-2">
+              <h4 class="font-serif font-bold text-base text-amber-900">Case: «Landsbyen uten jenter» og kjønnsubalanse</h4>
+              <p class="text-sm text-stone-700 leading-relaxed">
+                I flere fase 3-land der tradisjonelle holdninger fortsatt verdsetter sønner høyere enn døtre, gjør ultralydteknologi det mulig å velge bort jentefostre. I India finnes det landsbyer med hele årskull nesten uten jenter (og i 2024–2025 har India 106,5 menn per 100 kvinner). Dette skaper økende ensomhet og depresjon blant unge menn som ikke finner partner, og økt risiko for overgrep og menneskehandel rettet mot jenter og kvinner.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <!-- 6. Klima, konflikt og matmangel -->
+        <section id="matmangel-og-konflikt" class="scroll-mt-header space-y-8">
+          <div class="border-l-4 border-nordic-600 pl-4">
+            <span class="text-xs font-semibold uppercase tracking-wider text-nordic-700">Del 5 · Globale utfordringer</span>
+            <h2 class="font-serif text-3xl font-bold text-stone-900 mt-1">Befolkningsvekst, klimaendringer og matmangel</h2>
+          </div>
+
+          <div class="bg-white border border-stone-200 rounded-2xl p-6 sm:p-8 shadow-xs space-y-5">
+            <p class="text-stone-700 leading-relaxed">
+              Selv om Malthus tok feil hittil, advarer enkelte ny-malthusianere om at den enorme økningen i matproduksjon har kostet dyrt i form av naturødeleggelser og klimagassutslipp. Global oppvarming truer særlig jordbruket i tropiske strøk der mange av de fattigste utviklingslandene ligger. Samtidig peker forskere på at klimakrisen ikke skyldes de fattige landene med rask befolkningsvekst, men det høye forbruket og utslippene per person i rike i-land og nye vekstøkonomier.
+            </p>
+            <div class="bg-rose-50/70 border border-rose-200 rounded-xl p-5 space-y-2">
+              <h3 class="font-serif font-bold text-lg text-rose-800">Konflikt og sult: Politikk viktigere enn matmengde</h3>
+              <p class="text-sm text-stone-700 leading-relaxed">
+                Studier av moderne hungersnød viser at hovedårsaken nesten alltid er <strong>politiske forhold og væpnet konflikt</strong>, ikke mangel på mat globalt. I <strong>Jemen</strong> har borgerkrig og innblanding fra naboland ødelagt veier, hindret bønder i å så og høste, og utløst en alvorlig sultkatastrofe der over halvparten av barn under fem år var rammet av akutt underernæring. Krig stopper også helse- og utdanningsinvesteringer – og holder dermed både barnedødeligheten og fødselstallene høye.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <!-- 7. Lokalt case: Telemark, Grenland og Drangedal -->
+        <section id="telemark-lokalt" class="scroll-mt-header space-y-8">
+          <div class="border-l-4 border-nordic-600 pl-4">
+            <span class="text-xs font-semibold uppercase tracking-wider text-nordic-700">Del 6 · Lokalt blikk</span>
+            <h2 class="font-serif text-3xl font-bold text-stone-900 mt-1">Demografi i Telemark, Grenland og Drangedal</h2>
+          </div>
+
+          <div class="bg-white border border-stone-200 rounded-2xl p-6 sm:p-8 shadow-xs space-y-6">
+            <p class="text-stone-700 leading-relaxed">
+              Hvordan slår teoriene fra fase 4 og 5 ut lokalt i Norge? Tall fra Statistisk sentralbyrå (SSB) og Telemark fylkeskommune for 2025–2026 viser et tydelig mønster: <strong>Telemark</strong> hadde <strong>177 923 innbyggere</strong> ved inngangen til 2026 (opp 2,2 % siden 2022), men fylket har egentlig et vedvarende <strong>fødselsunderskudd</strong> (−347 personer i 2025) og netto utflytting til andre fylker (over 500 flere flyttet ut enn inn i 2025). At folketallet likevel vokser svakt, skyldes utelukkende <strong>nettoinnvandring</strong> (~930 personer i 2025, ned fra ~2 500 i 2023 etter krigen i Ukraina). SSBs hovedalternativ mot 2050 anslår en vekst på 3,7 % til ca. 184 500 innbyggere – helt avhengig av fortsatt innvandring.
+            </p>
+
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                <thead>
+                  <tr class="border-b border-stone-300 bg-stone-50">
+                    <th class="p-2.5 font-semibold text-stone-900">Område</th>
+                    <th class="p-2.5 font-semibold text-stone-900">Folketall (2026)</th>
+                    <th class="p-2.5 font-semibold text-stone-900">Demografisk profil og utviklingstrekk</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-stone-200 text-stone-700">
+                  <tr class="bg-nordic-50/70"><td class="p-2.5 font-medium text-nordic-900">Telemark fylke</td><td class="p-2.5 font-semibold">177 923</td><td class="p-2.5">Fødselsunderskudd (−347 i 2025) og innenlandsk utflytting (>500); vekst holdes oppe av nettoinnvandring (~930 i 2025).</td></tr>
+                  <tr><td class="p-2.5 font-medium text-stone-900">Skien</td><td class="p-2.5 font-semibold">~57 048</td><td class="p-2.5">Fylkets største kommune. Fødselsoverskudd nær null/svakt negativt; vekst drives av innvandring og regional sentralisering.</td></tr>
+                  <tr><td class="p-2.5 font-medium text-stone-900">Porsgrunn</td><td class="p-2.5 font-semibold">~37 603</td><td class="p-2.5">Industri-, teknologi- og høgskoleby. Flatt/svakt negativt fødselsoverskudd, men tiltrekker studenter, arbeidskraft og innvandring.</td></tr>
+                  <tr><td class="p-2.5 font-medium text-stone-900">Bamble</td><td class="p-2.5 font-semibold">~14 272</td><td class="p-2.5">Kyst- og pendlerkommune i Grenland med fødselsbalanse rundt null; stabiliseres av tilflytting i bo- og arbeidsmarkedet rundt Grenland.</td></tr>
+                  <tr><td class="p-2.5 font-medium text-stone-900">Drangedal</td><td class="p-2.5 font-semibold">~4 054</td><td class="p-2.5">Typisk distriktskommune med høy medianalder (~46 år) og over 23 % av innbyggerne over 65 år; sterkt preget av aldring og fase 5-trekk.</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="bg-nordic-50/70 border border-nordic-200 rounded-xl p-5 space-y-2">
+              <h3 class="font-serif font-bold text-base text-nordic-900">Hvorfor skiller Grenland seg fra Drangedal?</h3>
+              <p class="text-sm text-stone-700 leading-relaxed">
+                <strong>1. Ungdomsflytting og aldersstruktur:</strong> Unge i distriktskommuner som Drangedal flytter ofte ut for videregående, høyere utdanning eller jobb i Grenland, Oslo eller andre storbyer. Dermed blir gjennomsnittsalderen høyere (~46 år i Drangedal), andelen kvinner i fruktbar alder lavere, og behovet for helse- og omsorgstjenester større.<br />
+                <strong>2. Grenland som regional motor:</strong> Skien, Porsgrunn og Bamble utgjør et felles bo- og arbeidsmarked med industri (Herøya), sykehus, universitet (USN) og tjenestenæringer. Det gir større tilflytting og innvandring som veier opp for et flatt fødselsoverskudd – et tydelig eksempel på at <strong>nettomigrasjon</strong> avgjør om norske kommuner vokser eller krymper i fase 4 og 5.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <!-- 8. Quiz & Oppgaver -->
+        <section id="aktiviteter" class="scroll-mt-header space-y-8">
+          <div class="border-l-4 border-nordic-600 pl-4">
+            <span class="text-xs font-semibold uppercase tracking-wider text-nordic-700">Del 7 · Aktiviteter</span>
+            <h2 class="font-serif text-3xl font-bold text-stone-900 mt-1">Test deg selv og reflekter</h2>
+          </div>
+
+          <div class="bg-white border border-stone-200 rounded-2xl p-6 sm:p-8 shadow-xs space-y-6">
+            <h3 class="font-serif text-xl font-bold text-stone-900">Kunnskapssjekk</h3>
+            <div id="quiz-container" class="space-y-5"></div>
+          </div>
+
+          <div class="bg-white border border-stone-200 rounded-2xl p-6 sm:p-8 shadow-xs space-y-4">
+            <h3 class="font-serif text-xl font-bold text-stone-900">Reflekter og diskuter</h3>
+            <ol class="list-decimal list-inside space-y-3 text-sm text-stone-700 leading-relaxed">
+              <li>Å gi jenter og kvinner tilgang til utdanning anses som et av de mest effektive tiltakene for å dempe befolkningsveksten. Hvorfor tror du dette har så stor effekt?</li>
+              <li>
+                Gå inn på <a href="https://www.ssb.no/kommunefakta" target="_blank" rel="noopener noreferrer" class="font-semibold text-nordic-800 underline hover:text-nordic-900">Statistisk sentralbyrå sin side med kommunefakta</a>, og klikk deg inn på din hjemkommune. Studer befolkningspyramiden på siden:
+                <ul class="list-disc list-inside pl-5 mt-1.5 space-y-1 text-stone-600">
+                  <li>Hvordan vil du beskrive formen på befolkningspyramiden (hvilken fase ligner den mest på)?</li>
+                  <li>Stemmer den med din egen oppfatning av aldersfordelingen i kommunen?</li>
+                  <li>Sammenlign din kommune med to andre kommuner (f.eks. en storbykommune og en distriktskommune). Hvilke ulikheter finner du, og hva kan forklare dem?</li>
+                </ul>
+              </li>
+            </ol>
+          </div>
+        </section>
+
+        <!-- 8. Sammendrag & Ordliste -->
+        <section id="ordliste" class="scroll-mt-header space-y-6">
+          <div class="border-l-4 border-nordic-600 pl-4">
+            <span class="text-xs font-semibold uppercase tracking-wider text-nordic-700">Del 7 · Oppsummering</span>
+            <h2 class="font-serif text-3xl font-bold text-stone-900 mt-1">Sammendrag og ordliste</h2>
+          </div>
+
+          <div class="bg-white border border-stone-200 rounded-2xl p-6 sm:p-8 shadow-xs space-y-3">
+            <h3 class="font-serif text-xl font-bold text-stone-900">Kort oppsummert</h3>
+            <ul class="space-y-2 text-sm text-stone-700 leading-relaxed">
+              <li class="flex items-start gap-2.5"><span class="text-nordic-600 font-bold">✓</span><span><strong>Rater og vekst:</strong> Vi bruker fødselsrate og dødsrate (promille) pluss nettomigrasjon for å sammenligne befolkningsutviklingen i land med ulik størrelse.</span></li>
+              <li class="flex items-start gap-2.5"><span class="text-nordic-600 font-bold">✓</span><span><strong>Malthus vs. virkelighet:</strong> Malthus fryktet sultkatastrofer på grunn av eksponentiell vekst, men undervurderte teknologi og at bedre levekår senker fruktbarheten.</span></li>
+              <li class="flex items-start gap-2.5"><span class="text-nordic-600 font-bold">✓</span><span><strong>Den demografiske overgangen:</strong> Dødsraten faller først (fase 2 → rask vekst), deretter faller fødselsraten når barn overlever og kvinner tar utdanning og jobb (fase 3–4), før eldrebølgen kan gi befolkningsnedgang (fase 5).</span></li>
+              <li class="flex items-start gap-2.5"><span class="text-nordic-600 font-bold">✓</span><span><strong>Pyramider og forsørgerbyrde:</strong> Fase 2 har høy forsørgerbyrde av barn, fase 3–4 har mange i arbeidsfør alder, mens fase 5 sliter med eldrebølge og krympende arbeidsstyrke.</span></li>
+            </ul>
+          </div>
+
+          <div>
+            <h3 class="font-serif text-2xl font-bold text-stone-900 mb-4">Viktige begreper (Ordliste)</h3>
+            <div id="glossary-grid" class="grid sm:grid-cols-2 gap-4"></div>
+          </div>
+        </section>
+
+        <!-- 9. Kilder -->
+        <section id="kilder" class="scroll-mt-header pb-16 space-y-6">
+          <div class="no-print bg-white border border-stone-200 rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex flex-wrap items-center gap-2">
+              <a href="kina.html" class="px-3 py-1.5 rounded-lg bg-nordic-50 hover:bg-nordic-100 border border-nordic-200 text-xs font-semibold text-nordic-800">← 7.2 Kina</a>
+              <span class="px-3 py-1.5 rounded-lg bg-nordic-100 text-xs font-semibold text-nordic-900">8.1 Demografi</span>
+              <a href="index.html" class="px-3 py-1.5 rounded-lg bg-nordic-50 hover:bg-nordic-100 border border-nordic-200 text-xs font-semibold text-nordic-800">Kunnskapstreet →</a>
+            </div>
+            <button type="button" onclick="window.print()" class="px-3.5 py-1.5 rounded-lg bg-nordic-700 hover:bg-nordic-800 text-xs font-semibold text-white">📄 Last ned som PDF</button>
+          </div>
+          <div class="bg-stone-100 border border-stone-200 rounded-2xl p-6 text-xs text-stone-600 space-y-1.5">
+            <h2 class="font-serif text-xl font-bold text-stone-900 mb-2">Kilder</h2>
+            <ul class="list-disc list-inside space-y-1">
+              <li>Statistisk sentralbyrå (SSB, 2025/2026) – <em>Fødte, døde og forventet levealder i Norge</em> (SFT 1,48 og observert levealder 83,2 år i 2025), Tabell 01222 / 06913 / 07459 (Skien, Porsgrunn, Bamble, Drangedal 2026) og <a href="https://www.ssb.no/kommunefakta" target="_blank" rel="noopener noreferrer" class="underline text-nordic-800">Kommunefakta</a>.</li>
+              <li>Telemark fylkeskommune (2025/2026) – Befolkningsutvikling og SSBs framskrivinger mot 2050 for Telemark (177 923 innbyggere, fødselsunderskudd −347, nettoinnvandring ~930).</li>
+              <li>FN (UN World Population Prospects 2024) &amp; Verdensbanken (2024–2025) – Tall for fruktbarhet, fødsels-/dødsrate, levealder og alderssammensetning for Japan, Qatar, Colombia, DR Kongo, Djibouti, Somalia, Kina og India.</li>
+              <li>Malthus, Thomas Robert (1798) – <em>An Essay on the Principle of Population</em> (<em>Om Befolkningslova</em>).</li>
+              <li>Thompson, Warren (1929) &amp; Notestein, Frank (1945) – Teori om den demografiske overgangsmodellen.</li>
+              <li>Cappelen Damm – <em>Samfunnsgeografi</em>: fagstoff om demografi, Malthus, overgangsmodellen, befolkningspyramider og matmangel.</li>
+              <li>Bilder &amp; illustrasjoner: Wikimedia Commons (John Linnells portrett av Malthus, Public Domain; Marcus Selmer / Nasjonalbiblioteket 1860-tall, Public Domain) samt egenproduserte SVG-diagrammer og illustrasjoner.</li>
+            </ul>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <div id="glossary-tooltip" role="tooltip" class="hidden-tooltip fixed z-50 max-w-xs bg-stone-900 text-stone-100 text-xs rounded-xl p-3.5 shadow-xl border border-stone-700">
+    <div class="flex items-start justify-between gap-2 mb-1">
+      <strong id="tooltip-title" class="text-emerald-300 font-semibold"></strong>
+      <button type="button" id="tooltip-close" aria-label="Lukk begrep" class="text-stone-400 hover:text-white leading-none">✕</button>
+    </div>
+    <p id="tooltip-body" class="text-stone-200 leading-relaxed"></p>
+  </div>
+
+  <script>
+    const PHASE_DETAILS = {
+      '1': '<strong>Fase 1 – Førindustrielt jordbrukssamfunn:</strong> Både fødselsrate og dødsrate er svært høy (ca. 35–45 ‰). Høy barnedødelighet gjør at familier får mange barn, men sult, krig og epidemier bremser befolkningsveksten over tid. Ingen land i dag befinner seg permanent i fase 1.',
+      '2': '<strong>Fase 2 – Dødsraten faller (MUL-land):</strong> Rent vann, såpe, vaksiner og nødhjelp senker dødsraten raskt, mens fødselsraten forblir høy fordi spedbarnsdødeligheten fortsatt er merkbar og barn trengs som alderdomsforsikring. Resultatet er eksplosiv befolkningsvekst (>3 % per år i land som Somalia og DR Kongo).',
+      '3': '<strong>Fase 3 – Fødselsraten faller:</strong> Når foreldre opplever at barna vokser opp (som i Djibouti), synker fruktbarheten kraftig. Urbanisering, økt utdanning og bedre tilgang på prevensjon forsterker fallet. Folketallet vokser fortsatt, men stadig saktere.',
+      '4': '<strong>Fase 4 – Lav likevekt (f.eks. Norge):</strong> Både fødselsrate og dødsrate er lav. Kvinner tar høyere utdanning og deltar fullt i arbeidslivet, og barn koster mer å oppfostre. Fruktbarhetstallet synker under 2 (Norge: 1,48 i 2025). Befolkningen eldes gradvis.',
+      '5': '<strong>Fase 5 – Eldrebølge og naturlig nedgang (f.eks. Japan):</strong> Andelen eldre blir så høy (30 % over 65 år i Japan) og andelen unge så lav at dødsraten passerer fødselsraten. Uten innvandring begynner folketallet å synke.'
+    };
+    const phaseDetailBox = document.getElementById('dtm-phase-detail');
+    function selectPhase(p) {
+      phaseDetailBox.innerHTML = PHASE_DETAILS[p];
+      document.querySelectorAll('.dtm-phase-btn').forEach(btn => {
+        const active = btn.dataset.phase === p;
+        btn.classList.toggle('active-phase', active);
+        btn.classList.toggle('bg-white', !active);
+        btn.classList.toggle('text-stone-800', !active);
+      });
+    }
+    document.querySelectorAll('.dtm-phase-btn').forEach(btn => btn.addEventListener('click', () => selectPhase(btn.dataset.phase)));
+    selectPhase('1');
+
+    const GLOSSARY = {
+      'demografi': { title: 'Demografi', definition: 'Vitenskapen om befolkningens størrelse, sammensetning og utvikling gjennom fødsler, dødsfall og flytting (av gresk demos = folk, grafein = beskrive).' },
+      'naturlig-tilvekst': { title: 'Naturlig tilvekst', definition: 'Forskjellen mellom antall fødte og antall døde i en befolkning i løpet av et år (fødselsrate minus dødsrate).' },
+      'fodselsrate': { title: 'Fødselsrate', definition: 'Antall levendefødte barn i løpet av et år per 1000 innbyggere (målt i promille, ‰).' },
+      'dodsrate': { title: 'Dødsrate', definition: 'Antall dødsfall i løpet av et år per 1000 innbyggere (målt i promille, ‰). Påvirkes både av helse/levealder og hvor stor andel av befolkningen som er eldre.' },
+      'nettomigrasjon': { title: 'Nettomigrasjon', definition: 'Forskjellen mellom innvandring (immigrasjon) og utvandring (emigrasjon), ofte målt per 1000 innbyggere per år.' },
+      'immigranter': { title: 'Immigranter', definition: 'Innvandrere – personer som flytter inn i et land for å bosette seg der.' },
+      'emigranter': { title: 'Emigranter', definition: 'Utvandrere – personer som flytter ut av et land for å bosette seg et annet sted.' },
+      'samlet-fruktbarhetstall': { title: 'Samlet fruktbarhetstall (SFT)', definition: 'Gjennomsnittlig antall barn hver kvinne i et land forventes å føde i løpet av livet. Ca. 2,1 kreves for å holde folketallet stabilt uten innvandring.' },
+      'forventet-levealder': { title: 'Forventet levealder', definition: 'Hvor mange år et nyfødt barn i gjennomsnitt kan forvente å leve dersom dødelighetsmønsteret holder seg uendret (i Norge 83,2 år i 2025).' },
+      'lineaer-vekst': { title: 'Lineær vekst', definition: 'Vekst der en størrelse øker med et fast absolutt tall hvert år (f.eks. +10 hvert år), som gir en rett linje.' },
+      'eksponentiell-vekst': { title: 'Eksponentiell vekst', definition: 'Vekst der en størrelse øker med en fast prosentandel hvert år, slik at den absolutte økningen blir større og større for hvert år.' },
+      'antinatalistisk-politikk': { title: 'Antinatalistisk politikk', definition: 'Politikk eller tiltak som retter seg direkte mot å redusere antall fødsler (natal = fødsel).' },
+      'pronatalistisk-politikk': { title: 'Pronatalistisk politikk', definition: 'Politikk som skal stimulere folk til å få flere barn, f.eks. gjennom gode barnehageordninger, foreldrepermisjon og barnetrygd.' },
+      'demografisk-overgang': { title: 'Den demografiske overgangsmodellen', definition: 'Modell som beskriver hvordan et land går fra høye til lave fødsels- og dødsrater gjennom fem faser i takt med økonomisk og sosial utvikling.' },
+      'patriarkalske-samfunn': { title: 'Patriarkalske samfunn', definition: 'Samfunn der menn har mest makt, eiendom arves gjennom sønner, og gutter ofte verdsettes høyere enn jenter.' },
+      'mul-land': { title: 'MUL-land', definition: 'De minst utviklede landene i verden (FN-kategori preget av lav inntekt, svak infrastruktur og høy sårbarhet; mange befinner seg i fase 2).' },
+      'eldrebolge': { title: 'Eldrebølge', definition: 'At andelen av befolkningen over pensjonsalder øker kraftig sammenlignet med andelen i arbeidsfør alder.' },
+      'befolkningspyramide': { title: 'Befolkningspyramide', definition: 'Diagram som viser hvor stor andel av befolkningen som er kvinner og menn i ulike aldersgrupper.' },
+      'forsorgerbyrde': { title: 'Forsørgerbyrde', definition: 'Forholdet mellom hvor mange som ikke er i arbeidsfør alder (barn og pensjonister) og hvor mange som er i arbeidsfør alder og skal forsørge dem.' }
+    };
+    const gg = document.getElementById('glossary-grid');
+    Object.values(GLOSSARY).forEach(item => {
+      const c = document.createElement('div'); c.className = 'bg-white border border-stone-200 rounded-xl p-5 shadow-xs';
+      c.innerHTML = `<dt class="font-serif font-bold text-lg text-nordic-800 mb-1.5">${item.title}</dt><dd class="text-sm text-stone-700 leading-relaxed">${item.definition}</dd>`;
+      gg.appendChild(c);
+    });
+    const tooltip = document.getElementById('glossary-tooltip'), tt = document.getElementById('tooltip-title'), tb = document.getElementById('tooltip-body');
+    function showTooltip(btn) {
+      const d = GLOSSARY[btn.dataset.term]; if (!d) return;
+      tt.textContent = d.title; tb.textContent = d.definition; tooltip.classList.remove('hidden-tooltip');
+      const r = btn.getBoundingClientRect(), tr = tooltip.getBoundingClientRect();
+      let top = r.bottom + 8, left = Math.min(Math.max(12, r.left), window.innerWidth - tr.width - 12);
+      if (top + tr.height > window.innerHeight - 12) top = r.top - tr.height - 8;
+      tooltip.style.top = `${top}px`; tooltip.style.left = `${left}px`;
+    }
+    document.querySelectorAll('.glossary-term').forEach(b => b.addEventListener('click', e => { e.stopPropagation(); showTooltip(b); }));
+    document.getElementById('tooltip-close').addEventListener('click', () => tooltip.classList.add('hidden-tooltip'));
+    document.addEventListener('click', e => { if (!tooltip.contains(e.target) && !e.target.classList.contains('glossary-term')) tooltip.classList.add('hidden-tooltip'); });
+
+    const QUIZ = [
+      {
+        q: '1. Hvorfor bruker demografer fødselsrate og dødsrate (promille) i stedet for bare absolutte tall?',
+        options: [
+          'Fordi promille alltid er et høyere tall enn prosent',
+          'For å kunne sammenligne veksttempoet mellom land med helt ulikt folketall (f.eks. India og Somalia)',
+          'Fordi absolutte tall ikke tar hensyn til dødsfall'
+        ],
+        correct: 1,
+        feedback: 'Riktig! India har flere millioner flere fødsler enn Somalia i absolutte tall, men Somalia har langt høyere fødselsrate (42–44 ‰ mot ~16 ‰) og vokser derfor mye raskere.'
+      },
+      {
+        q: '2. Hvorfor er dødsraten høyere i Japan enn i DR Kongo, selv om japanerne lever over 20 år lenger?',
+        options: [
+          'Fordi Japan har dårligere helsevesen enn DR Kongo',
+          'Fordi hele 30 % av Japans befolkning er over 65 år, mot bare 3 % i DR Kongo',
+          'Fordi Japan har høyere spedbarnsdødelighet'
+        ],
+        correct: 1,
+        feedback: 'Riktig! Alderssammensetningen avgjør dødsraten – i en svært gammel befolkning dør en større andel hvert år selv om levealderen er høy.'
+      },
+      {
+        q: '3. Hva kjennetegner fase 2 i den demografiske overgangsmodellen?',
+        options: [
+          'Både fødselsrate og dødsrate er lav, og folketallet krymper',
+          'Dødsraten faller raskt takket være helse og nødhjelp, mens fødselsraten fortsatt er høy – som gir kraftig befolkningsvekst',
+          'Fødselsraten faller før dødsraten'
+        ],
+        correct: 1,
+        feedback: 'Riktig! Gapet mellom fallende dødsrate og fortsatt høy fødselsrate skaper høy naturlig tilvekst i fase 2.'
+      },
+      {
+        q: '4. Hva er det mest effektive tiltaket for å få fødselsraten ned fra fase 2 til fase 3?',
+        options: [
+          'Å redusere barnedødeligheten gjennom fred, rent vann, vaksiner og fødeklinikker – pluss utdanning for jenter',
+          'Å avvikle all nødhjelp og fattigdomsbekjempelse, slik Malthus foreslo',
+          'Å forby flytting fra landsbygda til byene'
+        ],
+        correct: 0,
+        feedback: 'Riktig! Når foreldre opplever at barna overlever, og kvinner får utdanning og egne inntekter, synker fruktbarhetstallet kraftig.'
+      },
+      {
+        q: '5. Hva har høy forsørgerbyrde i fase 2 og fase 5 til felles?',
+        options: [
+          'I begge fasene er flertallet av befolkningen i alderen 25–60 år',
+          'I begge fasene må en relativt mindre andel yrkesaktive forsørge en stor andel som ikke jobber (henholdsvis mange barn i fase 2 og mange eldre i fase 5)',
+          'Begge fasene har negativ naturlig tilvekst'
+        ],
+        correct: 1,
+        feedback: 'Riktig! Mens fase 3 og 4 gir lav forsørgerbyrde, gir både fase 2 (mange barn) og fase 5 (mange pensjonister) økonomisk press på de yrkesaktive.'
+      }
+    ];
+    const qc = document.getElementById('quiz-container');
+    QUIZ.forEach(item => {
+      const wrap = document.createElement('div'); wrap.className = 'border border-stone-200 rounded-xl p-4 space-y-3 bg-stone-50/70';
+      wrap.innerHTML = `<p class="font-semibold text-sm text-stone-900">${item.q}</p>`;
+      const opts = document.createElement('div'); opts.className = 'space-y-2';
+      const fb = document.createElement('p'); fb.className = 'text-xs hidden pt-1 font-medium';
+      item.options.forEach((opt, i) => {
+        const btn = document.createElement('button'); btn.type = 'button';
+        btn.className = 'w-full text-left px-3.5 py-2 rounded-lg border border-stone-200 bg-white hover:bg-nordic-50 text-xs sm:text-sm text-stone-800 transition-colors';
+        btn.textContent = opt;
+        btn.addEventListener('click', () => {
+          opts.querySelectorAll('button').forEach((b, bi) => { b.disabled = true; if (bi === item.correct) b.classList.add('border-emerald-500', 'bg-emerald-50/70', 'font-semibold'); else if (bi === i) b.classList.add('border-rose-400', 'bg-rose-50/70'); });
+          fb.textContent = i === item.correct ? item.feedback : 'Ikke helt – se det grønne alternativet over.';
+          fb.classList.remove('hidden'); fb.classList.add(i === item.correct ? 'text-emerald-700' : 'text-rose-700');
+        });
+        opts.appendChild(btn);
+      });
+      wrap.appendChild(opts); wrap.appendChild(fb); qc.appendChild(wrap);
+    });
+
+    document.getElementById('mobile-nav-list').innerHTML = document.getElementById('desktop-nav-list').innerHTML;
+    const md = document.getElementById('mobile-drawer');
+    document.getElementById('mobile-menu-btn').addEventListener('click', () => md.classList.remove('hidden'));
+    document.getElementById('mobile-drawer-close').addEventListener('click', () => md.classList.add('hidden'));
+    document.getElementById('mobile-drawer-backdrop').addEventListener('click', () => md.classList.add('hidden'));
+    function applyClassicTheme(d) { document.documentElement.classList.toggle('dark-mode', d); document.querySelectorAll('.theme-toggle-btn').forEach(b => b.textContent = d ? '☀️' : '🌙'); }
+    function toggleClassicTheme() { const n = !document.documentElement.classList.contains('dark-mode'); localStorage.setItem('samfgeo_classic_dark', n ? '1' : '0'); applyClassicTheme(n); }
+    if (localStorage.getItem('samfgeo_classic_dark') === '1') applyClassicTheme(true);
+  </script>
+  <script src="nav.js"></script>
+</body>
+</html>

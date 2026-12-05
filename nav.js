@@ -281,6 +281,29 @@
           ]
         }
       ]
+    },
+    {
+      num: '8',
+      title: 'Befolkning og migrasjon',
+      href: 'demografi.html',
+      parts: [
+        {
+          title: '8.1 Demografi',
+          href: 'demografi.html',
+          sections: [
+            { id: 'innledning', label: '1. Hva er demografi?' },
+            { id: 'grunnbegreper', label: '2. Demografiske grunnbegreper' },
+            { id: 'malthus', label: '3. Malthus & befolkningsvekst' },
+            { id: 'overgangsmodellen', label: '4. Den demografiske overgangen' },
+            { id: 'variasjoner-og-pyramider', label: '5. Variasjoner & pyramider' },
+            { id: 'matmangel-og-konflikt', label: '6. Klima, konflikt & matmangel' },
+            { id: 'telemark-lokalt', label: '7. Lokalt case: Telemark' },
+            { id: 'aktiviteter', label: '8. Quiz & Oppgaver' },
+            { id: 'ordliste', label: '9. Sammendrag & Ordliste' },
+            { id: 'kilder', label: '10. Kilder' }
+          ]
+        }
+      ]
     }
   ];
 
