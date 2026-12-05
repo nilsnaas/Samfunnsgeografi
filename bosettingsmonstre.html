@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="nb" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2.2 Bosettingsmønstre, segregering og byutvikling – Nils sin samfunnsgeografi</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'], serif: ['Source Serif 4', 'Georgia', 'serif'] },
+          colors: { nordic: { 50: '#f4f7f6', 100: '#e3ebe8', 200: '#c6d8d2', 600: '#1f6f66', 700: '#185952', 800: '#154742', 900: '#123a36' } }
+        }
+      }
+    }
+  </script>
+  <style>
+    body { background-color: #fafaf9; color: #1c1917; font-feature-settings: "cv02", "cv03", "cv04", "cv11"; }
+    .scroll-mt-header { scroll-margin-top: 2rem; }
+    .glossary-term { font-weight: 700; color: #185952; border-bottom: 1.5px dotted #1f6f66; padding: 0 2px; border-radius: 3px; cursor: help; text-align: left; }
+    .glossary-term:hover, .glossary-term:focus-visible { background-color: #e3ebe8; color: #123a36; outline: none; }
+    #glossary-tooltip { transition: opacity 150ms ease, transform 150ms ease; }
+    #glossary-tooltip.hidden-tooltip { opacity: 0; pointer-events: none; transform: translateY(4px); }
+    @media print { aside, header, #mobile-drawer, #reading-progress, #glossary-tooltip, .no-print { display: none !important; } body { background: #fff !important; color: #000 !important; } }
+    html.dark-mode body { background-color: #0b111e !important; color: #e2e8f0 !important; }
+    html.dark-mode header, html.dark-mode aside > div, html.dark-mode #mobile-drawer nav { background-color: #111827 !important; border-color: rgba(148,163,184,0.18) !important; }
+    html.dark-mode .bg-white { background-color: #111827 !important; border-color: rgba(148,163,184,0.18) !important; }
+    html.dark-mode .bg-stone-50, html.dark-mode .bg-stone-50\/70, html.dark-mode .bg-stone-100, html.dark-mode .bg-stone-200 { background-color: #1e293b !important; border-color: rgba(148,163,184,0.18) !important; }
+    html.dark-mode .bg-nordic-50, html.dark-mode .bg-nordic-50\/70, html.dark-mode .bg-nordic-100 { background-color: rgba(16,185,129,0.12) !important; border-color: rgba(16,185,129,0.28) !important; }
+    html.dark-mode .bg-amber-50\/70, html.dark-mode .bg-amber-50 { background-color: rgba(245,158,11,0.12) !important; border-color: rgba(245,158,11,0.3) !important; }
+    html.dark-mode .bg-rose-50\/70 { background-color: rgba(244,63,94,0.12) !important; border-color: rgba(244,63,94,0.3) !important; }
+    html.dark-mode .bg-emerald-50\/70 { background-color: rgba(16,185,129,0.15) !important; border-color: rgba(16,185,129,0.35) !important; }
+    html.dark-mode .h-full.bg-nordic-700 { background-color: #10b981 !important; }
+    html.dark-mode .bg-teal-400.text-stone-900 { color: #0f172a !important; }
+    html.dark-mode .text-stone-900, html.dark-mode .text-stone-800 { color: #f1f5f9 !important; }
+    html.dark-mode .text-stone-700, html.dark-mode .text-stone-600 { color: #cbd5e1 !important; }
+    html.dark-mode .text-stone-500 { color: #94a3b8 !important; }
+    html.dark-mode .text-nordic-900, html.dark-mode .text-nordic-800, html.dark-mode .text-nordic-700, html.dark-mode .text-nordic-600 { color: #6ee7b7 !important; }
+    html.dark-mode .text-amber-900, html.dark-mode .text-amber-800 { color: #fcd34d !important; }
+    html.dark-mode .text-rose-800, html.dark-mode .text-rose-700 { color: #fda4af !important; }
+    html.dark-mode .text-emerald-700 { color: #6ee7b7 !important; }
+    html.dark-mode .border-stone-200, html.dark-mode .border-stone-300 { border-color: rgba(148,163,184,0.22) !important; }
+    html.dark-mode .hover\:bg-stone-100:hover { background-color: #334155 !important; }
+    html.dark-mode .hover\:bg-nordic-50:hover, html.dark-mode .hover\:bg-nordic-100:hover { background-color: rgba(16,185,129,0.22) !important; }
+    html.dark-mode .glossary-term { color: #5eead4; border-bottom-color: #2dd4bf; }
+    html.dark-mode .glossary-term:hover { background-color: rgba(45,212,191,0.16); color: #99f6e4; }
+  </style>
+</head>
+<body class="antialiased selection:bg-nordic-100 selection:text-nordic-900">
+
+  <div class="fixed top-0 left-0 right-0 h-1 bg-stone-200 z-50">
+    <div id="reading-progress" class="h-full bg-nordic-600 transition-all duration-150" style="width: 0%"></div>
+  </div>
+
+  <header class="lg:hidden sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-stone-200 px-4 py-3 flex items-center justify-between">
+    <div class="flex items-center gap-3">
+      <div class="w-8 h-8 rounded-lg bg-teal-400 text-stone-900 font-bold text-xs flex items-center justify-center shrink-0">NN</div>
+      <div>
+        <span class="text-[11px] font-semibold uppercase tracking-wider text-nordic-700 block">Kapittel 2.2 · Bosetting og mønstre</span>
+        <span class="font-serif font-bold text-lg text-stone-900 leading-tight block">Bosettingsmønstre &amp; byutvikling</span>
+      </div>
+    </div>
+    <div class="flex items-center gap-2">
+      <button type="button" onclick="toggleClassicTheme()" aria-label="Bytt mørk/lys modus" class="theme-toggle-btn p-1.5 rounded-lg border border-stone-300 text-sm hover:bg-stone-100">🌙</button>
+      <button id="mobile-menu-btn" type="button" class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg border border-stone-300 text-sm font-medium text-stone-700 hover:bg-stone-100">Meny</button>
+    </div>
+  </header>
+
+  <div id="mobile-drawer" class="fixed inset-0 z-50 hidden lg:hidden">
+    <div id="mobile-drawer-backdrop" class="fixed inset-0 bg-stone-900/40 backdrop-blur-xs"></div>
+    <nav class="fixed top-0 left-0 bottom-0 w-72 bg-white shadow-xl p-6 overflow-y-auto">
+      <div class="flex items-center justify-between mb-6 pb-4 border-b border-stone-200">
+        <span class="font-serif font-bold text-base text-stone-900">2.2 Bosettingsmønstre</span>
+        <button id="mobile-drawer-close" type="button" class="p-1.5 rounded-md text-stone-500">✕</button>
+      </div>
+      <ul id="mobile-nav-list" class="space-y-1 text-sm"></ul>
+    </nav>
+  </div>
+
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 lg:py-12">
+    <div class="lg:grid lg:grid-cols-12 lg:gap-10">
+
+      <aside class="hidden lg:block lg:col-span-3 sticky top-5 self-start">
+        <div class="bg-white border border-stone-200/90 rounded-2xl p-4 shadow-xs">
+          <nav aria-label="Innholdsfortegnelse">
+            <ul id="desktop-nav-list" class="space-y-0.5 text-xs">
+              <li><a href="#innledning" data-target="innledning" class="nav-link block px-2.5 py-1.5 rounded-md text-stone-600">1. Bosettingsmønstre i endring</a></li>
+              <li><a href="#tettsted-og-spredtbygd" data-target="tettsted-og-spredtbygd" class="nav-link block px-2.5 py-1.5 rounded-md text-stone-600">2. Byer, tettsteder &amp; spredtbygde strøk</a></li>
+              <li><a href="#sentralisering-desentralisering" data-target="sentralisering-desentralisering" class="nav-link block px-2.5 py-1.5 rounded-md text-stone-600">3. Sentralisering &amp; desentralisering</a></li>
+              <li><a href="#segregering-og-getto" data-target="segregering-og-getto" class="nav-link block px-2.5 py-1.5 rounded-md text-stone-600">4. Segregering &amp; gettobegrepet</a></li>
+              <li><a href="#segregering-i-norge" data-target="segregering-i-norge" class="nav-link block px-2.5 py-1.5 rounded-md text-stone-600">5. Levekår &amp; gentrifisering i Norge</a></li>
+              <li><a href="#politikk-og-byutvikling" data-target="politikk-og-byutvikling" class="nav-link block px-2.5 py-1.5 rounded-md text-stone-600">6. Regionalpolitikk &amp; planlegging</a></li>
+              <li><a href="#aktiviteter" data-target="aktiviteter" class="nav-link block px-2.5 py-1.5 rounded-md text-stone-600">7. Test deg selv &amp; oppgaver</a></li>
+              <li><a href="#ordliste" data-target="ordliste" class="nav-link block px-2.5 py-1.5 rounded-md text-stone-600">8. Sammendrag &amp; Ordliste</a></li>
+              <li><a href="#kilder" data-target="kilder" class="nav-link block px-2.5 py-1.5 rounded-md text-stone-600">9. Kilder</a></li>
+            </ul>
+          </nav>
+        </div>
+      </aside>
+
+      <main class="lg:col-span-9 space-y-16">
+
+        <!-- 1. Innledning -->
+        <section id="innledning" class="scroll-mt-header space-y-6">
+          <div class="space-y-3">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-nordic-100 text-nordic-800">
+                Kapittel 2.2 · Bosetting og mønstre
+              </span>
+              <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-stone-100 text-stone-700">
+                Oppdatert med SSB (2026) &amp; NOU 2020:16
+              </span>
+            </div>
+            <h1 class="font-serif text-4xl sm:text-5xl font-bold text-stone-900 tracking-tight leading-tight">
+              Bosettingsmønstre, segregering og byutvikling
+            </h1>
+            <p class="text-lg text-stone-600 leading-relaxed max-w-2xl">
+              Hvorfor bor folk i Norge slik de gjør – både spredt langs kyst og daler og konsentrert i byregioner? Og hvorfor oppstår det sosiale forskjeller mellom bydeler, og hvordan planlegges og utvikles byer og distrikter?
+            </p>
+          </div>
+
+          <div class="bg-nordic-50/70 border border-nordic-200 rounded-2xl p-5 space-y-2 text-sm text-stone-700">
+            <p class="text-xs font-bold uppercase tracking-wider text-nordic-800">Du skal lære</p>
+            <ul class="list-disc pl-5 space-y-1">
+              <li>Hva som kjennetegner Norges <button type="button" class="glossary-term" data-term="bosettingsmonster">bosettingsmønster</button>, og hvorfor stadig flere bor i <button type="button" class="glossary-term" data-term="tettsted">tettsteder</button>.</li>
+              <li>Demografiske og økonomiske drivkrefter bak <button type="button" class="glossary-term" data-term="sentralisering">sentralisering</button> og desentralisering.</li>
+              <li>Hva <button type="button" class="glossary-term" data-term="segregering">segregering</button>, <button type="button" class="glossary-term" data-term="getto">gettobegrepet</button> og <button type="button" class="glossary-term" data-term="gentrifisering">gentrifisering</button> betyr i norsk og internasjonal sammenheng.</li>
+              <li>Hvordan <button type="button" class="glossary-term" data-term="regionalpolitikk">regional- og distriktspolitikk</button>, <button type="button" class="glossary-term" data-term="samfunnsplanlegging">samfunnsplanlegging</button> og offentlig–privat samarbeid former norske byer og bygder.</li>
+            </ul>
+          </div>
+
+          <div class="space-y-4 text-stone-700 leading-relaxed">
+            <h2 class="font-serif text-2xl font-bold text-stone-900">Bosettingsmønstre i historisk endring</h2>
+            <p>
+              Et <button type="button" class="glossary-term" data-term="bosettingsmonster">bosettingsmønster</button> beskriver hvordan befolkningen er fordelt geografisk over et område – fra små grender og bygder til store byregioner. Gjennom historien har næringsgrunnlaget vært avgjørende for hvor mennesker har slått seg ned. I det gamle norske bondesamfunnet var jordbruk, skogbruk og fiske de viktigste leveveiene, og befolkningen bodde spredt der det fantes dyrkbar jord, havner og naturressurser.
+            </p>
+            <p>
+              Med industrialiseringen på 1800- og 1900-tallet vokste det fram fabrikker langs elver og fjorder, noe som skapte nye tettsteder og byer. Fra etterkrigstiden har overgangen til tjenesteyting, høyere utdanning og kunnskapsøkonomi – kombinert med privatbilisme og utbygging av forsteder – forsterket veksten rundt de større byregionene.
+            </p>
+          </div>
+
+          <div class="bg-amber-50/70 border border-amber-200 rounded-2xl p-5 space-y-2 text-sm text-stone-700">
+            <p class="text-xs font-bold uppercase tracking-wider text-amber-900">Tenk over før du leser videre</p>
+            <ol class="list-decimal list-inside space-y-1">
+              <li>Hvorfor tror du folk gjennom tidene har valgt å bosette seg akkurat der du bor i dag?</li>
+              <li>Hva kan få unge mennesker til å flytte fra en bygd til en storby – og hva kan få noen til å velge det motsatte?</li>
+            </ol>
+          </div>
+        </section>
+
+        <!-- 2. Byer, tettsteder og spredtbygde strøk -->
+        <section id="tettsted-og-spredtbygd" class="scroll-mt-header space-y-6">
+          <div class="border-l-4 border-nordic-600 pl-4">
+            <span class="text-xs font-semibold uppercase tracking-wider text-nordic-700">Del 1 · Fordeling i Norge</span>
+            <h2 class="font-serif text-3xl font-bold text-stone-900 mt-1">Byer, tettsteder og spredtbygde strøk</h2>
+          </div>
+
+          <div class="space-y-4 text-stone-700 leading-relaxed">
+            <p>
+              Statistisk sentralbyrå (SSB) deler Norges bosetting inn i <button type="button" class="glossary-term" data-term="tettsted">tettsteder</button> (minst 200 bosatte og normalt maks 50 meter mellom husene) og <button type="button" class="glossary-term" data-term="spredtbygd">spredtbygde strøk</button> (områder utenfor tettstedene). Andelen av befolkningen som bor i tettsteder kalles <button type="button" class="glossary-term" data-term="urbaniseringsgrad">urbaniseringsgrad</button>.
+            </p>
+            <p>
+              I Norge har urbaniseringsgraden økt jevnt fra <strong>72 % i 1990</strong> til <strong>83 % i 2022</strong>. Per <strong>1. januar 2026</strong> bodde <strong>83,45 %</strong> av Norges befolkning (4 696 257 personer) i tettsteder, en økning på 33 312 personer (+0,7 %) fra året før. Samtidig bodde <strong>921 637 personer</strong> i spredtbygde strøk – en svak nedgang på 1 286 personer (−0,1 %) (SSB, 2026).
+            </p>
+            <p>
+              Norges bosettingsmønster beskrives ofte som <strong>«desentralisert konsentrert»</strong>. På den ene siden er befolkningen konsentrert i tettsteder langs kysten og i større byregioner som Oslo (1 119 478 innbyggere i tettstedet per 2026), Bergen (274 589), Stavanger/Sandnes (244 378), Trondheim (202 397) og Drammen (126 230). På den andre siden bor en uvanlig høy andel – sammenlignet med mange andre europeiske land – fortsatt i små og mellomstore byer, mindre tettsteder og bygder spredt over hele landet.
+            </p>
+          </div>
+
+          <!-- Infografikk 1: Desentralisert konsentrert & urbaniseringsgrad -->
+          <div class="bg-white border border-stone-200 rounded-2xl p-6 shadow-xs space-y-5">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-stone-200 pb-3">
+              <h3 class="font-serif text-lg font-bold text-stone-900">«Desentralisert konsentrert»: Slik bor befolkningen i Norge</h3>
+              <span class="text-xs font-medium px-2.5 py-0.5 rounded-full bg-nordic-50 text-nordic-800 border border-nordic-200">Kilder: SSB (2020 &amp; 1.1.2026)</span>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-6 items-center">
+              <div class="space-y-3 text-xs">
+                <p class="font-semibold text-stone-800">Befolkningsfordeling etter stedstype (2020)</p>
+                <div class="space-y-2.5">
+                  <div>
+                    <div class="flex justify-between text-stone-700 mb-1"><span>Storbyer (&gt; 150 000 innb.)</span><strong>32 %</strong></div>
+                    <div class="w-full h-3 bg-stone-100 rounded-full overflow-hidden"><div class="h-full bg-nordic-700 rounded-full" style="width: 32%"></div></div>
+                  </div>
+                  <div>
+                    <div class="flex justify-between text-stone-700 mb-1"><span>Små og mellomstore byer</span><strong>45 %</strong></div>
+                    <div class="w-full h-3 bg-stone-100 rounded-full overflow-hidden"><div class="h-full bg-teal-500 rounded-full" style="width: 45%"></div></div>
+                  </div>
+                  <div>
+                    <div class="flex justify-between text-stone-700 mb-1"><span>Mindre tettsteder &amp; spredtbygd</span><strong>23 %</strong></div>
+                    <div class="w-full h-3 bg-stone-100 rounded-full overflow-hidden"><div class="h-full bg-amber-500 rounded-full" style="width: 23%"></div></div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="bg-stone-50 border border-stone-200 rounded-xl p-4 space-y-2 text-xs">
+                <p class="font-bold text-stone-900 text-sm">Urbaniseringsgrad i Norge (SSB)</p>
+                <div class="grid grid-cols-3 gap-2 pt-1 text-center">
+                  <div class="bg-white border border-stone-200 rounded-lg p-2.5">
+                    <span class="block text-stone-500">1990</span>
+                    <strong class="text-base text-stone-900">72 %</strong>
+                  </div>
+                  <div class="bg-white border border-stone-200 rounded-lg p-2.5">
+                    <span class="block text-stone-500">2022</span>
+                    <strong class="text-base text-stone-900">83 %</strong>
+                  </div>
+                  <div class="bg-nordic-50 border border-nordic-200 rounded-lg p-2.5">
+                    <span class="block text-nordic-700 font-semibold">2026</span>
+                    <strong class="text-base text-nordic-900">83,45 %</strong>
+                  </div>
+                </div>
+                <p class="text-stone-600 pt-1">De fleste nordmenn bor verken i en millionby eller helt isolert på landsbygda, men i små og mellomstore byer og tettsteder.</p>
+              </div>
+            </div>
+          </div>
+
+          <figure class="overflow-hidden rounded-2xl border border-stone-200 bg-white shadow-xs">
+            <img src="Images/gudbrandsdalen-bygd.jpg" alt="Bygd og spredtbygd jordbrukslandskap i Gudbrandsdalen ved Tretten" loading="lazy" decoding="async" class="w-full max-h-96 object-contain bg-stone-50 p-2" />
+            <figcaption class="px-4 py-2.5 text-xs text-stone-500 border-t border-stone-200">
+              Gudbrandsdalen ved Tretten: Spredtbygd bosetting langs elv og dyrket mark har preget Norge i århundrer. Foto: Wikimedia Commons (CC-lisens).
+            </figcaption>
+          </figure>
+        </section>
+
+        <!-- 3. Sentralisering og desentralisering -->
+        <section id="sentralisering-desentralisering" class="scroll-mt-header space-y-6">
+          <div class="border-l-4 border-nordic-600 pl-4">
+            <span class="text-xs font-semibold uppercase tracking-wider text-nordic-700">Del 2 · Drivkrefter</span>
+            <h2 class="font-serif text-3xl font-bold text-stone-900 mt-1">Sentralisering og desentralisering</h2>
+          </div>
+
+          <div class="space-y-4 text-stone-700 leading-relaxed">
+            <p>
+              <button type="button" class="glossary-term" data-term="sentralisering">Sentralisering</button> innebærer at befolkning, arbeidsplasser, tjenester og makt samles i større byer og sentrale regioner, mens <strong>desentralisering</strong> betyr at folk og funksjoner spres utover til mindre steder og distrikter. Samfunnsgeografer forklarer disse bevegelsene fra både et <em>demografisk</em> og et <em>økonomisk</em> perspektiv.
+            </p>
+          </div>
+
+          <div class="grid md:grid-cols-2 gap-6">
+            <div class="bg-white border border-stone-200 rounded-2xl p-6 shadow-xs space-y-3">
+              <div class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-nordic-50 text-nordic-800 border border-nordic-200">
+                Perspektiv A · Demografi
+              </div>
+              <h3 class="font-serif text-xl font-bold text-stone-900">Aldring, fødselsunderskudd og flytting</h3>
+              <p class="text-sm text-stone-700 leading-relaxed">
+                Tidligere hadde mange bygder et så stort <strong>fødselsoverskudd</strong> at folketallet holdt seg stabilt selv om mange unge flyttet ut. I dag har mange distriktskommuner <strong>fødselsunderskudd</strong> og en aldrende befolkning: Når unge voksne (særlig unge kvinner i fertil alder) flytter for å ta høyere utdanning eller søke urbant byliv, fødes det også færre barn i bygda.
+              </p>
+              <p class="text-sm text-stone-700 leading-relaxed">
+                <strong>Innvandring</strong> har bidratt til å dempe folketallsnedgangen i flere distrikter, fordi flyktninger ofte bosettes i kommuner over hele landet. Samtidig viser statistikken at innvandrere i gjennomsnitt bor mer sentralt enn befolkningen ellers (selv om forskjellen har blitt noe mindre), og mange flyktninger gjennomfører <button type="button" class="glossary-term" data-term="sekundaerflytting">sekundærflytting</button> til større byer for å finne arbeid, utdanning eller etablerte nettverk.
+              </p>
+            </div>
+
+            <div class="bg-white border border-stone-200 rounded-2xl p-6 shadow-xs space-y-3">
+              <div class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-amber-50 text-amber-900 border border-amber-200">
+                Perspektiv B · Økonomi
+              </div>
+              <h3 class="font-serif text-xl font-bold text-stone-900">Samlokalisering og kunnskapsøkonomi</h3>
+              <p class="text-sm text-stone-700 leading-relaxed">
+                Overgangen fra primær- og industrinæringer til en <strong>kunnskaps-, tjeneste- og opplevelsesøkonomi</strong> skaper sterke <button type="button" class="glossary-term" data-term="samlokalisering">samlokaliseringsfordeler</button> (agglomerasjonsfordeler). Bedrifter innen teknologi, finans, medier og spesialiserte tjenester tjener på å ligge nær hverandre, nær universiteter og i et stort arbeidsmarked med høyt utdannet arbeidskraft.
+              </p>
+              <p class="text-sm text-stone-700 leading-relaxed">
+                Høy etterspørsel etter arbeidskraft og attraktive sentrumsområder presser imidlertid opp lønninger og boligpriser i storbyene, noe som kan få noen bedrifter og barnefamilier til å flytte ut mot omlandet. I motsatt ende kan fraflytting i distriktene skape en <strong>selvforsterkende nedbygging</strong>: Færre innbyggere gir mindre kundegrunnlag for nærbutikk, skole og kollektivtransport – noe som igjen gjør stedet mindre attraktivt å flytte til.
+              </p>
+            </div>
+          </div>
+
+          <!-- Infografikk 2: Selvforsterkende sirkler -->
+          <div class="bg-stone-50 border border-stone-200 rounded-2xl p-6 space-y-4">
+            <h3 class="font-serif text-lg font-bold text-stone-900">Selvforsterkende mekanismer i bosettingsmønsteret</h3>
+            <div class="grid sm:grid-cols-2 gap-4 text-xs">
+              <div class="bg-white border border-stone-200 rounded-xl p-4 space-y-2">
+                <p class="font-bold text-nordic-800 text-sm">Positiv spiral i vekstregioner</p>
+                <p class="text-stone-700 leading-relaxed">
+                  Flere bedrifter samlokaliseres → stort arbeidsmarked &amp; utdanningstilbud → unge tilflyttere &amp; fødselsoverskudd → større kundegrunnlag for kultur, kollektiv og handel → enda flere bedrifter og innbyggere. <em>(Motvekt: høye boligpriser og kø.)</em>
+                </p>
+              </div>
+              <div class="bg-white border border-stone-200 rounded-xl p-4 space-y-2">
+                <p class="font-bold text-amber-900 text-sm">Negativ spiral i fraflyttingsstrøk</p>
+                <p class="text-stone-700 leading-relaxed">
+                  Unge flytter ut for utdanning/jobb → eldre befolkning &amp; fødselsunderskudd → færre elever og kunder → nedleggelse av skole, butikk eller bussrute → lavere attraktivitet for nye tilflyttere. <em>(Motvekt: distriktspolitikk og fjernarbeid.)</em>
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 4. Segregering og gettobegrepet -->
+        <section id="segregering-og-getto" class="scroll-mt-header space-y-6">
+          <div class="border-l-4 border-nordic-600 pl-4">
+            <span class="text-xs font-semibold uppercase tracking-wider text-nordic-700">Del 3 · Sosiale skiller i byen</span>
+            <h2 class="font-serif text-3xl font-bold text-stone-900 mt-1">Segregering og gettobegrepet</h2>
+          </div>
+
+          <div class="space-y-4 text-stone-700 leading-relaxed">
+            <p>
+              <button type="button" class="glossary-term" data-term="segregering">Segregering</button> i byer betyr at ulike befolkningsgrupper – etter inntekt, utdanning, etnisk bakgrunn eller livsfase – bor adskilt fra hverandre i forskjellige nabolag. Segregering kan være <strong>frivillig</strong> (folk ønsker å bo nær familie, trosfeller, skoler eller folk med lik livsstil) eller <strong>ufrivillig</strong> (folk tvinges inn i bestemte områder på grunn av høye boligpriser, lav inntekt eller diskriminering).
+            </p>
+            <p>
+              Ofte forsterkes slike prosesser gjennom et <button type="button" class="glossary-term" data-term="tippepunkt">tippepunkt</button>: Når andelen av én gruppe i et nabolag når et visst nivå, begynner andre grupper å flytte ut eller la være å flytte inn, slik at endringen akselererer selv om ingen enkeltperson ønsket et fullstendig adskilt nabolag.
+            </p>
+          </div>
+
+          <div class="bg-white border border-stone-200 rounded-2xl p-6 shadow-xs space-y-4">
+            <h3 class="font-serif text-xl font-bold text-stone-900">Massey &amp; Dentons fem romlige dimensjoner ved segregering</h3>
+            <p class="text-sm text-stone-700 leading-relaxed">
+              For å måle hvor segregert en by faktisk er, skiller sosiologene Douglas Massey og Nancy Denton mellom fem geografiske dimensjoner. Resultatet avhenger også sterkt av <strong>geografisk målestokk</strong>: En bydel kan se blandet ut på overordnet nivå, men være tydelig delt mellom enkeltgater eller borettslag.
+            </p>
+            <div class="grid sm:grid-cols-5 gap-3 text-xs">
+              <div class="bg-stone-50 border border-stone-200 rounded-xl p-3">
+                <p class="font-bold text-nordic-800">1. Ulikhet (D-indeks)</p>
+                <p class="text-stone-600 mt-1">Hvor ujevnt en gruppe er fordelt. <button type="button" class="glossary-term" data-term="dissimilarity-index">D-indeksen</button> (0–100) viser hvor stor prosent som måtte flyttet for å få lik fordeling.</p>
+              </div>
+              <div class="bg-stone-50 border border-stone-200 rounded-xl p-3">
+                <p class="font-bold text-nordic-800">2. Isolasjon</p>
+                <p class="text-stone-600 mt-1">Hvor stor sannsynlighet det er for at en person i en gruppe bare møter andre fra samme gruppe i nabolaget.</p>
+              </div>
+              <div class="bg-stone-50 border border-stone-200 rounded-xl p-3">
+                <p class="font-bold text-nordic-800">3. Konsentrasjon</p>
+                <p class="text-stone-600 mt-1">Hvor lite areal en gruppe bor samlet på i forhold til størrelsen på gruppen.</p>
+              </div>
+              <div class="bg-stone-50 border border-stone-200 rounded-xl p-3">
+                <p class="font-bold text-nordic-800">4. Sentralisering</p>
+                <p class="text-stone-600 mt-1">I hvilken grad gruppen bor i indre by/sentrum sammenlignet med ytterkantene.</p>
+              </div>
+              <div class="bg-stone-50 border border-stone-200 rounded-xl p-3">
+                <p class="font-bold text-nordic-800">5. Klyngedannelse</p>
+                <p class="text-stone-600 mt-1">Om nabolag med høy andel av én gruppe ligger vegg i vegg og danner store sammenhengende enklaver.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-stone-50 border border-stone-200 rounded-2xl p-6 space-y-3">
+            <h3 class="font-serif text-xl font-bold text-stone-900">Gettobegrepet: Fra Venezia til dagens debatt</h3>
+            <p class="text-sm text-stone-700 leading-relaxed">
+              Ordet <button type="button" class="glossary-term" data-term="getto">getto</button> stammer fra slutten av 1300-tallet i <strong>Venezia</strong>, der jøder ble pålagt å bo i et avgrenset og inngjerdet bykvarter (opprinnelig ved et støperi – <em>ghetto</em>). Under andre verdenskrig opprettet Nazi-Tyskland tvangsgettoer i okkuperte byer som et ledd i Holocaust. På 1900-tallet ble begrepet tatt i bruk i USA om fattige, hovedsakelig afroamerikanske bydeler.
+            </p>
+            <p class="text-sm text-stone-700 leading-relaxed">
+              Byforskeren <strong>Peter Marcuse</strong> definerer en getto som en <em>ufrivillig romlig konsentrasjon</em> skapt av både <strong>økonomisk marginalisering</strong> og <strong>rasial/etnisk utestengning</strong>. Forskere advarer derfor mot å bruke «getto» ukritisk om norske eller europeiske bydeler: Ordet er ikke et presist vitenskapelig mål, og det er svært store forskjeller mellom USAs historiske raseskille og massefengsling og den nordiske velferdsstaten.
+            </p>
+          </div>
+        </section>
+
+        <!-- 5. Segregering, levekår og gentrifisering i Norge -->
+        <section id="segregering-i-norge" class="scroll-mt-header space-y-6">
+          <div class="border-l-4 border-nordic-600 pl-4">
+            <span class="text-xs font-semibold uppercase tracking-wider text-nordic-700">Del 4 · Norske byer</span>
+            <h2 class="font-serif text-3xl font-bold text-stone-900 mt-1">Levekår, segregering og gentrifisering i Norge</h2>
+          </div>
+
+          <div class="space-y-4 text-stone-700 leading-relaxed">
+            <p>
+              Det mest kjente eksempelet på bysegregering i Norge er <strong>Oslos øst–vest-skille</strong>. Skillet har røtter tilbake til slutten av 1800-tallet, da industriarbeidere bosatte seg i tette leiegårder øst for Akerselva, mens det ble bygget romslige villastrøk i vest. I etterkrigstiden ble dette videreført gjennom utbyggingen av blokkbebyggelse og <button type="button" class="glossary-term" data-term="drabantby">drabantbyer</button> i øst (som Lambertseter og Groruddalen). Samtidig har slike bydeler ofte sterke lokalsamfunn og grøntområder.
+            </p>
+          </div>
+
+          <figure class="overflow-hidden rounded-2xl border border-stone-200 bg-white shadow-xs">
+            <img src="Images/groruddalen-oslo.jpg" alt="Utsikt over Groruddalen i Oslo med drabantbybebyggelse og skogkledde åser" loading="lazy" decoding="async" class="w-full h-auto bg-stone-50" />
+            <figcaption class="px-4 py-2.5 text-xs text-stone-500 border-t border-stone-200">
+              Groruddalen i Oslo rommer flere av etterkrigstidens drabantbyer og er et av Norges viktigste områdesatsingsområder. Foto: Wikimedia Commons (CC-lisens).
+            </figcaption>
+          </figure>
+
+          <div class="space-y-4 text-stone-700 leading-relaxed">
+            <p>
+              Utredningen <strong>NOU 2020:16 <em>Levekår i byer – Gode lokalsamfunn for alle</em></strong> undersøkte 88 utsatte analyseområder i 11 norske kommuner (til sammen 633 000 innbyggere i byer som Oslo, Bergen, Stavanger, Trondheim, Drammen, Fredrikstad, Kristiansand og Sandnes). I disse områdene var andelen innvandrere og norskfødte med innvandrerforeldre i snitt 28 % (2,7 ganger landsgjennomsnittet), og 17 av områdene hadde over 40 % barn i lavinntektshusholdninger.
+            </p>
+            <p>
+              Et sentralt funn er betydningen av <button type="button" class="glossary-term" data-term="nabolagseffekt">nabolagseffekter</button>: Å vokse opp i et nabolag med høy fattigdom, trangboddhet og svak <button type="button" class="glossary-term" data-term="kollektiv-handlekraft">kollektiv handlekraft</button> kan påvirke barns skolegang, helse og fremtidige jobbmuligheter. Fersk statistikk fra SSB (februar 2026) viser at <strong>98 700 barn (10,2 %)</strong> i Norge levde i husholdninger med <strong>vedvarende lavinntekt</strong> (EU60) i treårsperioden 2022–2024 – en økning fra 96 200 (9,9 %) i 2021–2023, hovedsakelig fordi ukrainske flyktningbarn fra 2022 kom inn i treårsstatistikken.
+            </p>
+            <p>
+              Sammenlignet med nabolandene er boligsegregeringen i Norge likevel noe lavere: Målt blant de 200 nærmeste naboene (K=200) var <button type="button" class="glossary-term" data-term="dissimilarity-index">D-indeksen</button> for innvandrere <strong>42,9 i Norge</strong>, mot <strong>47,5 i Danmark</strong> og <strong>48,9 i Sverige</strong> (NOU 2020:16). Ingen norske områder oppfyller de danske kriteriene for såkalte «utsatte områder» eller «parallellsamfunn».
+            </p>
+          </div>
+
+          <!-- Infografikk 3: NOU 2020:16 & Nordisk sammenligning -->
+          <div class="bg-white border border-stone-200 rounded-2xl p-6 shadow-xs space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-stone-200 pb-3">
+              <h3 class="font-serif text-lg font-bold text-stone-900">Levekår og segregering i tall</h3>
+              <span class="text-xs font-medium px-2.5 py-0.5 rounded-full bg-nordic-50 text-nordic-800 border border-nordic-200">Kilder: NOU 2020:16 &amp; SSB (2026)</span>
+            </div>
+            <div class="grid sm:grid-cols-3 gap-3 text-xs">
+              <div class="bg-stone-50 border border-stone-200 rounded-xl p-4">
+                <span class="text-stone-500 block">Nordisk D-indeks (K=200)</span>
+                <p class="font-bold text-stone-900 text-base mt-1">Norge 42,9</p>
+                <p class="text-stone-600 mt-1">Lavere enn Danmark (47,5) og Sverige (48,9). Ingen norske «parallellsamfunn» etter dansk mål.</p>
+              </div>
+              <div class="bg-nordic-50/70 border border-nordic-200 rounded-xl p-4">
+                <span class="text-nordic-700 font-semibold block">SSB · Vedvarende lavinntekt</span>
+                <p class="font-bold text-nordic-900 text-base mt-1">98 700 barn (10,2 %)</p>
+                <p class="text-stone-700 mt-1">Andel barn 0–17 år i husholdninger med vedvarende lavinntekt (2022–2024; opp fra 9,9 % i 2021–2023).</p>
+              </div>
+              <div class="bg-amber-50/70 border border-amber-200 rounded-xl p-4">
+                <span class="text-amber-900 font-semibold block">Tiltak · Områdesatsinger</span>
+                <p class="font-bold text-amber-900 text-base mt-1">Eierlinja &amp; nærmiljø</p>
+                <p class="text-stone-700 mt-1">Stat og kommune samarbeider om bedre bo- og nærmiljø, skoler og leie-til-eie-ordninger (bl.a. Groruddalen, Fjell og Storhaug).</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Gentrifisering -->
+          <div class="space-y-4 text-stone-700 leading-relaxed">
+            <h3 class="font-serif text-2xl font-bold text-stone-900">Gentrifisering: Når arbeiderstrøk blir trendy</h3>
+            <p>
+              Byer står ikke stille. <button type="button" class="glossary-term" data-term="gentrifisering">Gentrifisering</button> (fra engelsk <em>gentry</em>, «lavadel» eller høyere middelklasse) beskriver prosessen der eldre, rimelige arbeiderklasse- eller industristrøk oppgraderes, får økte boligpriser og tiltrekker seg mer ressurssterke innbyggere – mens tidligere beboere med lavere inntekt presses ut.
+            </p>
+            <p>
+              Forskere peker på to hovedmekanismer bak gentrifisering:
+            </p>
+            <ul class="list-disc pl-5 space-y-1.5">
+              <li><strong>Pionerfasen:</strong> Studenter, kunstnere og unge kulturarbeidere flytter inn på grunn av lav husleie. De skaper kafeer, gallerier og nytt byliv, som gjør bydelen attraktiv for middelklassen.</li>
+              <li><strong>Investordrevet oppgradering:</strong> Utbyggere og investorer ser et lønnsomt gap mellom dagens lave verdi og fremtidig potensial (<em>rent gap</em>), kjøper opp bygårder og selger dyre, nyoppussede leiligheter.</li>
+            </ul>
+            <p>
+              I tillegg ser vi i dag at mange eldre selger eneboliger i forstedene og flytter inn i dyre, lettstelte sentrumsleiligheter. I Oslo har <strong>Grünerløkka</strong> (fra rundt 1990) og senere <strong>Tøyen og Grønland</strong> gjennomgått tydelig gentrifisering, blant annet i kjølvannet av offentlig byfornyelse og <em>Handlingsprogrammet Oslo indre øst</em>.
+            </p>
+          </div>
+
+          <figure class="overflow-hidden rounded-2xl border border-stone-200 bg-white shadow-xs">
+            <img src="Images/grunerlokka-oslo.jpg" alt="Thorvald Meyers gate på Grünerløkka i Oslo med historiske bygårder og byliv" loading="lazy" decoding="async" class="w-full h-auto bg-stone-50" />
+            <figcaption class="px-4 py-2.5 text-xs text-stone-500 border-t border-stone-200">
+              Grünerløkka i Oslo: Fra nedslitt arbeiderstrøk til et av hovedstadens mest ettertraktede og kostbare bolig- og handelsområder. Foto: Wikimedia Commons (CC-lisens).
+            </figcaption>
+          </figure>
+        </section>
+
+        <!-- 6. Regionalpolitikk, samfunnsplanlegging og sentrumsutvikling -->
+        <section id="politikk-og-byutvikling" class="scroll-mt-header space-y-6">
+          <div class="border-l-4 border-nordic-600 pl-4">
+            <span class="text-xs font-semibold uppercase tracking-wider text-nordic-700">Del 5 · Styring og samarbeid</span>
+            <h2 class="font-serif text-3xl font-bold text-stone-900 mt-1">Regionalpolitikk, planlegging og byutvikling</h2>
+          </div>
+
+          <div class="space-y-4 text-stone-700 leading-relaxed">
+            <p>
+              For å motvirke uønsket fraflytting og sosiale forskjeller bruker staten virkemidler gjennom både <button type="button" class="glossary-term" data-term="regionalpolitikk">regionalpolitikk</button> – som skal sikre robuste regioner i hele landet – og målrettet <strong>distriktspolitikk</strong> for utsatte områder. Viktige distriktspolitiske virkemidler er <strong>differensiert arbeidsgiveravgift</strong> (lavere skatt på arbeid i distriktene), økonomiske overføringer til kommuner, næringsstøtte og lån, samt desentralisering av høyskoler og statlige arbeidsplasser.
+            </p>
+            <p>
+              <button type="button" class="glossary-term" data-term="samfunnsplanlegging">Samfunnsplanlegging</button> i Norge styres av <strong>plan- og bygningsloven (2008)</strong>. Hvert fjerde år legger regjeringen (Kommunal- og distriktsdepartementet, KDD) fram <em>nasjonale forventninger</em> til regional og kommunal planlegging. Kommuner og fylkeskommuner har hovedansvaret for areal- og samfunnsplaner, men dagens planlegging har beveget seg bort fra ren ovenfra-og-ned-styring mot bredt samarbeid med private utbyggere og <strong>sivilsamfunnet</strong> (beboerforeninger, lag og organisasjoner). Det oppstår ofte <button type="button" class="glossary-term" data-term="interessekonflikt">interessekonflikter</button> – for eksempel mellom fortetting av boliger og vern av grøntområder eller kulturminner.
+            </p>
+          </div>
+
+          <div class="bg-white border border-stone-200 rounded-2xl p-6 shadow-xs space-y-4">
+            <h3 class="font-serif text-xl font-bold text-stone-900">Sammen om sentrum: Offentlig–privat samarbeid</h3>
+            <p class="text-sm text-stone-700 leading-relaxed">
+              Når netthandel og eksterne kjøpesentre utfordrer bysentrum, samarbeider kommuner, gårdeiere og handelsstand i økende grad om sentrumsutvikling (NIBR/OsloMet, 2019). Slike «spleiselag» bygger ofte på <button type="button" class="glossary-term" data-term="patriotkapital">patriotkapital</button> – lokale investorer som stiller opp for hjembyens beste – men møter også utfordringer som <button type="button" class="glossary-term" data-term="gratispassasjer">gratispassasjer-problemet</button> (aktører som nyter godt av opprustingen uten å bidra) og ulike tidshorisonter mellom næringsliv («tid er penger») og kommunale demokratiske prosesser.
+            </p>
+            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3 text-xs">
+              <div class="bg-stone-50 border border-stone-200 rounded-xl p-3.5">
+                <p class="font-bold text-nordic-800">Skien 2020 &amp; Bryggene</p>
+                <p class="text-stone-600 mt-1">Strategisk partnerskap mellom Skien kommune, gårdeiere og næringsliv for å gjøre sentrum og bryggene mer attraktive.</p>
+              </div>
+              <div class="bg-stone-50 border border-stone-200 rounded-xl p-3.5">
+                <p class="font-bold text-nordic-800">Byen Vår Drammen (BVD)</p>
+                <p class="text-stone-600 mt-1">Langvarig samarbeid som snudde et nedslitt sentrum til en levende elveby med høy omdømmevekst.</p>
+              </div>
+              <div class="bg-stone-50 border border-stone-200 rounded-xl p-3.5">
+                <p class="font-bold text-nordic-800">Trondheim &amp; Midtbyregnskap</p>
+                <p class="text-stone-600 mt-1">Midtbyen Management bruker eget <em>Midtbyregnskap</em> for å måle handel, byliv og verdiskaping i sentrum.</p>
+              </div>
+            </div>
+          </div>
+
+          <figure class="overflow-hidden rounded-2xl border border-stone-200 bg-white shadow-xs">
+            <img src="Images/skien-langbryggene.jpg" alt="Langbryggene i Skien sentrum langs elva" loading="lazy" decoding="async" class="w-full h-auto bg-stone-50" />
+            <figcaption class="px-4 py-2.5 text-xs text-stone-500 border-t border-stone-200">
+              Langbryggene i Skien: Offentlig–privat samarbeid som Skien 2020 har vært sentralt for å styrke bylivet og sentrumshandelen. Foto: Wikimedia Commons (CC-lisens).
+            </figcaption>
+          </figure>
+        </section>
+
+        <!-- 7. Test deg selv & oppgaver -->
+        <section id="aktiviteter" class="scroll-mt-header space-y-6">
+          <div class="border-l-4 border-nordic-600 pl-4">
+            <span class="text-xs font-semibold uppercase tracking-wider text-nordic-700">Del 6 · Aktiv læring</span>
+            <h2 class="font-serif text-3xl font-bold text-stone-900 mt-1">Test deg selv og diskusjon</h2>
+          </div>
+
+          <div class="bg-white border border-stone-200 rounded-2xl p-6 sm:p-8 shadow-xs space-y-6">
+            <h3 class="font-serif text-xl font-bold text-stone-900">Quiz: Bosettingsmønstre, segregering og planlegging</h3>
+            <div id="quiz-container" class="space-y-6"></div>
+          </div>
+
+          <div class="bg-nordic-50/70 border border-nordic-200 rounded-2xl p-6 sm:p-8 space-y-3">
+            <h3 class="font-serif text-xl font-bold text-nordic-900">Reflekter og diskuter</h3>
+            <ol class="list-decimal list-inside space-y-2.5 text-sm text-stone-700 leading-relaxed">
+              <li>Tror du at norske byområder «gettoifiseres», slik man ser i USA? Begrunn svaret ditt ved å trekke inn forskjeller i boligmarked, velferdsstat og funn fra NOU 2020:16.</li>
+              <li>Er gentrifisering først og fremst et problem eller en positiv utvikling for en bydel? Drøft fordeler og ulemper for ulike grupper beboere (for eksempel unge voksne, barnefamilier, leietakere og gårdeiere).</li>
+              <li>En norsk studie fra 2012 (Midtbøen &amp; Rogstad) viste at jobbsøkere med utenlandskklingende navn hadde om lag <strong>25 % lavere sannsynlighet</strong> for å bli kalt inn til jobbintervju enn søkere med norsk navn og lik kompetanse. Hvordan kan diskriminering i arbeids- og boligmarkedet påvirke segregering og levekår i byer?</li>
+            </ol>
+          </div>
+        </section>
+
+        <!-- 8. Sammendrag & Ordliste -->
+        <section id="ordliste" class="scroll-mt-header space-y-6">
+          <div class="border-l-4 border-nordic-600 pl-4">
+            <span class="text-xs font-semibold uppercase tracking-wider text-nordic-700">Del 7 · Oppsummering</span>
+            <h2 class="font-serif text-3xl font-bold text-stone-900 mt-1">Sammendrag og ordliste</h2>
+          </div>
+
+          <div class="bg-white border border-stone-200 rounded-2xl p-6 sm:p-8 shadow-xs space-y-3">
+            <h3 class="font-serif text-xl font-bold text-stone-900">Kort oppsummert</h3>
+            <ul class="space-y-2 text-sm text-stone-700 leading-relaxed">
+              <li class="flex items-start gap-2.5"><span class="text-nordic-600 font-bold">✓</span><span><strong>Desentralisert konsentrert:</strong> 83,45 % av Norges befolkning bor i tettsteder (SSB 2026), men uvanlig mange bor fortsatt i små og mellomstore byer og bygder.</span></li>
+              <li class="flex items-start gap-2.5"><span class="text-nordic-600 font-bold">✓</span><span><strong>Sentralisering:</strong> Drives av aldring/fødselsunderskudd i distriktene, unges utdanning og samlokaliseringsfordeler i kunnskapsøkonomien.</span></li>
+              <li class="flex items-start gap-2.5"><span class="text-nordic-600 font-bold">✓</span><span><strong>Segregering &amp; levekår:</strong> Norge har lavere D-indeks (42,9) enn Sverige og Danmark, men NOU 2020:16 og SSB (98 700 barn i vedvarende lavinntekt) viser tydelige nabolagseffekter i byene.</span></li>
+              <li class="flex items-start gap-2.5"><span class="text-nordic-600 font-bold">✓</span><span><strong>Gentrifisering:</strong> Eldre arbeiderstrøk som Grünerløkka og Tøyen oppgraderes og blir dyrere, ofte gjennom pionerer og investorer.</span></li>
+              <li class="flex items-start gap-2.5"><span class="text-nordic-600 font-bold">✓</span><span><strong>Styring &amp; samarbeid:</strong> Plan- og bygningsloven (2008), distriktspolitikk og offentlig–privat samarbeid (<em>Sammen om sentrum</em>) former både by og land.</span></li>
+            </ul>
+          </div>
+
+          <div>
+            <h3 class="font-serif text-2xl font-bold text-stone-900 mb-4">Viktige begreper (Ordliste)</h3>
+            <div id="glossary-grid" class="grid sm:grid-cols-2 gap-4"></div>
+          </div>
+        </section>
+
+        <!-- 9. Kilder -->
+        <section id="kilder" class="scroll-mt-header pb-16 space-y-6">
+          <div class="no-print bg-white border border-stone-200 rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex flex-wrap items-center gap-2">
+              <a href="byer.html" class="px-3 py-1.5 rounded-lg bg-nordic-50 hover:bg-nordic-100 border border-nordic-200 text-xs font-semibold text-nordic-800">← 2.1 Byer</a>
+              <span class="px-3 py-1.5 rounded-lg bg-nordic-100 text-xs font-semibold text-nordic-900">2.2 Bosettingsmønstre</span>
+              <a href="urfolk.html" class="px-3 py-1.5 rounded-lg bg-nordic-50 hover:bg-nordic-100 border border-nordic-200 text-xs font-semibold text-nordic-800">Kapittel 3: Urfolk →</a>
+            </div>
+            <button type="button" onclick="window.print()" class="px-3.5 py-1.5 rounded-lg bg-nordic-700 hover:bg-nordic-800 text-xs font-semibold text-white">📄 Last ned som PDF</button>
+          </div>
+          <div class="bg-stone-100 border border-stone-200 rounded-2xl p-6 text-xs text-stone-600 space-y-1.5">
+            <h2 class="font-serif text-xl font-bold text-stone-900 mb-2">Kilder</h2>
+            <ul class="list-disc list-inside space-y-1">
+              <li>Statistisk sentralbyrå (SSB, 2026) – <em>Tettsteders befolkning og areal</em> per 1. januar 2026 (83,45 % i tettsteder; 921 637 i spredtbygde strøk).</li>
+              <li>Statistisk sentralbyrå (SSB, feb. 2026) – <em>Barn i vedvarende lavinntekt</em> (EU60, 2022–2024: 98 700 barn / 10,2 %).</li>
+              <li>NOU 2020:16 – <em>Levekår i byer – Gode lokalsamfunn for alle</em> (Kommunal- og moderniseringsdepartementet, 2020).</li>
+              <li>Vestby, G. M., Ruud, M. E. &amp; Skogheim, R. (NIBR / OsloMet, 2019) – <em>Sammen om sentrum. En eksempelsamling om ulike offentlig–private samarbeidsmodeller for styrking av norske bysentrum</em>.</li>
+              <li>Cappelen Damm – <em>Samfunnsgeografi</em>: fagstoff om bosettingsmønster, sentralisering, segregering, gettobegrepet, gentrifisering og samfunnsplanlegging.</li>
+              <li>Midtbøen, A. H. &amp; Rogstad, J. (2012) – <em>Diskrimineringens omfang og årsaker: Etniske minoriteters tilgang til norsk arbeidsliv</em> (ISF-rapport 2012:1).</li>
+              <li>Bilder: Wikimedia Commons (Gudbrandsdalen fra Tretten, Groruddalen, Grünerløkka Oslo, Langbryggene Skien – Creative Commons / åpne lisenser).</li>
+            </ul>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <div id="glossary-tooltip" role="tooltip" class="hidden-tooltip fixed z-50 max-w-xs bg-stone-900 text-stone-100 text-xs rounded-xl p-3.5 shadow-xl border border-stone-700">
+    <div class="flex items-start justify-between gap-2 mb-1">
+      <strong id="tooltip-title" class="text-emerald-300 font-semibold"></strong>
+      <button type="button" id="tooltip-close" aria-label="Lukk begrep" class="text-stone-400 hover:text-white leading-none">✕</button>
+    </div>
+    <p id="tooltip-body" class="text-stone-200 leading-relaxed"></p>
+  </div>
+
+  <script>
+    const GLOSSARY = {
+      'bosettingsmonster': { title: 'Bosettingsmønster', definition: 'Hvordan befolkningen i et område er fordelt geografisk mellom byer, tettsteder og spredtbygde strøk.' },
+      'tettsted': { title: 'Tettsted (SSB)', definition: 'Hussamling med minst 200 bosatte og normalt maks 50 meter mellom husene (200 meter for større bygg).' },
+      'spredtbygd': { title: 'Spredtbygde strøk', definition: 'Områder utenfor tettstedene, preget av større avstand mellom boliger, gårder og bygdesamfunn.' },
+      'urbaniseringsgrad': { title: 'Urbaniseringsgrad', definition: 'Andelen av et lands eller områdes befolkning som bor i byer og tettsteder (83,45 % i Norge i 2026).' },
+      'sentralisering': { title: 'Sentralisering', definition: 'Prosess der befolkning, arbeidsplasser, tjenester og beslutningsmakt samles i større byer og sentrale regioner.' },
+      'sekundaerflytting': { title: 'Sekundærflytting', definition: 'Når flyktninger eller innvandrere flytter videre fra den kommunen de først ble bosatt i, ofte til større byområder.' },
+      'samlokalisering': { title: 'Samlokaliseringsfordeler', definition: 'Økonomiske gevinster bedrifter og institusjoner får ved å ligge tett på hverandre, kunder og spesialisert arbeidskraft (agglomerasjon).' },
+      'segregering': { title: 'Segregering', definition: 'At ulike befolkningsgrupper (etter inntekt, etnisitet eller livsfase) bor adskilt fra hverandre i ulike nabolag eller bydeler.' },
+      'tippepunkt': { title: 'Tippepunkt', definition: 'Grensepunkt der en gradvis endring i et nabolags sammensetning utløser raskere ut- og innflytting.' },
+      'dissimilarity-index': { title: 'Dissimilarity-indeks (D-indeks)', definition: 'Mål (0–100) på hvor stor andel av en gruppe som måtte flyttet til et annet nabolag for å oppnå helt jevn fordeling i byen.' },
+      'getto': { title: 'Getto', definition: 'Historisk fra Venezia (1300-tallet); i samfunnsvitenskap definert av Marcuse som ufrivillig romlig konsentrasjon grunnet både økonomisk marginalisering og rasial/etnisk utestengning.' },
+      'drabantby': { title: 'Drabantby', definition: 'Planlagt boligområde eller forstad bygget i utkanten av en storby (særlig etter 1945) med T-bane eller god kollektivforbindelse til sentrum.' },
+      'nabolagseffekt': { title: 'Nabolagseffekt', definition: 'Hvordan det sosiale og fysiske miljøet i et nabolag påvirker beboernes helse, skolegang og muligheter utover familiens egen bakgrunn.' },
+      'kollektiv-handlekraft': { title: 'Kollektiv handlekraft', definition: 'Evnen og viljen naboer har til å samarbeide og gripe inn for felles beste, trygghet og trivsel i nærmiljøet.' },
+      'gentrifisering': { title: 'Gentrifisering', definition: 'At eldre, rimelige bydeler oppgraderes og får høyere boligpriser, slik at mer ressurssterke grupper flytter inn og lavinntektsgrupper presses ut.' },
+      'regionalpolitikk': { title: 'Regional- og distriktspolitikk', definition: 'Statlige tiltak for å sikre livskraftige regioner i hele landet (regionalpolitikk) og ekstra støtte til utsatte distrikter (distriktspolitikk).' },
+      'samfunnsplanlegging': { title: 'Samfunnsplanlegging', definition: 'Offentlig styring av arealbruk, infrastruktur og samfunnsutvikling etter plan- og bygningsloven (2008), i samarbeid med private og sivilsamfunn.' },
+      'interessekonflikt': { title: 'Interessekonflikt', definition: 'Uenighet mellom ulike aktører (utbyggere, kommuner, naboer, miljøvernere) om hvordan et areal eller en ressurs skal brukes.' },
+      'patriotkapital': { title: 'Patriotkapital', definition: 'Lokal kapital fra investorer som tar risiko i sentrums- og stedsutvikling av lojalitet og engasjement for hjemstedet.' },
+      'gratispassasjer': { title: 'Gratispassasjer-problemet', definition: 'At aktører nyter godt av felles investeringer (f.eks. et penere bysentrum) uten selv å bidra til spleiselaget.' }
+    };
+    const gg = document.getElementById('glossary-grid');
+    Object.values(GLOSSARY).forEach(item => {
+      const c = document.createElement('div'); c.className = 'bg-white border border-stone-200 rounded-xl p-5 shadow-xs';
+      c.innerHTML = `<dt class="font-serif font-bold text-lg text-nordic-800 mb-1.5">${item.title}</dt><dd class="text-sm text-stone-700 leading-relaxed">${item.definition}</dd>`;
+      gg.appendChild(c);
+    });
+    const tooltip = document.getElementById('glossary-tooltip'), tt = document.getElementById('tooltip-title'), tb = document.getElementById('tooltip-body');
+    function showTooltip(btn) {
+      const d = GLOSSARY[btn.dataset.term]; if (!d) return;
+      tt.textContent = d.title; tb.textContent = d.definition; tooltip.classList.remove('hidden-tooltip');
+      const r = btn.getBoundingClientRect(), tr = tooltip.getBoundingClientRect();
+      let top = r.bottom + 8, left = Math.min(Math.max(12, r.left), window.innerWidth - tr.width - 12);
+      if (top + tr.height > window.innerHeight - 12) top = r.top - tr.height - 8;
+      tooltip.style.top = `${top}px`; tooltip.style.left = `${left}px`;
+    }
+    document.querySelectorAll('.glossary-term').forEach(b => b.addEventListener('click', e => { e.stopPropagation(); showTooltip(b); }));
+    document.getElementById('tooltip-close').addEventListener('click', () => tooltip.classList.add('hidden-tooltip'));
+    document.addEventListener('click', e => { if (!tooltip.contains(e.target) && !e.target.classList.contains('glossary-term')) tooltip.classList.add('hidden-tooltip'); });
+
+    const QUIZ = [
+      {
+        q: '1. Hvor stor andel av Norges befolkning bodde i tettsteder per 1. januar 2026 (SSB)?',
+        options: ['64,5 %', '83,45 %', '94,2 %'],
+        correct: 1,
+        feedback: 'Riktig! Per 1. januar 2026 bodde 83,45 % av Norges befolkning (4 696 257 personer) i tettsteder.'
+      },
+      {
+        q: '2. Hva viser NOU 2020:16 om boligsegregering i Norge sammenlignet med Sverige og Danmark?',
+        options: [
+          'Norge har lavere D-indeks (42,9) enn Danmark (47,5) og Sverige (48,9), og ingen norske områder oppfyller danske «getto»-kriterier',
+          'Norge har høyere D-indeks enn både Sverige og Danmark',
+          'Segregering finnes bare i Oslo, ikke i andre norske byer'
+        ],
+        correct: 0,
+        feedback: 'Riktig! NOU 2020:16 viser at Norge har noe lavere segregering enn nabolandene, men fant likevel levekårsutfordringer i 88 analyseområder i 11 kommuner.'
+      },
+      {
+        q: '3. Hva kjennetegner gentrifisering?',
+        options: [
+          'At alle nybygg i sentrum gjøres om til kommunale utleieboliger',
+          'At eldre, rimelige bydeler oppgraderes og blir dyrere, slik at mer ressurssterke grupper flytter inn mens lavinntektsgrupper kan presses ut',
+          'At folk flytter fra byene tilbake til spredtbygde strøk for å drive jordbruk'
+        ],
+        correct: 1,
+        feedback: 'Riktig! Grünerløkka og Tøyen i Oslo er klassiske norske eksempler på gentrifisering.'
+      },
+      {
+        q: '4. Hva menes med «patriotkapital» i norsk sentrumsutvikling?',
+        options: [
+          'Statlige overføringer til forsvarsanlegg i distriktene',
+          'Lokal kapital fra investorer som bidrar i sentrumsutvikling av engasjement og lojalitet til hjembyen',
+          'Bøter som gis til butikker som flytter ut av bysentrum'
+        ],
+        correct: 1,
+        feedback: 'Riktig! I flere norske kommuner (som Skien og Drammen) har lokale eiere og investorer stilt med patriotkapital i spleiselag med kommunen.'
+      }
+    ];
+    const qc = document.getElementById('quiz-container');
+    QUIZ.forEach(item => {
+      const wrap = document.createElement('div'); wrap.className = 'border border-stone-200 rounded-xl p-4 space-y-3 bg-stone-50/70';
+      wrap.innerHTML = `<p class="font-semibold text-sm text-stone-900">${item.q}</p>`;
+      const opts = document.createElement('div'); opts.className = 'space-y-2';
+      const fb = document.createElement('p'); fb.className = 'text-xs hidden pt-1 font-medium';
+      item.options.forEach((opt, i) => {
+        const btn = document.createElement('button'); btn.type = 'button';
+        btn.className = 'w-full text-left px-3.5 py-2 rounded-lg border border-stone-200 bg-white hover:bg-nordic-50 text-xs sm:text-sm text-stone-800 transition-colors';
+        btn.textContent = opt;
+        btn.addEventListener('click', () => {
+          opts.querySelectorAll('button').forEach((b, bi) => { b.disabled = true; if (bi === item.correct) b.classList.add('border-emerald-500', 'bg-emerald-50/70', 'font-semibold'); else if (bi === i) b.classList.add('border-rose-400', 'bg-rose-50/70'); });
+          fb.textContent = i === item.correct ? item.feedback : 'Ikke helt – se det grønne alternativet over.';
+          fb.classList.remove('hidden'); fb.classList.add(i === item.correct ? 'text-emerald-700' : 'text-rose-700');
+        });
+        opts.appendChild(btn);
+      });
+      wrap.appendChild(opts); wrap.appendChild(fb); qc.appendChild(wrap);
+    });
+
+    document.getElementById('mobile-nav-list').innerHTML = document.getElementById('desktop-nav-list').innerHTML;
+    const md = document.getElementById('mobile-drawer');
+    document.getElementById('mobile-menu-btn').addEventListener('click', () => md.classList.remove('hidden'));
+    document.getElementById('mobile-drawer-close').addEventListener('click', () => md.classList.add('hidden'));
+    document.getElementById('mobile-drawer-backdrop').addEventListener('click', () => md.classList.add('hidden'));
+    function applyClassicTheme(d) { document.documentElement.classList.toggle('dark-mode', d); document.querySelectorAll('.theme-toggle-btn').forEach(b => b.textContent = d ? '☀️' : '🌙'); }
+    function toggleClassicTheme() { const n = !document.documentElement.classList.contains('dark-mode'); localStorage.setItem('samfgeo_classic_dark', n ? '1' : '0'); applyClassicTheme(n); }
+    if (localStorage.getItem('samfgeo_classic_dark') === '1') applyClassicTheme(true);
+  </script>
+  <script src="nav.js"></script>
+</body>
+</html>

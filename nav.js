@@ -82,6 +82,21 @@
             { id: 'ordliste', label: '9. Sammendrag & Ordliste' },
             { id: 'kilder', label: '10. Kilder' }
           ]
+        },
+        {
+          title: '2.2 Bosettingsmønstre & byutvikling',
+          href: 'bosettingsmonstre.html',
+          sections: [
+            { id: 'innledning', label: '1. Bosettingsmønstre i endring' },
+            { id: 'tettsted-og-spredtbygd', label: '2. Byer, tettsteder & spredtbygd' },
+            { id: 'sentralisering-desentralisering', label: '3. Sentralisering & desentralisering' },
+            { id: 'segregering-og-getto', label: '4. Segregering & gettobegrepet' },
+            { id: 'segregering-i-norge', label: '5. Levekår & gentrifisering' },
+            { id: 'politikk-og-byutvikling', label: '6. Regionalpolitikk & planlegging' },
+            { id: 'aktiviteter', label: '7. Test deg selv & oppgaver' },
+            { id: 'ordliste', label: '8. Sammendrag & Ordliste' },
+            { id: 'kilder', label: '9. Kilder' }
+          ]
         }
       ]
     },
