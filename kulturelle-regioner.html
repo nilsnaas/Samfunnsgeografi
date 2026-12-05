@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="nb" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>9.2 Kulturelle regioner: Språk, identitet og konflikt — Samfunnsgeografi</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            nordic: {
+              50: '#f0f7f7',
+              100: '#d9ecec',
+              200: '#b7d9d9',
+              300: '#87bebe',
+              400: '#529b9c',
+              500: '#357f81',
+              600: '#2b6669',
+              700: '#275356',
+              800: '#244547',
+              900: '#213a3c',
+            },
+            slatewarm: '#fafaf8',
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            serif: ['Source Serif 4', 'Georgia', 'serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet">
+  <style>
+    body { background-color: #fafaf8; color: #1c1917; font-family: 'Inter', system-ui, sans-serif; }
+    .prose-serif, .font-serif { font-family: 'Source Serif 4', Georgia, serif; }
+    .glossary-term {
+      border-bottom: 1.5px dotted #357f81;
+      color: #275356;
+      font-weight: 500;
+      cursor: help;
+      transition: background-color 0.15s ease;
+    }
+    .glossary-term:hover { background-color: #d9ecec; border-radius: 2px; }
+    #glossary-tooltip {
+      transition: opacity 0.15s ease, transform 0.15s ease;
+    }
+    .nav-link.active {
+      background-color: #d9ecec;
+      color: #213a3c;
+      font-weight: 600;
+    }
+
+    /* Dark-mode SVG semantics */
+    .svg-line-teal { stroke: #0f766e; }
+    .svg-line-amber { stroke: #d97706; }
+    .svg-line-slate { stroke: #475569; }
+    .svg-label-teal { fill: #0f766e; }
+    .svg-label-amber { fill: #b45309; }
+    .svg-label-slate { fill: #334155; }
+    .svg-muted { fill: #57534e; }
+    .svg-axis { stroke: #78716c; }
+    .svg-grid { stroke: #e7e5e4; }
+    .svg-box-teal { fill: #f0f7f7; stroke: #0f766e; }
+    .svg-box-amber { fill: #fffbeb; stroke: #d97706; }
+    .svg-box-slate { fill: #f8fafc; stroke: #64748b; }
+
+    @media print { aside, header, #mobile-drawer, #reading-progress, #glossary-tooltip, .no-print { display: none !important; } body { background: #fff !important; color: #000 !important; } }
+
+    html.dark-mode body { background-color: #0b111e !important; color: #e2e8f0 !important; }
+    html.dark-mode header, html.dark-mode aside > div, html.dark-mode #mobile-drawer nav { background-color: #111827 !important; border-color: rgba(148,163,184,0.18) !important; }
+    html.dark-mode .bg-white { background-color: #111827 !important; border-color: rgba(148,163,184,0.18) !important; }
+    html.dark-mode .bg-stone-50, html.dark-mode .bg-stone-100, html.dark-mode .bg-stone-200 { background-color: #1e293b !important; border-color: rgba(148,163,184,0.18) !important; }
+    html.dark-mode .bg-nordic-50, html.dark-mode .bg-nordic-100 { background-color: rgba(16,185,129,0.12) !important; border-color: rgba(16,185,129,0.28) !important; }
+    html.dark-mode .bg-amber-50\/70, html.dark-mode .bg-amber-50 { background-color: rgba(245,158,11,0.12) !important; border-color: rgba(245,158,11,0.3) !important; }
+    html.dark-mode .bg-rose-50\/70, html.dark-mode .bg-rose-50 { background-color: rgba(136,19,55,0.35) !important; border-color: rgba(244,63,94,0.3) !important; }
+    html.dark-mode .text-stone-900, html.dark-mode .text-stone-800 { color: #f1f5f9 !important; }
+    html.dark-mode .text-stone-700, html.dark-mode .text-stone-600 { color: #cbd5e1 !important; }
+    html.dark-mode .text-stone-500 { color: #94a3b8 !important; }
+    html.dark-mode .text-nordic-900, html.dark-mode .text-nordic-800, html.dark-mode .text-nordic-700, html.dark-mode .text-nordic-600 { color: #6ee7b7 !important; }
+    html.dark-mode .text-amber-900, html.dark-mode .text-amber-700 { color: #fcd34d !important; }
+    html.dark-mode .text-rose-900, html.dark-mode .text-rose-800 { color: #fecdd3 !important; }
+    html.dark-mode .border-stone-200, html.dark-mode .border-stone-300 { border-color: rgba(148,163,184,0.22) !important; }
+    html.dark-mode .border-nordic-200 { border-color: rgba(16,185,129,0.28) !important; }
+    html.dark-mode .hover\:bg-stone-100:hover { background-color: #334155 !important; }
+    html.dark-mode .hover\:bg-nordic-50:hover, html.dark-mode .hover\:bg-nordic-100:hover { background-color: rgba(16,185,129,0.22) !important; }
+    html.dark-mode .glossary-term { color: #5eead4; border-bottom-color: #2dd4bf; }
+    html.dark-mode .glossary-term:hover { background-color: rgba(45,212,191,0.16); color: #99f6e4; }
+    html.dark-mode #reading-progress { background-color: #10b981 !important; }
+
+    html.dark-mode .svg-line-teal { stroke: #5eead4; }
+    html.dark-mode .svg-line-amber { stroke: #fbbf24; }
+    html.dark-mode .svg-line-slate { stroke: #cbd5e1; }
+    html.dark-mode .svg-label-teal { fill: #5eead4; }
+    html.dark-mode .svg-label-amber { fill: #fbbf24; }
+    html.dark-mode .svg-label-slate { fill: #e2e8f0; }
+    html.dark-mode .svg-muted { fill: #cbd5e1; }
+    html.dark-mode .svg-axis { stroke: #94a3b8; }
+    html.dark-mode .svg-grid { stroke: #334155; }
+    html.dark-mode .svg-box-teal { fill: #134e4a; stroke: #5eead4; }
+    html.dark-mode .svg-box-amber { fill: #451a03; stroke: #fbbf24; }
+    html.dark-mode .svg-box-slate { fill: #1e293b; stroke: #94a3b8; }
+
+    html.dark-mode .border-emerald-500 { border-color: #10b981 !important; }
+    html.dark-mode .border-rose-400 { border-color: #fb7185 !important; }
+    html.dark-mode .bg-emerald-50 { background-color: rgba(6, 78, 59, 0.35) !important; }
+    html.dark-mode .text-emerald-900 { color: #a7f3d0 !important; }
+  </style>
+</head>
+<body class="antialiased selection:bg-nordic-200 selection:text-nordic-900">
+
+  <div class="fixed top-0 left-0 right-0 h-1 bg-stone-200 z-50">
+    <div id="reading-progress" class="h-full bg-nordic-600 transition-all duration-150" style="width: 0%"></div>
+  </div>
+
+  <!-- Mobil toppbar -->
+  <header class="lg:hidden sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-stone-200 px-4 py-3 flex items-center justify-between">
+    <div>
+      <span class="text-xs font-semibold uppercase tracking-wider text-nordic-600">Kapittel 9.2</span>
+      <h1 class="text-sm font-bold text-stone-900 truncate">Kulturelle regioner</h1>
+    </div>
+    <div class="flex items-center gap-2">
+      <button type="button" onclick="toggleClassicTheme()" aria-label="Bytt mørk/lys modus" class="theme-toggle-btn p-1.5 rounded-lg border border-stone-300 text-sm hover:bg-stone-100">🌙</button>
+      <button id="mobile-menu-btn" class="p-2 rounded-lg border border-stone-200 text-stone-700 hover:bg-stone-100" aria-label="Åpne meny">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Mobil meny-drawer -->
+  <div id="mobile-drawer" class="fixed inset-0 z-50 hidden lg:hidden">
+    <div class="fixed inset-0 bg-stone-900/40 backdrop-blur-sm" id="mobile-drawer-backdrop"></div>
+    <nav class="fixed top-0 right-0 bottom-0 w-72 bg-white shadow-xl p-6 overflow-y-auto">
+      <div class="flex items-center justify-between mb-6">
+        <span class="font-bold text-nordic-800">Innhold</span>
+        <button id="mobile-drawer-close" class="p-1.5 rounded-lg text-stone-500 hover:bg-stone-100">✕</button>
+      </div>
+      <div class="space-y-1 text-sm" id="mobile-nav-list"></div>
+    </nav>
+  </div>
+
+  <!-- Hovedlayout -->
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 lg:py-12">
+    <div class="lg:grid lg:grid-cols-12 lg:gap-10">
+
+      <!-- Venstre sidepanel (Desktop) -->
+      <aside class="hidden lg:block lg:col-span-3 sticky top-5 self-start">
+        <div class="space-y-6">
+          <div class="border-l-2 border-nordic-500 pl-4">
+            <p class="text-xs font-semibold uppercase tracking-widest text-nordic-600">Samfunnsgeografi</p>
+            <p class="text-base font-bold text-stone-900 mt-0.5">9.2 Kulturelle regioner</p>
+            <p class="text-xs text-stone-500 mt-1">Språk, identitet &amp; konflikt</p>
+          </div>
+
+          <nav aria-label="Kapittelnavigasjon" class="space-y-1 text-sm" id="desktop-nav-list">
+            <a href="#innledning" class="nav-link block px-3 py-2 rounded-lg text-stone-700 hover:bg-stone-100 transition">Innledning</a>
+            <a href="#kulturelle-regioner" class="nav-link block px-3 py-2 rounded-lg text-stone-700 hover:bg-stone-100 transition">1. Kulturelle regioner i verden</a>
+            <a href="#skandinavia-og-norden" class="nav-link block px-3 py-2 rounded-lg text-stone-700 hover:bg-stone-100 transition">2. Skandinavia og Norden</a>
+            <a href="#europa" class="nav-link block px-3 py-2 rounded-lg text-stone-700 hover:bg-stone-100 transition">3. Europa som kulturell region</a>
+            <a href="#egne-grenser" class="nav-link block px-3 py-2 rounded-lg text-stone-700 hover:bg-stone-100 transition">4. Egne grenser &amp; Sápmi</a>
+            <a href="#konflikt-og-krig" class="nav-link block px-3 py-2 rounded-lg text-stone-700 hover:bg-stone-100 transition">5. Kulturelle regioner og krig</a>
+            <a href="#refleksjon" class="nav-link block px-3 py-2 rounded-lg text-stone-700 hover:bg-stone-100 transition">6. Refleksjon &amp; Quiz</a>
+            <a href="#ordliste" class="nav-link block px-3 py-2 rounded-lg text-stone-700 hover:bg-stone-100 transition">7. Sammendrag &amp; Ordliste</a>
+            <a href="#kilder" class="nav-link block px-3 py-2 rounded-lg text-stone-700 hover:bg-stone-100 transition">8. Kilder</a>
+          </nav>
+        </div>
+      </aside>
+
+      <!-- Hovedinnhold -->
+      <main class="lg:col-span-9 space-y-14 max-w-3xl">
+
+        <!-- INNLEDNING -->
+        <section id="innledning" class="scroll-mt-20 space-y-6">
+          <div class="space-y-3">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-nordic-100 text-nordic-800 text-xs font-semibold tracking-wide">
+              <span>KAPITTEL 9.2</span>
+              <span>•</span>
+              <span>REGIONSBEGREPET</span>
+            </div>
+            <h1 class="text-3xl sm:text-4xl font-bold text-stone-900 tracking-tight leading-tight">
+              Kulturelle regioner: Språk, identitet og konflikt
+            </h1>
+            <p class="prose-serif text-lg sm:text-xl text-stone-600 leading-relaxed">
+              Regioner trenger verken å være politiske fylkesgrenser eller pendlingsområder. Ofte bindes et område sammen av felles språk, historie, religion og kultur – og noen ganger kan spenninger mellom slike regioner føre til både ny statsdannelse og krig.
+            </p>
+          </div>
+
+          <figure class="rounded-2xl overflow-hidden border border-stone-200 bg-white shadow-sm">
+            <img src="Images/kulturelle_regioner_norden.jpg" alt="Illustrasjon av overlappende kulturelle regioner i Nord-Europa på tvers av landegrenser" class="w-full h-auto" fetchpriority="high" decoding="async" />
+            <figcaption class="px-5 py-3 text-xs text-stone-500 bg-stone-50 border-t border-stone-200">
+              <strong>Overlappende fellesskap:</strong> Kulturelle regioner følger sjelden rette streker på et kart. Språk, historie og tradisjoner glir over i hverandre og krysser ofte nasjonale grenser.
+            </figcaption>
+          </figure>
+
+          <!-- Læringsmål -->
+          <div class="bg-white border border-stone-200 rounded-2xl p-6 shadow-sm">
+            <h2 class="text-sm font-bold uppercase tracking-wider text-nordic-700 mb-3">Læringsmål for dette delkapitlet</h2>
+            <ul class="space-y-2 text-sm text-stone-700">
+              <li class="flex items-start gap-2.5"><span class="text-nordic-600 font-bold">✓</span><span>Gjøre rede for hva en <span class="glossary-term" data-term="kulturell_region">kulturell region</span> er, og gi globale og nordiske eksempler.</span></li>
+              <li class="flex items-start gap-2.5"><span class="text-nordic-600 font-bold">✓</span><span>Forklare hvordan kulturelle regioner kan danne grunnlaget for administrative grenser (som i Belgia og Etiopia) eller gå på tvers av stater (som <span class="glossary-term" data-term="sapmi">Sápmi</span>).</span></li>
+              <li class="flex items-start gap-2.5"><span class="text-nordic-600 font-bold">✓</span><span>Analysere hvorfor det kan oppstå konflikter og krig innenfor og mellom kulturelle regioner.</span></li>
+            </ul>
+          </div>
+
+          <div class="bg-amber-50/70 border border-amber-200 rounded-2xl p-5 space-y-2 text-sm">
+            <p class="font-bold text-amber-900">💭 Tenk over før du leser videre</p>
+            <ol class="list-decimal pl-5 space-y-1 text-stone-700">
+              <li>Hvilke kulturelle regioner tenker du at Norge er en del av?</li>
+              <li>Finnes det flere kulturelle regioner innenfor Norges grenser?</li>
+            </ol>
+          </div>
+        </section>
+
+        <!-- 1. KULTURELLE REGIONER I VERDEN -->
+        <section id="kulturelle-regioner" class="scroll-mt-20 space-y-6">
+          <div class="border-b border-stone-200 pb-3">
+            <span class="text-xs font-semibold uppercase tracking-wider text-nordic-600">Del 1</span>
+            <h2 class="text-2xl font-bold text-stone-900 mt-1">Kulturelle regioner i verden</h2>
+          </div>
+
+          <div class="space-y-4 text-stone-700 leading-relaxed">
+            <p>
+              En <span class="glossary-term" data-term="kulturell_region">kulturell region</span> kjennetegnes av at innbyggerne deler kulturelle fellestrekk som skiller området fra resten av verden. De viktigste fellestrekkene er gjerne <strong>språk</strong> og <strong>religion</strong>, men også levemåte, verdier og samfunnsorganisering. Fordi handel historisk har spredt både språk og skikker, overlapper økonomiske og kulturelle regioner ofte hverandre – og grensene formes i tillegg av politisk historie.
+            </p>
+          </div>
+
+          <div class="grid sm:grid-cols-2 gap-5">
+            <div class="bg-white border border-stone-200 rounded-2xl p-5 shadow-sm space-y-2.5">
+              <div class="flex items-center justify-between">
+                <h3 class="font-bold text-stone-900 text-base">Latin-Amerika</h3>
+                <span class="text-xs px-2 py-0.5 rounded-full bg-amber-50 text-amber-700 font-semibold">ca. 667 mill. (med Karibia, 2025)</span>
+              </div>
+              <p class="text-sm text-stone-700 leading-relaxed">
+                Omfatter land i Sør- og Nord-Amerika (og Karibia) der spansk og portugisisk kolonisering etablerte romanske språk (utviklet fra latin) og romersk-katolsk kristendom. Samtidig skiller Latin-Amerika seg fra USA og Canada ved at en langt større andel har urfolksbakgrunn eller blandet opphav, noe som preger kulturen sterkt.
+              </p>
+            </div>
+
+            <div class="bg-white border border-stone-200 rounded-2xl p-5 shadow-sm space-y-2.5">
+              <div class="flex items-center justify-between">
+                <h3 class="font-bold text-stone-900 text-base">Den arabiske &amp; islamske verden</h3>
+                <span class="text-xs px-2 py-0.5 rounded-full bg-nordic-50 text-nordic-700 font-semibold">22 / 57 medlemsland</span>
+              </div>
+              <p class="text-sm text-stone-700 leading-relaxed">
+                <strong>Den arabiske verden</strong> (Midtøsten og Nord-Afrika) ble formet av arabisk språk og islam etter erobringene på 600–700-tallet, selv om det også finnes store kristne minoriteter (f.eks. i Libanon). <strong>Den islamske verden</strong> er enda større og omfatter også land lenger sør i Afrika, øst i Asia og på Balkan. Begge har organisasjoner: <em>Den arabiske ligaen</em> (22 land) og <em>Organisasjonen for islamsk samarbeid (OIC)</em> (57 land).
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. SKANDINAVIA OG NORDEN -->
+        <section id="skandinavia-og-norden" class="scroll-mt-20 space-y-6">
+          <div class="border-b border-stone-200 pb-3">
+            <span class="text-xs font-semibold uppercase tracking-wider text-nordic-600">Del 2</span>
+            <h2 class="text-2xl font-bold text-stone-900 mt-1">Skandinavia og Norden</h2>
+          </div>
+
+          <div class="space-y-4 text-stone-700 leading-relaxed">
+            <p>
+              Norge inngår i tre kulturelle regioner som ligger inni hverandre: <strong>Skandinavia</strong> (Norge, Sverige og Danmark), <strong>Norden</strong> (som også inkluderer Finland, Island, Færøyene, Åland og Grønland), og <strong>Europa</strong> (hele Norden unntatt Grønland, som geografisk ligger i Nord-Amerika).
+            </p>
+          </div>
+
+          <!-- SVG: Overlappende kulturelle regioner rundt Norge -->
+          <div class="bg-white border border-stone-200 rounded-2xl p-6 shadow-sm space-y-3">
+            <h3 class="text-base font-bold text-stone-900">Norge i tre overlappende kulturelle regioner</h3>
+            <svg viewBox="0 0 680 230" class="w-full h-auto" role="img" aria-label="Diagram som viser at Skandinavia ligger inni Norden, som igjen ligger inni Europa">
+              <!-- Europa (ytterst) -->
+              <rect x="20" y="15" width="640" height="200" rx="20" class="svg-box-slate" stroke-width="2" />
+              <text x="45" y="42" class="svg-label-slate" style="font-size:13px;font-weight:700;">Europa (kulturell og historisk region)</text>
+              <text x="45" y="60" class="svg-muted" style="font-size:11px;">Hele Norden unntatt Grønland (geografisk i Nord-Amerika)</text>
+
+              <!-- Norden (midt) -->
+              <rect x="45" y="74" width="590" height="126" rx="16" class="svg-box-teal" stroke-width="2" />
+              <text x="70" y="99" class="svg-label-teal" style="font-size:13px;font-weight:700;">Norden: Skandinavia + Finland, Island, Færøyene, Åland og Grønland*</text>
+              <text x="70" y="117" class="svg-muted" style="font-size:11px;">Felles protestantisk arv, demokrati, velferdsstat &amp; Nordisk Råd (*Grønland ligger geografisk i Nord-Amerika)</text>
+
+              <!-- Skandinavia (innerst) -->
+              <rect x="70" y="130" width="540" height="56" rx="12" class="svg-box-amber" stroke-width="2" />
+              <text x="92" y="153" class="svg-label-amber" style="font-size:13px;font-weight:700;">Skandinavia: Norge, Sverige og Danmark</text>
+              <text x="92" y="171" class="svg-muted" style="font-size:11px;">Gjensidig forståelige språk (4 skriftstandarder: bokmål, nynorsk, svensk, dansk)</text>
+            </svg>
+          </div>
+
+          <div class="space-y-4 text-stone-700 leading-relaxed">
+            <h3 class="text-lg font-bold text-stone-900">Språk, historie og «den nordiske modellen»</h3>
+            <p>
+              Det som skiller <strong>Skandinavia</strong> fra resten av Norden, er språket. Dansk, norsk og svensk er så like at man med ett av dem som morsmål normalt forstår de to andre – språkvitenskapelig kan de regnes som ett felles språk med mange dialekter og fire skriftstandarder. Felles germansk opphav og sterk påvirkning fra nedertysk gjennom <span class="glossary-term" data-term="hansaforbundet">Hansaforbundet</span> skapte denne likheten, som også har gjort flytting over grensene lett: På Østlandet har mange nordmenn svenske aner i generasjonen med oldeforeldre eller tippoldeforeldre.
+            </p>
+            <p>
+              De øvrige nordiske språkene er ikke gjensidig forståelige for oss: Islandsk og færøysk stammer fra norrønt, men har endret seg langt mindre på grunn av geografisk isolasjon. Finsk tilhører en helt annen språkfamilie (<span class="glossary-term" data-term="finsk_ugrisk">finsk-ugrisk</span>), beslektet med samisk, estisk og språk i Nord-Russland.
+            </p>
+            <p>
+              Likevel binder historie, religion og politikk hele <strong>Norden</strong> sammen. Etter reformasjonen på 1500-tallet ble luthersk-protestantisk kristendom dominerende i alle landene. Historisk var de også vevd sammen i unioner som Kalmarunionen (1397–1523), og senere Danmark-Norge (inkludert Island, Færøyene og Grønland) og Sverige-Finland.
+            </p>
+            <p>
+              I moderne tid har de nordiske landene inspirert hverandre til å bygge et parlamentarisk demokrati og en omfattende <strong>velferdsstat</strong> finansiert av et høyt skattenivå og produktivt næringsliv. Norge var et demokratisk foregangsland på slutten av 1800-tallet (parlamentarisme i 1884 og allmenn stemmerett for menn i 1898). Dette inspirerte den svenske arbeiderbevegelsen, som nektet å støtte krig mot Norge ved unionsoppløsningen i 1905 – noe som bidro både til en fredelig oppløsning, allmenn stemmerett for menn i Sverige i 1909 og byggingen av det svenske «folkhemmet».
+            </p>
+            <p>
+              Siden 1952 har landene samarbeidet formelt i <span class="glossary-term" data-term="nordisk_rad">Nordisk Råd</span> (i dag 87 folkevalgte parlamentarikere fra de fem landene og tre selvstyrte områdene, samt Samisk parlamentarisk råd som observatør). Rådet bidro tidlig til felles nordisk pass- og arbeidsmarked. Samtidig kan fellesskapet settes på prøve, slik det gjorde under Covid-19-pandemien da Sverige valgte en langt åpnere strategi og nabolandene innførte reiserestriksjoner.
+            </p>
+          </div>
+        </section>
+
+        <!-- 3. EUROPA -->
+        <section id="europa" class="scroll-mt-20 space-y-6">
+          <div class="border-b border-stone-200 pb-3">
+            <span class="text-xs font-semibold uppercase tracking-wider text-nordic-600">Del 3</span>
+            <h2 class="text-2xl font-bold text-stone-900 mt-1">Europa – verdensdel eller kulturell region?</h2>
+          </div>
+
+          <div class="space-y-4 text-stone-700 leading-relaxed">
+            <p>
+              I motsetning til Australia eller Amerika er Europa egentlig ikke noe eget kontinent omgitt av hav på alle kanter – fysisk er det bare den vestlige halvøya av den enorme <strong>eurasiske landmassen</strong>. Sett med naturgeografiske øyne virker grensen mot Asia ganske tilfeldig: Bosporosstredet gjennom Istanbul er smalt nok til at det går flere broer over det, og verken Kaukasusfjellene, Uralelva eller Uralfjellene danner noe skarpt skille. De russiske elvene Ob, Jenisej og Volga er vel så store naturgeografiske barrierer, og kulturelt er det lite som skiller europeisk og asiatisk Russland.
+            </p>
+            <p>
+              Når vi likevel regner Europa som en egen verdensdel, er det fordi europeere på 1400-tallet begynte å klassifisere verden slik – og fordi Europa på den tiden ble kulturelt og økonomisk adskilt fra Afrika og Asia. (Navnene <em>Africa</em> og <em>Asia</em> kom opprinnelig fra to små romerske provinser i dagens Tunisia og Vest-Tyrkia.) Etter korstogene, den osmanske erobringen av dagens Tyrkia, den kristne gjenerobringen av Spania og Portugal, og fyrstedømmet Moskvas frigjøring fra tatarene, framsto Europa på slutten av 1400-tallet som en mer samlet kristen kulturregion. Da europeiske handelsmenn mistet direkte tilgang til asiatisk silke og krydder over Middelhavet og Svartehavet, ble det hovedmotivet for de store oppdagelsesreisene sørover rundt Afrika og vestover med Columbus.
+            </p>
+          </div>
+
+          <figure class="rounded-2xl overflow-hidden border border-stone-200 bg-white shadow-sm">
+            <img src="Images/europa_1721_moll.jpg" alt="Historisk Europakart laget av Herman Moll i 1721" class="w-full h-auto" loading="lazy" decoding="async" />
+            <figcaption class="px-5 py-3 text-xs text-stone-500 bg-stone-50 border-t border-stone-200">
+              <strong>Historiske grenser:</strong> Herman Molls Europakart fra 1721 viser hvordan grensen mellom Europa og Asia har vært tegnet og forstått som en kulturell og politisk grense gjennom historien (Public Domain / Wikimedia Commons).
+            </figcaption>
+          </figure>
+        </section>
+
+        <!-- 4. KULTURELLE REGIONER DANNER EGNE GRENSER -->
+        <section id="egne-grenser" class="scroll-mt-20 space-y-6">
+          <div class="border-b border-stone-200 pb-3">
+            <span class="text-xs font-semibold uppercase tracking-wider text-nordic-600">Del 4</span>
+            <h2 class="text-2xl font-bold text-stone-900 mt-1">Kulturelle regioner danner egne grenser</h2>
+          </div>
+
+          <div class="space-y-4 text-stone-700 leading-relaxed">
+            <p>
+              Mange stater består av flere ulike etniske og språklige grupper. Noen ganger bor gruppene blandet i samme byer, mens de andre steder dominerer hver sin del av landet. Flere stater har valgt å tilpasse de <strong>administrative grensene</strong> til de kulturelle regionene for å gi folkegrupper økt selvstyre – for eksempel innen skole og kultur:
+            </p>
+            <ul class="list-disc pl-5 space-y-1.5">
+              <li><strong>Belgia</strong> er delt inn i tre språklig-administrative regioner: nederlandstalende <em>Flandern</em>, fransktalende <em>Vallonia</em> og det tospråklige hovedstadsområdet <em>Brussel</em> (samt et lite tyskspråklig språksamfunn øst i Vallonia).</li>
+              <li><strong>India</strong> og <strong>Etiopia</strong> har begge trukket sine delstats- eller regionsgrenser ut fra hvilke språk som dominerer i hvert område.</li>
+            </ul>
+
+            <h3 class="text-lg font-bold text-stone-900 pt-2">På tvers av landegrenser: Sápmi</h3>
+            <p>
+              Kulturelle regioner kan også binde sammen deler av flere land. Det tydeligste eksemplet i vår del av verden er <span class="glossary-term" data-term="sapmi">Sápmi</span> (Sameland), samenes tradisjonelle bosettingsområde på tvers av <strong>Norge, Sverige, Finland og Kolahalvøya i Russland</strong>. Fordi det ikke føres offisiell statistikk over etnisitet i Norden, er befolkningstallene anslag: Den totale samiske befolkningen anslås til mellom <strong>65 000 og 100 000</strong> mennesker, hvorav flertallet (50 000–65 000) bor i Norge. Selv om samisk språk og kultur bare er i flertall i kommuner som Kautokeino og Karasjok, omfatter Sápmi hele det tradisjonelle leveområdet – noe som blant annet er avgjørende for reindriften, der reinflokkene flyttes mellom sesongbeiter uavhengig av kommunale og nasjonale grenser.
+            </p>
+          </div>
+
+          <figure class="rounded-2xl overflow-hidden border border-stone-200 bg-white shadow-sm">
+            <img src="Images/sapmi_kart.png" alt="Kart over Sápmi som strekker seg over Nord-Norge, Nord-Sverige, Nord-Finland og Kolahalvøya i Russland" class="w-full h-auto max-h-[460px] object-contain mx-auto p-3" loading="lazy" decoding="async" />
+            <figcaption class="px-5 py-3 text-xs text-stone-500 bg-stone-50 border-t border-stone-200">
+              <strong>Sápmi:</strong> En grenseoverskridende kulturell region som strekker seg over fire stater (kilde: Wikimedia Commons).
+            </figcaption>
+          </figure>
+        </section>
+
+        <!-- 5. KULTURELLE REGIONER OG KRIG -->
+        <section id="konflikt-og-krig" class="scroll-mt-20 space-y-6">
+          <div class="border-b border-stone-200 pb-3">
+            <span class="text-xs font-semibold uppercase tracking-wider text-nordic-600">Del 5</span>
+            <h2 class="text-2xl font-bold text-stone-900 mt-1">Kulturelle regioner, spenninger og krig</h2>
+          </div>
+
+          <div class="space-y-4 text-stone-700 leading-relaxed">
+            <p>
+              Å dele et land inn etter etniske eller språklige regioner kan dempe spenninger – men det kan også forsterke identitetsmotsetninger og legge grunnlaget for statsoppløsning og krig.
+            </p>
+            <p>
+              Under kommunistisk styre brukte de fleretniske statene <strong>Sovjetunionen, Jugoslavia og Tsjekkoslovakia</strong> etnisk-kulturelle regioner som administrative inndelinger. I Sovjetunionen og Jugoslavia fantes det også <span class="glossary-term" data-term="autonom_region">autonome regioner</span> eller republikker under de større republikkene. Da ettpartistyret brøt sammen etter 1989, ble Tsjekkoslovakia fredelig delt i to stater, mens oppløsningen av Sovjetunionen og Jugoslavia utløste flere kriger da autonome regioner krevde uavhengighet eller nye grenser: <strong>Tsjetsjenia</strong> (under Russland), <strong>Kosovo</strong> (under Serbia), <strong>Abkhasia og Sør-Ossetia</strong> (under Georgia) og <strong>Nagorno-Karabakh</strong> (under Aserbajdsjan). Senere førte også konflikten rundt den autonome republikken <strong>Krim</strong> (under Ukraina) til krig da Russland invaderte og annekterte halvøya i 2014.
+            </p>
+          </div>
+
+          <!-- Oppdatert konflikt-oversikt -->
+          <div class="grid sm:grid-cols-2 gap-5">
+            <div class="bg-rose-50/70 border border-rose-200 rounded-2xl p-5 space-y-2">
+              <h3 class="font-bold text-rose-900 text-sm uppercase tracking-wide">Krim &amp; Nagorno-Karabakh (oppdatert)</h3>
+              <p class="text-sm text-stone-700 leading-relaxed">
+                <strong>Krimhalvøya</strong> ble invadert og annektert av Russland i 2014, før Russland gikk til fullskala invasjon av Ukraina i 2022. I <strong>Nagorno-Karabakh</strong> tok Aserbajdsjan full militær kontroll i september 2023 etter flere tiår med konflikt; utbryterrepublikken ble offisielt oppløst fra 1. januar 2024, og over 100 000 etniske armenere flyktet til Armenia.
+              </p>
+            </div>
+            <div class="bg-amber-50/70 border border-amber-200 rounded-2xl p-5 space-y-2">
+              <h3 class="font-bold text-amber-900 text-sm uppercase tracking-wide">Etiopia &amp; Tigray-krigen (2020–2022)</h3>
+              <p class="text-sm text-stone-700 leading-relaxed">
+                Etiopias <span class="glossary-term" data-term="etnisk_foderalisme">etniske føderalisme</span> skulle skape fred, men skapte ny strid. Etter at statsminister Meles Zenawi (fra Tigray / TPLF) døde, brøt det ut protester i Oromia (2014) mot utvidelse av Addis Ababa. Da oromoen Abiy Ahmed ble statsminister i 2018 og svekket TPLF, trosset Tigray sentralregjeringen og holdt eget regionalt valg i september 2020. Striden om makt og selvstyre utløste en blodig borgerkrig i november 2020 som kostet flere hundre tusen liv før <strong>Pretoria-fredsavtalen</strong> (november 2022) stanset de store kampene – men striden om grensene i Vest-Tigray mot Amhara er fortsatt uløst.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <!-- 6. REFLEKSJON & QUIZ -->
+        <section id="refleksjon" class="scroll-mt-20 space-y-8">
+          <div class="border-b border-stone-200 pb-3">
+            <span class="text-xs font-semibold uppercase tracking-wider text-nordic-600">Del 6</span>
+            <h2 class="text-2xl font-bold text-stone-900 mt-1">Refleksjon og kunnskapssjekk</h2>
+          </div>
+
+          <!-- Refleksjonsoppgave -->
+          <div class="bg-amber-50/70 border border-amber-200 rounded-2xl p-6 space-y-3">
+            <div class="flex items-center gap-2 text-amber-900 font-bold text-base">
+              <span>🧭</span>
+              <h3>Reflekter og diskuter</h3>
+            </div>
+            <ol class="list-decimal pl-5 space-y-1.5 text-sm text-stone-700">
+              <li>Hvilke kulturelle regioner vil du plassere ditt eget hjemsted i (lokalt, nasjonalt og internasjonalt)?</li>
+              <li>Identifiserer du deg med disse kulturelle regionene – eller er det andre kulturelle regioner eller fellesskap du identifiserer deg sterkere med?</li>
+            </ol>
+          </div>
+
+          <!-- Interaktiv Quiz -->
+          <div class="bg-white border border-stone-200 rounded-2xl p-6 shadow-sm space-y-6">
+            <div>
+              <h3 class="text-lg font-bold text-stone-900">Test deg selv</h3>
+              <p class="text-xs text-stone-500 mt-1">Velg det alternativet du mener passer best for hvert spørsmål.</p>
+            </div>
+            <div id="quiz-container" class="space-y-6"></div>
+          </div>
+        </section>
+
+        <!-- 7. SAMMENDRAG & ORDLISTE -->
+        <section id="ordliste" class="scroll-mt-20 space-y-6">
+          <div class="border-b border-stone-200 pb-3">
+            <span class="text-xs font-semibold uppercase tracking-wider text-nordic-600">Del 7</span>
+            <h2 class="text-2xl font-bold text-stone-900 mt-1">Sammendrag og ordliste</h2>
+          </div>
+
+          <div class="bg-nordic-50 border border-nordic-200 rounded-2xl p-6 space-y-3 text-sm text-stone-700 leading-relaxed">
+            <h3 class="font-bold text-nordic-900 text-base">Kort oppsummert</h3>
+            <ul class="list-disc pl-5 space-y-1.5">
+              <li><strong>Kulturelle regioner</strong> bygger på felles språk, religion, historie og levemåte (f.eks. Latin-Amerika, den arabiske verden, Skandinavia, Norden og Europa).</li>
+              <li><strong>Norden og Skandinavia</strong> bindes sammen av språkslektskap (dansk, norsk, svensk), felles historie, luthersk arv og velferdsstaten, samt samarbeid i Nordisk Råd siden 1952.</li>
+              <li>Kulturelle regioner kan forme staters indre grenser (Belgia, Etiopia), krysse landegrenser (<strong>Sápmi</strong>) eller utløse konflikter når regioner krever uavhengighet eller nye grenser (etter 1989, Krim, Nagorno-Karabakh, Tigray).</li>
+            </ul>
+          </div>
+
+          <div class="grid sm:grid-cols-2 gap-4" id="glossary-cards"></div>
+        </section>
+
+        <!-- 8. KILDER -->
+        <section id="kilder" class="scroll-mt-20 space-y-6 pt-4 border-t border-stone-200">
+          <h2 class="text-xl font-bold text-stone-900">8. Kilder</h2>
+          <ul class="text-xs text-stone-600 space-y-2 list-disc pl-5 leading-relaxed">
+            <li>Fagstoffgrunnlag: <em>Samfunnsgeografi</em> (Cappelen Damm) om kulturelle regioner, Skandinavia, Norden, Europa, Sápmi og konflikter.</li>
+            <li>FN / ECLAC (2025) &amp; Den arabiske ligaen / OIC: Befolkningstall for Latin-Amerika (~667 mill.) og medlemstall (22 og 57 medlemsland).</li>
+            <li>Nordisk Råd / Stortinget.no: Informasjon om Nordisk Råds 87 medlemmer og Samisk parlamentarisk råds observatørstatus.</li>
+            <li>Nordregio / Sametinget: Anslag for den samiske befolkningen i Sápmi (65 000–100 000).</li>
+            <li>Oppdaterte konfliktkilder: Pretoria-fredsavtalen (november 2022, Etiopia/Tigray) og utviklingen i Nagorno-Karabakh (2023–2024) og Ukraina/Krim (2014–2026).</li>
+            <li>Bilder: Herman Molls Europakart fra 1721 og Sápmi-kart (Wikimedia Commons / Public Domain &amp; CC); illustrasjon av kulturelle regioner generert til dette læreverket.</li>
+          </ul>
+
+          <!-- Bunnnavigasjon mellom kapitler -->
+          <div class="pt-6 flex flex-wrap items-center justify-between gap-3 border-t border-stone-200">
+            <a href="regioner.html" class="px-3 py-1.5 rounded-lg bg-nordic-50 hover:bg-nordic-100 border border-nordic-200 text-xs font-semibold text-nordic-800">← 9.1 Regioner</a>
+            <span class="px-3 py-1.5 rounded-lg bg-nordic-100 text-xs font-semibold text-nordic-900">9.2 Kulturelle regioner</span>
+            <a href="index.html" class="px-3 py-1.5 rounded-lg bg-nordic-50 hover:bg-nordic-100 border border-nordic-200 text-xs font-semibold text-nordic-800">Forside →</a>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- Flytende ordliste-tooltip -->
+  <div id="glossary-tooltip" class="fixed z-50 hidden max-w-xs bg-stone-900 text-white text-xs rounded-xl p-3.5 shadow-xl pointer-events-none opacity-0">
+    <p id="tooltip-title" class="font-bold text-nordic-300 mb-1"></p>
+    <p id="tooltip-body" class="leading-relaxed text-stone-200"></p>
+  </div>
+
+  <script>
+    const GLOSSARY = {
+      kulturell_region: {
+        title: "Kulturell region",
+        desc: "Et geografisk område der innbyggerne deler særegne kulturelle fellestrekk som språk, religion, historie, levemåte eller samfunnsorganisering."
+      },
+      hansaforbundet: {
+        title: "Hansaforbundet",
+        desc: "Et nordtysk handelsforbund i middelalderen hvis nedertyske språk påvirket norsk, svensk og dansk sterkt."
+      },
+      finsk_ugrisk: {
+        title: "Finsk-ugrisk språkfamilie",
+        desc: "Språkfamilien som omfatter blant annet finsk, samisk og estisk – ulik de germanske språkene norsk, svensk og dansk."
+      },
+      nordisk_rad: {
+        title: "Nordisk Råd",
+        desc: "Offisielt samarbeidsorgan for de nordiske parlamentene opprettet i 1952, med 87 folkevalgte medlemmer fra fem land og tre selvstyrte områder."
+      },
+      sapmi: {
+        title: "Sápmi (Sameland)",
+        desc: "Samenes tradisjonelle kulturelle region som strekker seg over nordlige deler av Norge, Sverige, Finland og Kolahalvøya i Russland."
+      },
+      autonom_region: {
+        title: "Autonom region",
+        desc: "Et område innenfor en stat som har fått utvidet indre selvstyre (for eksempel i språk eller lokalstyre), uten å være en selvstendig stat."
+      },
+      etnisk_foderalisme: {
+        title: "Etnisk føderalisme",
+        desc: "Et politisk system der delstater eller regioner i et land er tegnet opp ut fra etniske eller språklige grupper, slik som i Etiopia."
+      }
+    };
+
+    const QUIZ_DATA = [
+      {
+        q: "1. Hva kjennetegner en kulturell region?",
+        options: [
+          "At den alltid følger nøyaktige kommune- og fylkesgrenser.",
+          "At innbyggerne deler kulturelle fellestrekk som språk, religion, historie eller levemåte.",
+          "At alle innbyggerne pendler til samme by."
+        ],
+        correct: 1,
+        feedback: "Riktig! Kulturelle regioner bygger på felles språk, religion, historie og levemåte – og krysser ofte politiske grenser."
+      },
+      {
+        q: "2. Hva skiller Skandinavia fra resten av Norden når det gjelder språk?",
+        options: [
+          "Norsk, svensk og dansk er gjensidig forståelige språk, mens finsk, islandsk og færøysk ikke er det uten opplæring.",
+          "Finsk tilhører samme germanske språkgruppe som norsk.",
+          "Bare Danmark og Sverige har skriftstandarder."
+        ],
+        correct: 0,
+        feedback: "Riktig! Dansk, norsk og svensk er så like at de kan forstås på tvers, mens islandsk/færøysk har endret seg mindre fra norrønt og finsk er finsk-ugrisk."
+      },
+      {
+        q: "3. Hvorfor regnes Europa som en egen verdensdel selv om det fysisk henger sammen med Asia?",
+        options: [
+          "Fordi Uralfjellene er høyere enn Himalaya og umulige å krysse.",
+          "Fordi europeere på 1400-tallet begynte å klassifisere verden slik, og fordi Europa ble kulturelt og økonomisk adskilt fra islamske riker i Asia og Afrika.",
+          "Fordi Bosporosstredet er bredere enn Atlanterhavet."
+        ],
+        correct: 1,
+        feedback: "Riktig! Skillet mellom Europa og Asia er historisk og kulturelt bestemt snarere enn naturgeografisk."
+      },
+      {
+        q: "4. Hvorfor er Sápmi et godt eksempel på en grenseoverskridende kulturell region?",
+        options: [
+          "Fordi Sápmi bare ligger i Kautokeino og Karasjok.",
+          "Fordi området strekker seg over Norge, Sverige, Finland og Russland, noe som er avgjørende for samisk kultur og reindrift.",
+          "Fordi Sápmi er en egen medlemsstat i EU."
+        ],
+        correct: 1,
+        feedback: "Riktig! Sápmi knytter sammen tradisjonelle samiske leve- og beiteområder på tvers av fire stater."
+      },
+      {
+        q: "5. Hva skjedde med flere autonome regioner da Sovjetunionen og Jugoslavia ble oppløst etter 1989?",
+        options: [
+          "De fikk automatisk full uavhengighet uten konflikter.",
+          "De ble ikke selvstendige stater slik republikkene ble, noe som førte til konflikter og kriger i bl.a. Tsjetsjenia, Kosovo, Krim og Nagorno-Karabakh.",
+          "Alle ble innlemmet i Nordisk Råd."
+        ],
+        correct: 1,
+        feedback: "Riktig! Mens republikkene ble selvstendige stater, førte krav om uavhengighet eller grenseendringer i flere autonome regioner til langvarige konflikter."
+      }
+    ];
+
+    // Render ordliste-kort
+    const glossaryContainer = document.getElementById('glossary-cards');
+    Object.values(GLOSSARY).forEach(item => {
+      const card = document.createElement('div');
+      card.className = 'bg-white border border-stone-200 rounded-xl p-4 shadow-sm';
+      card.innerHTML = `<h4 class="font-bold text-nordic-800 text-sm">${item.title}</h4><p class="text-xs text-stone-600 mt-1 leading-relaxed">${item.desc}</p>`;
+      glossaryContainer.appendChild(card);
+    });
+
+    // Render quiz
+    const quizContainer = document.getElementById('quiz-container');
+    QUIZ_DATA.forEach((item) => {
+      const wrap = document.createElement('div');
+      wrap.className = 'space-y-2.5';
+      const title = document.createElement('p');
+      title.className = 'font-semibold text-sm text-stone-900';
+      title.textContent = item.q;
+      wrap.appendChild(title);
+
+      const optsDiv = document.createElement('div');
+      optsDiv.className = 'space-y-2';
+      const fb = document.createElement('p');
+      fb.className = 'hidden text-xs rounded-lg p-2.5 mt-2';
+
+      item.options.forEach((optText, oIdx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'w-full text-left px-4 py-2.5 rounded-xl border border-stone-200 text-xs sm:text-sm text-stone-700 hover:bg-nordic-50 hover:border-nordic-300 transition';
+        btn.textContent = optText;
+        btn.addEventListener('click', () => {
+          Array.from(optsDiv.children).forEach(b => {
+            b.classList.remove('border-emerald-500', 'bg-emerald-50', 'text-emerald-900', 'border-rose-400', 'bg-rose-50', 'text-rose-900', 'font-medium');
+            b.classList.add('hover:bg-nordic-50', 'text-stone-700');
+          });
+          btn.classList.remove('hover:bg-nordic-50', 'text-stone-700');
+          if (oIdx === item.correct) {
+            btn.classList.add('border-emerald-500', 'bg-emerald-50', 'text-emerald-900', 'font-medium');
+            fb.className = 'block text-xs rounded-lg p-2.5 mt-2 bg-emerald-50 text-emerald-900 border border-emerald-200';
+            fb.textContent = item.feedback;
+          } else {
+            btn.classList.add('border-rose-400', 'bg-rose-50', 'text-rose-900');
+            fb.className = 'block text-xs rounded-lg p-2.5 mt-2 bg-rose-50 text-rose-900 border border-rose-200';
+            fb.textContent = 'Ikke helt. Prøv et annet alternativ eller les avsnittet over på nytt.';
+          }
+        });
+        optsDiv.appendChild(btn);
+      });
+
+      wrap.appendChild(optsDiv);
+      wrap.appendChild(fb);
+      quizContainer.appendChild(wrap);
+    });
+
+    // Tooltip for ordliste-begreper
+    const tooltip = document.getElementById('glossary-tooltip');
+    const tTitle = document.getElementById('tooltip-title');
+    const tBody = document.getElementById('tooltip-body');
+
+    function showTooltip(el) {
+      const key = el.getAttribute('data-term');
+      const data = GLOSSARY[key];
+      if (!data) return;
+      tTitle.textContent = data.title;
+      tBody.textContent = data.desc;
+      tooltip.classList.remove('hidden');
+      const rect = el.getBoundingClientRect();
+      const top = Math.min(window.innerHeight - 130, Math.max(12, rect.bottom + 8));
+      const left = Math.min(window.innerWidth - 330, Math.max(12, rect.left));
+      tooltip.style.top = `${top}px`;
+      tooltip.style.left = `${left}px`;
+      requestAnimationFrame(() => tooltip.classList.remove('opacity-0'));
+    }
+
+    function hideTooltip() {
+      tooltip.classList.add('opacity-0');
+      setTimeout(() => { if (tooltip.classList.contains('opacity-0')) tooltip.classList.add('hidden'); }, 150);
+    }
+
+    document.querySelectorAll('.glossary-term').forEach(el => {
+      el.addEventListener('mouseenter', () => showTooltip(el));
+      el.addEventListener('mouseleave', hideTooltip);
+      el.addEventListener('click', (e) => { e.stopPropagation(); showTooltip(el); });
+    });
+    document.addEventListener('click', hideTooltip);
+
+    // Mobilmeny & tema
+    const mobileBtn = document.getElementById('mobile-menu-btn');
+    const mobileDrawer = document.getElementById('mobile-drawer');
+    const mobileClose = document.getElementById('mobile-drawer-close');
+    const mobileBackdrop = document.getElementById('mobile-drawer-backdrop');
+    const desktopNav = document.getElementById('desktop-nav-list');
+    const mobileNav = document.getElementById('mobile-nav-list');
+    if (desktopNav && mobileNav) mobileNav.innerHTML = desktopNav.innerHTML;
+
+    const toggleDrawer = (open) => mobileDrawer.classList.toggle('hidden', !open);
+    mobileBtn?.addEventListener('click', () => toggleDrawer(true));
+    mobileClose?.addEventListener('click', () => toggleDrawer(false));
+    mobileBackdrop?.addEventListener('click', () => toggleDrawer(false));
+    mobileNav?.addEventListener('click', (e) => { if (e.target.tagName === 'A') toggleDrawer(false); });
+
+    function applyClassicTheme(d) {
+      document.documentElement.classList.toggle('dark-mode', d);
+      document.querySelectorAll('.theme-toggle-btn').forEach(b => b.textContent = d ? '☀️' : '🌙');
+    }
+    function toggleClassicTheme() {
+      const n = !document.documentElement.classList.contains('dark-mode');
+      localStorage.setItem('samfgeo_classic_dark', n ? '1' : '0');
+      applyClassicTheme(n);
+    }
+    if (localStorage.getItem('samfgeo_classic_dark') === '1') applyClassicTheme(true);
+  </script>
+  <script src="nav.js"></script>
+</body>
+</html>

@@ -337,6 +337,21 @@
             { id: 'ordliste', label: '7. Sammendrag & Ordliste' },
             { id: 'kilder', label: '8. Kilder' }
           ]
+        },
+        {
+          title: '9.2 Kulturelle regioner: Språk, identitet & konflikt',
+          href: 'kulturelle-regioner.html',
+          sections: [
+            { id: 'innledning', label: 'Innledning' },
+            { id: 'kulturelle-regioner', label: '1. Kulturelle regioner i verden' },
+            { id: 'skandinavia-og-norden', label: '2. Skandinavia og Norden' },
+            { id: 'europa', label: '3. Europa som kulturell region' },
+            { id: 'egne-grenser', label: '4. Egne grenser & Sápmi' },
+            { id: 'konflikt-og-krig', label: '5. Kulturelle regioner og krig' },
+            { id: 'refleksjon', label: '6. Refleksjon & Quiz' },
+            { id: 'ordliste', label: '7. Sammendrag & Ordliste' },
+            { id: 'kilder', label: '8. Kilder' }
+          ]
         }
       ]
     }
