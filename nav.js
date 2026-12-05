@@ -302,6 +302,19 @@
             { id: 'ordliste', label: '9. Sammendrag & Ordliste' },
             { id: 'kilder', label: '10. Kilder' }
           ]
+        },
+        {
+          title: '8.2 Befolkningspolitikk',
+          href: 'befolkningspolitikk.html',
+          sections: [
+            { id: 'innledning', label: '1. For mange eller for få?' },
+            { id: 'kina-antinatalistisk', label: '2. Antinatalistisk politikk i Kina' },
+            { id: 'europa-pronatalistisk', label: '3. Pronatalistisk politikk i Europa' },
+            { id: 'konsekvenser', label: '4. Konsekvenser av vekst & nedgang' },
+            { id: 'aktiviteter', label: '5. Quiz & Oppgaver' },
+            { id: 'ordliste', label: '6. Sammendrag & Ordliste' },
+            { id: 'kilder', label: '7. Kilder' }
+          ]
         }
       ]
     }

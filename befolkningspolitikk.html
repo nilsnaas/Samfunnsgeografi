@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="nb" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>8.2 Befolkningspolitikk: For mange eller for få? – Nils sin samfunnsgeografi</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'], serif: ['Source Serif 4', 'Georgia', 'serif'] },
+          colors: { nordic: { 50: '#f4f7f6', 100: '#e3ebe8', 200: '#c6d8d2', 600: '#1f6f66', 700: '#185952', 800: '#154742', 900: '#123a36' } }
+        }
+      }
+    }
+  </script>
+  <style>
+    body { background-color: #fafaf9; color: #1c1917; font-feature-settings: "cv02", "cv03", "cv04", "cv11"; }
+    .scroll-mt-header { scroll-margin-top: 2rem; }
+    .glossary-term { font-weight: 700; color: #185952; border-bottom: 1.5px dotted #1f6f66; padding: 0 2px; border-radius: 3px; cursor: help; text-align: left; }
+    .glossary-term:hover, .glossary-term:focus-visible { background-color: #e3ebe8; color: #123a36; outline: none; }
+    #glossary-tooltip { transition: opacity 150ms ease, transform 150ms ease; }
+    #glossary-tooltip.hidden-tooltip { opacity: 0; pointer-events: none; transform: translateY(4px); }
+    .svg-line-teal { stroke: #185952; }
+    .svg-line-rose { stroke: #e11d48; }
+    .svg-line-amber { stroke: #d97706; }
+    .svg-label-teal { fill: #185952; }
+    .svg-label-rose { fill: #e11d48; }
+    .svg-label-amber { fill: #b45309; }
+    .svg-muted { fill: #57534e; }
+    .svg-grid { stroke: #d6d3d1; }
+    .svg-axis { stroke: #44403c; }
+    @media print { aside, header, #mobile-drawer, #reading-progress, #glossary-tooltip, .no-print { display: none !important; } body { background: #fff !important; color: #000 !important; } }
+    html.dark-mode body { background-color: #0b111e !important; color: #e2e8f0 !important; }
+    html.dark-mode header, html.dark-mode aside > div, html.dark-mode #mobile-drawer nav { background-color: #111827 !important; border-color: rgba(148,163,184,0.18) !important; }
+    html.dark-mode .bg-white { background-color: #111827 !important; border-color: rgba(148,163,184,0.18) !important; }
+    html.dark-mode .bg-stone-50, html.dark-mode .bg-stone-50\/70, html.dark-mode .bg-stone-100, html.dark-mode .bg-stone-200 { background-color: #1e293b !important; border-color: rgba(148,163,184,0.18) !important; }
+    html.dark-mode .bg-nordic-50, html.dark-mode .bg-nordic-50\/70, html.dark-mode .bg-nordic-100 { background-color: rgba(16,185,129,0.12) !important; border-color: rgba(16,185,129,0.28) !important; }
+    html.dark-mode .bg-amber-50\/70, html.dark-mode .bg-amber-50 { background-color: rgba(245,158,11,0.12) !important; border-color: rgba(245,158,11,0.3) !important; }
+    html.dark-mode .bg-rose-50\/70 { background-color: rgba(244,63,94,0.12) !important; border-color: rgba(244,63,94,0.3) !important; }
+    html.dark-mode .bg-emerald-50\/70 { background-color: rgba(16,185,129,0.15) !important; border-color: rgba(16,185,129,0.35) !important; }
+    html.dark-mode .border-emerald-500 { border-color: #10b981 !important; }
+    html.dark-mode .border-rose-400 { border-color: #fb7185 !important; }
+    html.dark-mode .h-full.bg-nordic-700, html.dark-mode #reading-progress { background-color: #10b981 !important; }
+    html.dark-mode .bg-teal-400.text-stone-900 { color: #0f172a !important; }
+    html.dark-mode .text-stone-900, html.dark-mode .text-stone-800 { color: #f1f5f9 !important; }
+    html.dark-mode .text-stone-700, html.dark-mode .text-stone-600 { color: #cbd5e1 !important; }
+    html.dark-mode .text-stone-500 { color: #94a3b8 !important; }
+    html.dark-mode .text-nordic-900, html.dark-mode .text-nordic-800, html.dark-mode .text-nordic-700, html.dark-mode .text-nordic-600 { color: #6ee7b7 !important; }
+    html.dark-mode .text-amber-900, html.dark-mode .text-amber-800 { color: #fcd34d !important; }
+    html.dark-mode .text-rose-800, html.dark-mode .text-rose-700 { color: #fda4af !important; }
+    html.dark-mode .text-emerald-700 { color: #6ee7b7 !important; }
+    html.dark-mode .border-stone-200, html.dark-mode .border-stone-300 { border-color: rgba(148,163,184,0.22) !important; }
+    html.dark-mode .border-nordic-200 { border-color: rgba(16,185,129,0.28) !important; }
+    html.dark-mode .divide-stone-200 > :not([hidden]) ~ :not([hidden]) { border-color: rgba(148,163,184,0.22) !important; }
+    html.dark-mode .hover\:bg-stone-100:hover { background-color: #334155 !important; }
+    html.dark-mode .hover\:bg-nordic-50:hover, html.dark-mode .hover\:bg-nordic-100:hover { background-color: rgba(16,185,129,0.22) !important; }
+    html.dark-mode .glossary-term { color: #5eead4; border-bottom-color: #2dd4bf; }
+    html.dark-mode .glossary-term:hover { background-color: rgba(45,212,191,0.16); color: #99f6e4; }
+    html.dark-mode .svg-line-teal { stroke: #34d399; }
+    html.dark-mode .svg-line-rose { stroke: #fb7185; }
+    html.dark-mode .svg-line-amber { stroke: #fbbf24; }
+    html.dark-mode .svg-label-teal { fill: #6ee7b7; }
+    html.dark-mode .svg-label-rose { fill: #fda4af; }
+    html.dark-mode .svg-label-amber { fill: #fcd34d; }
+    html.dark-mode svg .svg-muted { fill: #cbd5e1; }
+    html.dark-mode svg .svg-grid { stroke: rgba(148,163,184,0.25); }
+    html.dark-mode svg .svg-axis { stroke: #cbd5e1; }
+  </style>
+</head>
+<body class="antialiased selection:bg-nordic-100 selection:text-nordic-900">
+
+  <div class="fixed top-0 left-0 right-0 h-1 bg-stone-200 z-50">
+    <div id="reading-progress" class="h-full bg-nordic-600 transition-all duration-150" style="width: 0%"></div>
+  </div>
+
+  <header class="lg:hidden sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-stone-200 px-4 py-3 flex items-center justify-between">
+    <div class="flex items-center gap-3">
+      <div class="w-8 h-8 rounded-lg bg-teal-400 text-stone-900 font-bold text-xs flex items-center justify-center shrink-0">NN</div>
+      <div>
+        <span class="text-[11px] font-semibold uppercase tracking-wider text-nordic-700 block">Kapittel 8.2 · Befolkning</span>
+        <span class="font-serif font-bold text-lg text-stone-900 leading-tight block">Befolkningspolitikk</span>
+      </div>
+    </div>
+    <div class="flex items-center gap-2">
+      <button type="button" onclick="toggleClassicTheme()" aria-label="Bytt mørk/lys modus" class="theme-toggle-btn p-1.5 rounded-lg border border-stone-300 text-sm hover:bg-stone-100">🌙</button>
+      <button id="mobile-menu-btn" type="button" class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg border border-stone-300 text-sm font-medium text-stone-700 hover:bg-stone-100">Meny</button>
+    </div>
+  </header>
+
+  <div id="mobile-drawer" class="fixed inset-0 z-50 hidden lg:hidden">
+    <div id="mobile-drawer-backdrop" class="fixed inset-0 bg-stone-900/40 backdrop-blur-xs"></div>
+    <nav class="fixed top-0 left-0 bottom-0 w-72 bg-white shadow-xl p-6 overflow-y-auto">
+      <div class="flex items-center justify-between mb-6 pb-4 border-b border-stone-200">
+        <span class="font-serif font-bold text-base text-stone-900">8.2 Befolkningspolitikk</span>
+        <button id="mobile-drawer-close" type="button" class="p-1.5 rounded-md text-stone-500">✕</button>
+      </div>
+      <ul id="mobile-nav-list" class="space-y-1 text-sm"></ul>
+    </nav>
+  </div>
+
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 lg:py-12">
+    <div class="lg:grid lg:grid-cols-12 lg:gap-10">
+
+      <aside class="hidden lg:block lg:col-span-3 sticky top-5 self-start">
+        <div class="bg-white border border-stone-200/90 rounded-2xl p-4 shadow-xs">
+          <nav aria-label="Innholdsfortegnelse">
+            <ul id="desktop-nav-list" class="space-y-0.5 text-xs">
+              <li><a href="#innledning" class="nav-link block px-2.5 py-1 rounded-md text-stone-600 hover:bg-stone-100">1. For mange eller for få?</a></li>
+              <li><a href="#kina-antinatalistisk" class="nav-link block px-2.5 py-1 rounded-md text-stone-600 hover:bg-stone-100">2. Antinatalistisk politikk i Kina</a></li>
+              <li><a href="#europa-pronatalistisk" class="nav-link block px-2.5 py-1 rounded-md text-stone-600 hover:bg-stone-100">3. Pronatalistisk politikk i Europa</a></li>
+              <li><a href="#konsekvenser" class="nav-link block px-2.5 py-1 rounded-md text-stone-600 hover:bg-stone-100">4. Konsekvenser av vekst &amp; nedgang</a></li>
+              <li><a href="#aktiviteter" class="nav-link block px-2.5 py-1 rounded-md text-stone-600 hover:bg-stone-100">5. Quiz &amp; Oppgaver</a></li>
+              <li><a href="#ordliste" class="nav-link block px-2.5 py-1 rounded-md text-stone-600 hover:bg-stone-100">6. Sammendrag &amp; Ordliste</a></li>
+              <li><a href="#kilder" class="nav-link block px-2.5 py-1 rounded-md text-stone-600 hover:bg-stone-100">7. Kilder</a></li>
+            </ul>
+          </nav>
+        </div>
+      </aside>
+
+      <main class="lg:col-span-9 space-y-16">
+
+        <!-- 1. Innledning -->
+        <section id="innledning" class="scroll-mt-header space-y-8">
+          <div class="bg-white border border-stone-200 rounded-3xl p-6 sm:p-10 shadow-xs space-y-6">
+            <div class="flex flex-wrap items-center gap-2 text-xs font-medium text-nordic-700">
+              <a href="index.html" class="px-2.5 py-1 rounded-full bg-nordic-50 hover:bg-nordic-100 border border-nordic-200">← Forside</a>
+              <span class="px-2.5 py-1 rounded-full bg-nordic-50">Kapittel 8 · Del 8.2</span>
+              <span class="px-2.5 py-1 rounded-full bg-stone-100 text-stone-600">Befolkningspolitikk · Kina · Europa &amp; Norge</span>
+            </div>
+
+            <div class="space-y-4">
+              <h1 class="font-serif text-3xl sm:text-5xl font-bold text-stone-900 tracking-tight leading-[1.12]">
+                Befolkningspolitikk: For mange eller for få?
+              </h1>
+              <p class="text-lg sm:text-xl text-stone-600 leading-relaxed max-w-3xl">
+                Fødes det for mange mennesker i verden i dag, eller fødes det for få? Svaret avhenger av hvor i verden du ser – og hvordan stater bruker befolkningspolitikk for å styre fødselstallene opp eller ned.
+              </p>
+            </div>
+
+            <p class="text-stone-700 leading-relaxed">
+              Gjennom <button type="button" class="glossary-term" data-term="befolkningspolitikk">befolkningspolitikk</button> forsøker myndigheter å påvirke fruktbarheten og befolkningsutviklingen i et land. I noen land har målet vært å bremse en rask befolkningsvekst (<button type="button" class="glossary-term" data-term="antinatalistisk-politikk">antinatalistisk politikk</button>), mens land som Norge, Russland og Ungarn i dag prøver å få opp fødselstallene for å møte en voksende <button type="button" class="glossary-term" data-term="eldrebolge">eldrebølge</button> (<button type="button" class="glossary-term" data-term="pronatalistisk-politikk">pronatalistisk politikk</button>).
+            </p>
+
+            <figure class="rounded-xl overflow-hidden border border-stone-200 bg-stone-50">
+              <img src="Images/befolkningspolitikk-kontrast.jpg" alt="Illustrasjon som sammenligner antinatalistisk ettbarnspolitikk til venstre med pronatalistisk familie- og barnehagepolitikk til høyre" loading="lazy" decoding="async" class="w-full h-auto bg-stone-50" />
+              <figcaption class="p-3 text-xs text-stone-600 bg-stone-50 border-t border-stone-200">
+                <strong>To motpoler i befolkningspolitikken:</strong> Statlig begrensning av barnetall for å bremse vekst (venstre) mot velferdsordninger, barnehager og støtte som skal gjøre det lettere å få barn (høyre).
+              </figcaption>
+            </figure>
+
+            <div class="grid md:grid-cols-2 gap-4">
+              <div class="bg-nordic-50/70 border border-nordic-200 rounded-2xl p-5">
+                <h2 class="font-serif text-lg font-bold text-nordic-900 mb-2">Du skal lære</h2>
+                <ul class="space-y-1.5 text-sm text-stone-700 leading-relaxed">
+                  <li class="flex items-start gap-2"><span class="text-nordic-700 font-bold">→</span><span>Hvilke konsekvenser sterk befolkningsvekst kan ha for et samfunn.</span></li>
+                  <li class="flex items-start gap-2"><span class="text-nordic-700 font-bold">→</span><span>Hvilke konsekvenser det kan ha når det fødes få barn, og hvordan ulike land har forsøkt å styre fødselstallene.</span></li>
+                </ul>
+              </div>
+              <div class="bg-amber-50/70 border border-amber-200 rounded-2xl p-5">
+                <span class="text-xs font-bold uppercase tracking-wider text-amber-800 block mb-2">Tenk over</span>
+                <ol class="list-decimal list-inside space-y-1.5 text-sm text-stone-700 leading-relaxed">
+                  <li>Hva forbinder du med begrepet <em>eldrebølgen</em>?</li>
+                  <li>Hvilke problemer tror du kan oppstå når det fødes veldig mange barn i et land?</li>
+                </ol>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. Antinatalistisk politikk i Kina -->
+        <section id="kina-antinatalistisk" class="scroll-mt-header space-y-8">
+          <div class="border-l-4 border-nordic-600 pl-4">
+            <span class="text-xs font-semibold uppercase tracking-wider text-nordic-700">Del 1 · Å bremse befolkningsvekst</span>
+            <h2 class="font-serif text-3xl font-bold text-stone-900 mt-1">Antinatalistisk politikk i Kina</h2>
+          </div>
+
+          <div class="bg-white border border-stone-200 rounded-2xl p-6 sm:p-8 shadow-xs space-y-6">
+            <div class="grid md:grid-cols-3 gap-6 items-start">
+              <div class="md:col-span-2 space-y-4">
+                <p class="text-stone-700 leading-relaxed">
+                  Det mest kjente eksempelet på antinatalistisk politikk er Kinas <button type="button" class="glossary-term" data-term="ettbarnspolitikken">ettbarnspolitikk</button> fra 1980 til 2016. Foreldre ble sterkt oppfordret – og i mange tilfeller presset – til å begrense seg til ett barn, og i hvert fall ikke få flere enn to. Begrunnelsen handlet ikke først og fremst om matmangel slik Thomas Malthus fryktet, men om økonomi: Mange barn gir høy <button type="button" class="glossary-term" data-term="forsorgerbyrde">forsørgerbyrde</button>, slik at overskudd som ellers kunne blitt spart og investert i industri og infrastruktur, bokstavelig talt blir spist opp.
+                </p>
+                <p class="text-stone-700 leading-relaxed">
+                  Virkemidlene var også helt andre enn Malthus' anbefaling om seksuell avholdenhet. Kina satset på lett tilgang til prevensjon, <button type="button" class="glossary-term" data-term="sterilisering">sterilisering</button> og abort. Mens abort og prevensjon i de fleste land handler om kvinners rett til å bestemme over egen kropp, ble kvinners kropper i Kina underlagt statens mål om å kontrollere folketallet – og mange kvinner ble utsatt for press eller direkte tvang til sterilisering og abort, i enkelte tilfeller uten samtykke.
+                </p>
+              </div>
+              <figure class="rounded-xl overflow-hidden border border-stone-200 bg-stone-50">
+                <img src="Images/kina-ettbarnspolitikk.jpg" alt="Skilt på landsbygda i Jiangxi i Kina med slagord for familieplanlegging og ettbarnspolitikk" loading="lazy" decoding="async" class="w-full h-auto bg-stone-50" />
+                <figcaption class="p-2.5 text-xs text-stone-600 bg-stone-50 border-t border-stone-200">
+                  <strong>Familieplanlegging i Jiangxi, Kina:</strong> Offentlige skilt og kampanjer minnet innbyggerne om statens krav til barnetall. Foto: Wikimedia Commons (CC BY-SA).
+                </figcaption>
+              </figure>
+            </div>
+
+            <!-- SVG-graf: Kinas samlede fruktbarhetstall 1950–2025 -->
+            <div class="bg-stone-50 border border-stone-200 rounded-xl p-5 space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <h3 class="font-serif font-bold text-base text-stone-900">Samlet fruktbarhetstall (SFT) i Kina 1950–2025</h3>
+                <span class="text-[11px] font-medium px-2.5 py-0.5 rounded-full bg-nordic-50 text-nordic-800 border border-nordic-200">Kilder: FN WPP / Verdensbanken 2025</span>
+              </div>
+              <svg viewBox="0 0 720 250" class="w-full h-auto" role="img" aria-label="Linjediagram som viser Kinas samlede fruktbarhetstall fra 1950 til 2025, med fall under Det store spranget 1958–1961 og etter 1970">
+                <g class="svg-grid" stroke-width="1" stroke-dasharray="4,4">
+                  <line x1="60" y1="35" x2="690" y2="35" />
+                  <line x1="60" y1="80" x2="690" y2="80" />
+                  <line x1="60" y1="125" x2="690" y2="125" />
+                  <line x1="60" y1="170" x2="690" y2="170" />
+                </g>
+                <!-- Reproduksjonsnivå 2,1 (y = 215 - 30 * 2.1 = 152) -->
+                <line x1="60" y1="152" x2="690" y2="152" class="svg-line-amber" stroke-width="1.5" stroke-dasharray="5,3" />
+                <text x="688" y="146" font-size="10" font-weight="600" class="svg-label-amber" text-anchor="end">Reproduksjonsnivå (2,1)</text>
+
+                <line x1="60" y1="25" x2="60" y2="215" class="svg-axis" stroke-width="2" />
+                <line x1="60" y1="215" x2="690" y2="215" class="svg-axis" stroke-width="2" />
+                <g font-size="10.5" class="svg-muted" text-anchor="end">
+                  <text x="52" y="39">6</text>
+                  <text x="52" y="84">4,5</text>
+                  <text x="52" y="129">3</text>
+                  <text x="52" y="174">1,5</text>
+                  <text x="52" y="217">0</text>
+                </g>
+                <g font-size="10.5" class="svg-muted" text-anchor="middle">
+                  <text x="60" y="233">1950</text>
+                  <text x="144" y="233">1960</text>
+                  <text x="228" y="233">1970</text>
+                  <text x="312" y="233">1980</text>
+                  <text x="396" y="233">1990</text>
+                  <text x="480" y="233">2000</text>
+                  <text x="564" y="233">2010</text>
+                  <text x="648" y="233">2020</text>
+                  <text x="690" y="233">2025</text>
+                </g>
+                <!-- SFT-kurve Kina: ~6 i 1950-57, faller til ~3,4 i 1960 (Det store spranget), opp til ~6,3 i 1963, faller 1970-79 (~2,8), ettbarnspolitikk 1980->2016 (~1,6), faller til ~1,0 i 2024-25 -->
+                <path d="M 60 35 L 118 38 L 144 112 L 169 28 L 228 48 L 286 130 L 312 136 L 396 146 L 480 168 L 564 166 L 614 164 L 648 176 L 690 185" fill="none" class="svg-line-rose" stroke-width="3.5" />
+                <circle cx="144" cy="112" r="4.5" fill="#d97706" />
+                <text x="144" y="132" font-size="10" font-weight="700" class="svg-label-amber" text-anchor="middle">Det store spranget (1958–61)</text>
+                <line x1="312" y1="30" x2="312" y2="215" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="3,3" />
+                <text x="318" y="45" font-size="10" font-weight="700" class="svg-label-rose">Ettbarnspolitikk (1980–2016)</text>
+                <text x="688" y="176" font-size="10.5" font-weight="700" class="svg-label-rose" text-anchor="end">~1,0 (2025)</text>
+              </svg>
+              <p class="text-xs text-stone-600 leading-relaxed">
+                <strong>Legg merke til to ting i grafen:</strong> (1) Det bratte fallet rundt 1959–1961 skyldtes hungersnøden under <em>Det store spranget</em> (jf. kap. 7.2). (2) Fruktbarheten falt allerede kraftig på 1970-tallet under kampanjen <em>«senere, lengre, færre»</em> før ettbarnspolitikken startet i 1980. I dag ligger Kina rundt <strong>1,0 barn per kvinne</strong>, og folketallet krymper (~1 406 mill. i 2025) – derfor prøver myndighetene nå det motsatte: å oppmuntre han-kinesere til å få flere barn.
+              </p>
+            </div>
+
+            <div class="bg-rose-50/70 border border-rose-200 rounded-xl p-5 space-y-2">
+              <h3 class="font-serif font-bold text-base text-rose-800">Tvangspolitikk mot minoriteter i Xinjiang</h3>
+              <p class="text-sm text-stone-700 leading-relaxed">
+                Selv om Kina har gått bort fra antinatalistisk politikk nasjonalt, ble politikken snudd opp ned fra 2015 for etniske minoriteter. Tidligere var minoriteter unntatt fra ettbarnspolitikken, men i regionen <strong>Xinjiang</strong> (der <button type="button" class="glossary-term" data-term="uighurer">uighurer</button>, kasakher og andre muslimske minoriteter bor) er fødselskontrollen kraftig skjerpet. Rapporter dokumenterer tvangssterilisering, tvungne spiralinnsettinger og at foreldre med tre eller flere barn plasseres i arbeids- og omskoleringsleire. Her handler kontrollen ikke lenger om overbefolkning eller økonomi, men om statens frykt for islamistiske bevegelser og ønske om politisk og territoriell kontroll.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <!-- 3. Pronatalistisk politikk i Europa -->
+        <section id="europa-pronatalistisk" class="scroll-mt-header space-y-8">
+          <div class="border-l-4 border-nordic-600 pl-4">
+            <span class="text-xs font-semibold uppercase tracking-wider text-nordic-700">Del 2 · Å øke fødselstallene</span>
+            <h2 class="font-serif text-3xl font-bold text-stone-900 mt-1">Pronatalistisk politikk i Europa og Norge</h2>
+          </div>
+
+          <div class="bg-white border border-stone-200 rounded-2xl p-6 sm:p-8 shadow-xs space-y-6">
+            <p class="text-stone-700 leading-relaxed">
+              Mens Kina lenge bremset fødslene, står hele Europa overfor en aldrende befolkning. Utfordringen er størst i tidligere kommuniststyrte land i Øst- og Sentral-Europa, som har vært i fase 5 i over tre tiår med synkende folketall. Norge og de fleste vesteuropeiske land har derimot fortsatt svak vekst – hovedsakelig fordi befolkningen ennå ikke er fullt så gammel, og fordi innvandring øker andelen i barnefødende alder.
+            </p>
+
+            <!-- Oppdatert tabell: Øst-Europa vs Norge 1993 vs 2025 -->
+            <div class="space-y-2">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <h3 class="font-serif font-bold text-lg text-stone-900">Befolkningsutvikling i utvalgte europeiske land (1993 vs. 2025)</h3>
+                <span class="text-[11px] font-medium px-2.5 py-0.5 rounded-full bg-nordic-50 text-nordic-800 border border-nordic-200">Kilder: Verdensbanken / Eurostat / FN WPP 2025</span>
+              </div>
+              <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                  <thead>
+                    <tr class="border-b border-stone-300 bg-stone-50">
+                      <th class="p-2.5 font-semibold text-stone-900">Land</th>
+                      <th class="p-2.5 font-semibold text-stone-900">Folketall 1993 (mill.)</th>
+                      <th class="p-2.5 font-semibold text-stone-900">Folketall 2025 (mill.)</th>
+                      <th class="p-2.5 font-semibold text-stone-900">Fruktbarhetstall (2024–25)</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-stone-200 text-stone-700">
+                    <tr><td class="p-2.5 font-medium text-stone-900">Russland</td><td class="p-2.5">148,5</td><td class="p-2.5">143,5</td><td class="p-2.5">~1,41</td></tr>
+                    <tr><td class="p-2.5 font-medium text-stone-900">Ukraina</td><td class="p-2.5">52,2</td><td class="p-2.5">~37,5–39,0*</td><td class="p-2.5">~0,9–1,0</td></tr>
+                    <tr><td class="p-2.5 font-medium text-stone-900">Polen</td><td class="p-2.5">38,5</td><td class="p-2.5">36,4</td><td class="p-2.5">~1,14</td></tr>
+                    <tr><td class="p-2.5 font-medium text-stone-900">Romania</td><td class="p-2.5">22,8</td><td class="p-2.5">19,0</td><td class="p-2.5">~1,39</td></tr>
+                    <tr><td class="p-2.5 font-medium text-stone-900">Ungarn</td><td class="p-2.5">10,4</td><td class="p-2.5">9,5</td><td class="p-2.5">~1,41</td></tr>
+                    <tr><td class="p-2.5 font-medium text-stone-900">Tsjekkia</td><td class="p-2.5">10,3</td><td class="p-2.5">10,9</td><td class="p-2.5">~1,36</td></tr>
+                    <tr><td class="p-2.5 font-medium text-stone-900">Belarus</td><td class="p-2.5">10,2</td><td class="p-2.5">9,1</td><td class="p-2.5">~1,35</td></tr>
+                    <tr><td class="p-2.5 font-medium text-stone-900">Bulgaria</td><td class="p-2.5">8,5</td><td class="p-2.5">6,4</td><td class="p-2.5">~1,72</td></tr>
+                    <tr class="bg-nordic-50/70"><td class="p-2.5 font-medium text-nordic-900">Norge</td><td class="p-2.5">4,3</td><td class="p-2.5 font-semibold">5,6</td><td class="p-2.5 font-semibold">1,48</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <p class="text-[11px] text-stone-500">*Ukrainas faktiske folketall innenfor kontrollerte områder er kraftig redusert etter fullskalakrigen fra 2022 på grunn av flyktningstrømmer og tapstall.</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-6 items-start pt-2">
+              <div class="md:col-span-2 space-y-4">
+                <h3 class="font-serif text-xl font-bold text-stone-900">Hvorfor sank fødslene ulikt i Øst og Vest?</h3>
+                <p class="text-stone-700 leading-relaxed text-sm sm:text-base">
+                  Under den kalde krigen hadde Norge høyere fruktbarhet enn Østblokken fram til 1970-tallet fordi «husmoridealet» sto sterkt i Vesten, mens kommuniststatene la vekt på at kvinner skulle ut i arbeidslivet (og tilbød gratis barnehager). Fra 1975 til 1987 snudde det: Norske kvinner gikk for alvor ut i jobb, men barnehageplass var dyrt og mangelvare – dermed falt fruktbarheten i Norge under 2, mens Russland, Tsjekkia og Ungarn lå rundt 2.
+                </p>
+                <p class="text-stone-700 leading-relaxed text-sm sm:text-base">
+                  Etter 1989 ble <button type="button" class="glossary-term" data-term="planokonomi">planøkonomien</button> i Øst-Europa erstattet av <button type="button" class="glossary-term" data-term="markedsokonomi">markedsøkonomi</button>. Økonomisk krise og usikkerhet gjorde at mange utsatte å få barn, og fruktbarheten stupte (i Ungarn helt ned til 1,3 i 2009). I Norge gjorde derimot utbygging av barnehager, lovfestet rett til plass, makspris og utvidet foreldrepermisjon på 2000-tallet at fruktbarheten steg til nesten 2 i 2009, før den igjen har sunket til <strong>1,48 i 2025</strong> (SSB).
+                </p>
+              </div>
+              <figure class="rounded-xl overflow-hidden border border-stone-200 bg-stone-50">
+                <img src="Images/norge-barnehage.jpg" alt="Norsk barnehagebygg i Oslo som symboliserer familiepolitikk og barnehagedekning" loading="lazy" decoding="async" class="w-full h-auto bg-stone-50" />
+                <figcaption class="p-2.5 text-xs text-stone-600 bg-stone-50 border-t border-stone-200">
+                  <strong>Velferdsstatens barnehager:</strong> Lovfestet rett til barnehage og makspris har gjort det lettere å kombinere jobb og barn i Norge. Foto: Wikimedia Commons (CC BY-SA).
+                </figcaption>
+              </figure>
+            </div>
+
+            <!-- SVG-graf: Norge vs Russland vs Ungarn -->
+            <div class="bg-stone-50 border border-stone-200 rounded-xl p-5 space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <h3 class="font-serif font-bold text-base text-stone-900">Samlet fruktbarhetstall: Norge, Russland og Ungarn (1965–2025)</h3>
+                <div class="flex flex-wrap gap-3 text-[11px] font-semibold">
+                  <span class="text-nordic-800">― Norge</span>
+                  <span class="text-rose-700">― Russland</span>
+                  <span class="text-amber-800">--- Ungarn</span>
+                </div>
+              </div>
+              <svg viewBox="0 0 720 220" class="w-full h-auto" role="img" aria-label="Sammenligning av fruktbarhetstall i Norge, Russland og Ungarn fra 1965 til 2025">
+                <g class="svg-grid" stroke-width="1" stroke-dasharray="4,4">
+                  <line x1="60" y1="35" x2="690" y2="35" />
+                  <line x1="60" y1="85" x2="690" y2="85" />
+                  <line x1="60" y1="135" x2="690" y2="135" />
+                </g>
+                <line x1="60" y1="80" x2="690" y2="80" stroke="#94a3b8" stroke-width="1.4" stroke-dasharray="4,4" />
+                <text x="688" y="74" font-size="9.5" font-weight="600" class="svg-muted" text-anchor="end">2,1 (stabilt folketall)</text>
+                <line x1="60" y1="25" x2="60" y2="185" class="svg-axis" stroke-width="2" />
+                <line x1="60" y1="185" x2="690" y2="185" class="svg-axis" stroke-width="2" />
+                <g font-size="10.5" class="svg-muted" text-anchor="end">
+                  <text x="52" y="39">3,0</text>
+                  <text x="52" y="89">2,0</text>
+                  <text x="52" y="139">1,0</text>
+                  <text x="52" y="187">0</text>
+                </g>
+                <g font-size="10.5" class="svg-muted" text-anchor="middle">
+                  <text x="60" y="203">1965</text>
+                  <text x="165" y="203">1975</text>
+                  <text x="270" y="203">1985</text>
+                  <text x="375" y="203">1995</text>
+                  <text x="480" y="203">2005</text>
+                  <text x="585" y="203">2015</text>
+                  <text x="690" y="203">2025</text>
+                </g>
+                <!-- Norge (teal) -->
+                <path d="M 60 40 L 165 86 L 270 101 L 375 91 L 480 93 L 522 86 L 585 99 L 690 111" fill="none" class="svg-line-teal" stroke-width="3" />
+                <!-- Russland (rose) -->
+                <path d="M 60 80 L 165 85 L 270 82 L 375 118 L 480 120 L 585 97 L 690 114" fill="none" class="svg-line-rose" stroke-width="2.5" />
+                <!-- Ungarn (amber stiplet, inkl. bunnpunkt ~1,26 rundt 2009–2011) -->
+                <path d="M 60 94 L 165 66 L 270 93 L 375 106 L 480 120 L 522 122 L 585 112 L 690 115" fill="none" class="svg-line-amber" stroke-width="2.5" stroke-dasharray="6,3" />
+                <text x="688" y="102" font-size="10" font-weight="700" class="svg-label-teal" text-anchor="end">Norge (1,48)</text>
+                <text x="688" y="131" font-size="10" font-weight="700" class="svg-label-rose" text-anchor="end">Russland (~1,41)</text>
+                <text x="522" y="140" font-size="9.5" font-weight="700" class="svg-label-amber" text-anchor="middle">Ungarn (~1,3 i 2009 → 1,41)</text>
+              </svg>
+            </div>
+
+            <div class="space-y-3">
+              <h3 class="font-serif text-xl font-bold text-stone-900">Kontantpremier, etableringslån og Erna Solbergs nyttårstale</h3>
+              <p class="text-stone-700 leading-relaxed text-sm sm:text-base">
+                For å snu nedgangen har flere østeuropeiske land innført sterke økonomiske insentiver. <strong>Russland</strong> innførte i 2007 en kontantpremie («morskapital») på 250 000 rubler (rundt 60 000 kroner etter datidens kurs, tilsvarende rundt halvannen vanlig russisk årslønn) for familier som får to eller flere barn – og fra 2020 gis støtten allerede fra første barn. <strong>Ungarn</strong> gir gifte par statlige etableringslån som blir gjort om til gave hvis de får to eller flere barn, samt livslangt fritak fra inntektsskatt for mødre med flere barn (opprinnelig fire+, nylig utvidet). Likevel ligger fruktbarheten i både Russland og Ungarn fortsatt rundt 1,4 – og fordi Ungarn samtidig blokkerer ikke-europeisk innvandring, fortsetter folketallet å synke.
+              </p>
+              <div class="bg-nordic-50/70 border border-nordic-200 rounded-xl p-4 space-y-1.5">
+                <span class="text-xs font-bold uppercase tracking-wider text-nordic-800 block">Norsk case: Erna Solbergs nyttårstale (2019)</span>
+                <p class="text-xs sm:text-sm text-stone-700 leading-relaxed">
+                  I nyttårstalen 1. januar 2019 vakte daværende statsminister Erna Solberg oppsikt ved å oppfordre nordmenn direkte til å få flere barn for å sikre framtidens velferdsstat: <em>«Norge trenger flere barn!»</em> Det er et tydelig eksempel på pronatalistisk retorikk i et fase 4-land som prøver å unngå eldrebølgens press på arbeidskraft og pensjoner.
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 4. Konsekvenser av vekst & nedgang -->
+        <section id="konsekvenser" class="scroll-mt-header space-y-8">
+          <div class="border-l-4 border-nordic-600 pl-4">
+            <span class="text-xs font-semibold uppercase tracking-wider text-nordic-700">Del 3 · Analyse</span>
+            <h2 class="font-serif text-3xl font-bold text-stone-900 mt-1">Konsekvenser av befolkningsvekst og befolkningsnedgang</h2>
+          </div>
+
+          <div class="bg-white border border-stone-200 rounded-2xl p-6 sm:p-8 shadow-xs space-y-5">
+            <p class="text-stone-700 leading-relaxed">
+              Enten et land opplever rask befolkningsvekst eller langvarig lav fruktbarhet, gir det både muligheter og utfordringer:
+            </p>
+            <div class="grid md:grid-cols-2 gap-5">
+              <div class="border border-stone-200 rounded-xl p-5 bg-stone-50/70 space-y-2.5">
+                <h3 class="font-serif font-bold text-lg text-nordic-900">Når fruktbarhetstallet er under 2 (som i Norge)</h3>
+                <p class="text-xs font-semibold uppercase tracking-wider text-emerald-700">Mulige positive konsekvenser</p>
+                <ul class="list-disc list-inside text-xs sm:text-sm text-stone-700 space-y-1">
+                  <li>Mindre press på naturarealer, boligmarked, infrastruktur og klimagassutslipp på lang sikt.</li>
+                  <li>Mer ressurser og oppfølging per barn i skole og helsevesen.</li>
+                </ul>
+                <p class="text-xs font-semibold uppercase tracking-wider text-rose-700 pt-1">Mulige negative konsekvenser</p>
+                <ul class="list-disc list-inside text-xs sm:text-sm text-stone-700 space-y-1">
+                  <li>Sterk eldrebølge: flere pensjonister per yrkesaktiv øker skatte- og omsorgsbyrden.</li>
+                  <li>Mangel på arbeidskraft (særlig i helse, skole og distrikter) og fare for fraflytting/nedlegging i små kommuner.</li>
+                </ul>
+              </div>
+              <div class="border border-stone-200 rounded-xl p-5 bg-stone-50/70 space-y-2.5">
+                <h3 class="font-serif font-bold text-lg text-nordic-900">Når landet får større befolkningsvekst</h3>
+                <p class="text-xs font-semibold uppercase tracking-wider text-emerald-700">Mulige positive konsekvenser</p>
+                <ul class="list-disc list-inside text-xs sm:text-sm text-stone-700 space-y-1">
+                  <li>Flere unge i arbeidsfør alder som kan bære velferdsstaten, pensjoner og verdiskaping.</li>
+                  <li>Større hjemmemarked, mer innovasjon og levende lokalsamfunn med nok elever til skoler og fritidstilbud.</li>
+                </ul>
+                <p class="text-xs font-semibold uppercase tracking-wider text-rose-700 pt-1">Mulige negative konsekvenser</p>
+                <ul class="list-disc list-inside text-xs sm:text-sm text-stone-700 space-y-1">
+                  <li>Økt press på boligpriser, trafikk, kollektivtransport, skoler og grøntarealer i byene.</li>
+                  <li>Høyere samlet forbruk og klimagassutslipp i høyinntektsland (eller høy ungdomsarbeidsledighet i fattigere land hvis jobbskapingen ikke holder følge).</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 5. Quiz & Oppgaver -->
+        <section id="aktiviteter" class="scroll-mt-header space-y-8">
+          <div class="border-l-4 border-nordic-600 pl-4">
+            <span class="text-xs font-semibold uppercase tracking-wider text-nordic-700">Del 4 · Aktiviteter</span>
+            <h2 class="font-serif text-3xl font-bold text-stone-900 mt-1">Test deg selv og reflekter</h2>
+          </div>
+
+          <div class="bg-white border border-stone-200 rounded-2xl p-6 sm:p-8 shadow-xs space-y-6">
+            <h3 class="font-serif text-xl font-bold text-stone-900">Kunnskapssjekk</h3>
+            <div id="quiz-container" class="space-y-5"></div>
+          </div>
+
+          <div class="bg-white border border-stone-200 rounded-2xl p-6 sm:p-8 shadow-xs space-y-4">
+            <h3 class="font-serif text-xl font-bold text-stone-900">Reflekter og diskuter</h3>
+            <p class="text-sm text-stone-600">Beskriv med egne ord:</p>
+            <ol class="list-decimal list-inside space-y-2.5 text-sm text-stone-700 leading-relaxed">
+              <li>Hvilke konsekvenser (både positive og negative) kan oppstå dersom fruktbarhetstallet i Norge fortsetter å være under 2?</li>
+              <li>Hvilke konsekvenser (både positive og negative) kan oppstå dersom Norge får en større befolkningsvekst?</li>
+            </ol>
+          </div>
+        </section>
+
+        <!-- 6. Sammendrag & Ordliste -->
+        <section id="ordliste" class="scroll-mt-header space-y-6">
+          <div class="border-l-4 border-nordic-600 pl-4">
+            <span class="text-xs font-semibold uppercase tracking-wider text-nordic-700">Del 5 · Oppsummering</span>
+            <h2 class="font-serif text-3xl font-bold text-stone-900 mt-1">Sammendrag og ordliste</h2>
+          </div>
+
+          <div class="bg-white border border-stone-200 rounded-2xl p-6 sm:p-8 shadow-xs space-y-3">
+            <h3 class="font-serif text-xl font-bold text-stone-900">Kort oppsummert</h3>
+            <ul class="space-y-2 text-sm text-stone-700 leading-relaxed">
+              <li class="flex items-start gap-2.5"><span class="text-nordic-600 font-bold">✓</span><span><strong>Kinas ettbarnspolitikk (1980–2016):</strong> Innført for å unngå høy forsørgerbyrde, ofte med tvang. I dag er fruktbarheten ~1,0 og folketallet krymper, men kontrollen videreføres mot minoriteter som uighurene i Xinjiang.</span></li>
+              <li class="flex items-start gap-2.5"><span class="text-nordic-600 font-bold">✓</span><span><strong>Øst- vs. Vest-Europa:</strong> Østblokken fikk lav fruktbarhet etter overgangen til markedsøkonomi i 1989 og har krympet i over 30 år. Norges barnehagereformer på 2000-tallet løftet fødselstallene midlertidig før fallet til 1,48 (2025).</span></li>
+              <li class="flex items-start gap-2.5"><span class="text-nordic-600 font-bold">✓</span><span><strong>Pronatalistisk politikk i dag:</strong> Økonomiske bonuser i Russland og Ungarn har ikke fått fruktbarheten opp over 2,1 – innvandring er hovedgrunnen til at Norge fortsatt vokser.</span></li>
+            </ul>
+          </div>
+
+          <div>
+            <h3 class="font-serif text-2xl font-bold text-stone-900 mb-4">Viktige begreper (Ordliste)</h3>
+            <div id="glossary-grid" class="grid sm:grid-cols-2 gap-4"></div>
+          </div>
+        </section>
+
+        <!-- 7. Kilder -->
+        <section id="kilder" class="scroll-mt-header pb-16 space-y-6">
+          <div class="no-print bg-white border border-stone-200 rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex flex-wrap items-center gap-2">
+              <a href="demografi.html" class="px-3 py-1.5 rounded-lg bg-nordic-50 hover:bg-nordic-100 border border-nordic-200 text-xs font-semibold text-nordic-800">← 8.1 Demografi</a>
+              <span class="px-3 py-1.5 rounded-lg bg-nordic-100 text-xs font-semibold text-nordic-900">8.2 Befolkningspolitikk</span>
+              <a href="index.html" class="px-3 py-1.5 rounded-lg bg-nordic-50 hover:bg-nordic-100 border border-nordic-200 text-xs font-semibold text-nordic-800">Forside →</a>
+            </div>
+            <button type="button" onclick="window.print()" class="px-3.5 py-1.5 rounded-lg bg-nordic-700 hover:bg-nordic-800 text-xs font-semibold text-white">📄 Last ned som PDF</button>
+          </div>
+          <div class="bg-stone-100 border border-stone-200 rounded-2xl p-6 text-xs text-stone-600 space-y-1.5">
+            <h2 class="font-serif text-xl font-bold text-stone-900 mb-2">Kilder</h2>
+            <ul class="list-disc list-inside space-y-1">
+              <li>Statistisk sentralbyrå (SSB, 2025/2026) – <em>Fødte, døde og samlet fruktbarhetstall</em> (Norge: SFT 1,48 og ca. 5,6 mill. innbyggere i 2025).</li>
+              <li>Verdensbanken, Eurostat &amp; FN (UN World Population Prospects 2024–2025) – Folketall og fruktbarhetstall for Kina (~1,0 / ~1 406 mill.) og Europa (Russland, Ukraina, Polen, Romania, Ungarn, Tsjekkia, Belarus, Bulgaria).</li>
+              <li>Solberg, Erna (2019) – Statsministerens nyttårstale 1. januar 2019 (om behovet for flere barn i Norge).</li>
+              <li>Cappelen Damm – <em>Samfunnsgeografi</em>: fagstoff om antinatalistisk politikk i Kina, Xinjiang og pronatalistisk politikk i Europa.</li>
+              <li>Bilder &amp; illustrasjoner: Wikimedia Commons (Jiangxi familieplanlegging, Munkenga barnehage Oslo – CC BY-SA) og egenprodusert illustrasjon og SVG-grafer.</li>
+            </ul>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <div id="glossary-tooltip" role="tooltip" class="hidden-tooltip fixed z-50 max-w-xs bg-stone-900 text-stone-100 text-xs rounded-xl p-3.5 shadow-xl border border-stone-700">
+    <div class="flex items-start justify-between gap-2 mb-1">
+      <strong id="tooltip-title" class="text-emerald-300 font-semibold"></strong>
+      <button type="button" id="tooltip-close" aria-label="Lukk begrep" class="text-stone-400 hover:text-white leading-none">✕</button>
+    </div>
+    <p id="tooltip-body" class="text-stone-200 leading-relaxed"></p>
+  </div>
+
+  <script>
+    const GLOSSARY = {
+      'befolkningspolitikk': { title: 'Befolkningspolitikk', definition: 'Offentlige tiltak og lover som har som mål å påvirke fruktbarheten, dødeligheten eller flyttestrømmene i et land.' },
+      'antinatalistisk-politikk': { title: 'Antinatalistisk politikk', definition: 'Politikk som retter seg mot å redusere antall fødsler, f.eks. gjennom familieplanlegging, prevensjon eller begrensninger på barnetall.' },
+      'pronatalistisk-politikk': { title: 'Pronatalistisk politikk', definition: 'Politikk som skal stimulere til flere barnefødsler gjennom f.eks. barnehager, foreldrepermisjon, kontantstøtte eller skattelette.' },
+      'eldrebolge': { title: 'Eldrebølge', definition: 'At andelen innbyggere over pensjonsalder øker kraftig sammenlignet med andelen i arbeidsfør alder.' },
+      'ettbarnspolitikken': { title: 'Ettbarnspolitikken (1980–2016)', definition: 'Kinas statlige befolkningspolitikk der par ble pålagt eller sterkt presset til bare å få ett barn (eller maks to) for å dempe forsørgerbyrden.' },
+      'forsorgerbyrde': { title: 'Forsørgerbyrde', definition: 'Forholdet mellom hvor mange som må forsørges (barn eller eldre) og hvor mange som er i arbeidsfør alder.' },
+      'sterilisering': { title: 'Sterilisering', definition: 'Medisinsk inngrep som gjør en person varig ute av stand til å få barn; ble i Kina ofte brukt som virkemiddel i ettbarnspolitikken.' },
+      'uighurer': { title: 'Uighurer', definition: 'Tyrkisktalende, overveiende muslimsk folkegruppe i Xinjiang-regionen vest i Kina, som har vært utsatt for streng fødselskontroll og interneringsleire.' },
+      'planokonomi': { title: 'Planøkonomi', definition: 'Økonomisk system der staten eier bedriftene og planlegger hva som skal produseres og til hvilken pris (som i Sovjetunionen og Østblokken før 1989).' },
+      'markedsokonomi': { title: 'Markedsøkonomi', definition: 'Økonomisk system der tilbud, etterspørsel og privat eierskap styrer produksjon og priser.' }
+    };
+    const gg = document.getElementById('glossary-grid');
+    Object.values(GLOSSARY).forEach(item => {
+      const c = document.createElement('div'); c.className = 'bg-white border border-stone-200 rounded-xl p-5 shadow-xs';
+      c.innerHTML = `<dt class="font-serif font-bold text-lg text-nordic-800 mb-1.5">${item.title}</dt><dd class="text-sm text-stone-700 leading-relaxed">${item.definition}</dd>`;
+      gg.appendChild(c);
+    });
+    const tooltip = document.getElementById('glossary-tooltip'), tt = document.getElementById('tooltip-title'), tb = document.getElementById('tooltip-body');
+    function showTooltip(btn) {
+      const d = GLOSSARY[btn.dataset.term]; if (!d) return;
+      tt.textContent = d.title; tb.textContent = d.definition; tooltip.classList.remove('hidden-tooltip');
+      const r = btn.getBoundingClientRect(), tr = tooltip.getBoundingClientRect();
+      let top = r.bottom + 8, left = Math.min(Math.max(12, r.left), window.innerWidth - tr.width - 12);
+      if (top + tr.height > window.innerHeight - 12) top = r.top - tr.height - 8;
+      tooltip.style.top = `${top}px`; tooltip.style.left = `${left}px`;
+    }
+    document.querySelectorAll('.glossary-term').forEach(b => b.addEventListener('click', e => { e.stopPropagation(); showTooltip(b); }));
+    document.getElementById('tooltip-close').addEventListener('click', () => tooltip.classList.add('hidden-tooltip'));
+    document.addEventListener('click', e => { if (!tooltip.contains(e.target) && !e.target.classList.contains('glossary-term')) tooltip.classList.add('hidden-tooltip'); });
+
+    const QUIZ = [
+      {
+        q: '1. Hva var hovedbegrunnelsen for at Kina innførte ettbarnspolitikken i 1980?',
+        options: [
+          'Frykt for at landet skulle gå tomt for mat innen 1990',
+          'At mange barn ga høy forsørgerbyrde, slik at overskudd som kunne investeres i økonomisk vekst ble «spist opp»',
+          'At befolkningen allerede var i fase 5 med høy eldrebølge'
+        ],
+        correct: 1,
+        feedback: 'Riktig! Myndighetene ville senke forsørgerbyrden for å frigjøre kapital til investeringer og industrialisering.'
+      },
+      {
+        q: '2. Hvordan har Kinas befolkningspolitikk endret seg etter 2015–2016?',
+        options: [
+          'Den er helt avskaffet for alle grupper i hele Kina',
+          'Ettbarnspolitikken er avviklet nasjonalt fordi fruktbarheten har falt til ~1,0, men streng fødselskontroll fortsetter mot minoriteter som uighurene i Xinjiang',
+          'Kina har innført ny ettbarnspolitikk bare i Beijing og Shanghai'
+        ],
+        correct: 1,
+        feedback: 'Riktig! Nasjonalt prøver Kina nå å få opp fødselstallene, mens politisk kontroll over minoriteter i Xinjiang har ført til strengere begrensninger der.'
+      },
+      {
+        q: '3. Hvorfor falt fruktbarheten i Øst-Europa kraftig etter 1989?',
+        options: [
+          'Overgangen fra planøkonomi til markedsøkonomi ga økonomisk krise og usikkerhet, slik at mange utsatte å få barn',
+          'Fordi alle østeuropeiske land innførte ettbarnspolitikk',
+          'Fordi levestandarden ble mye høyere over natta'
+        ],
+        correct: 0,
+        feedback: 'Riktig! Økonomisk usikkerhet og bortfall av trygge velferdsordninger etter 1989 førte til kraftig fall i fødselstallene.'
+      },
+      {
+        q: '4. Hvorfor har ikke Norges folketall begynt å synke ennå, selv om fruktbarheten (1,48) ligger under 2,1?',
+        options: [
+          'Fordi forventet levealder synker hvert år',
+          'Fordi store etterkrigs-/1970-kull ennå ikke har falt fra, og fordi innvandring øker andelen i barnefødende alder',
+          'Fordi alle nordmenn i distriktene får minst fire barn'
+        ],
+        correct: 1,
+        feedback: 'Riktig! Innvandring og alderssammensetningen gjør at Norge fortsatt har svak befolkningsvekst.'
+      }
+    ];
+    const qc = document.getElementById('quiz-container');
+    QUIZ.forEach(item => {
+      const wrap = document.createElement('div'); wrap.className = 'border border-stone-200 rounded-xl p-4 space-y-3 bg-stone-50/70';
+      wrap.innerHTML = `<p class="font-semibold text-sm text-stone-900">${item.q}</p>`;
+      const opts = document.createElement('div'); opts.className = 'space-y-2';
+      const fb = document.createElement('p'); fb.className = 'text-xs hidden pt-1 font-medium';
+      item.options.forEach((opt, i) => {
+        const btn = document.createElement('button'); btn.type = 'button';
+        btn.className = 'w-full text-left px-3.5 py-2 rounded-lg border border-stone-200 bg-white hover:bg-nordic-50 text-xs sm:text-sm text-stone-800 transition-colors';
+        btn.textContent = opt;
+        btn.addEventListener('click', () => {
+          opts.querySelectorAll('button').forEach((b, bi) => { b.disabled = true; b.classList.remove('bg-white', 'hover:bg-nordic-50'); if (bi === item.correct) b.classList.add('border-emerald-500', 'bg-emerald-50/70', 'font-semibold'); else if (bi === i) b.classList.add('border-rose-400', 'bg-rose-50/70'); });
+          fb.textContent = i === item.correct ? item.feedback : 'Ikke helt – se det grønne alternativet over.';
+          fb.classList.remove('hidden'); fb.classList.add(i === item.correct ? 'text-emerald-700' : 'text-rose-700');
+        });
+        opts.appendChild(btn);
+      });
+      wrap.appendChild(opts); wrap.appendChild(fb); qc.appendChild(wrap);
+    });
+
+    document.getElementById('mobile-nav-list').innerHTML = document.getElementById('desktop-nav-list').innerHTML;
+    const md = document.getElementById('mobile-drawer');
+    document.getElementById('mobile-menu-btn').addEventListener('click', () => md.classList.remove('hidden'));
+    document.getElementById('mobile-drawer-close').addEventListener('click', () => md.classList.add('hidden'));
+    document.getElementById('mobile-drawer-backdrop').addEventListener('click', () => md.classList.add('hidden'));
+    function applyClassicTheme(d) { document.documentElement.classList.toggle('dark-mode', d); document.querySelectorAll('.theme-toggle-btn').forEach(b => b.textContent = d ? '☀️' : '🌙'); }
+    function toggleClassicTheme() { const n = !document.documentElement.classList.contains('dark-mode'); localStorage.setItem('samfgeo_classic_dark', n ? '1' : '0'); applyClassicTheme(n); }
+    if (localStorage.getItem('samfgeo_classic_dark') === '1') applyClassicTheme(true);
+  </script>
+  <script src="nav.js"></script>
+</body>
+</html>
