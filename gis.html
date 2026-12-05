@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="nb" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>10.3 GIS: Digitale kartlag, koordinater og geografiske analyser — Samfunnsgeografi</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            nordic: {
+              50: '#f0f7f7',
+              100: '#d9ecec',
+              200: '#b7d9d9',
+              300: '#87bebe',
+              400: '#529b9c',
+              500: '#357f81',
+              600: '#2b6669',
+              700: '#275356',
+              800: '#244547',
+              900: '#213a3c',
+            },
+            slatewarm: '#fafaf8',
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            serif: ['Source Serif 4', 'Georgia', 'serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet">
+  <style>
+    body { background-color: #fafaf8; color: #1c1917; font-family: 'Inter', system-ui, sans-serif; }
+    .prose-serif, .font-serif { font-family: 'Source Serif 4', Georgia, serif; }
+    .glossary-term {
+      border-bottom: 1.5px dotted #357f81;
+      color: #275356;
+      font-weight: 500;
+      cursor: help;
+      transition: background-color 0.15s ease;
+    }
+    .glossary-term:hover { background-color: #d9ecec; border-radius: 2px; }
+    #glossary-tooltip {
+      transition: opacity 0.15s ease, transform 0.15s ease;
+    }
+    .nav-link.active {
+      background-color: #d9ecec;
+      color: #213a3c;
+      font-weight: 600;
+    }
+
+    /* Dark-mode SVG semantics */
+    .svg-line-teal { stroke: #0f766e; }
+    .svg-line-amber { stroke: #d97706; }
+    .svg-line-slate { stroke: #475569; }
+    .svg-label-teal { fill: #0f766e; }
+    .svg-label-amber { fill: #b45309; }
+    .svg-label-slate { fill: #334155; }
+    .svg-muted { fill: #57534e; }
+    .svg-axis { stroke: #78716c; }
+    .svg-grid { stroke: #e7e5e4; }
+    .svg-box-teal { fill: #f0f7f7; stroke: #0f766e; }
+    .svg-box-amber { fill: #fffbeb; stroke: #d97706; }
+    .svg-box-slate { fill: #f8fafc; stroke: #64748b; }
+
+    @media print { aside, header, #mobile-drawer, #reading-progress, #glossary-tooltip, .no-print { display: none !important; } body { background: #fff !important; color: #000 !important; } }
+
+    html.dark-mode body { background-color: #0b111e !important; color: #e2e8f0 !important; }
+    html.dark-mode header, html.dark-mode aside > div, html.dark-mode #mobile-drawer nav { background-color: #111827 !important; border-color: rgba(148,163,184,0.18) !important; }
+    html.dark-mode .bg-white { background-color: #111827 !important; border-color: rgba(148,163,184,0.18) !important; }
+    html.dark-mode .bg-stone-50, html.dark-mode .bg-stone-100, html.dark-mode .bg-stone-200 { background-color: #1e293b !important; border-color: rgba(148,163,184,0.18) !important; }
+    html.dark-mode .bg-nordic-50, html.dark-mode .bg-nordic-100 { background-color: rgba(16,185,129,0.12) !important; border-color: rgba(16,185,129,0.28) !important; }
+    html.dark-mode .bg-amber-50\/70, html.dark-mode .bg-amber-50 { background-color: rgba(245,158,11,0.12) !important; border-color: rgba(245,158,11,0.3) !important; }
+    html.dark-mode .bg-rose-50\/70, html.dark-mode .bg-rose-50 { background-color: rgba(136,19,55,0.35) !important; border-color: rgba(244,63,94,0.3) !important; }
+    html.dark-mode .text-stone-900, html.dark-mode .text-stone-800 { color: #f1f5f9 !important; }
+    html.dark-mode .text-stone-700, html.dark-mode .text-stone-600 { color: #cbd5e1 !important; }
+    html.dark-mode .text-stone-500 { color: #94a3b8 !important; }
+    html.dark-mode .text-nordic-900, html.dark-mode .text-nordic-800, html.dark-mode .text-nordic-700, html.dark-mode .text-nordic-600 { color: #6ee7b7 !important; }
+    html.dark-mode .text-amber-900, html.dark-mode .text-amber-700 { color: #fcd34d !important; }
+    html.dark-mode .text-rose-900, html.dark-mode .text-rose-800 { color: #fecdd3 !important; }
+    html.dark-mode .border-stone-200, html.dark-mode .border-stone-300 { border-color: rgba(148,163,184,0.22) !important; }
+    html.dark-mode .border-nordic-200 { border-color: rgba(16,185,129,0.28) !important; }
+    html.dark-mode .hover\:bg-stone-100:hover { background-color: #334155 !important; }
+    html.dark-mode .hover\:bg-nordic-50:hover, html.dark-mode .hover\:bg-nordic-100:hover { background-color: rgba(16,185,129,0.22) !important; }
+    html.dark-mode .glossary-term { color: #5eead4; border-bottom-color: #2dd4bf; }
+    html.dark-mode .glossary-term:hover { background-color: rgba(45,212,191,0.16); color: #99f6e4; }
+    html.dark-mode #reading-progress { background-color: #10b981 !important; }
+
+    html.dark-mode .svg-line-teal { stroke: #5eead4; }
+    html.dark-mode .svg-line-amber { stroke: #fbbf24; }
+    html.dark-mode .svg-line-slate { stroke: #cbd5e1; }
+    html.dark-mode .svg-label-teal { fill: #5eead4; }
+    html.dark-mode .svg-label-amber { fill: #fbbf24; }
+    html.dark-mode .svg-label-slate { fill: #e2e8f0; }
+    html.dark-mode .svg-muted { fill: #cbd5e1; }
+    html.dark-mode .svg-axis { stroke: #94a3b8; }
+    html.dark-mode .svg-grid { stroke: #334155; }
+    html.dark-mode .svg-box-teal { fill: #134e4a; stroke: #5eead4; }
+    html.dark-mode .svg-box-amber { fill: #451a03; stroke: #fbbf24; }
+    html.dark-mode .svg-box-slate { fill: #1e293b; stroke: #94a3b8; }
+
+    html.dark-mode button.border-emerald-500 { border-color: #10b981 !important; }
+    html.dark-mode button.border-rose-400 { border-color: #fb7185 !important; }
+    html.dark-mode .bg-emerald-50 { background-color: rgba(6, 78, 59, 0.35) !important; }
+    html.dark-mode .text-emerald-900 { color: #a7f3d0 !important; }
+  </style>
+</head>
+<body class="antialiased selection:bg-nordic-200 selection:text-nordic-900">
+
+  <div class="fixed top-0 left-0 right-0 h-1 bg-stone-200 z-50">
+    <div id="reading-progress" class="h-full bg-nordic-600 transition-all duration-150" style="width: 0%"></div>
+  </div>
+
+  <!-- Mobil toppbar -->
+  <header class="lg:hidden sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-stone-200 px-4 py-3 flex items-center justify-between">
+    <div>
+      <span class="text-xs font-semibold uppercase tracking-wider text-nordic-600">Kapittel 10.3</span>
+      <h1 class="text-sm font-bold text-stone-900 truncate">GIS: Digitale kartlag &amp; analyser</h1>
+    </div>
+    <div class="flex items-center gap-2">
+      <button type="button" onclick="toggleClassicTheme()" aria-label="Bytt mørk/lys modus" class="theme-toggle-btn p-1.5 rounded-lg border border-stone-300 text-sm hover:bg-stone-100">🌙</button>
+      <button id="mobile-menu-btn" class="p-2 rounded-lg border border-stone-200 text-stone-700 hover:bg-stone-100" aria-label="Åpne meny">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Mobil meny-drawer -->
+  <div id="mobile-drawer" class="fixed inset-0 z-50 hidden lg:hidden">
+    <div class="fixed inset-0 bg-stone-900/40 backdrop-blur-sm" id="mobile-drawer-backdrop"></div>
+    <nav class="fixed top-0 right-0 bottom-0 w-72 bg-white shadow-xl p-6 overflow-y-auto">
+      <div class="flex items-center justify-between mb-6">
+        <span class="font-bold text-nordic-800">Innhold</span>
+        <button id="mobile-drawer-close" class="p-1.5 rounded-lg text-stone-500 hover:bg-stone-100">✕</button>
+      </div>
+      <div class="space-y-1 text-sm" id="mobile-nav-list"></div>
+    </nav>
+  </div>
+
+  <!-- Hovedlayout -->
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 lg:py-12">
+    <div class="lg:grid lg:grid-cols-12 lg:gap-10">
+
+      <!-- Venstre sidepanel (Desktop) -->
+      <aside class="hidden lg:block lg:col-span-3 sticky top-5 self-start">
+        <div class="space-y-6">
+          <div class="border-l-2 border-nordic-500 pl-4">
+            <p class="text-xs font-semibold uppercase tracking-widest text-nordic-600">Samfunnsgeografi</p>
+            <p class="text-base font-bold text-stone-900 mt-0.5">10.3 GIS</p>
+            <p class="text-xs text-stone-500 mt-1">Kartlag, koordinater &amp; analyser</p>
+          </div>
+
+          <nav aria-label="Kapittelnavigasjon" class="space-y-1 text-sm" id="desktop-nav-list">
+            <a href="#innledning" class="nav-link block px-3 py-2 rounded-lg text-stone-700 hover:bg-stone-100 transition">Innledning</a>
+            <a href="#datum-og-koordinater" class="nav-link block px-3 py-2 rounded-lg text-stone-700 hover:bg-stone-100 transition">1. Datum &amp; koordinater</a>
+            <a href="#kartprojeksjoner" class="nav-link block px-3 py-2 rounded-lg text-stone-700 hover:bg-stone-100 transition">2. Kartprojeksjoner</a>
+            <a href="#vektor-og-raster" class="nav-link block px-3 py-2 rounded-lg text-stone-700 hover:bg-stone-100 transition">3. Vektordata &amp; rasterdata</a>
+            <a href="#gis-i-praksis" class="nav-link block px-3 py-2 rounded-lg text-stone-700 hover:bg-stone-100 transition">4. GIS i praksis</a>
+            <a href="#aktiviteter" class="nav-link block px-3 py-2 rounded-lg text-stone-700 hover:bg-stone-100 transition">5. Oppgave &amp; Quiz</a>
+            <a href="#ordliste" class="nav-link block px-3 py-2 rounded-lg text-stone-700 hover:bg-stone-100 transition">6. Sammendrag &amp; Ordliste</a>
+            <a href="#kilder" class="nav-link block px-3 py-2 rounded-lg text-stone-700 hover:bg-stone-100 transition">7. Kilder</a>
+          </nav>
+        </div>
+      </aside>
+
+      <!-- Hovedinnhold -->
+      <main class="lg:col-span-9 space-y-14 max-w-3xl">
+
+        <!-- INNLEDNING -->
+        <section id="innledning" class="scroll-mt-20 space-y-6">
+          <div class="space-y-3">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-nordic-100 text-nordic-800 text-xs font-semibold tracking-wide">
+              <span>KAPITTEL 10.3</span>
+              <span>•</span>
+              <span>METODE</span>
+            </div>
+            <h1 class="text-3xl sm:text-4xl font-bold text-stone-900 tracking-tight leading-tight">
+              GIS: Digitale kartlag, koordinater og geografiske analyser
+            </h1>
+            <p class="prose-serif text-lg sm:text-xl text-stone-600 leading-relaxed">
+              Et <span class="glossary-term" data-term="gis">geografisk informasjonssystem (GIS)</span> er et datasystem for å samle inn, lagre, analysere og vise fram geografiske data på digitale kartlag.
+            </p>
+          </div>
+
+          <figure class="rounded-2xl overflow-hidden border border-stone-200 bg-white shadow-sm">
+            <img src="Images/gis_kartlag.jpg" alt="Isometrisk illustrasjon av tre kartlag i et GIS: rasterdata nederst, linjedata i midten og polygoner med punktmarkører øverst" class="w-full h-auto" fetchpriority="high" decoding="async" />
+            <figcaption class="px-5 py-3 text-xs text-stone-500 bg-stone-50 border-t border-stone-200">
+              <strong>Kartlag i GIS:</strong> Styrken i et GIS er at ulike typer geografisk informasjon – som høyderaster, veinett og bygninger – kan legges oppå hverandre i lag og analyseres samlet.
+            </figcaption>
+          </figure>
+
+          <div class="space-y-4 text-stone-700 leading-relaxed">
+            <p>
+              Mange kjenner digitale karttjenester som Google Maps og Google Earth. De har nyttige funksjoner for å finne veien eller se satellittbilder, men regnes ikke som fullverdige GIS-programmer. De to mest brukte GIS-programmene i dag er <strong>ArcGIS</strong> (et kommersielt program mye brukt i bedrifter og forvaltning) og <strong>QGIS</strong> (et gratis program med åpen kildekode, f.eks. 3.44 LTR eller nyere 4.0, som alle kan laste ned og bruke sammen med åpne norske kartdata fra <strong>Kartverket og Geonorge</strong>).
+            </p>
+            <p>
+              Det som gjør data til <em>geografiske</em> data, er at opplysninger om for eksempel folketall, inntekt eller HDI alltid er knyttet til en presis posisjon på jorda. Men for å plassere data riktig på kartet trenger et GIS to grunnmurer: et <strong>datum</strong> og et <strong>koordinatsystem</strong>.
+            </p>
+          </div>
+
+          <!-- Læringsmål -->
+          <div class="bg-white border border-stone-200 rounded-2xl p-6 shadow-sm">
+            <h2 class="text-sm font-bold uppercase tracking-wider text-nordic-700 mb-3">Læringsmål for dette delkapitlet</h2>
+            <ul class="space-y-2 text-sm text-stone-700">
+              <li class="flex items-start gap-2.5"><span class="text-nordic-600 font-bold">✓</span><span>Forklare hva et GIS er, og hvorfor <span class="glossary-term" data-term="datum">datum</span> og koordinatsystemer er avgjørende for nøyaktige kart.</span></li>
+              <li class="flex items-start gap-2.5"><span class="text-nordic-600 font-bold">✓</span><span>Sammenligne <span class="glossary-term" data-term="kartprojeksjon">kartprojeksjoner</span> som Mercator og Gall–Peters, og forklare hvorfor alle verdenskart har feil.</span></li>
+              <li class="flex items-start gap-2.5"><span class="text-nordic-600 font-bold">✓</span><span>Skille mellom <span class="glossary-term" data-term="vektordata">vektordata</span> og <span class="glossary-term" data-term="rasterdata">rasterdata</span>, og gi eksempler på hvordan GIS brukes i planlegging og logistikk.</span></li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- 1. DATUM OG KOORDINATER -->
+        <section id="datum-og-koordinater" class="scroll-mt-20 space-y-6">
+          <div class="border-b border-stone-200 pb-3">
+            <span class="text-xs font-semibold uppercase tracking-wider text-nordic-600">Del 1</span>
+            <h2 class="text-2xl font-bold text-stone-900 mt-1">Datum og koordinatsystemer</h2>
+          </div>
+
+          <div class="space-y-4 text-stone-700 leading-relaxed">
+            <p>
+              Et <span class="glossary-term" data-term="datum">datum</span> er en matematisk modell av jordklodens form og plassering. Jorda er nemlig ikke helt kulerund, men litt sammenpresset ved polene – den er altså litt lengre rundt ekvator enn rundt polene. Et datum definerer også nøyaktig hvor nordpolen, sørpolen, ekvator og nullmeridianen ligger. Dersom man legger sammen to kartlag med ulikt datum uten å konvertere dem, kan eldre datum (som ED50 eller NGO1948) gi avvik på over hundre meter, mens forskjellen mellom nyere datum som <strong>EUREF89</strong> (norske nasjonale kartdata) og <strong>WGS84</strong> (GPS) i Norge er under én meter (ca. 70–80 cm).
+            </p>
+            <p>
+              Oppå et datum legger vi et <strong>koordinatsystem</strong> for å angi posisjoner. De to vanligste systemene er:
+            </p>
+            <ul class="list-disc pl-5 space-y-2">
+              <li><strong>Geografiske koordinater:</strong> Tar utgangspunkt i <em>ekvator</em> (0° bredde, mellom 90° nord og 90° sør) og <span class="glossary-term" data-term="nullmeridianen">nullmeridianen</span> (0° lengde, mellom 180° øst og 180° vest). Mens ekvator er et naturlig midtpunkt mellom polene, er nullmeridianen bestemt av mennesker til å gå gjennom Greenwich i London.</li>
+              <li><strong>UTM-koordinater (Universal Transverse Mercator):</strong> Deler jorda inn i smale nord–sør-soner, der hver sone får sin egen lokale projeksjon for å gi svært høy presisjon i meter (i Norge brukes hovedsakelig UTM sone 32, 33, 34 og 35).</li>
+            </ul>
+          </div>
+
+          <figure class="rounded-2xl overflow-hidden border border-stone-200 bg-white shadow-sm">
+            <img src="Images/greenwich_laser.jpg" alt="Grønn laserstråle som markerer nullmeridianen fra observatoriet i Greenwich i London" class="w-full h-auto max-h-[460px] object-contain mx-auto bg-slate-950" loading="lazy" decoding="async" />
+            <figcaption class="px-5 py-3 text-xs text-stone-500 bg-stone-50 border-t border-stone-200">
+              <strong>Nullmeridianen i Greenwich:</strong> Siden 1999 har en grønn laserstråle lyst nordover fra observatoriet i Greenwich om kvelden for å markere 0° lengdegrad (foto: Markhamilton / Wikimedia Commons, CC BY-SA 2.5).
+            </figcaption>
+          </figure>
+        </section>
+
+        <!-- 2. KARTPROJEKSJONER -->
+        <section id="kartprojeksjoner" class="scroll-mt-20 space-y-6">
+          <div class="border-b border-stone-200 pb-3">
+            <span class="text-xs font-semibold uppercase tracking-wider text-nordic-600">Del 2</span>
+            <h2 class="text-2xl font-bold text-stone-900 mt-1">Kartprojeksjoner: Hvorfor alle kart har feil</h2>
+          </div>
+
+          <div class="space-y-4 text-stone-700 leading-relaxed">
+            <p>
+              <strong>Alle flate kart har feil i seg.</strong> Årsaken er enkel: Det er geometrisk umulig å brette ut overflaten av en kule til en flat skjerm eller et ark uten å strekke, klemme eller klippe i den. En <span class="glossary-term" data-term="kartprojeksjon">kartprojeksjon</span> er metoden vi bruker for å gjøre denne overføringen – og ulike projeksjoner velger ulike kompromisser:
+            </p>
+          </div>
+
+          <div class="grid sm:grid-cols-2 gap-6">
+            <figure class="rounded-2xl overflow-hidden border border-stone-200 bg-white shadow-sm flex flex-col justify-between">
+              <img src="Images/mercator_projeksjon.jpg" alt="Verdenskart i Mercator-projeksjon" class="w-full h-auto" loading="lazy" decoding="async" />
+              <figcaption class="px-4 py-3 text-xs text-stone-600 bg-stone-50 border-t border-stone-200 space-y-1">
+                <p class="font-bold text-stone-900">Mercator-projeksjon</p>
+                <p>Bevarer <strong>formen</strong> på land og vinkler (nyttig til sjøfart og nettkart), men forstørrer områder nær polene kraftig: Grønland ser omtrent like stort ut som Afrika, selv om Afrika egentlig er 14 ganger større (kart: Strebe / Wikimedia Commons, CC BY-SA 3.0).</p>
+              </figcaption>
+            </figure>
+
+            <figure class="rounded-2xl overflow-hidden border border-stone-200 bg-white shadow-sm flex flex-col justify-between">
+              <img src="Images/peters_projeksjon.jpg" alt="Verdenskart i Gall-Peters-projeksjon" class="w-full h-auto" loading="lazy" decoding="async" />
+              <figcaption class="px-4 py-3 text-xs text-stone-600 bg-stone-50 border-t border-stone-200 space-y-1">
+                <p class="font-bold text-stone-900">Gall–Peters-projeksjon</p>
+                <p>Bevarer <strong>størrelsen (arealet)</strong> til kontinentene, slik at Afrika og Sør-Amerika får sine virkelige proporsjoner – men til gjengjeld blir formen på landene strukket ut (kart: Strebe / Wikimedia Commons, CC BY-SA 3.0).</p>
+              </figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <!-- 3. VEKTORDATA OG RASTERDATA -->
+        <section id="vektor-og-raster" class="scroll-mt-20 space-y-6">
+          <div class="border-b border-stone-200 pb-3">
+            <span class="text-xs font-semibold uppercase tracking-wider text-nordic-600">Del 3</span>
+            <h2 class="text-2xl font-bold text-stone-900 mt-1">Geografiske data: Vektordata og rasterdata</h2>
+          </div>
+
+          <div class="space-y-4 text-stone-700 leading-relaxed">
+            <p>
+              I et GIS lagres og vises geografiske data på to hovedmåter:
+            </p>
+            <ul class="list-disc pl-5 space-y-2">
+              <li>
+                <strong><span class="glossary-term" data-term="vektordata">Vektordata</span> («diskrete» data):</strong> Passer for objekter med tydelig begynnelse og slutt:
+                <ul class="list-[circle] pl-5 mt-1 space-y-1 text-sm">
+                  <li><strong>Punkter:</strong> Ett koordinatpar (f.eks. T-banestasjoner i Oslo, busstopp eller skoler).</li>
+                  <li><strong>Linjer:</strong> En kjede av punkter med start- og sluttnode (f.eks. veier, kraftlinjer, vann- og kloakkrør).</li>
+                  <li><strong>Polygoner (flater):</strong> Lukkede områder med en yttergrense (f.eks. bygninger, innsjøer, kommuner og land).</li>
+                </ul>
+              </li>
+              <li>
+                <strong><span class="glossary-term" data-term="rasterdata">Rasterdata</span> («sammenhengende» data):</strong> Består av et rutenett med like store celler (piksler), der hver celle har en tallverdi. Eksempler er satellittbilder, temperaturkart, befolkningstetthet (som ruteoversikter i byer) og <strong>høydedata</strong> (som kan konverteres til høydekurver i vektorformat).
+              </li>
+            </ul>
+          </div>
+
+          <!-- SVG: Vektor vs. Raster -->
+          <div class="bg-white border border-stone-200 rounded-2xl p-6 shadow-sm space-y-3">
+            <h3 class="text-base font-bold text-stone-900">Vektordata og rasterdata i samme verden</h3>
+            <svg viewBox="0 0 680 175" class="w-full h-auto" role="img" aria-label="Sammenligning av vektordata (punkt, linje, polygon) og rasterdata (pikselrutenett)">
+              <!-- Vektor -->
+              <rect x="15" y="15" width="310" height="145" rx="12" class="svg-box-teal" stroke-width="1.5" />
+              <text x="35" y="40" class="svg-label-teal" style="font-size:13px;font-weight:700;">Vektordata (punkter, linjer, polygoner)</text>
+              <!-- Polygon -->
+              <polygon points="45,65 115,60 125,115 55,120" class="svg-box-slate" stroke-width="2" />
+              <text x="88" y="142" text-anchor="middle" class="svg-muted" style="font-size:10.5px;">Polygon (bygg/innsjø)</text>
+              <!-- Linje -->
+              <polyline points="145,115 180,85 215,95 235,65" fill="none" class="svg-line-amber" stroke-width="3" />
+              <circle cx="145" cy="115" r="3.5" class="svg-label-amber" />
+              <circle cx="235" cy="65" r="3.5" class="svg-label-amber" />
+              <text x="190" y="142" text-anchor="middle" class="svg-muted" style="font-size:10.5px;">Linje (vei/rør)</text>
+              <!-- Punkt -->
+              <circle cx="280" cy="88" r="6" class="svg-label-teal" />
+              <text x="280" y="142" text-anchor="middle" class="svg-muted" style="font-size:10.5px;">Punkt</text>
+
+              <!-- Raster -->
+              <rect x="355" y="15" width="310" height="145" rx="12" class="svg-box-amber" stroke-width="1.5" />
+              <text x="375" y="40" class="svg-label-amber" style="font-size:13px;font-weight:700;">Rasterdata (rutenett / celler)</text>
+              <!-- 4x3 grid -->
+              <rect x="385" y="55" width="35" height="25" fill="#fef3c7" stroke="#d97706" stroke-width="1" />
+              <rect x="420" y="55" width="35" height="25" fill="#fde68a" stroke="#d97706" stroke-width="1" />
+              <rect x="455" y="55" width="35" height="25" fill="#f59e0b" stroke="#d97706" stroke-width="1" />
+              <rect x="490" y="55" width="35" height="25" fill="#d97706" stroke="#b45309" stroke-width="1" />
+              <rect x="385" y="80" width="35" height="25" fill="#fde68a" stroke="#d97706" stroke-width="1" />
+              <rect x="420" y="80" width="35" height="25" fill="#f59e0b" stroke="#d97706" stroke-width="1" />
+              <rect x="455" y="80" width="35" height="25" fill="#b45309" stroke="#92400e" stroke-width="1" />
+              <rect x="490" y="80" width="35" height="25" fill="#f59e0b" stroke="#d97706" stroke-width="1" />
+              <rect x="385" y="105" width="35" height="25" fill="#fef3c7" stroke="#d97706" stroke-width="1" />
+              <rect x="420" y="105" width="35" height="25" fill="#fde68a" stroke="#d97706" stroke-width="1" />
+              <rect x="455" y="105" width="35" height="25" fill="#f59e0b" stroke="#d97706" stroke-width="1" />
+              <rect x="490" y="105" width="35" height="25" fill="#fde68a" stroke="#d97706" stroke-width="1" />
+              <text x="550" y="85" class="svg-muted" style="font-size:10.5px;">Hver celle har</text>
+              <text x="550" y="100" class="svg-muted" style="font-size:10.5px;">en verdi (f.eks.</text>
+              <text x="550" y="115" class="svg-muted" style="font-size:10.5px;">høyde / folketall)</text>
+            </svg>
+          </div>
+        </section>
+
+        <!-- 4. HVA KAN VI BRUKE GIS TIL? -->
+        <section id="gis-i-praksis" class="scroll-mt-20 space-y-6">
+          <div class="border-b border-stone-200 pb-3">
+            <span class="text-xs font-semibold uppercase tracking-wider text-nordic-600">Del 4</span>
+            <h2 class="text-2xl font-bold text-stone-900 mt-1">Hva kan vi bruke GIS til?</h2>
+          </div>
+
+          <div class="grid sm:grid-cols-2 gap-5">
+            <div class="bg-white border border-stone-200 rounded-2xl p-5 shadow-sm space-y-2.5">
+              <h3 class="font-bold text-stone-900 text-base">🏫 Å bygge ny skole</h3>
+              <p class="text-sm text-stone-700 leading-relaxed">
+                En kommune skal finne den beste tomta for en ny skole. I et GIS kan planleggerne kombinere <strong>vektordata</strong> (kraftlinjer, vann- og kloakkrør, veier, trafikkbelastning, berggrunn som polygoner, andre skoler og fredete kulturminner) med <strong>rasterdata</strong> (terreng- og høydemodeller for helning og skredfare, samt befolkningstetthet og alderssammensetning i rutenett: hvor bor det mange barn eller 20–30-åringer?). GIS organiserer oversikten, men til syvende og sist må mennesker veie hensynene og ta beslutningen.
+              </p>
+            </div>
+
+            <div class="bg-white border border-stone-200 rounded-2xl p-5 shadow-sm space-y-2.5">
+              <h3 class="font-bold text-stone-900 text-base">📦 Å levere 50 pakker (nettverksanalyse)</h3>
+              <p class="text-sm text-stone-700 leading-relaxed">
+                Skal et budfirma levere 50 pakker, er det lite effektivt å kjøre alfabetisk etter gatenavn. Et forenklet GIS på mobil eller nettbrett bruker <span class="glossary-term" data-term="nettverksanalyse">nettverksanalyse</span>: Det tar hensyn til alle veier, enveiskjøringer og trafikkmengde, og regner ut den raskeste og mest effektive kjøreruta mellom alle adressene.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <!-- 5. OPPGAVE & QUIZ -->
+        <section id="aktiviteter" class="scroll-mt-20 space-y-8">
+          <div class="border-b border-stone-200 pb-3">
+            <span class="text-xs font-semibold uppercase tracking-wider text-nordic-600">Del 5</span>
+            <h2 class="text-2xl font-bold text-stone-900 mt-1">GIS-oppgave og kunnskapssjekk</h2>
+          </div>
+
+          <!-- Praktisk oppgave -->
+          <div class="bg-amber-50/70 border border-amber-200 rounded-2xl p-6 space-y-3">
+            <div class="flex items-center gap-2 text-amber-900 font-bold text-base">
+              <span>🗺️</span>
+              <h3>Prøv selv: Design et GIS-kart for hjemstedet ditt</h3>
+            </div>
+            <p class="text-sm text-stone-700 leading-relaxed">
+              Tenk deg at kommunen din skal anlegge en ny sykkelsti eller finne tomt til en ny idrettshall:
+            </p>
+            <ol class="list-decimal pl-5 space-y-1.5 text-sm text-stone-700">
+              <li>Hvilke <strong>vektordata</strong> (punkter, linjer og polygoner) ville du lagt inn i kartet?</li>
+              <li>Hvilke <strong>rasterdata</strong> (for eksempel høyde, skredfare eller befolkningstetthet) ville vært nyttige?</li>
+              <li>Hvorfor bør du velge et lokalt koordinatsystem som <strong>EUREF89 / UTM</strong> framfor Mercator-verdenskart når du planlegger i én kommune?</li>
+            </ol>
+          </div>
+
+          <!-- Interaktiv Quiz -->
+          <div class="bg-white border border-stone-200 rounded-2xl p-6 shadow-sm space-y-6">
+            <div>
+              <h3 class="text-lg font-bold text-stone-900">Test deg selv</h3>
+              <p class="text-xs text-stone-500 mt-1">Velg det alternativet du mener passer best for hvert spørsmål.</p>
+            </div>
+            <div id="quiz-container" class="space-y-6"></div>
+          </div>
+        </section>
+
+        <!-- 6. SAMMENDRAG & ORDLISTE -->
+        <section id="ordliste" class="scroll-mt-20 space-y-6">
+          <div class="border-b border-stone-200 pb-3">
+            <span class="text-xs font-semibold uppercase tracking-wider text-nordic-600">Del 6</span>
+            <h2 class="text-2xl font-bold text-stone-900 mt-1">Sammendrag og ordliste</h2>
+          </div>
+
+          <div class="bg-nordic-50 border border-nordic-200 rounded-2xl p-6 space-y-3 text-sm text-stone-700 leading-relaxed">
+            <h3 class="font-bold text-nordic-900 text-base">Kort oppsummert</h3>
+            <ul class="list-disc pl-5 space-y-1.5">
+              <li><strong>GIS</strong> (som QGIS og ArcGIS) kobler data om samfunn og natur til nøyaktige posisjoner ved hjelp av et <strong>datum</strong> og et <strong>koordinatsystem</strong>.</li>
+              <li>Alle flate kart har feil: <strong>Mercator</strong> bevarer form men forvrenger størrelse, mens <strong>Gall–Peters</strong> bevarer areal men strekker ut formen.</li>
+              <li><strong>Vektordata</strong> (punkter, linjer, polygoner) og <strong>rasterdata</strong> (rutenett) kan kombineres i lag for planlegging og <strong>nettverksanalyse</strong>.</li>
+            </ul>
+          </div>
+
+          <div class="grid sm:grid-cols-2 gap-4" id="glossary-cards"></div>
+        </section>
+
+        <!-- 7. KILDER -->
+        <section id="kilder" class="scroll-mt-20 space-y-6 pt-4 border-t border-stone-200">
+          <h2 class="text-xl font-bold text-stone-900">7. Kilder</h2>
+          <ul class="text-xs text-stone-600 space-y-2 list-disc pl-5 leading-relaxed">
+            <li>Fagstoffgrunnlag: Erling Midtgard / Cappelen Damm <em>Samfunnsgeografi</em> om GIS, datum, koordinatsystemer, kartprojeksjoner, vektor- og rasterdata.</li>
+            <li>Kartverket &amp; Geonorge.no: Norske åpne geodata, EUREF89 / UTM (sone 32–35) og bruk av QGIS (3.44 LTR / 4.0).</li>
+            <li>Bilder: <em>Greenwich observatory laser</em> (Markhamilton / Wikimedia Commons, CC BY-SA 2.5), <em>Mercator projection SW</em> og <em>Gall–Peters projection SW</em> (Strebe / Wikimedia Commons, CC BY-SA 3.0), samt illustrasjon av GIS-kartlag generert til dette læreverket.</li>
+          </ul>
+
+          <!-- Bunnnavigasjon mellom kapitler -->
+          <div class="pt-6 flex flex-wrap items-center justify-between gap-3 border-t border-stone-200">
+            <a href="kildekritikk.html" class="px-3 py-1.5 rounded-lg bg-nordic-50 hover:bg-nordic-100 border border-nordic-200 text-xs font-semibold text-nordic-800">← 10.2 Kildekritikk</a>
+            <span class="px-3 py-1.5 rounded-lg bg-nordic-100 text-xs font-semibold text-nordic-900">10.3 GIS</span>
+            <a href="index.html" class="px-3 py-1.5 rounded-lg bg-nordic-50 hover:bg-nordic-100 border border-nordic-200 text-xs font-semibold text-nordic-800">Forside →</a>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- Flytende ordliste-tooltip -->
+  <div id="glossary-tooltip" class="fixed z-50 hidden max-w-xs bg-stone-900 border border-stone-700 text-white text-xs rounded-xl p-3.5 shadow-xl pointer-events-none opacity-0">
+    <p id="tooltip-title" class="font-bold text-nordic-300 mb-1"></p>
+    <p id="tooltip-body" class="leading-relaxed text-stone-200"></p>
+  </div>
+
+  <script>
+    const GLOSSARY = {
+      gis: {
+        title: "GIS (Geografisk informasjonssystem)",
+        desc: "Et datasystem (som QGIS eller ArcGIS) som samler inn, lagrer, analyserer og presenterer stedfestede data på digitale kartlag."
+      },
+      datum: {
+        title: "Datum",
+        desc: "En matematisk modell av jordklodens form og plassering (inkl. poler, ekvator og nullmeridian). I Norge brukes særlig EUREF89 og WGS84."
+      },
+      nullmeridianen: {
+        title: "Nullmeridianen",
+        desc: "Den tenkte linjen fra nordpol til sørpol gjennom Greenwich i London (0° lengdegrad) som skiller østlig fra vestlig halvkule."
+      },
+      kartprojeksjon: {
+        title: "Kartprojeksjon",
+        desc: "Matematisk metode for å overføre jordklodens runde overflate til et flatt kart. Ulike projeksjoner bevarer enten form (Mercator) eller areal (Gall–Peters)."
+      },
+      vektordata: {
+        title: "Vektordata",
+        desc: "«Diskrete» geografiske data med klare grenser, representert som punkter, linjer eller polygoner (flater)."
+      },
+      rasterdata: {
+        title: "Rasterdata",
+        desc: "«Sammenhengende» geografiske data bygget opp som et rutenett med like store celler (piksler), brukt til f.eks. satellittbilder, høyde og befolkningstetthet."
+      },
+      nettverksanalyse: {
+        title: "Nettverksanalyse",
+        desc: "GIS-analyse som beregner raskeste eller korteste rute langs et sammenhengende nettverk av veier, gater og trafikkforhold."
+      }
+    };
+
+    const QUIZ_DATA = [
+      {
+        q: "1. Hva skiller et fullverdig GIS (som QGIS eller ArcGIS) fra vanlige karttjenester som Google Maps?",
+        options: [
+          "Google Maps kan ikke vise satellittbilder.",
+          "Et fullverdig GIS kan lagre egne datasett, kombinere vektor- og rasterlag og gjøre avanserte romlige analyser.",
+          "GIS fungerer bare uten internett."
+        ],
+        correct: 1,
+        feedback: "Riktig! Et fullverdig GIS lar deg analysere, transformere og kombinere mange egne geografiske datasett."
+      },
+      {
+        q: "2. Hva kan skje hvis du legger inn to kartlag med ulikt datum i et GIS uten å konvertere dem?",
+        options: [
+          "Kartlagene kan havne forskjøvet i forhold til hverandre slik at veier og bygg ikke stemmer.",
+          "Fargene på kartet blir automatisk svart-hvitt.",
+          "Dataene slettes fra datamaskinen."
+        ],
+        correct: 0,
+        feedback: "Riktig! Fordi et datum definerer jordas modell og referansepunkter, må ulike datum konverteres så kartlagene treffer samme sted."
+      },
+      {
+        q: "3. Hva er hovedforskjellen på Mercator-projeksjonen og Gall–Peters-projeksjonen?",
+        options: [
+          "Mercator bevarer arealet, mens Gall–Peters bevarer formen.",
+          "Mercator bevarer formen på landene (men gjør Grønland altfor stort), mens Gall–Peters bevarer arealet (men strekker formen).",
+          "Ingen av dem har noen forvrengning."
+        ],
+        correct: 1,
+        feedback: "Riktig! Alle flate verdenskart må velge et kompromiss mellom riktig form (Mercator) og riktig areal (Gall–Peters)."
+      },
+      {
+        q: "4. Hvilken datatype passer best for å representere henholdsvis veier og befolkningstetthet per rute?",
+        options: [
+          "Veier som vektordata (linjer) og befolkningstetthet som rasterdata (rutenett).",
+          "Veier som rasterdata og befolkningstetthet som punkter.",
+          "Begge må alltid lagres som polygoner."
+        ],
+        correct: 0,
+        feedback: "Riktig! Veier har tydelig forløp (linjer/vektor), mens befolkningstetthet i rutenett er sammenhengende celledata (raster)."
+      },
+      {
+        q: "5. Hvilken GIS-metode bruker et budfirma når det skal finne den raskeste ruta mellom 50 pakkeadresser?",
+        options: [
+          "Kartprojeksjon",
+          "Nettverksanalyse",
+          "Datum-konvertering"
+        ],
+        correct: 1,
+        feedback: "Riktig! Nettverksanalyse beregner den mest effektive ruta ut fra veinettet og trafikken."
+      }
+    ];
+
+    // Render ordliste-kort
+    const glossaryContainer = document.getElementById('glossary-cards');
+    Object.values(GLOSSARY).forEach(item => {
+      const card = document.createElement('div');
+      card.className = 'bg-white border border-stone-200 rounded-xl p-4 shadow-sm';
+      card.innerHTML = `<h4 class="font-bold text-nordic-800 text-sm">${item.title}</h4><p class="text-xs text-stone-600 mt-1 leading-relaxed">${item.desc}</p>`;
+      glossaryContainer.appendChild(card);
+    });
+
+    // Render quiz
+    const quizContainer = document.getElementById('quiz-container');
+    QUIZ_DATA.forEach((item) => {
+      const wrap = document.createElement('div');
+      wrap.className = 'space-y-2.5';
+      const title = document.createElement('p');
+      title.className = 'font-semibold text-sm text-stone-900';
+      title.textContent = item.q;
+      wrap.appendChild(title);
+
+      const optsDiv = document.createElement('div');
+      optsDiv.className = 'space-y-2';
+      const fb = document.createElement('p');
+      fb.className = 'hidden text-xs rounded-lg p-2.5 mt-2';
+
+      item.options.forEach((optText, oIdx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'w-full text-left px-4 py-2.5 rounded-xl border border-stone-200 text-xs sm:text-sm text-stone-700 hover:bg-nordic-50 hover:border-nordic-300 transition';
+        btn.textContent = optText;
+        btn.addEventListener('click', () => {
+          Array.from(optsDiv.children).forEach(b => {
+            b.classList.remove('border-emerald-500', 'bg-emerald-50', 'text-emerald-900', 'border-rose-400', 'bg-rose-50', 'text-rose-900', 'font-medium');
+            b.classList.add('hover:bg-nordic-50', 'hover:border-nordic-300', 'border-stone-200', 'text-stone-700');
+          });
+          btn.classList.remove('hover:bg-nordic-50', 'hover:border-nordic-300', 'border-stone-200', 'text-stone-700');
+          if (oIdx === item.correct) {
+            btn.classList.add('border-emerald-500', 'bg-emerald-50', 'text-emerald-900', 'font-medium');
+            fb.className = 'block text-xs rounded-lg p-2.5 mt-2 bg-emerald-50 text-emerald-900 border border-emerald-200';
+            fb.textContent = item.feedback;
+          } else {
+            btn.classList.add('border-rose-400', 'bg-rose-50', 'text-rose-900');
+            fb.className = 'block text-xs rounded-lg p-2.5 mt-2 bg-rose-50 text-rose-900 border border-rose-200';
+            fb.textContent = 'Ikke helt. Prøv et annet alternativ eller les avsnittet over på nytt.';
+          }
+        });
+        optsDiv.appendChild(btn);
+      });
+
+      wrap.appendChild(optsDiv);
+      wrap.appendChild(fb);
+      quizContainer.appendChild(wrap);
+    });
+
+    // Tooltip for ordliste-begreper
+    const tooltip = document.getElementById('glossary-tooltip');
+    const tTitle = document.getElementById('tooltip-title');
+    const tBody = document.getElementById('tooltip-body');
+
+    function showTooltip(el) {
+      const key = el.getAttribute('data-term');
+      const data = GLOSSARY[key];
+      if (!data) return;
+      tTitle.textContent = data.title;
+      tBody.textContent = data.desc;
+      tooltip.classList.remove('hidden');
+      const rect = el.getBoundingClientRect();
+      const top = Math.min(window.innerHeight - 130, Math.max(12, rect.bottom + 8));
+      const left = Math.min(window.innerWidth - 330, Math.max(12, rect.left));
+      tooltip.style.top = `${top}px`;
+      tooltip.style.left = `${left}px`;
+      requestAnimationFrame(() => tooltip.classList.remove('opacity-0'));
+    }
+
+    function hideTooltip() {
+      tooltip.classList.add('opacity-0');
+      setTimeout(() => { if (tooltip.classList.contains('opacity-0')) tooltip.classList.add('hidden'); }, 150);
+    }
+
+    document.querySelectorAll('.glossary-term').forEach(el => {
+      el.addEventListener('mouseenter', () => showTooltip(el));
+      el.addEventListener('mouseleave', hideTooltip);
+      el.addEventListener('click', (e) => { e.stopPropagation(); showTooltip(el); });
+    });
+    document.addEventListener('click', hideTooltip);
+
+    // Mobilmeny & tema
+    const mobileBtn = document.getElementById('mobile-menu-btn');
+    const mobileDrawer = document.getElementById('mobile-drawer');
+    const mobileClose = document.getElementById('mobile-drawer-close');
+    const mobileBackdrop = document.getElementById('mobile-drawer-backdrop');
+    const desktopNav = document.getElementById('desktop-nav-list');
+    const mobileNav = document.getElementById('mobile-nav-list');
+    if (desktopNav && mobileNav) mobileNav.innerHTML = desktopNav.innerHTML;
+
+    const toggleDrawer = (open) => mobileDrawer.classList.toggle('hidden', !open);
+    mobileBtn?.addEventListener('click', () => toggleDrawer(true));
+    mobileClose?.addEventListener('click', () => toggleDrawer(false));
+    mobileBackdrop?.addEventListener('click', () => toggleDrawer(false));
+    mobileNav?.addEventListener('click', (e) => { if (e.target.tagName === 'A') toggleDrawer(false); });
+
+    function applyClassicTheme(d) {
+      document.documentElement.classList.toggle('dark-mode', d);
+      document.querySelectorAll('.theme-toggle-btn').forEach(b => b.textContent = d ? '☀️' : '🌙');
+    }
+    function toggleClassicTheme() {
+      const n = !document.documentElement.classList.contains('dark-mode');
+      localStorage.setItem('samfgeo_classic_dark', n ? '1' : '0');
+      applyClassicTheme(n);
+    }
+    if (localStorage.getItem('samfgeo_classic_dark') === '1') applyClassicTheme(true);
+  </script>
+  <script src="nav.js"></script>
+</body>
+</html>

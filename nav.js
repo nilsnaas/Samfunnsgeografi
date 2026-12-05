@@ -386,6 +386,20 @@
             { id: 'ordliste', label: '6. Sammendrag & Ordliste' },
             { id: 'kilder', label: '7. Kilder' }
           ]
+        },
+        {
+          title: '10.3 GIS: Digitale kartlag & analyser',
+          href: 'gis.html',
+          sections: [
+            { id: 'innledning', label: 'Innledning' },
+            { id: 'datum-og-koordinater', label: '1. Datum & koordinater' },
+            { id: 'kartprojeksjoner', label: '2. Kartprojeksjoner' },
+            { id: 'vektor-og-raster', label: '3. Vektordata & rasterdata' },
+            { id: 'gis-i-praksis', label: '4. GIS i praksis' },
+            { id: 'aktiviteter', label: '5. Oppgave & Quiz' },
+            { id: 'ordliste', label: '6. Sammendrag & Ordliste' },
+            { id: 'kilder', label: '7. Kilder' }
+          ]
         }
       ]
     }
