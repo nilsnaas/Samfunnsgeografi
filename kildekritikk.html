@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="nb" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>10.2 Kildekritikk og vitenskap: Slik skiller du fakta fra myter — Samfunnsgeografi</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            nordic: {
+              50: '#f0f7f7',
+              100: '#d9ecec',
+              200: '#b7d9d9',
+              300: '#87bebe',
+              400: '#529b9c',
+              500: '#357f81',
+              600: '#2b6669',
+              700: '#275356',
+              800: '#244547',
+              900: '#213a3c',
+            },
+            slatewarm: '#fafaf8',
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            serif: ['Source Serif 4', 'Georgia', 'serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet">
+  <style>
+    body { background-color: #fafaf8; color: #1c1917; font-family: 'Inter', system-ui, sans-serif; }
+    .prose-serif, .font-serif { font-family: 'Source Serif 4', Georgia, serif; }
+    .glossary-term {
+      border-bottom: 1.5px dotted #357f81;
+      color: #275356;
+      font-weight: 500;
+      cursor: help;
+      transition: background-color 0.15s ease;
+    }
+    .glossary-term:hover { background-color: #d9ecec; border-radius: 2px; }
+    #glossary-tooltip {
+      transition: opacity 0.15s ease, transform 0.15s ease;
+    }
+    .nav-link.active {
+      background-color: #d9ecec;
+      color: #213a3c;
+      font-weight: 600;
+    }
+
+    /* Dark-mode SVG semantics */
+    .svg-line-teal { stroke: #0f766e; }
+    .svg-line-amber { stroke: #d97706; }
+    .svg-line-slate { stroke: #475569; }
+    .svg-label-teal { fill: #0f766e; }
+    .svg-label-amber { fill: #b45309; }
+    .svg-label-slate { fill: #334155; }
+    .svg-muted { fill: #57534e; }
+    .svg-axis { stroke: #78716c; }
+    .svg-grid { stroke: #e7e5e4; }
+    .svg-box-teal { fill: #f0f7f7; stroke: #0f766e; }
+    .svg-box-amber { fill: #fffbeb; stroke: #d97706; }
+    .svg-box-slate { fill: #f8fafc; stroke: #64748b; }
+
+    @media print { aside, header, #mobile-drawer, #reading-progress, #glossary-tooltip, .no-print { display: none !important; } body { background: #fff !important; color: #000 !important; } }
+
+    html.dark-mode body { background-color: #0b111e !important; color: #e2e8f0 !important; }
+    html.dark-mode header, html.dark-mode aside > div, html.dark-mode #mobile-drawer nav { background-color: #111827 !important; border-color: rgba(148,163,184,0.18) !important; }
+    html.dark-mode .bg-white { background-color: #111827 !important; border-color: rgba(148,163,184,0.18) !important; }
+    html.dark-mode .bg-stone-50, html.dark-mode .bg-stone-100, html.dark-mode .bg-stone-200 { background-color: #1e293b !important; border-color: rgba(148,163,184,0.18) !important; }
+    html.dark-mode .bg-nordic-50, html.dark-mode .bg-nordic-100 { background-color: rgba(16,185,129,0.12) !important; border-color: rgba(16,185,129,0.28) !important; }
+    html.dark-mode .bg-amber-50\/70, html.dark-mode .bg-amber-50 { background-color: rgba(245,158,11,0.12) !important; border-color: rgba(245,158,11,0.3) !important; }
+    html.dark-mode .bg-rose-50\/70, html.dark-mode .bg-rose-50 { background-color: rgba(136,19,55,0.35) !important; border-color: rgba(244,63,94,0.3) !important; }
+    html.dark-mode .text-stone-900, html.dark-mode .text-stone-800 { color: #f1f5f9 !important; }
+    html.dark-mode .text-stone-700, html.dark-mode .text-stone-600 { color: #cbd5e1 !important; }
+    html.dark-mode .text-stone-500 { color: #94a3b8 !important; }
+    html.dark-mode .text-nordic-900, html.dark-mode .text-nordic-800, html.dark-mode .text-nordic-700, html.dark-mode .text-nordic-600 { color: #6ee7b7 !important; }
+    html.dark-mode .text-amber-900, html.dark-mode .text-amber-700 { color: #fcd34d !important; }
+    html.dark-mode .text-rose-900, html.dark-mode .text-rose-800 { color: #fecdd3 !important; }
+    html.dark-mode .border-stone-200, html.dark-mode .border-stone-300 { border-color: rgba(148,163,184,0.22) !important; }
+    html.dark-mode .border-nordic-200 { border-color: rgba(16,185,129,0.28) !important; }
+    html.dark-mode .hover\:bg-stone-100:hover { background-color: #334155 !important; }
+    html.dark-mode .hover\:bg-nordic-50:hover, html.dark-mode .hover\:bg-nordic-100:hover { background-color: rgba(16,185,129,0.22) !important; }
+    html.dark-mode .glossary-term { color: #5eead4; border-bottom-color: #2dd4bf; }
+    html.dark-mode .glossary-term:hover { background-color: rgba(45,212,191,0.16); color: #99f6e4; }
+    html.dark-mode #reading-progress { background-color: #10b981 !important; }
+
+    html.dark-mode .svg-line-teal { stroke: #5eead4; }
+    html.dark-mode .svg-line-amber { stroke: #fbbf24; }
+    html.dark-mode .svg-line-slate { stroke: #cbd5e1; }
+    html.dark-mode .svg-label-teal { fill: #5eead4; }
+    html.dark-mode .svg-label-amber { fill: #fbbf24; }
+    html.dark-mode .svg-label-slate { fill: #e2e8f0; }
+    html.dark-mode .svg-muted { fill: #cbd5e1; }
+    html.dark-mode .svg-axis { stroke: #94a3b8; }
+    html.dark-mode .svg-grid { stroke: #334155; }
+    html.dark-mode .svg-box-teal { fill: #134e4a; stroke: #5eead4; }
+    html.dark-mode .svg-box-amber { fill: #451a03; stroke: #fbbf24; }
+    html.dark-mode .svg-box-slate { fill: #1e293b; stroke: #94a3b8; }
+
+    html.dark-mode button.border-emerald-500 { border-color: #10b981 !important; }
+    html.dark-mode button.border-rose-400 { border-color: #fb7185 !important; }
+    html.dark-mode .bg-emerald-50 { background-color: rgba(6, 78, 59, 0.35) !important; }
+    html.dark-mode .text-emerald-900 { color: #a7f3d0 !important; }
+  </style>
+</head>
+<body class="antialiased selection:bg-nordic-200 selection:text-nordic-900">
+
+  <div class="fixed top-0 left-0 right-0 h-1 bg-stone-200 z-50">
+    <div id="reading-progress" class="h-full bg-nordic-600 transition-all duration-150" style="width: 0%"></div>
+  </div>
+
+  <!-- Mobil toppbar -->
+  <header class="lg:hidden sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-stone-200 px-4 py-3 flex items-center justify-between">
+    <div>
+      <span class="text-xs font-semibold uppercase tracking-wider text-nordic-600">Kapittel 10.2</span>
+      <h1 class="text-sm font-bold text-stone-900 truncate">Kildekritikk og vitenskap</h1>
+    </div>
+    <div class="flex items-center gap-2">
+      <button type="button" onclick="toggleClassicTheme()" aria-label="Bytt mørk/lys modus" class="theme-toggle-btn p-1.5 rounded-lg border border-stone-300 text-sm hover:bg-stone-100">🌙</button>
+      <button id="mobile-menu-btn" class="p-2 rounded-lg border border-stone-200 text-stone-700 hover:bg-stone-100" aria-label="Åpne meny">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Mobil meny-drawer -->
+  <div id="mobile-drawer" class="fixed inset-0 z-50 hidden lg:hidden">
+    <div class="fixed inset-0 bg-stone-900/40 backdrop-blur-sm" id="mobile-drawer-backdrop"></div>
+    <nav class="fixed top-0 right-0 bottom-0 w-72 bg-white shadow-xl p-6 overflow-y-auto">
+      <div class="flex items-center justify-between mb-6">
+        <span class="font-bold text-nordic-800">Innhold</span>
+        <button id="mobile-drawer-close" class="p-1.5 rounded-lg text-stone-500 hover:bg-stone-100">✕</button>
+      </div>
+      <div class="space-y-1 text-sm" id="mobile-nav-list"></div>
+    </nav>
+  </div>
+
+  <!-- Hovedlayout -->
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 lg:py-12">
+    <div class="lg:grid lg:grid-cols-12 lg:gap-10">
+
+      <!-- Venstre sidepanel (Desktop) -->
+      <aside class="hidden lg:block lg:col-span-3 sticky top-5 self-start">
+        <div class="space-y-6">
+          <div class="border-l-2 border-nordic-500 pl-4">
+            <p class="text-xs font-semibold uppercase tracking-widest text-nordic-600">Samfunnsgeografi</p>
+            <p class="text-base font-bold text-stone-900 mt-0.5">10.2 Kildekritikk</p>
+            <p class="text-xs text-stone-500 mt-1">Fakta, forskning &amp; myter</p>
+          </div>
+
+          <nav aria-label="Kapittelnavigasjon" class="space-y-1 text-sm" id="desktop-nav-list">
+            <a href="#innledning" class="nav-link block px-3 py-2 rounded-lg text-stone-700 hover:bg-stone-100 transition">Innledning</a>
+            <a href="#sjekkliste" class="nav-link block px-3 py-2 rounded-lg text-stone-700 hover:bg-stone-100 transition">1. Tre spørsmål å stille</a>
+            <a href="#forskning-og-metastudier" class="nav-link block px-3 py-2 rounded-lg text-stone-700 hover:bg-stone-100 transition">2. Forskning &amp; metastudier</a>
+            <a href="#vitenskap-og-myter" class="nav-link block px-3 py-2 rounded-lg text-stone-700 hover:bg-stone-100 transition">3. Vitenskap, myter &amp; broer</a>
+            <a href="#feil-i-ettertid" class="nav-link block px-3 py-2 rounded-lg text-stone-700 hover:bg-stone-100 transition">4. Når vi vet i ettertid</a>
+            <a href="#aktiviteter" class="nav-link block px-3 py-2 rounded-lg text-stone-700 hover:bg-stone-100 transition">5. Øvelse &amp; Quiz</a>
+            <a href="#ordliste" class="nav-link block px-3 py-2 rounded-lg text-stone-700 hover:bg-stone-100 transition">6. Sammendrag &amp; Ordliste</a>
+            <a href="#kilder" class="nav-link block px-3 py-2 rounded-lg text-stone-700 hover:bg-stone-100 transition">7. Kilder</a>
+          </nav>
+        </div>
+      </aside>
+
+      <!-- Hovedinnhold -->
+      <main class="lg:col-span-9 space-y-14 max-w-3xl">
+
+        <!-- INNLEDNING -->
+        <section id="innledning" class="scroll-mt-20 space-y-6">
+          <div class="space-y-3">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-nordic-100 text-nordic-800 text-xs font-semibold tracking-wide">
+              <span>KAPITTEL 10.2</span>
+              <span>•</span>
+              <span>METODE</span>
+            </div>
+            <h1 class="text-3xl sm:text-4xl font-bold text-stone-900 tracking-tight leading-tight">
+              Kildekritikk og vitenskap: Slik skiller du fakta fra myter
+            </h1>
+            <p class="prose-serif text-lg sm:text-xl text-stone-600 leading-relaxed">
+              Mange oppfatter det å være kritisk som noe negativt. Men i vitenskapen er <span class="glossary-term" data-term="kildekritikk">kildekritikk</span> selve hjørnesteinen – uten den ville kunnskapen vår vært en blanding av myter, personlige meninger og konspirasjonsteorier.
+            </p>
+          </div>
+
+          <figure class="rounded-2xl overflow-hidden border border-stone-200 bg-white shadow-sm">
+            <img src="Images/kildekritikk_illustrasjon.jpg" alt="Illustrasjon av kildekritikk der kaotiske påstander og rykter filtreres gjennom et forstørrelsesglass til verifiserte fakta og grafer" class="w-full h-auto" fetchpriority="high" decoding="async" />
+            <figcaption class="px-5 py-3 text-xs text-stone-500 bg-stone-50 border-t border-stone-200">
+              <strong>Fra støy til kunnskap:</strong> Ordet <em>informasjon</em> stammer fra latin <em>informo</em> («inn i en form»). Kildekritikk hjelper oss å skille etterprøvbare fakta fra rykter, reklame og falske påstander.
+            </figcaption>
+          </figure>
+
+          <div class="space-y-4 text-stone-700 leading-relaxed">
+            <p>
+              Da besteforeldrene dine gikk på skolen, kom nesten all kunnskap fra lærere og lærebøker som var gjennomgått av forlag og fagfolk. I dag har du tilgang til uendelig mye mer informasjon på internett. Det er fantastisk – men det er også en felle, fordi hvem som helst kan legge ut påstander uten noen form for kvalitetskontroll.
+            </p>
+          </div>
+
+          <!-- Læringsmål -->
+          <div class="bg-white border border-stone-200 rounded-2xl p-6 shadow-sm">
+            <h2 class="text-sm font-bold uppercase tracking-wider text-nordic-700 mb-3">Læringsmål for dette delkapitlet</h2>
+            <ul class="space-y-2 text-sm text-stone-700">
+              <li class="flex items-start gap-2.5"><span class="text-nordic-600 font-bold">✓</span><span>Bruke en praktisk sjekkliste for å vurdere avsender, alder og troverdighet til digitale kilder.</span></li>
+              <li class="flex items-start gap-2.5"><span class="text-nordic-600 font-bold">✓</span><span>Forklare hvorfor <span class="glossary-term" data-term="metastudie">metastudier</span> og <span class="glossary-term" data-term="fagfellevurdering">fagfellevurdering</span> gir tryggere svar enn enkeltpåstander.</span></li>
+              <li class="flex items-start gap-2.5"><span class="text-nordic-600 font-bold">✓</span><span>Forstå hvordan vitenskapen korrigerer seg selv over tid, og skille mellom vitenskap, <span class="glossary-term" data-term="pseudovitenskap">pseudovitenskap</span> og <span class="glossary-term" data-term="konspirasjonsteori">konspirasjonsteorier</span>.</span></li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- 1. TRE SPØRSMÅL -->
+        <section id="sjekkliste" class="scroll-mt-20 space-y-6">
+          <div class="border-b border-stone-200 pb-3">
+            <span class="text-xs font-semibold uppercase tracking-wider text-nordic-600">Del 1</span>
+            <h2 class="text-2xl font-bold text-stone-900 mt-1">Tre spørsmål du alltid bør stille</h2>
+          </div>
+
+          <div class="grid sm:grid-cols-3 gap-4">
+            <div class="bg-white border border-stone-200 rounded-2xl p-5 shadow-sm space-y-2">
+              <span class="text-xs font-bold uppercase tracking-wider text-nordic-700">Spørsmål 1</span>
+              <h3 class="font-bold text-stone-900 text-base">Hvem står bak?</h3>
+              <p class="text-xs text-stone-600 leading-relaxed">
+                Er avsenderen en fagperson eller institusjon du kan stole på, eller har kilden personlige, økonomiske eller politiske interesser? Reklame og propaganda er laget for å overbevise, ikke for å gi et nøytralt bilde.
+              </p>
+            </div>
+            <div class="bg-white border border-stone-200 rounded-2xl p-5 shadow-sm space-y-2">
+              <span class="text-xs font-bold uppercase tracking-wider text-amber-700">Spørsmål 2</span>
+              <h3 class="font-bold text-stone-900 text-base">Hvor gammel er kilden?</h3>
+              <p class="text-xs text-stone-600 leading-relaxed">
+                Vitenskapen utvikler seg hele tiden. Informasjon som var riktig for ti år siden, kan være utdatert i dag. Sjekk alltid publiseringsdato og se etter nyere kilder.
+              </p>
+            </div>
+            <div class="bg-white border border-stone-200 rounded-2xl p-5 shadow-sm space-y-2">
+              <span class="text-xs font-bold uppercase tracking-wider text-stone-700">Spørsmål 3</span>
+              <h3 class="font-bold text-stone-900 text-base">Hvor ligger nettstedet?</h3>
+              <p class="text-xs text-stone-600 leading-relaxed">
+                Nettadressen (.no, .gov, .org) avslører ofte hvem som står bak. Vurder språk, kildeliste og om det er en blogg, et forum eller sponset innhold – og husk at også useriøse aktører kan ha flotte nettsider.
+              </p>
+            </div>
+          </div>
+
+          <div class="bg-nordic-50 border border-nordic-200 rounded-2xl p-5 space-y-2 text-sm text-stone-700 leading-relaxed">
+            <p class="font-bold text-nordic-900">🩺 Når ny kunnskap redder liv: Krybbedød i Norge</p>
+            <p>
+              På slutten av 1980-tallet døde opp mot <strong>140–150 barn årlig</strong> av krybbedød i Norge, i en tid da helserådene anbefalte at spedbarn skulle sove på magen. Omkring 1990 endret helsemyndighetene anbefalingen til at spedbarn skulle sove på ryggen. Siden har dødstallene falt dramatisk: Ifølge Folkehelseinstituttet (FHI) og Landsforeningen uventet barnedød (LUB) døde <strong>13 barn</strong> i krybbedød (inkl. ukjent årsak) i 2023 og <strong>7 barn</strong> i 2024. Hadde du stolt på en gammel bok fra 1985, ville du fått livsfarlige råd.
+            </p>
+          </div>
+        </section>
+
+        <!-- 2. FORSKNING OG METASTUDIER -->
+        <section id="forskning-og-metastudier" class="scroll-mt-20 space-y-6">
+          <div class="border-b border-stone-200 pb-3">
+            <span class="text-xs font-semibold uppercase tracking-wider text-nordic-600">Del 2</span>
+            <h2 class="text-2xl font-bold text-stone-900 mt-1">Ikke all forskning holder mål</h2>
+          </div>
+
+          <div class="space-y-4 text-stone-700 leading-relaxed">
+            <p>
+              Selv når noen viser til «forskning», må du være kritisk. Det finnes både god og dårlig forskning. Sjekk om forskeren faktisk har utdanning innenfor fagfeltet, om studien har gått gjennom <span class="glossary-term" data-term="fagfellevurdering">fagfellevurdering</span>, og om uavhengige forskere har kommet fram til samme resultat. Hvis en person jobber helt alene, publiserer bare på egen nettside og hevder at hele fagmiljøet motarbeider dem, er det et tydelig varselsignal.
+            </p>
+            <p>
+              De mest pålitelige svarene får vi fra <span class="glossary-term" data-term="metastudie">systematiske oversikter (metastudier)</span>, der anerkjente forskningsinstitusjoner samler og vurderer kvaliteten på all tilgjengelig forskning på et område – ofte hundrevis av studier og tusenvis av forsøk. Hvis du må velge mellom en nettside fra NASA og et tilfeldig blogginnlegg fra Nannestad, bør du alltid stole mest på NASA.
+            </p>
+          </div>
+
+          <!-- SVG: Kildehierarki -->
+          <div class="bg-white border border-stone-200 rounded-2xl p-6 shadow-sm space-y-3">
+            <h3 class="text-base font-bold text-stone-900">Hvilke kilder kan du stole mest på?</h3>
+            <svg viewBox="0 0 680 215" class="w-full h-auto" role="img" aria-label="Diagram som rangerer kilder fra metastudier øverst til blogger og sosiale medier nederst">
+              <rect x="85" y="10" width="510" height="42" rx="8" class="svg-box-teal" stroke-width="2" />
+              <text x="340" y="29" text-anchor="middle" class="svg-label-teal" style="font-size:11.5px;font-weight:700;">1. Systematiske oversikter (metastudier) &amp; anerkjente forskningsråd</text>
+              <text x="340" y="44" text-anchor="middle" class="svg-muted" style="font-size:10.5px;">Oppsummerer all tilgjengelig forskning (f.eks. FNs klimapanel, FHI, NASA)</text>
+
+              <rect x="60" y="62" width="560" height="42" rx="8" class="svg-box-slate" stroke-width="1.5" />
+              <text x="340" y="81" text-anchor="middle" class="svg-label-slate" style="font-size:12px;font-weight:700;">2. Enkeltstudier i fagfellevurderte tidsskrifter &amp; offentlig statistikk (SSB)</text>
+              <text x="340" y="96" text-anchor="middle" class="svg-muted" style="font-size:10.5px;">Etterprøvd av andre fagfolk før publisering</text>
+
+              <rect x="45" y="114" width="590" height="42" rx="8" class="svg-box-amber" stroke-width="1.5" />
+              <text x="340" y="133" text-anchor="middle" class="svg-label-amber" style="font-size:12px;font-weight:700;">3. Kvalitetssikrede lærebøker, leksikon (SNL) &amp; redaktørstyrte medier</text>
+              <text x="340" y="148" text-anchor="middle" class="svg-muted" style="font-size:10.5px;">Faglig og redaksjonell kontroll, men kan bli utdatert</text>
+
+              <rect x="15" y="166" width="650" height="42" rx="8" class="svg-box-slate" stroke-width="1.5" stroke-dasharray="5 4" />
+              <text x="340" y="185" text-anchor="middle" class="svg-label-slate" style="font-size:12px;font-weight:700;">4. Blogger, diskusjonsfora, sosiale medier &amp; sponsede innlegg</text>
+              <text x="340" y="200" text-anchor="middle" class="svg-muted" style="font-size:10.5px;">Ingen uavhengig kvalitetskontroll – ofte egne meninger eller betalt reklame</text>
+            </svg>
+          </div>
+        </section>
+
+        <!-- 3. VITENSKAP, MYTER OG BROER -->
+        <section id="vitenskap-og-myter" class="scroll-mt-20 space-y-6">
+          <div class="border-b border-stone-200 pb-3">
+            <span class="text-xs font-semibold uppercase tracking-wider text-nordic-600">Del 3</span>
+            <h2 class="text-2xl font-bold text-stone-900 mt-1">Hvordan kan vi vite? Vitenskap, falsifiserbarhet og myter</h2>
+          </div>
+
+          <div class="space-y-4 text-stone-700 leading-relaxed">
+            <p>
+              Selve ideen med god vitenskap er at svarene ikke er evige og absolutte. Vitenskap er en pågående debatt og en metode som reduserer faren for at vi lurer oss selv: Feil oppdages og rettes over tid, slik at vi gradvis kommer nærmere sannheten.
+            </p>
+            <p>
+              Samtidig kan ikke vitenskapen svare på alt. Hvis noen påstår at «det bor en usynlig, teleporterende drage med leopardmønster i kjernen til sola, som verken mennesker eller instrumenter kan oppdage», kan påstanden ikke testes eller tilbakevises (<span class="glossary-term" data-term="falsifiserbarhet">falsifiseres</span>). Men husk denne gylne regelen: <strong>At en påstand ikke kan tilbakevises vitenskapelig, betyr ikke at den er sann!</strong>
+            </p>
+            <p>
+              Når påstander mangler bevis eller lever videre selv etter at spådommer slår feil, snakker vi ofte om <span class="glossary-term" data-term="konspirasjonsteori">konspirasjonsteorier</span> – som påstander om utenomjordiske romskip på Area 51 i Nevada, eller <strong>QAnon</strong>-bevegelsen, der anonyme «Q» kom med profetier (for eksempel at Hillary Clinton skulle arresteres 30. oktober 2017) som aldri skjedde, uten at tilhengerne mistet troen.
+            </p>
+            <p>
+              Andre ganger kan noe som først var rent oppspinn, faktisk bli virkelig! Da Den europeiske sentralbanken skulle designe eurosedlene, valgte designeren Robert Kalina sju oppdiktede broer i ulike europeiske byggestiler slik at ingen EU-land skulle føle seg utelatt. Mange europeere trodde broene fantes på ekte – helt til den nederlandske kunstneren Robin Stam overtalte kommunen i <strong>Spijkenisse</strong> til å bygge nedskalerte gang- og sykkelbroer av alle de sju broene i farget betong!
+            </p>
+          </div>
+
+          <figure class="rounded-2xl overflow-hidden border border-stone-200 bg-white shadow-sm">
+            <img src="Images/spijkenisse_eurobro.jpg" alt="20-eurobroen bygget i blåfarget betong i Spijkenisse i Nederland, med en 20-euroseddel holdt opp foran" class="w-full h-auto" loading="lazy" decoding="async" />
+            <figcaption class="px-5 py-3 text-xs text-stone-500 bg-stone-50 border-t border-stone-200">
+              <strong>Fiksjon som ble virkelighet:</strong> Den blå 20-eurobroen i Spijkenisse i Nederland – opprinnelig tegnet som en ren fantasi-bro på euroseddelen (foto: Wikimedia Commons, CC BY-SA).
+            </figcaption>
+          </figure>
+        </section>
+
+        <!-- 4. NÅR VI VET I ETTERTID -->
+        <section id="feil-i-ettertid" class="scroll-mt-20 space-y-6">
+          <div class="border-b border-stone-200 pb-3">
+            <span class="text-xs font-semibold uppercase tracking-wider text-nordic-600">Del 4</span>
+            <h2 class="text-2xl font-bold text-stone-900 mt-1">Når vi først vet i ettertid – vitenskapens feiltrinn</h2>
+          </div>
+
+          <div class="space-y-4 text-stone-700 leading-relaxed">
+            <p>
+              Opp gjennom historien har både samfunnet og forskere tatt kraftig feil. Fram til 1970-tallet ble homofili klassifisert som en psykisk sykdom (fjernet som diagnose av Norsk Psykiatrisk Forening i 1977, fra det offentlige norske helsesystemet i 1982 og av WHO i 1990). Tidligere medvirket leger i sigarettreklamer, skrev ut kokain og LSD, og trodde på <span class="glossary-term" data-term="pseudovitenskap">pseudovitenskap</span> som <strong>frenologi</strong> (at fasongen på hodeskallen bestemmer personligheten). I 1957 ble legemiddelet <strong>thalidomid</strong> lansert mot svangerskapskvalme, før man oppdaget at det førte til alvorlige fosterskader.
+            </p>
+            <p>
+              Også i moderne teknologi skjer det menneskelige feil. I 1999 mistet NASA romsonden <strong>Mars Climate Orbiter</strong> da den skulle gå inn i bane rundt Mars. Årsaken var en enkel kommunikasjonsfeil mellom produsenten Lockheed Martin, som leverte tall i britiske måleenheter (pound-force seconds), og NASA, som forventet SI-enheter (newton-seconds). Romsonden (som kostet rundt <strong>125 millioner dollar</strong>, ca. 327,6 millioner dollar for hele oppdraget) kom på feil kurs og brant opp i Mars-atmosfæren. Nettopp ved å ettergå slike feil kan vitenskapen forbedre rutinene sine.
+            </p>
+          </div>
+
+          <figure class="rounded-2xl overflow-hidden border border-stone-200 bg-white shadow-sm">
+            <img src="Images/mars_climate_orbiter.jpg" alt="Illustrasjon av NASAs romsonde Mars Climate Orbiter over Mars" class="w-full h-auto max-h-[480px] object-contain mx-auto bg-black" loading="lazy" decoding="async" />
+            <figcaption class="px-5 py-3 text-xs text-stone-500 bg-stone-50 border-t border-stone-200">
+              <strong>Mars Climate Orbiter (1999):</strong> En blanding av britiske måleenheter og SI-enheter førte til at den 125 millioner dollar dyre romsonden gikk tapt i Mars-atmosfæren (NASA / JPL, Public Domain).
+            </figcaption>
+          </figure>
+        </section>
+
+        <!-- 5. ØVELSE & QUIZ -->
+        <section id="aktiviteter" class="scroll-mt-20 space-y-8">
+          <div class="border-b border-stone-200 pb-3">
+            <span class="text-xs font-semibold uppercase tracking-wider text-nordic-600">Del 5</span>
+            <h2 class="text-2xl font-bold text-stone-900 mt-1">Kildekritisk øvelse og kunnskapssjekk</h2>
+          </div>
+
+          <!-- Praktisk øvelse -->
+          <div class="bg-amber-50/70 border border-amber-200 rounded-2xl p-6 space-y-3">
+            <div class="flex items-center gap-2 text-amber-900 font-bold text-base">
+              <span>🔎</span>
+              <h3>Prøv selv: Sjekk en påstand fra sosiale medier</h3>
+            </div>
+            <p class="text-sm text-stone-700 leading-relaxed">
+              Finn et innlegg eller en video om klima, helse eller befolkning på nettet, og test den med de tre spørsmålene:
+            </p>
+            <ol class="list-decimal pl-5 space-y-1.5 text-sm text-stone-700">
+              <li><strong>Avsender:</strong> Hvem står bak, og tjener de penger eller politisk støtte på at du tror på påstanden?</li>
+              <li><strong>Alder og dokumentasjon:</strong> Når ble påstanden publisert, og lenkes det til fagfellevurderte studier eller metastudier?</li>
+              <li><strong>Testbarhet:</strong> Kan påstanden etterprøves eller motbevises – eller er den formulert slik at ingen bevis kan rokke ved den?</li>
+            </ol>
+          </div>
+
+          <!-- Interaktiv Quiz -->
+          <div class="bg-white border border-stone-200 rounded-2xl p-6 shadow-sm space-y-6">
+            <div>
+              <h3 class="text-lg font-bold text-stone-900">Test deg selv</h3>
+              <p class="text-xs text-stone-500 mt-1">Velg det alternativet du mener passer best for hvert spørsmål.</p>
+            </div>
+            <div id="quiz-container" class="space-y-6"></div>
+          </div>
+        </section>
+
+        <!-- 6. SAMMENDRAG & ORDLISTE -->
+        <section id="ordliste" class="scroll-mt-20 space-y-6">
+          <div class="border-b border-stone-200 pb-3">
+            <span class="text-xs font-semibold uppercase tracking-wider text-nordic-600">Del 6</span>
+            <h2 class="text-2xl font-bold text-stone-900 mt-1">Sammendrag og ordliste</h2>
+          </div>
+
+          <div class="bg-nordic-50 border border-nordic-200 rounded-2xl p-6 space-y-3 text-sm text-stone-700 leading-relaxed">
+            <h3 class="font-bold text-nordic-900 text-base">Kort oppsummert</h3>
+            <ul class="list-disc pl-5 space-y-1.5">
+              <li><strong>Kildekritikk</strong> handler om å undersøke hvem som står bak, hvor gammel informasjonen er, og hvordan kilden ser ut og argumenterer.</li>
+              <li><strong>Metastudier</strong> og fagfellevurdert forskning gir langt tryggere kunnskap enn enkeltblogger eller påstander uten kontroll.</li>
+              <li><strong>Vitenskap</strong> kan ta feil (slik historien viser), men er bygget opp for å oppdage og rette feil – i motsetning til konspirasjonsteorier og pseudovitenskap.</li>
+            </ul>
+          </div>
+
+          <div class="grid sm:grid-cols-2 gap-4" id="glossary-cards"></div>
+        </section>
+
+        <!-- 7. KILDER -->
+        <section id="kilder" class="scroll-mt-20 space-y-6 pt-4 border-t border-stone-200">
+          <h2 class="text-xl font-bold text-stone-900">7. Kilder</h2>
+          <ul class="text-xs text-stone-600 space-y-2 list-disc pl-5 leading-relaxed">
+            <li>Fagstoffgrunnlag: <em>Samfunnsgeografi</em> (Cappelen Damm) om kildekritikk, vitenskapelig metode, konspirasjonsteorier og historiske feil.</li>
+            <li>Folkehelseinstituttet (FHI) &amp; Landsforeningen uventet barnedød (LUB): Krybbedødstatistikk i Norge (fra ~140–150 dødsfall årlig sent på 1980-tallet til 13 i 2023 og 7 i 2024).</li>
+            <li>NASA / JPL: <em>Mars Climate Orbiter</em> (1999) – romsondekostnad ca. 125 mill. dollar (ca. 327,6 mill. dollar totalt) og måleenhetsfeil mellom Lockheed Martin og JPL.</li>
+            <li>Bilder: <em>20 Euro Bruecke</em> (Spijkenisse, Wikimedia Commons, CC BY-SA), <em>Mars Climate Orbiter</em> (NASA / JPL, Public Domain), samt illustrasjon av kildekritikk generert til dette læreverket.</li>
+          </ul>
+
+          <!-- Bunnnavigasjon mellom kapitler -->
+          <div class="pt-6 flex flex-wrap items-center justify-between gap-3 border-t border-stone-200">
+            <a href="metode.html" class="px-3 py-1.5 rounded-lg bg-nordic-50 hover:bg-nordic-100 border border-nordic-200 text-xs font-semibold text-nordic-800">← 10.1 Metode</a>
+            <span class="px-3 py-1.5 rounded-lg bg-nordic-100 text-xs font-semibold text-nordic-900">10.2 Kildekritikk</span>
+            <a href="index.html" class="px-3 py-1.5 rounded-lg bg-nordic-50 hover:bg-nordic-100 border border-nordic-200 text-xs font-semibold text-nordic-800">Forside →</a>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- Flytende ordliste-tooltip -->
+  <div id="glossary-tooltip" class="fixed z-50 hidden max-w-xs bg-stone-900 text-white text-xs rounded-xl p-3.5 shadow-xl pointer-events-none opacity-0">
+    <p id="tooltip-title" class="font-bold text-nordic-300 mb-1"></p>
+    <p id="tooltip-body" class="leading-relaxed text-stone-200"></p>
+  </div>
+
+  <script>
+    const GLOSSARY = {
+      kildekritikk: {
+        title: "Kildekritikk",
+        desc: "Systematisk vurdering av hvor troverdig, oppdatert og objektiv en kilde er, ved å sjekke avsender, formål, dokumentasjon og dato."
+      },
+      fagfellevurdering: {
+        title: "Fagfellevurdering",
+        desc: "Kvalitetskontroll der uavhengige forskere innen samme fagfelt gransker en vitenskapelig artikkel før den får publiseres."
+      },
+      metastudie: {
+        title: "Metastudie (systematisk oversikt)",
+        desc: "En vitenskapelig oppsummering der forskere samler og kvalitetsvurderer all tilgjengelig forskning på et tema for å gi et sikrere svar."
+      },
+      falsifiserbarhet: {
+        title: "Falsifiserbarhet",
+        desc: "At en vitenskapelig påstand må være formulert slik at det i prinsippet er mulig å teste den og finne ut om den er feil."
+      },
+      konspirasjonsteori: {
+        title: "Konspirasjonsteori",
+        desc: "En udokumentert forklaring som hevder at hendelser styres i hemmelighet av en skjult gruppe, ofte uten at motbevis får tilhengerne til å endre mening."
+      },
+      pseudovitenskap: {
+        title: "Pseudovitenskap",
+        desc: "Påstander eller metoder som gir seg ut for å være vitenskapelige, men som mangler vitenskapelig metode og etterprøvbare bevis (f.eks. frenologi)."
+      }
+    };
+
+    const QUIZ_DATA = [
+      {
+        q: "1. Hvorfor viser eksempelet med krybbedød i Norge hvor viktig det er å sjekke hvor gammel en kilde er?",
+        options: [
+          "Fordi gamle helsebøker fra 1980-tallet anbefalte mageleie, mens ny forskning fra ca. 1990 viste at ryggleie reddet mange liv.",
+          "Fordi krybbedød har økt kraftig de siste årene.",
+          "Fordi eldre kilder alltid er mer pålitelige enn ny forskning."
+        ],
+        correct: 0,
+        feedback: "Riktig! Ny kunnskap førte til at anbefalingen ble endret til ryggleie, og dødsfallene falt fra ~140–150 i året sent på 1980-tallet til 7 tilfeller i 2024."
+      },
+      {
+        q: "2. Hva er en systematisk oversikt (metastudie), og hvorfor gir den tryggere kunnskap?",
+        options: [
+          "Et blogginnlegg skrevet av én enkelt person med sterke meninger.",
+          "En studie der anerkjente forskere samler og vurderer kvaliteten på alle tilgjengelige enkeltstudier på et felt.",
+          "En spørreundersøkelse på sosiale medier."
+        ],
+        correct: 1,
+        feedback: "Riktig! Ved å vurdere mange uavhengige studier samlet får man langt sikrere konklusjoner enn fra ett enkelt forsøk."
+      },
+      {
+        q: "3. Hva betyr det dersom en påstand ikke kan tilbakevises vitenskapelig (ikke kan falsifiseres)?",
+        options: [
+          "At påstanden automatisk er bevist som sann.",
+          "At påstanden faller utenfor vitenskapen – og at mangel på motbevis ikke gjør den sann.",
+          "At påstanden må publiseres i en lærebok."
+        ],
+        correct: 1,
+        feedback: "Riktig! Som eksempelet med den usynlige dragen i solas kjerne viser: At noe ikke kan motbevises, betyr ikke at det er sant."
+      },
+      {
+        q: "4. Hva kan vi lære av at NASA mistet Mars Climate Orbiter i 1999?",
+        options: [
+          "At vitenskap aldri fungerer i praksis.",
+          "At selv avanserte prosjekter kan gjøre menneskelige feil (blanding av måleenheter), og at etterprøving og kontroll er avgjørende.",
+          "At Lockheed Martin ikke brukte matematikk."
+        ],
+        correct: 1,
+        feedback: "Riktig! Enhetenes manglende samsvar (britiske enheter vs. SI) førte til tapet av sonden – og viste hvor viktig uavhengig kontroll er."
+      },
+      {
+        q: "5. Hva bør få varsellampene til å blinke når du vurderer en forskningspåstand på nettet?",
+        options: [
+          "At studien er fagfellevurdert og bekreftet av flere forskere.",
+          "At forfatteren mangler fagutdanning på området, bare publiserer på egen nettside og hevder at hele fagmiljøet skjuler sannheten.",
+          "At kilden oppgir dato og referanser til offentlige registre."
+        ],
+        correct: 1,
+        feedback: "Riktig! God forskning tåler fagfellevurdering og etterprøving av andre forskere."
+      }
+    ];
+
+    // Render ordliste-kort
+    const glossaryContainer = document.getElementById('glossary-cards');
+    Object.values(GLOSSARY).forEach(item => {
+      const card = document.createElement('div');
+      card.className = 'bg-white border border-stone-200 rounded-xl p-4 shadow-sm';
+      card.innerHTML = `<h4 class="font-bold text-nordic-800 text-sm">${item.title}</h4><p class="text-xs text-stone-600 mt-1 leading-relaxed">${item.desc}</p>`;
+      glossaryContainer.appendChild(card);
+    });
+
+    // Render quiz
+    const quizContainer = document.getElementById('quiz-container');
+    QUIZ_DATA.forEach((item) => {
+      const wrap = document.createElement('div');
+      wrap.className = 'space-y-2.5';
+      const title = document.createElement('p');
+      title.className = 'font-semibold text-sm text-stone-900';
+      title.textContent = item.q;
+      wrap.appendChild(title);
+
+      const optsDiv = document.createElement('div');
+      optsDiv.className = 'space-y-2';
+      const fb = document.createElement('p');
+      fb.className = 'hidden text-xs rounded-lg p-2.5 mt-2';
+
+      item.options.forEach((optText, oIdx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'w-full text-left px-4 py-2.5 rounded-xl border border-stone-200 text-xs sm:text-sm text-stone-700 hover:bg-nordic-50 hover:border-nordic-300 transition';
+        btn.textContent = optText;
+        btn.addEventListener('click', () => {
+          Array.from(optsDiv.children).forEach(b => {
+            b.classList.remove('border-emerald-500', 'bg-emerald-50', 'text-emerald-900', 'border-rose-400', 'bg-rose-50', 'text-rose-900', 'font-medium');
+            b.classList.add('hover:bg-nordic-50', 'hover:border-nordic-300', 'border-stone-200', 'text-stone-700');
+          });
+          btn.classList.remove('hover:bg-nordic-50', 'hover:border-nordic-300', 'border-stone-200', 'text-stone-700');
+          if (oIdx === item.correct) {
+            btn.classList.add('border-emerald-500', 'bg-emerald-50', 'text-emerald-900', 'font-medium');
+            fb.className = 'block text-xs rounded-lg p-2.5 mt-2 bg-emerald-50 text-emerald-900 border border-emerald-200';
+            fb.textContent = item.feedback;
+          } else {
+            btn.classList.add('border-rose-400', 'bg-rose-50', 'text-rose-900');
+            fb.className = 'block text-xs rounded-lg p-2.5 mt-2 bg-rose-50 text-rose-900 border border-rose-200';
+            fb.textContent = 'Ikke helt. Prøv et annet alternativ eller les avsnittet over på nytt.';
+          }
+        });
+        optsDiv.appendChild(btn);
+      });
+
+      wrap.appendChild(optsDiv);
+      wrap.appendChild(fb);
+      quizContainer.appendChild(wrap);
+    });
+
+    // Tooltip for ordliste-begreper
+    const tooltip = document.getElementById('glossary-tooltip');
+    const tTitle = document.getElementById('tooltip-title');
+    const tBody = document.getElementById('tooltip-body');
+
+    function showTooltip(el) {
+      const key = el.getAttribute('data-term');
+      const data = GLOSSARY[key];
+      if (!data) return;
+      tTitle.textContent = data.title;
+      tBody.textContent = data.desc;
+      tooltip.classList.remove('hidden');
+      const rect = el.getBoundingClientRect();
+      const top = Math.min(window.innerHeight - 130, Math.max(12, rect.bottom + 8));
+      const left = Math.min(window.innerWidth - 330, Math.max(12, rect.left));
+      tooltip.style.top = `${top}px`;
+      tooltip.style.left = `${left}px`;
+      requestAnimationFrame(() => tooltip.classList.remove('opacity-0'));
+    }
+
+    function hideTooltip() {
+      tooltip.classList.add('opacity-0');
+      setTimeout(() => { if (tooltip.classList.contains('opacity-0')) tooltip.classList.add('hidden'); }, 150);
+    }
+
+    document.querySelectorAll('.glossary-term').forEach(el => {
+      el.addEventListener('mouseenter', () => showTooltip(el));
+      el.addEventListener('mouseleave', hideTooltip);
+      el.addEventListener('click', (e) => { e.stopPropagation(); showTooltip(el); });
+    });
+    document.addEventListener('click', hideTooltip);
+
+    // Mobilmeny & tema
+    const mobileBtn = document.getElementById('mobile-menu-btn');
+    const mobileDrawer = document.getElementById('mobile-drawer');
+    const mobileClose = document.getElementById('mobile-drawer-close');
+    const mobileBackdrop = document.getElementById('mobile-drawer-backdrop');
+    const desktopNav = document.getElementById('desktop-nav-list');
+    const mobileNav = document.getElementById('mobile-nav-list');
+    if (desktopNav && mobileNav) mobileNav.innerHTML = desktopNav.innerHTML;
+
+    const toggleDrawer = (open) => mobileDrawer.classList.toggle('hidden', !open);
+    mobileBtn?.addEventListener('click', () => toggleDrawer(true));
+    mobileClose?.addEventListener('click', () => toggleDrawer(false));
+    mobileBackdrop?.addEventListener('click', () => toggleDrawer(false));
+    mobileNav?.addEventListener('click', (e) => { if (e.target.tagName === 'A') toggleDrawer(false); });
+
+    function applyClassicTheme(d) {
+      document.documentElement.classList.toggle('dark-mode', d);
+      document.querySelectorAll('.theme-toggle-btn').forEach(b => b.textContent = d ? '☀️' : '🌙');
+    }
+    function toggleClassicTheme() {
+      const n = !document.documentElement.classList.contains('dark-mode');
+      localStorage.setItem('samfgeo_classic_dark', n ? '1' : '0');
+      applyClassicTheme(n);
+    }
+    if (localStorage.getItem('samfgeo_classic_dark') === '1') applyClassicTheme(true);
+  </script>
+  <script src="nav.js"></script>
+</body>
+</html>

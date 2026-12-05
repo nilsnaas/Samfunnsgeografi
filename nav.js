@@ -372,6 +372,20 @@
             { id: 'ordliste', label: '5. Sammendrag & Ordliste' },
             { id: 'kilder', label: '6. Kilder' }
           ]
+        },
+        {
+          title: '10.2 Kildekritikk og vitenskap',
+          href: 'kildekritikk.html',
+          sections: [
+            { id: 'innledning', label: 'Innledning' },
+            { id: 'sjekkliste', label: '1. Tre spørsmål å stille' },
+            { id: 'forskning-og-metastudier', label: '2. Forskning & metastudier' },
+            { id: 'vitenskap-og-myter', label: '3. Vitenskap, myter & broer' },
+            { id: 'feil-i-ettertid', label: '4. Når vi vet i ettertid' },
+            { id: 'aktiviteter', label: '5. Øvelse & Quiz' },
+            { id: 'ordliste', label: '6. Sammendrag & Ordliste' },
+            { id: 'kilder', label: '7. Kilder' }
+          ]
         }
       ]
     }
