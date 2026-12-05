@@ -354,6 +354,26 @@
           ]
         }
       ]
+    },
+    {
+      num: '10',
+      title: 'Metode',
+      href: 'metode.html',
+      parts: [
+        {
+          title: '10.1 Samfunnsgeografisk metode',
+          href: 'metode.html',
+          sections: [
+            { id: 'innledning', label: 'Innledning' },
+            { id: 'begreper-hypoteser-teorier', label: '1. Begreper, hypoteser & teorier' },
+            { id: 'kvantitativ-metode', label: '2. Kvantitativ metode' },
+            { id: 'kvalitativ-metode', label: '3. Kvalitativ metode' },
+            { id: 'aktiviteter', label: '4. Metodeøvelse & Quiz' },
+            { id: 'ordliste', label: '5. Sammendrag & Ordliste' },
+            { id: 'kilder', label: '6. Kilder' }
+          ]
+        }
+      ]
     }
   ];
 

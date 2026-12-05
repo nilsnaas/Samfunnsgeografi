@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="nb" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>10.1 Samfunnsgeografisk metode: Fra observasjon til kunnskap — Samfunnsgeografi</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            nordic: {
+              50: '#f0f7f7',
+              100: '#d9ecec',
+              200: '#b7d9d9',
+              300: '#87bebe',
+              400: '#529b9c',
+              500: '#357f81',
+              600: '#2b6669',
+              700: '#275356',
+              800: '#244547',
+              900: '#213a3c',
+            },
+            slatewarm: '#fafaf8',
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            serif: ['Source Serif 4', 'Georgia', 'serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet">
+  <style>
+    body { background-color: #fafaf8; color: #1c1917; font-family: 'Inter', system-ui, sans-serif; }
+    .prose-serif, .font-serif { font-family: 'Source Serif 4', Georgia, serif; }
+    .glossary-term {
+      border-bottom: 1.5px dotted #357f81;
+      color: #275356;
+      font-weight: 500;
+      cursor: help;
+      transition: background-color 0.15s ease;
+    }
+    .glossary-term:hover { background-color: #d9ecec; border-radius: 2px; }
+    #glossary-tooltip {
+      transition: opacity 0.15s ease, transform 0.15s ease;
+    }
+    .nav-link.active {
+      background-color: #d9ecec;
+      color: #213a3c;
+      font-weight: 600;
+    }
+
+    /* Dark-mode SVG semantics */
+    .svg-line-teal { stroke: #0f766e; }
+    .svg-line-amber { stroke: #d97706; }
+    .svg-line-slate { stroke: #475569; }
+    .svg-label-teal { fill: #0f766e; }
+    .svg-label-amber { fill: #b45309; }
+    .svg-label-slate { fill: #334155; }
+    .svg-muted { fill: #57534e; }
+    .svg-axis { stroke: #78716c; }
+    .svg-grid { stroke: #e7e5e4; }
+    .svg-box-teal { fill: #f0f7f7; stroke: #0f766e; }
+    .svg-box-amber { fill: #fffbeb; stroke: #d97706; }
+    .svg-box-slate { fill: #f8fafc; stroke: #64748b; }
+
+    @media print { aside, header, #mobile-drawer, #reading-progress, #glossary-tooltip, .no-print { display: none !important; } body { background: #fff !important; color: #000 !important; } }
+
+    html.dark-mode body { background-color: #0b111e !important; color: #e2e8f0 !important; }
+    html.dark-mode header, html.dark-mode aside > div, html.dark-mode #mobile-drawer nav { background-color: #111827 !important; border-color: rgba(148,163,184,0.18) !important; }
+    html.dark-mode .bg-white { background-color: #111827 !important; border-color: rgba(148,163,184,0.18) !important; }
+    html.dark-mode .bg-stone-50, html.dark-mode .bg-stone-100, html.dark-mode .bg-stone-200 { background-color: #1e293b !important; border-color: rgba(148,163,184,0.18) !important; }
+    html.dark-mode .bg-nordic-50, html.dark-mode .bg-nordic-100 { background-color: rgba(16,185,129,0.12) !important; border-color: rgba(16,185,129,0.28) !important; }
+    html.dark-mode .bg-amber-50\/70, html.dark-mode .bg-amber-50 { background-color: rgba(245,158,11,0.12) !important; border-color: rgba(245,158,11,0.3) !important; }
+    html.dark-mode .bg-rose-50\/70, html.dark-mode .bg-rose-50 { background-color: rgba(136,19,55,0.35) !important; border-color: rgba(244,63,94,0.3) !important; }
+    html.dark-mode .text-stone-900, html.dark-mode .text-stone-800 { color: #f1f5f9 !important; }
+    html.dark-mode .text-stone-700, html.dark-mode .text-stone-600 { color: #cbd5e1 !important; }
+    html.dark-mode .text-stone-500 { color: #94a3b8 !important; }
+    html.dark-mode .text-nordic-900, html.dark-mode .text-nordic-800, html.dark-mode .text-nordic-700, html.dark-mode .text-nordic-600 { color: #6ee7b7 !important; }
+    html.dark-mode .text-amber-900, html.dark-mode .text-amber-700 { color: #fcd34d !important; }
+    html.dark-mode .text-rose-900, html.dark-mode .text-rose-800 { color: #fecdd3 !important; }
+    html.dark-mode .border-stone-200, html.dark-mode .border-stone-300 { border-color: rgba(148,163,184,0.22) !important; }
+    html.dark-mode .border-nordic-200 { border-color: rgba(16,185,129,0.28) !important; }
+    html.dark-mode .hover\:bg-stone-100:hover { background-color: #334155 !important; }
+    html.dark-mode .hover\:bg-nordic-50:hover, html.dark-mode .hover\:bg-nordic-100:hover { background-color: rgba(16,185,129,0.22) !important; }
+    html.dark-mode .glossary-term { color: #5eead4; border-bottom-color: #2dd4bf; }
+    html.dark-mode .glossary-term:hover { background-color: rgba(45,212,191,0.16); color: #99f6e4; }
+    html.dark-mode #reading-progress { background-color: #10b981 !important; }
+
+    html.dark-mode .svg-line-teal { stroke: #5eead4; }
+    html.dark-mode .svg-line-amber { stroke: #fbbf24; }
+    html.dark-mode .svg-line-slate { stroke: #cbd5e1; }
+    html.dark-mode .svg-label-teal { fill: #5eead4; }
+    html.dark-mode .svg-label-amber { fill: #fbbf24; }
+    html.dark-mode .svg-label-slate { fill: #e2e8f0; }
+    html.dark-mode .svg-muted { fill: #cbd5e1; }
+    html.dark-mode .svg-axis { stroke: #94a3b8; }
+    html.dark-mode .svg-grid { stroke: #334155; }
+    html.dark-mode .svg-box-teal { fill: #134e4a; stroke: #5eead4; }
+    html.dark-mode .svg-box-amber { fill: #451a03; stroke: #fbbf24; }
+    html.dark-mode .svg-box-slate { fill: #1e293b; stroke: #94a3b8; }
+
+    html.dark-mode button.border-emerald-500 { border-color: #10b981 !important; }
+    html.dark-mode button.border-rose-400 { border-color: #fb7185 !important; }
+    html.dark-mode .bg-emerald-50 { background-color: rgba(6, 78, 59, 0.35) !important; }
+    html.dark-mode .text-emerald-900 { color: #a7f3d0 !important; }
+    html.dark-mode .bar-nordic-deep { background-color: #14b8a6 !important; }
+    html.dark-mode .bar-nordic-mid { background-color: #2dd4bf !important; }
+    html.dark-mode .bar-stone-mid { background-color: #94a3b8 !important; }
+  </style>
+</head>
+<body class="antialiased selection:bg-nordic-200 selection:text-nordic-900">
+
+  <div class="fixed top-0 left-0 right-0 h-1 bg-stone-200 z-50">
+    <div id="reading-progress" class="h-full bg-nordic-600 transition-all duration-150" style="width: 0%"></div>
+  </div>
+
+  <!-- Mobil toppbar -->
+  <header class="lg:hidden sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-stone-200 px-4 py-3 flex items-center justify-between">
+    <div>
+      <span class="text-xs font-semibold uppercase tracking-wider text-nordic-600">Kapittel 10.1</span>
+      <h1 class="text-sm font-bold text-stone-900 truncate">Samfunnsgeografisk metode</h1>
+    </div>
+    <div class="flex items-center gap-2">
+      <button type="button" onclick="toggleClassicTheme()" aria-label="Bytt mørk/lys modus" class="theme-toggle-btn p-1.5 rounded-lg border border-stone-300 text-sm hover:bg-stone-100">🌙</button>
+      <button id="mobile-menu-btn" class="p-2 rounded-lg border border-stone-200 text-stone-700 hover:bg-stone-100" aria-label="Åpne meny">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Mobil meny-drawer -->
+  <div id="mobile-drawer" class="fixed inset-0 z-50 hidden lg:hidden">
+    <div class="fixed inset-0 bg-stone-900/40 backdrop-blur-sm" id="mobile-drawer-backdrop"></div>
+    <nav class="fixed top-0 right-0 bottom-0 w-72 bg-white shadow-xl p-6 overflow-y-auto">
+      <div class="flex items-center justify-between mb-6">
+        <span class="font-bold text-nordic-800">Innhold</span>
+        <button id="mobile-drawer-close" class="p-1.5 rounded-lg text-stone-500 hover:bg-stone-100">✕</button>
+      </div>
+      <div class="space-y-1 text-sm" id="mobile-nav-list"></div>
+    </nav>
+  </div>
+
+  <!-- Hovedlayout -->
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 lg:py-12">
+    <div class="lg:grid lg:grid-cols-12 lg:gap-10">
+
+      <!-- Venstre sidepanel (Desktop) -->
+      <aside class="hidden lg:block lg:col-span-3 sticky top-5 self-start">
+        <div class="space-y-6">
+          <div class="border-l-2 border-nordic-500 pl-4">
+            <p class="text-xs font-semibold uppercase tracking-widest text-nordic-600">Samfunnsgeografi</p>
+            <p class="text-base font-bold text-stone-900 mt-0.5">10.1 Metode</p>
+            <p class="text-xs text-stone-500 mt-1">Fra observasjon til kunnskap</p>
+          </div>
+
+          <nav aria-label="Kapittelnavigasjon" class="space-y-1 text-sm" id="desktop-nav-list">
+            <a href="#innledning" class="nav-link block px-3 py-2 rounded-lg text-stone-700 hover:bg-stone-100 transition">Innledning</a>
+            <a href="#begreper-hypoteser-teorier" class="nav-link block px-3 py-2 rounded-lg text-stone-700 hover:bg-stone-100 transition">1. Begreper, hypoteser &amp; teorier</a>
+            <a href="#kvantitativ-metode" class="nav-link block px-3 py-2 rounded-lg text-stone-700 hover:bg-stone-100 transition">2. Kvantitativ metode</a>
+            <a href="#kvalitativ-metode" class="nav-link block px-3 py-2 rounded-lg text-stone-700 hover:bg-stone-100 transition">3. Kvalitativ metode</a>
+            <a href="#aktiviteter" class="nav-link block px-3 py-2 rounded-lg text-stone-700 hover:bg-stone-100 transition">4. Metodeøvelse &amp; Quiz</a>
+            <a href="#ordliste" class="nav-link block px-3 py-2 rounded-lg text-stone-700 hover:bg-stone-100 transition">5. Sammendrag &amp; Ordliste</a>
+            <a href="#kilder" class="nav-link block px-3 py-2 rounded-lg text-stone-700 hover:bg-stone-100 transition">6. Kilder</a>
+          </nav>
+        </div>
+      </aside>
+
+      <!-- Hovedinnhold -->
+      <main class="lg:col-span-9 space-y-14 max-w-3xl">
+
+        <!-- INNLEDNING -->
+        <section id="innledning" class="scroll-mt-20 space-y-6">
+          <div class="space-y-3">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-nordic-100 text-nordic-800 text-xs font-semibold tracking-wide">
+              <span>KAPITTEL 10.1</span>
+              <span>•</span>
+              <span>METODE</span>
+            </div>
+            <h1 class="text-3xl sm:text-4xl font-bold text-stone-900 tracking-tight leading-tight">
+              Samfunnsgeografisk metode: Hvordan skaper vi kunnskap om verden?
+            </h1>
+            <p class="prose-serif text-lg sm:text-xl text-stone-600 leading-relaxed">
+              Vi er vant til å hente kunnskap fra lærebøker, aviser og leksikon – men noen må først ha <em>skapt</em> denne kunnskapen. Hvordan går samfunnsgeografer fram for å undersøke virkeligheten på en etterprøvbar måte?
+            </p>
+          </div>
+
+          <figure class="rounded-2xl overflow-hidden border border-stone-200 bg-white shadow-sm">
+            <img src="Images/metode_kvant_kval.jpg" alt="Illustrasjon som sammenligner kvantitativ metode med kart og tall til venstre og kvalitativ metode med forstørrelsesglass, intervju og feltnotater til høyre" class="w-full h-auto" fetchpriority="high" decoding="async" />
+            <figcaption class="px-5 py-3 text-xs text-stone-500 bg-stone-50 border-t border-stone-200">
+              <strong>To hovedveier til kunnskap:</strong> Kvantitative metoder ser etter mønstre i store tall og kartdata (til venstre), mens kvalitative metoder går i dybden på ett enkelt sted gjennom observasjon og intervjuer (til høyre).
+            </figcaption>
+          </figure>
+
+          <div class="space-y-4 text-stone-700 leading-relaxed">
+            <p>
+              Når en geograf skaper kunnskap, handler det ikke om å dikte opp sin egen verden slik en forfatter gjør, men om å undersøke den felles verdenen vi alle lever i. Likevel opplever ingen mennesker jorda helt likt. Hvis du går en tur i et nabolag og skal fortelle hva du så, velger du ubevisst ut noen få sanseinntrykk fra et enormt mangfold: La du merke til trærne, hvor bratte bakkene var, hvordan husene var bygget, eller hva folk snakket om? Det du forteller, sier ofte like mye om hvem du er og hva du ser etter, som om selve stedet.
+            </p>
+          </div>
+
+          <!-- Læringsmål -->
+          <div class="bg-white border border-stone-200 rounded-2xl p-6 shadow-sm">
+            <h2 class="text-sm font-bold uppercase tracking-wider text-nordic-700 mb-3">Læringsmål for dette delkapitlet</h2>
+            <ul class="space-y-2 text-sm text-stone-700">
+              <li class="flex items-start gap-2.5"><span class="text-nordic-600 font-bold">✓</span><span>Forklare sammenhengen mellom <span class="glossary-term" data-term="begrep">begreper</span>, <span class="glossary-term" data-term="hypotese">hypoteser</span> og <span class="glossary-term" data-term="teori">teorier</span>.</span></li>
+              <li class="flex items-start gap-2.5"><span class="text-nordic-600 font-bold">✓</span><span>Gjøre rede for <span class="glossary-term" data-term="kvantitativ_metode">kvantitativ metode</span>, bruk av <span class="glossary-term" data-term="indikator">indikatorer</span>, utvalgsundersøkelser og temakart.</span></li>
+              <li class="flex items-start gap-2.5"><span class="text-nordic-600 font-bold">✓</span><span>Forklare hvordan <span class="glossary-term" data-term="kvalitativ_metode">kvalitativ metode</span> og <span class="glossary-term" data-term="case_studie">case-studier</span> kan kombineres med kvantitative data.</span></li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- 1. BEGREPER, HYPOTESER OG TEORIER -->
+        <section id="begreper-hypoteser-teorier" class="scroll-mt-20 space-y-6">
+          <div class="border-b border-stone-200 pb-3">
+            <span class="text-xs font-semibold uppercase tracking-wider text-nordic-600">Del 1</span>
+            <h2 class="text-2xl font-bold text-stone-900 mt-1">Begreper, hypoteser og teorier</h2>
+          </div>
+
+          <div class="space-y-4 text-stone-700 leading-relaxed">
+            <p>
+              For å kunne dele observasjoner med andre trenger vi felles <span class="glossary-term" data-term="begrep">begreper</span>. Hvis du skal fortelle hva slags boliger du så på en tur, må både du og mottakeren være enige om hva som menes med <em>enebolig</em>, <em>rekkehus</em> og <em>blokk</em>. Tydelige begrepsdefinisjoner er derfor grunnmuren i all vitenskap.
+            </p>
+            <p>
+              Samtidig styres det vi legger merke til av våre <span class="glossary-term" data-term="hypotese">hypoteser</span> – altså forhåndsoppfatninger eller kvalifiserte gjetninger om hvordan verden henger sammen. Hvis du forventer å se høyblokker i et strøk, men oppdager store eneboliger med hage, vil bruddet med forventningen fange oppmerksomheten din. Det er ofte nettopp når vi observerer noe som <strong>avkrefter</strong> en hypotese, at vi er på vei mot å skape ny kunnskap.
+            </p>
+            <p>
+              Hvilke hypoteser vi lager, avhenger igjen av hvilke <span class="glossary-term" data-term="teori">teorier</span> vi bygger på – større modeller for årsakssammenhenger i samfunnet. Et klassisk eksempel fra denne boka er <strong>teorien om sosial segregering</strong>: I større byer samler folk med høy utdanning, inntekt og formue seg gjerne i enkelte bydeler preget av eneboliger og god plass, mens arbeiderklassen oftere bosetter seg i bydeler med rimeligere blokkbebyggelse. I europeiske byer med fremherskende vestavind forutsier teorien dessuten at velstående strøk gjerne ligger i vest (med renere luft) og arbeiderklassestrøk i øst.
+            </p>
+            <p>
+              Ut fra denne teorien kan vi lage en hypotese om at Oslo vest domineres av eneboliger og Oslo øst av blokker. Men så oppdager vi raskt unntak: på <strong>Høybråten</strong> øst i Oslo dominerer småhus og eneboliger, mens <strong>Hovseter</strong> i vest har mye blokkbebyggelse. Betyr det at teorien er feil – eller må vi undersøke nærmere?
+            </p>
+          </div>
+
+          <!-- SVG: Den samfunnsgeografiske kunnskapssløyfa -->
+          <div class="bg-white border border-stone-200 rounded-2xl p-6 shadow-sm space-y-3">
+            <h3 class="text-base font-bold text-stone-900">Fra teori til ny kunnskap</h3>
+            <svg viewBox="0 0 680 150" class="w-full h-auto" role="img" aria-label="Diagram som viser hvordan teori leder til hypotese, observasjon og ny kunnskap">
+              <rect x="15" y="35" width="140" height="75" rx="10" class="svg-box-slate" stroke-width="1.5" />
+              <text x="85" y="64" text-anchor="middle" class="svg-label-slate" style="font-size:12px;font-weight:700;">1. Teori</text>
+              <text x="85" y="83" text-anchor="middle" class="svg-muted" style="font-size:10.5px;">Årsaksmodell</text>
+              <text x="85" y="97" text-anchor="middle" class="svg-muted" style="font-size:10.5px;">(f.eks. segregering)</text>
+
+              <line x1="155" y1="72" x2="180" y2="72" class="svg-axis" stroke-width="1.5" />
+              <polygon points="177,67 177,77 184,72" class="svg-muted" />
+
+              <rect x="185" y="35" width="140" height="75" rx="10" class="svg-box-teal" stroke-width="1.5" />
+              <text x="255" y="64" text-anchor="middle" class="svg-label-teal" style="font-size:12px;font-weight:700;">2. Hypotese</text>
+              <text x="255" y="83" text-anchor="middle" class="svg-muted" style="font-size:10.5px;">Testbar forventning</text>
+              <text x="255" y="97" text-anchor="middle" class="svg-muted" style="font-size:10.5px;">(vest = småhus)</text>
+
+              <line x1="325" y1="72" x2="350" y2="72" class="svg-axis" stroke-width="1.5" />
+              <polygon points="347,67 347,77 354,72" class="svg-muted" />
+
+              <rect x="355" y="35" width="140" height="75" rx="10" class="svg-box-amber" stroke-width="1.5" />
+              <text x="425" y="64" text-anchor="middle" class="svg-label-amber" style="font-size:12px;font-weight:700;">3. Metode &amp; data</text>
+              <text x="425" y="83" text-anchor="middle" class="svg-muted" style="font-size:10.5px;">Kvantitativ eller</text>
+              <text x="425" y="97" text-anchor="middle" class="svg-muted" style="font-size:10.5px;">kvalitativ innsamling</text>
+
+              <line x1="495" y1="72" x2="520" y2="72" class="svg-axis" stroke-width="1.5" />
+              <polygon points="517,67 517,77 524,72" class="svg-muted" />
+
+              <rect x="525" y="35" width="140" height="75" rx="10" class="svg-box-teal" stroke-width="1.5" />
+              <text x="595" y="64" text-anchor="middle" class="svg-label-teal" style="font-size:12px;font-weight:700;">4. Ny kunnskap</text>
+              <text x="595" y="83" text-anchor="middle" class="svg-muted" style="font-size:10.5px;">Styrker, nyanserer</text>
+              <text x="595" y="97" text-anchor="middle" class="svg-muted" style="font-size:10.5px;">eller avkrefter teori</text>
+            </svg>
+          </div>
+        </section>
+
+        <!-- 2. KVANTITATIV METODE -->
+        <section id="kvantitativ-metode" class="scroll-mt-20 space-y-6">
+          <div class="border-b border-stone-200 pb-3">
+            <span class="text-xs font-semibold uppercase tracking-wider text-nordic-600">Del 2</span>
+            <h2 class="text-2xl font-bold text-stone-900 mt-1">Kvantitativ metode, indikatorer og utvalg</h2>
+          </div>
+
+          <div class="space-y-4 text-stone-700 leading-relaxed">
+            <p>
+              To enkeltobservasjoner (som Høybråten og Hovseter) er ikke nok til å avvise en generell teori. For å finne ut om observasjonene er <span class="glossary-term" data-term="representativ">representative</span> – altså typiske for hele byen – må vi bruke <span class="glossary-term" data-term="kvantitativ_metode">kvantitativ metode</span>. Kvantitet handler om antall: Vi må undersøke så mange enheter at vi kan utelukke at funnene skyldes tilfeldigheter.
+            </p>
+            <p>
+              Når vi samler inn data om tusenvis av boliger eller personer, må vi begrense oss til noen få sammenlignbare <span class="glossary-term" data-term="indikator">indikatorer</span> med <strong>gjensidig utelukkende svaralternativer</strong> (for eksempel <em>småhus</em> eller <em>blokk</em>). En indikator forteller ikke bare om det vi måler direkte, men peker også mot bredere sosiale forhold. Likevel er boligtype alene ikke nok i dag, fordi mange med høy inntekt også velger å bo i moderne leiligheter. Derfor kombinerer forskere gjerne boligtype med <strong>kvadratmeterpris</strong>.
+            </p>
+          </div>
+
+          <!-- Infografikk: Kvadratmeterpriser Oslo øst vs vest (2025/2026) -->
+          <div class="bg-white border border-stone-200 rounded-2xl p-6 shadow-sm space-y-4">
+            <div>
+              <h3 class="text-base font-bold text-stone-900">Indikator i praksis: Kvadratmeterpris for blokkleiligheter i Oslo (2025–2026)</h3>
+              <p class="text-xs text-stone-500 mt-0.5">Kilde: Oslo kommune / Bydelsfakta og SSB (fra 2025 målt i internt bruksareal, BRA-i)</p>
+            </div>
+            <div class="space-y-3 text-sm">
+              <div class="space-y-1">
+                <div class="flex justify-between font-medium text-stone-800">
+                  <span>Bydel Frogner (Vest)</span>
+                  <span class="font-bold text-nordic-700">ca. 122 000–125 000 kr/m²</span>
+                </div>
+                <div class="w-full bg-stone-100 rounded-full h-3 overflow-hidden">
+                  <div class="bar-nordic-deep bg-nordic-600 h-3 rounded-full" style="width: 96%"></div>
+                </div>
+              </div>
+              <div class="space-y-1">
+                <div class="flex justify-between font-medium text-stone-800">
+                  <span>Bydel Ullern (Vest)</span>
+                  <span class="font-bold text-nordic-700">ca. 103 000 kr/m²</span>
+                </div>
+                <div class="w-full bg-stone-100 rounded-full h-3 overflow-hidden">
+                  <div class="bar-nordic-mid bg-nordic-500 h-3 rounded-full" style="width: 80%"></div>
+                </div>
+              </div>
+              <div class="space-y-1">
+                <div class="flex justify-between font-medium text-stone-800">
+                  <span>Oslo gjennomsnitt</span>
+                  <span class="font-bold text-stone-700">ca. 95 000–101 000 kr/m²</span>
+                </div>
+                <div class="w-full bg-stone-100 rounded-full h-3 overflow-hidden">
+                  <div class="bar-stone-mid bg-stone-500 h-3 rounded-full" style="width: 75%"></div>
+                </div>
+              </div>
+              <div class="space-y-1">
+                <div class="flex justify-between font-medium text-stone-800">
+                  <span>Bydel Alna (Øst / Groruddalen)</span>
+                  <span class="font-bold text-amber-700">ca. 69 900 kr/m²</span>
+                </div>
+                <div class="w-full bg-stone-100 rounded-full h-3 overflow-hidden">
+                  <div class="bg-amber-500 h-3 rounded-full" style="width: 54%"></div>
+                </div>
+              </div>
+              <div class="space-y-1">
+                <div class="flex justify-between font-medium text-stone-800">
+                  <span>Bydel Stovner (Øst / Groruddalen)</span>
+                  <span class="font-bold text-amber-700">ca. 58 600 kr/m²</span>
+                </div>
+                <div class="w-full bg-stone-100 rounded-full h-3 overflow-hidden">
+                  <div class="bg-amber-600 h-3 rounded-full" style="width: 45%"></div>
+                </div>
+              </div>
+            </div>
+            <p class="text-xs text-stone-500 leading-relaxed">
+              Tallene viser at selv om det finnes både blokker i vest og småhus i øst, bekrefter kvadratmeterprisene fortsatt et tydelig økonomisk øst–vest-skille i Oslo.
+            </p>
+          </div>
+
+          <div class="space-y-4 text-stone-700 leading-relaxed">
+            <h3 class="text-lg font-bold text-stone-900">Utvalgsundersøkelser og temakart</h3>
+            <p>
+              Når vi ikke har data om alle enheter fra før, gjennomfører vi en <strong>utvalgsundersøkelse</strong>. For at utvalget skal bli representativt, må vi unngå <span class="glossary-term" data-term="systematisk_skjevhet">systematisk skjevhet</span>. Hvis vi for eksempel bare sjekker boliger langs jernbanen østover og langs T-banen vestover, kan utvalget bli skjevt uansett hvor mange hus vi teller. En bedre metode er å trekke et <strong>tilfeldig utvalg</strong> fra en komplett liste over alle gateadresser i byen.
+            </p>
+            <p>
+              I Norge ligger mye slik statistikk allerede åpent i registre hos SSB og Kartverket. Geografer bruker ofte <span class="glossary-term" data-term="temakart">temakart</span> for å visualisere store mengder kvantitativ informasjon – for eksempel gjennomsnittlig boligpris eller inntekt per grunnkrets.
+            </p>
+          </div>
+        </section>
+
+        <!-- 3. KVALITATIV METODE -->
+        <section id="kvalitativ-metode" class="scroll-mt-20 space-y-6">
+          <div class="border-b border-stone-200 pb-3">
+            <span class="text-xs font-semibold uppercase tracking-wider text-nordic-600">Del 3</span>
+            <h2 class="text-2xl font-bold text-stone-900 mt-1">Kvalitativ metode og case-studier</h2>
+          </div>
+
+          <div class="space-y-4 text-stone-700 leading-relaxed">
+            <p>
+              Kvantitative tall forteller oss <em>hvor mye</em> og <em>hvor utbredt</em> noe er, men de forklarer ikke alltid <em>hvorfor</em> unntakene finnes. Når vi vil forstå årsakene bak at Høybråten og Hovseter bryter med øst–vest-mønsteret, trenger vi <span class="glossary-term" data-term="kvalitativ_metode">kvalitativ metode</span>.
+            </p>
+            <p>
+              Mange kvalitative undersøkelser er <span class="glossary-term" data-term="case_studie">case-studier</span>, der man går dypt inn i én enkelt enhet eller ett nabolag. Her er det ikke antallet enheter som teller, men <strong>kvaliteten</strong> på informasjonen. For å oppdage sammenhenger vi ikke hadde tenkt på på forhånd, bruker forskeren:
+            </p>
+            <ul class="list-disc pl-5 space-y-1.5">
+              <li><strong>Åpne spørsmål</strong> i intervjuer, der informantene kan svare fritt med egne ord i stedet for å krysse av i faste alternativer.</li>
+              <li><strong>Flere kilder og vinkler</strong> (<span class="glossary-term" data-term="triangulering">triangulering</span>): Egne observasjoner i nabolaget kombinert med beboerintervjuer og historiske dokumenter om hvordan området opprinnelig ble planlagt.</li>
+            </ul>
+            <p>
+              <strong>Kombinasjon av metodene:</strong> Kvalitative og kvantitative metoder utfyller hverandre. Kvantitative kart over småhus og kvadratmeterpriser viser at Høybråten er et unntak, mens nabostrøket <strong>Furuset</strong> én kilometer lenger vest er et mer representativt eksempel på en arbeiderklasseforstad i Oslo. Ved å velge case ut fra kvantitative data unngår vi å trekke feil slutninger om hovedmønsteret – og kan i stedet bruke kvalitative metoder til å forklare både regelen og unntaket.
+            </p>
+          </div>
+
+          <figure class="rounded-2xl overflow-hidden border border-stone-200 bg-white shadow-sm">
+            <img src="Images/furuset_blokker.jpg" alt="Slåttevangen borettslag ved Høybråtenveien og Furuset i Oslo" class="w-full h-auto" loading="lazy" decoding="async" />
+            <figcaption class="px-5 py-3 text-xs text-stone-500 bg-stone-50 border-t border-stone-200">
+              <strong>Furuset og Høybråtenveien i Oslo:</strong> Kvantitative data viser at blokkbebyggelse preger deler av Groruddalen, mens kvalitative studier og historiske dokumenter kan forklare hvordan ulike borettslag og småhusstrøk ble til (foto: Helge Høifødt / Wikimedia Commons, CC BY-SA 3.0).
+            </figcaption>
+          </figure>
+        </section>
+
+        <!-- 4. METODEØVELSE & QUIZ -->
+        <section id="aktiviteter" class="scroll-mt-20 space-y-8">
+          <div class="border-b border-stone-200 pb-3">
+            <span class="text-xs font-semibold uppercase tracking-wider text-nordic-600">Del 4</span>
+            <h2 class="text-2xl font-bold text-stone-900 mt-1">Metodeøvelse og kunnskapssjekk</h2>
+          </div>
+
+          <!-- Praktisk metodeøvelse -->
+          <div class="bg-amber-50/70 border border-amber-200 rounded-2xl p-6 space-y-3">
+            <div class="flex items-center gap-2 text-amber-900 font-bold text-base">
+              <span>🔍</span>
+              <h3>Prøv selv: Mini-undersøkelse i ditt eget nærmiljø</h3>
+            </div>
+            <ol class="list-decimal pl-5 space-y-1.5 text-sm text-stone-700">
+              <li><strong>Lag en hypotese:</strong> Velg en påstand om hjemstedet ditt (f.eks. «De fleste elevene på skolen min reiser med buss» eller «Sentrum har flest leiligheter»).</li>
+              <li><strong>Kvantitativ tilnærming:</strong> Hvilken indikator og hvilke gjensidig utelukkende svaralternativer ville du brukt? Hvordan sikrer du et representativt utvalg uten systematisk skjevhet?</li>
+              <li><strong>Kvalitativ tilnærming:</strong> Formuler ett åpent intervjuspørsmål for å finne ut <em>hvorfor</em> folk velger å reise eller bo slik de gjør.</li>
+            </ol>
+          </div>
+
+          <!-- Interaktiv Quiz -->
+          <div class="bg-white border border-stone-200 rounded-2xl p-6 shadow-sm space-y-6">
+            <div>
+              <h3 class="text-lg font-bold text-stone-900">Test deg selv</h3>
+              <p class="text-xs text-stone-500 mt-1">Velg det alternativet du mener passer best for hvert spørsmål.</p>
+            </div>
+            <div id="quiz-container" class="space-y-6"></div>
+          </div>
+        </section>
+
+        <!-- 5. SAMMENDRAG & ORDLISTE -->
+        <section id="ordliste" class="scroll-mt-20 space-y-6">
+          <div class="border-b border-stone-200 pb-3">
+            <span class="text-xs font-semibold uppercase tracking-wider text-nordic-600">Del 5</span>
+            <h2 class="text-2xl font-bold text-stone-900 mt-1">Sammendrag og ordliste</h2>
+          </div>
+
+          <div class="bg-nordic-50 border border-nordic-200 rounded-2xl p-6 space-y-3 text-sm text-stone-700 leading-relaxed">
+            <h3 class="font-bold text-nordic-900 text-base">Kort oppsummert</h3>
+            <ul class="list-disc pl-5 space-y-1.5">
+              <li>Kunnskap bygges ved hjelp av klare <strong>begreper</strong>, testbare <strong>hypoteser</strong> og overordnede <strong>teorier</strong>.</li>
+              <li><strong>Kvantitativ metode</strong> undersøker mange enheter med faste indikatorer (f.eks. kvadratmeterpris og boligtype) og tilfeldige utvalg for å finne representative mønstre.</li>
+              <li><strong>Kvalitativ metode</strong> (som case-studier, observasjon og åpne intervjuer) går i dybden på få enheter for å forstå <em>hvorfor</em> fenomener og unntak oppstår.</li>
+            </ul>
+          </div>
+
+          <div class="grid sm:grid-cols-2 gap-4" id="glossary-cards"></div>
+        </section>
+
+        <!-- 6. KILDER -->
+        <section id="kilder" class="scroll-mt-20 space-y-6 pt-4 border-t border-stone-200">
+          <h2 class="text-xl font-bold text-stone-900">6. Kilder</h2>
+          <ul class="text-xs text-stone-600 space-y-2 list-disc pl-5 leading-relaxed">
+            <li>Fagstoffgrunnlag: <em>Samfunnsgeografi</em> (Cappelen Damm) om kunnskapsskaping, begreper, hypoteser, teorier, kvantitativ og kvalitativ metode.</li>
+            <li>Oslo kommune / Bydelsfakta &amp; Statistisk sentralbyrå (SSB, 2025–2026): Kvadratmeterpriser for blokkleiligheter i Oslo bydeler (målt i internt bruksareal, BRA-i, fra 2025).</li>
+            <li>Bilder: Slåttevangen borettslag, Furuset/Høybråtenveien (Helge Høifødt / Wikimedia Commons, CC BY-SA 3.0); kontrastillustrasjon av kvantitativ og kvalitativ metode generert til dette læreverket.</li>
+          </ul>
+
+          <!-- Bunnnavigasjon mellom kapitler -->
+          <div class="pt-6 flex flex-wrap items-center justify-between gap-3 border-t border-stone-200">
+            <a href="kulturelle-regioner.html" class="px-3 py-1.5 rounded-lg bg-nordic-50 hover:bg-nordic-100 border border-nordic-200 text-xs font-semibold text-nordic-800">← 9.2 Kulturelle regioner</a>
+            <span class="px-3 py-1.5 rounded-lg bg-nordic-100 text-xs font-semibold text-nordic-900">10.1 Metode</span>
+            <a href="index.html" class="px-3 py-1.5 rounded-lg bg-nordic-50 hover:bg-nordic-100 border border-nordic-200 text-xs font-semibold text-nordic-800">Forside →</a>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- Flytende ordliste-tooltip -->
+  <div id="glossary-tooltip" class="fixed z-50 hidden max-w-xs bg-stone-900 text-white text-xs rounded-xl p-3.5 shadow-xl pointer-events-none opacity-0">
+    <p id="tooltip-title" class="font-bold text-nordic-300 mb-1"></p>
+    <p id="tooltip-body" class="leading-relaxed text-stone-200"></p>
+  </div>
+
+  <script>
+    const GLOSSARY = {
+      begrep: {
+        title: "Begrep",
+        desc: "Et ord eller uttrykk med en felles, avtalt definisjon som gjør det mulig å formidle observasjoner presist til andre."
+      },
+      hypotese: {
+        title: "Hypotese",
+        desc: "En forhåndsoppfatning eller antakelse om hvordan verden er, utledet fra en teori, som kan testes og eventuelt avkreftes gjennom observasjon."
+      },
+      teori: {
+        title: "Teori",
+        desc: "En større, sammenhengende forestilling eller modell som forklarer årsakssammenhenger i samfunnet (f.eks. teorien om sosial segregering)."
+      },
+      kvantitativ_metode: {
+        title: "Kvantitativ metode",
+        desc: "Forskningsmetode som samler inn tallfestbare data fra et stort antall enheter for å finne representative mønstre og utelukke tilfeldigheter."
+      },
+      representativ: {
+        title: "Representativ",
+        desc: "At et utvalg eller en observasjon er typisk og dekkende for hele gruppen eller området man ønsker å si noe om."
+      },
+      indikator: {
+        title: "Indikator",
+        desc: "En målbar og sammenlignbar opplysning (f.eks. boligpris per kvadratmeter) som også sier noe om bredere forhold, som sosial status."
+      },
+      systematisk_skjevhet: {
+        title: "Systematisk skjevhet",
+        desc: "En feilkilde i utvalgsundersøkelser som oppstår når måten enhetene velges ut på gjør at utvalget ikke speiler virkeligheten."
+      },
+      temakart: {
+        title: "Temakart",
+        desc: "Et kart som framstiller kvantitativ informasjon om et bestemt tema (f.eks. boligpriser, inntekt eller folketetthet) geografisk."
+      },
+      kvalitativ_metode: {
+        title: "Kvalitativ metode",
+        desc: "Forskningsmetode som går i dybden på én eller få enheter gjennom observasjon, åpne intervjuer og dokumenter for å forstå årsaker og sammenhenger."
+      },
+      case_studie: {
+        title: "Case-studie",
+        desc: "En grundig kvalitativ undersøkelse av én enkelt enhet (for eksempel ett nabolag som Høybråten eller Furuset) sett fra flere vinkler."
+      },
+      triangulering: {
+        title: "Triangulering",
+        desc: "Å bruke flere metoder, datakilder eller innfallsvinkler (f.eks. observasjon, intervjuer og historiske dokumenter) for å belyse samme fenomen."
+      }
+    };
+
+    const QUIZ_DATA = [
+      {
+        q: "1. Hvorfor er det ofte nyttig å oppdage noe som avkrefter en hypotese?",
+        options: [
+          "Fordi det viser at man ikke trenger begreper i geografi.",
+          "Fordi det tvinger oss til å stille nye spørsmål og skape ny kunnskap utover det vi forventet.",
+          "Fordi man da slipper å samle inn mer data."
+        ],
+        correct: 1,
+        feedback: "Riktig! Når en observasjon bryter med hypotesen, oppdager vi noe nytt som kan nyansere eller forbedre teorien."
+      },
+      {
+        q: "2. Hvorfor er boligtype (småhus vs. blokk) alene ofte en utilstrekkelig indikator på sosial klasse i Oslo i dag?",
+        options: [
+          "Fordi det ikke finnes blokker i Oslo vest.",
+          "Fordi mange med høy inntekt og formue også velger å bo i dyre leiligheter, slik at kvadratmeterpris gir et bedre bilde.",
+          "Fordi alle eneboliger i Oslo ligger øst i byen."
+        ],
+        correct: 1,
+        feedback: "Riktig! Ved å kombinere boligtype med kvadratmeterpris får man en langt mer treffsikker indikator på sosioøkonomiske forskjeller."
+      },
+      {
+        q: "3. Hvordan unngår du systematisk skjevhet i en utvalgsundersøkelse av boligene i en storby?",
+        options: [
+          "Ved bare å gå langs én T-banelinje i vest og én toglinje i øst.",
+          "Ved å trekke et tilfeldig utvalg fra en komplett liste over alle gateadresser i byen.",
+          "Ved å spørre bare naboene i din egen gate."
+        ],
+        correct: 1,
+        feedback: "Riktig! Et tilfeldig utvalg fra hele populasjonen av adresser gir et representativt bilde uten systematisk skjevhet."
+      },
+      {
+        q: "4. Når egner kvalitativ metode (som case-studier og åpne intervjuer) seg bedre enn kvantitativ metode?",
+        options: [
+          "Når vi vil finne gjennomsnittsprisen på alle leiligheter i hele landet.",
+          "Når vi leter etter nye forklaringer på hvorfor et bestemt sted (som Høybråten eller Hovseter) skiller seg fra hovedmønsteret.",
+          "Når vi bare ønsker ja/nei-svar fra 10 000 personer."
+        ],
+        correct: 1,
+        feedback: "Riktig! Kvalitativ metode går i dybden med åpne spørsmål og flere kilder for å forstå årsaker og unntak."
+      },
+      {
+        q: "5. Hvordan kan kvantitativ og kvalitativ metode kombineres i et forskningsprosjekt?",
+        options: [
+          "Kvantitative kart kan vise hva som er representativt og hva som er unntak, slik at vi velger riktige steder for kvalitative dybdestudier.",
+          "De kan aldri brukes i samme prosjekt fordi de bygger på ulike teorier.",
+          "Kvalitativ metode erstatter alltid behovet for tall."
+        ],
+        correct: 0,
+        feedback: "Riktig! Kvantitative data gir oversikt over mønstre (f.eks. Furuset vs. Høybråten), mens kvalitative studier forklarer hvordan og hvorfor."
+      }
+    ];
+
+    // Render ordliste-kort
+    const glossaryContainer = document.getElementById('glossary-cards');
+    Object.values(GLOSSARY).forEach(item => {
+      const card = document.createElement('div');
+      card.className = 'bg-white border border-stone-200 rounded-xl p-4 shadow-sm';
+      card.innerHTML = `<h4 class="font-bold text-nordic-800 text-sm">${item.title}</h4><p class="text-xs text-stone-600 mt-1 leading-relaxed">${item.desc}</p>`;
+      glossaryContainer.appendChild(card);
+    });
+
+    // Render quiz
+    const quizContainer = document.getElementById('quiz-container');
+    QUIZ_DATA.forEach((item) => {
+      const wrap = document.createElement('div');
+      wrap.className = 'space-y-2.5';
+      const title = document.createElement('p');
+      title.className = 'font-semibold text-sm text-stone-900';
+      title.textContent = item.q;
+      wrap.appendChild(title);
+
+      const optsDiv = document.createElement('div');
+      optsDiv.className = 'space-y-2';
+      const fb = document.createElement('p');
+      fb.className = 'hidden text-xs rounded-lg p-2.5 mt-2';
+
+      item.options.forEach((optText, oIdx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'w-full text-left px-4 py-2.5 rounded-xl border border-stone-200 text-xs sm:text-sm text-stone-700 hover:bg-nordic-50 hover:border-nordic-300 transition';
+        btn.textContent = optText;
+        btn.addEventListener('click', () => {
+          Array.from(optsDiv.children).forEach(b => {
+            b.classList.remove('border-emerald-500', 'bg-emerald-50', 'text-emerald-900', 'border-rose-400', 'bg-rose-50', 'text-rose-900', 'font-medium');
+            b.classList.add('hover:bg-nordic-50', 'text-stone-700');
+          });
+          btn.classList.remove('hover:bg-nordic-50', 'text-stone-700');
+          if (oIdx === item.correct) {
+            btn.classList.add('border-emerald-500', 'bg-emerald-50', 'text-emerald-900', 'font-medium');
+            fb.className = 'block text-xs rounded-lg p-2.5 mt-2 bg-emerald-50 text-emerald-900 border border-emerald-200';
+            fb.textContent = item.feedback;
+          } else {
+            btn.classList.add('border-rose-400', 'bg-rose-50', 'text-rose-900');
+            fb.className = 'block text-xs rounded-lg p-2.5 mt-2 bg-rose-50 text-rose-900 border border-rose-200';
+            fb.textContent = 'Ikke helt. Prøv et annet alternativ eller les avsnittet over på nytt.';
+          }
+        });
+        optsDiv.appendChild(btn);
+      });
+
+      wrap.appendChild(optsDiv);
+      wrap.appendChild(fb);
+      quizContainer.appendChild(wrap);
+    });
+
+    // Tooltip for ordliste-begreper
+    const tooltip = document.getElementById('glossary-tooltip');
+    const tTitle = document.getElementById('tooltip-title');
+    const tBody = document.getElementById('tooltip-body');
+
+    function showTooltip(el) {
+      const key = el.getAttribute('data-term');
+      const data = GLOSSARY[key];
+      if (!data) return;
+      tTitle.textContent = data.title;
+      tBody.textContent = data.desc;
+      tooltip.classList.remove('hidden');
+      const rect = el.getBoundingClientRect();
+      const top = Math.min(window.innerHeight - 130, Math.max(12, rect.bottom + 8));
+      const left = Math.min(window.innerWidth - 330, Math.max(12, rect.left));
+      tooltip.style.top = `${top}px`;
+      tooltip.style.left = `${left}px`;
+      requestAnimationFrame(() => tooltip.classList.remove('opacity-0'));
+    }
+
+    function hideTooltip() {
+      tooltip.classList.add('opacity-0');
+      setTimeout(() => { if (tooltip.classList.contains('opacity-0')) tooltip.classList.add('hidden'); }, 150);
+    }
+
+    document.querySelectorAll('.glossary-term').forEach(el => {
+      el.addEventListener('mouseenter', () => showTooltip(el));
+      el.addEventListener('mouseleave', hideTooltip);
+      el.addEventListener('click', (e) => { e.stopPropagation(); showTooltip(el); });
+    });
+    document.addEventListener('click', hideTooltip);
+
+    // Mobilmeny & tema
+    const mobileBtn = document.getElementById('mobile-menu-btn');
+    const mobileDrawer = document.getElementById('mobile-drawer');
+    const mobileClose = document.getElementById('mobile-drawer-close');
+    const mobileBackdrop = document.getElementById('mobile-drawer-backdrop');
+    const desktopNav = document.getElementById('desktop-nav-list');
+    const mobileNav = document.getElementById('mobile-nav-list');
+    if (desktopNav && mobileNav) mobileNav.innerHTML = desktopNav.innerHTML;
+
+    const toggleDrawer = (open) => mobileDrawer.classList.toggle('hidden', !open);
+    mobileBtn?.addEventListener('click', () => toggleDrawer(true));
+    mobileClose?.addEventListener('click', () => toggleDrawer(false));
+    mobileBackdrop?.addEventListener('click', () => toggleDrawer(false));
+    mobileNav?.addEventListener('click', (e) => { if (e.target.tagName === 'A') toggleDrawer(false); });
+
+    function applyClassicTheme(d) {
+      document.documentElement.classList.toggle('dark-mode', d);
+      document.querySelectorAll('.theme-toggle-btn').forEach(b => b.textContent = d ? '☀️' : '🌙');
+    }
+    function toggleClassicTheme() {
+      const n = !document.documentElement.classList.contains('dark-mode');
+      localStorage.setItem('samfgeo_classic_dark', n ? '1' : '0');
+      applyClassicTheme(n);
+    }
+    if (localStorage.getItem('samfgeo_classic_dark') === '1') applyClassicTheme(true);
+  </script>
+  <script src="nav.js"></script>
+</body>
+</html>
