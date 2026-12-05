@@ -317,6 +317,28 @@
           ]
         }
       ]
+    },
+    {
+      num: '9',
+      title: 'Regionsbegrepet',
+      href: 'regioner.html',
+      parts: [
+        {
+          title: '9.1 Regioner: Administrative grenser & funksjonelle nettverk',
+          href: 'regioner.html',
+          sections: [
+            { id: 'innledning', label: 'Innledning' },
+            { id: 'administrative', label: '1. Administrative regioner' },
+            { id: 'fylkesstrid', label: '2. Strid om fylkesinndeling' },
+            { id: 'funksjonelle', label: '3. Funksjonelle regioner' },
+            { id: 'okonomiske', label: '4. Økonomiske regioner' },
+            { id: 'integrasjon', label: '5. Regional integrasjon & EØS' },
+            { id: 'refleksjon', label: '6. Refleksjon & Quiz' },
+            { id: 'ordliste', label: '7. Sammendrag & Ordliste' },
+            { id: 'kilder', label: '8. Kilder' }
+          ]
+        }
+      ]
     }
   ];
 

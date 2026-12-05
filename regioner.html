@@ -1,0 +1,811 @@
+<!DOCTYPE html>
+<html lang="nb" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>9.1 Regioner: Administrative grenser og funksjonelle nettverk — Samfunnsgeografi</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            nordic: {
+              50: '#f0f7f7',
+              100: '#d9ecec',
+              200: '#b7d9d9',
+              300: '#87bebe',
+              400: '#529b9c',
+              500: '#357f81',
+              600: '#2b6669',
+              700: '#275356',
+              800: '#244547',
+              900: '#213a3c',
+            },
+            slatewarm: '#fafaf8',
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            serif: ['Newsreader', 'Georgia', 'serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet">
+  <style>
+    body { background-color: #fafaf8; color: #1c1917; font-family: 'Inter', system-ui, sans-serif; }
+    .prose-serif, .font-serif { font-family: 'Source Serif 4', Georgia, serif; }
+    .glossary-term {
+      border-bottom: 1.5px dotted #357f81;
+      color: #275356;
+      font-weight: 500;
+      cursor: help;
+      transition: background-color 0.15s ease;
+    }
+    .glossary-term:hover { background-color: #d9ecec; border-radius: 2px; }
+    #glossary-tooltip {
+      transition: opacity 0.15s ease, transform 0.15s ease;
+    }
+    .nav-link.active {
+      background-color: #d9ecec;
+      color: #213a3c;
+      font-weight: 600;
+    }
+
+    /* Dark-mode SVG semantics */
+    .svg-line-teal { stroke: #0f766e; }
+    .svg-line-amber { stroke: #d97706; }
+    .svg-line-slate { stroke: #475569; }
+    .svg-label-teal { fill: #0f766e; }
+    .svg-label-amber { fill: #b45309; }
+    .svg-label-slate { fill: #334155; }
+    .svg-muted { fill: #57534e; }
+    .svg-axis { stroke: #78716c; }
+    .svg-grid { stroke: #e7e5e4; }
+    .svg-box-teal { fill: #f0f7f7; stroke: #0f766e; }
+    .svg-box-amber { fill: #fffbeb; stroke: #d97706; }
+    .svg-box-slate { fill: #f8fafc; stroke: #64748b; }
+
+    @media print { aside, header, #mobile-drawer, #reading-progress, #glossary-tooltip, .no-print { display: none !important; } body { background: #fff !important; color: #000 !important; } }
+
+    html.dark-mode body { background-color: #0b111e !important; color: #e2e8f0 !important; }
+    html.dark-mode header, html.dark-mode aside > div, html.dark-mode #mobile-drawer nav { background-color: #111827 !important; border-color: rgba(148,163,184,0.18) !important; }
+    html.dark-mode .bg-white { background-color: #111827 !important; border-color: rgba(148,163,184,0.18) !important; }
+    html.dark-mode .bg-stone-50, html.dark-mode .bg-stone-100, html.dark-mode .bg-stone-200 { background-color: #1e293b !important; border-color: rgba(148,163,184,0.18) !important; }
+    html.dark-mode .bg-nordic-50, html.dark-mode .bg-nordic-100 { background-color: rgba(16,185,129,0.12) !important; border-color: rgba(16,185,129,0.28) !important; }
+    html.dark-mode .bg-amber-50\/70, html.dark-mode .bg-amber-50 { background-color: rgba(245,158,11,0.12) !important; border-color: rgba(245,158,11,0.3) !important; }
+    html.dark-mode .text-stone-900, html.dark-mode .text-stone-800 { color: #f1f5f9 !important; }
+    html.dark-mode .text-stone-700, html.dark-mode .text-stone-600 { color: #cbd5e1 !important; }
+    html.dark-mode .text-stone-500 { color: #94a3b8 !important; }
+    html.dark-mode .text-nordic-900, html.dark-mode .text-nordic-800, html.dark-mode .text-nordic-700, html.dark-mode .text-nordic-600 { color: #6ee7b7 !important; }
+    html.dark-mode .text-amber-900, html.dark-mode .text-amber-700 { color: #fcd34d !important; }
+    html.dark-mode .border-stone-200, html.dark-mode .border-stone-300 { border-color: rgba(148,163,184,0.22) !important; }
+    html.dark-mode .border-nordic-200 { border-color: rgba(16,185,129,0.28) !important; }
+    html.dark-mode .hover\:bg-stone-100:hover { background-color: #334155 !important; }
+    html.dark-mode .hover\:bg-nordic-50:hover, html.dark-mode .hover\:bg-nordic-100:hover { background-color: rgba(16,185,129,0.22) !important; }
+    html.dark-mode .glossary-term { color: #5eead4; border-bottom-color: #2dd4bf; }
+    html.dark-mode .glossary-term:hover { background-color: rgba(45,212,191,0.16); color: #99f6e4; }
+    html.dark-mode #reading-progress { background-color: #10b981 !important; }
+
+    html.dark-mode .svg-line-teal { stroke: #5eead4; }
+    html.dark-mode .svg-line-amber { stroke: #fbbf24; }
+    html.dark-mode .svg-line-slate { stroke: #cbd5e1; }
+    html.dark-mode .svg-label-teal { fill: #5eead4; }
+    html.dark-mode .svg-label-amber { fill: #fbbf24; }
+    html.dark-mode .svg-label-slate { fill: #e2e8f0; }
+    html.dark-mode .svg-muted { fill: #cbd5e1; }
+    html.dark-mode .svg-axis { stroke: #94a3b8; }
+    html.dark-mode .svg-grid { stroke: #334155; }
+    html.dark-mode .svg-box-teal { fill: #134e4a; stroke: #5eead4; }
+    html.dark-mode .svg-box-amber { fill: #451a03; stroke: #fbbf24; }
+    html.dark-mode .svg-box-slate { fill: #1e293b; stroke: #94a3b8; }
+
+    html.dark-mode .border-emerald-500 { border-color: #10b981 !important; }
+    html.dark-mode .border-rose-400 { border-color: #fb7185 !important; }
+    html.dark-mode .bg-emerald-50 { background-color: rgba(6, 78, 59, 0.35) !important; }
+    html.dark-mode .bg-rose-50 { background-color: rgba(136, 19, 55, 0.35) !important; }
+    html.dark-mode .text-emerald-900 { color: #a7f3d0 !important; }
+    html.dark-mode .text-rose-900 { color: #fecdd3 !important; }
+  </style>
+</head>
+<body class="antialiased selection:bg-nordic-200 selection:text-nordic-900">
+
+  <div class="fixed top-0 left-0 right-0 h-1 bg-stone-200 z-50">
+    <div id="reading-progress" class="h-full bg-nordic-600 transition-all duration-150" style="width: 0%"></div>
+  </div>
+
+  <!-- Mobil toppbar -->
+  <header class="lg:hidden sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-stone-200 px-4 py-3 flex items-center justify-between">
+    <div>
+      <span class="text-xs font-semibold uppercase tracking-wider text-nordic-600">Kapittel 9.1</span>
+      <h1 class="text-sm font-bold text-stone-900 truncate">Regioner: Administrative &amp; funksjonelle</h1>
+    </div>
+    <div class="flex items-center gap-2">
+      <button type="button" onclick="toggleClassicTheme()" aria-label="Bytt mørk/lys modus" class="theme-toggle-btn p-1.5 rounded-lg border border-stone-300 text-sm hover:bg-stone-100">🌙</button>
+      <button id="mobile-menu-btn" class="p-2 rounded-lg border border-stone-200 text-stone-700 hover:bg-stone-100" aria-label="Åpne meny">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Mobil meny-drawer -->
+  <div id="mobile-drawer" class="fixed inset-0 z-50 hidden lg:hidden">
+    <div class="fixed inset-0 bg-stone-900/40 backdrop-blur-sm" id="mobile-drawer-backdrop"></div>
+    <nav class="fixed top-0 right-0 bottom-0 w-72 bg-white shadow-xl p-6 overflow-y-auto">
+      <div class="flex items-center justify-between mb-6">
+        <span class="font-bold text-nordic-800">Innhold</span>
+        <button id="mobile-drawer-close" class="p-1.5 rounded-lg text-stone-500 hover:bg-stone-100">✕</button>
+      </div>
+      <div class="space-y-1 text-sm" id="mobile-nav-list"></div>
+    </nav>
+  </div>
+
+  <!-- Hovedlayout -->
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 lg:py-12">
+    <div class="lg:grid lg:grid-cols-12 lg:gap-10">
+
+      <!-- Venstre sidepanel (Desktop) -->
+      <aside class="hidden lg:block lg:col-span-3 sticky top-5 self-start">
+        <div class="sticky top-8 space-y-6">
+          <div class="border-l-2 border-nordic-500 pl-4">
+            <p class="text-xs font-semibold uppercase tracking-widest text-nordic-600">Samfunnsgeografi</p>
+            <p class="text-base font-bold text-stone-900 mt-0.5">9.1 Regioner</p>
+            <p class="text-xs text-stone-500 mt-1">Administrative grenser & funksjonelle nettverk</p>
+          </div>
+
+          <nav aria-label="Kapittelnavigasjon" class="space-y-1 text-sm" id="desktop-nav-list">
+            <a href="#innledning" class="nav-link block px-3 py-2 rounded-lg text-stone-700 hover:bg-stone-100 transition">Innledning</a>
+            <a href="#administrative" class="nav-link block px-3 py-2 rounded-lg text-stone-700 hover:bg-stone-100 transition">1. Administrative regioner</a>
+            <a href="#fylkesstrid" class="nav-link block px-3 py-2 rounded-lg text-stone-700 hover:bg-stone-100 transition">2. Strid om fylkesinndeling</a>
+            <a href="#funksjonelle" class="nav-link block px-3 py-2 rounded-lg text-stone-700 hover:bg-stone-100 transition">3. Funksjonelle regioner</a>
+            <a href="#okonomiske" class="nav-link block px-3 py-2 rounded-lg text-stone-700 hover:bg-stone-100 transition">4. Økonomiske regioner</a>
+            <a href="#integrasjon" class="nav-link block px-3 py-2 rounded-lg text-stone-700 hover:bg-stone-100 transition">5. Regional integrasjon & EØS</a>
+            <a href="#refleksjon" class="nav-link block px-3 py-2 rounded-lg text-stone-700 hover:bg-stone-100 transition">6. Refleksjon & Quiz</a>
+            <a href="#ordliste" class="nav-link block px-3 py-2 rounded-lg text-stone-700 hover:bg-stone-100 transition">7. Sammendrag & Ordliste</a>
+            <a href="#kilder" class="nav-link block px-3 py-2 rounded-lg text-stone-700 hover:bg-stone-100 transition">8. Kilder</a>
+          </nav>
+
+          <div class="bg-nordic-50 border border-nordic-200 rounded-xl p-4 text-xs text-nordic-800 space-y-1.5">
+            <p class="font-semibold flex items-center gap-1.5">
+              <span>💡</span> Lesetips
+            </p>
+            <p class="leading-relaxed text-nordic-700">Ord med <span class="border-b border-dotted border-nordic-600 font-medium">stiplet understrek</span> er fagbegreper. Hold musepekeren over eller trykk på dem for forklaring.</p>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Hovedinnhold -->
+      <main class="lg:col-span-9 space-y-14 max-w-3xl">
+
+        <!-- INNLEDNING -->
+        <section id="innledning" class="scroll-mt-20 space-y-6">
+          <div class="space-y-3">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-nordic-100 text-nordic-800 text-xs font-semibold tracking-wide">
+              <span>KAPITTEL 9.1</span>
+              <span>•</span>
+              <span>REGIONSBEGREPET</span>
+            </div>
+            <h1 class="text-3xl sm:text-4xl font-bold text-stone-900 tracking-tight leading-tight">
+              Regioner: Administrative grenser og funksjonelle nettverk
+            </h1>
+            <p class="prose-serif text-lg sm:text-xl text-stone-600 leading-relaxed">
+              Hva har et norsk fylke, et pendlingsområde rundt en by og det europeiske indre markedet til felles? Alle er eksempler på regioner – men de oppstår på helt ulike måter.
+            </p>
+          </div>
+
+          <figure class="rounded-2xl overflow-hidden border border-stone-200 bg-white shadow-sm">
+            <img src="Images/regioner_kontrast.jpg" alt="Illustrasjon som sammenligner administrative regioner med faste grenser og funksjonelle regioner med pendling og handelsstrømmer" class="w-full h-auto" fetchpriority="high" decoding="async" />
+            <figcaption class="px-5 py-3 text-xs text-stone-500 bg-stone-50 border-t border-stone-200">
+              <strong>To måter å dele inn verden på:</strong> Til venstre ser vi <span class="font-medium text-stone-700">administrative regioner</span> tegnet med klare politiske grenser. Til høyre ser vi <span class="font-medium text-stone-700">funksjonelle regioner</span> skapt av pendling, ferger, jernbane og handel på tvers av grenser.
+            </figcaption>
+          </figure>
+
+          <div class="prose prose-stone max-w-none space-y-4 text-stone-700 leading-relaxed">
+            <p>
+              En <span class="glossary-term" data-term="region">region</span> er et avgrenset geografisk område som skiller seg ut fra omgivelsene gjennom bestemte kjennetegn eller forbindelser. I geografien deler vi ofte regioner inn etter <em>hvordan</em> de oppstår: Noen vedtas <strong>ovenfra</strong> av politikere og myndigheter, mens andre vokser fram <strong>nedenfra</strong> gjennom menneskers daglige reiser, arbeid og handel.
+            </p>
+            <p>
+              Vi kan også skille mellom naturgeografiske regioner (som klimasoner eller fjellkjeder) og samfunnsgeografiske regioner. I dette kapitlet skal vi konsentrere oss om de to viktigste samfunnsgeografiske regiontypene: <strong>administrative regioner</strong> og <strong>funksjonelle regioner</strong>.
+            </p>
+          </div>
+
+          <!-- Læringsmål -->
+          <div class="bg-white border border-stone-200 rounded-2xl p-6 shadow-sm">
+            <h2 class="text-sm font-bold uppercase tracking-wider text-nordic-700 mb-3">Læringsmål for dette delkapitlet</h2>
+            <ul class="space-y-2 text-sm text-stone-700">
+              <li class="flex items-start gap-2.5"><span class="text-nordic-600 font-bold">✓</span><span>Gjøre rede for forskjellen på <span class="glossary-term" data-term="administrativ_region">administrative</span> og <span class="glossary-term" data-term="funksjonell_region">funksjonelle regioner</span>.</span></li>
+              <li class="flex items-start gap-2.5"><span class="text-nordic-600 font-bold">✓</span><span>Forklare utviklingen og striden rundt Norges fylkesinndeling fra 1919 til dagens 15 fylker.</span></li>
+              <li class="flex items-start gap-2.5"><span class="text-nordic-600 font-bold">✓</span><span>Analysere hvordan pendling, historiske handelsnettverk og <span class="glossary-term" data-term="regional_integrasjon">regional integrasjon</span> (som EØS) knytter steder sammen.</span></li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- 1. ADMINISTRATIVE REGIONER -->
+        <section id="administrative" class="scroll-mt-20 space-y-6">
+          <div class="border-b border-stone-200 pb-3">
+            <span class="text-xs font-semibold uppercase tracking-wider text-nordic-600">Del 1</span>
+            <h2 class="text-2xl font-bold text-stone-900 mt-1">Administrative regioner og styringsnivåer</h2>
+          </div>
+
+          <div class="space-y-4 text-stone-700 leading-relaxed">
+            <p>
+              Ordet <em>region</em> stammer fra latin <em>regio</em> («område» eller «retning»), avledet av verbet <em>regere</em> («å styre, lede»). En <span class="glossary-term" data-term="administrativ_region">administrativ region</span> er et geografisk område som er opprettet av myndighetene for å styre og fordele offentlige oppgaver. Slike regioner er fastlagt ovenfra gjennom lover og vedtak, og grensene deres er tegnet nøyaktig inn på kartet.
+            </p>
+            <p>
+              I statsvitenskap og samfunnsgeografi bruker vi ofte begrepet «regionalt nivå» om det øverste styringsnivået rett under nasjonalstaten. I Norge er dette <span class="glossary-term" data-term="fylkeskommune">fylkeskommunene</span>, men ulike land organiserer dette svært forskjellig:
+            </p>
+            <ul class="list-disc pl-5 space-y-2">
+              <li><strong>Frankrike</strong> har fire tydelige forvaltningsnivåer: <em>kommuner</em>, <em>departementer</em>, <em>regioner</em> og staten sentralt.</li>
+              <li><strong>Danmark</strong> erstattet sine historiske <em>amt</em> med fem <em>regioner</em> i 2007. Som følge av den danske helsereformen fra 2024 skal Region Hovedstaden og Region Sjælland slås sammen til én ny <strong>Region Østdanmark</strong> fra 1. januar 2027, slik at Danmark går fra fem til fire regioner.</li>
+              <li><strong>Norge</strong> har tre folkevalgte nivåer: staten nasjonalt, <strong>15 fylker</strong> regionalt og <strong>357 kommuner</strong> lokalt (per 2026).</li>
+            </ul>
+          </div>
+
+          <!-- SVG: Tre forvaltningsnivåer i Norge -->
+          <div class="bg-white border border-stone-200 rounded-2xl p-6 shadow-sm space-y-4">
+            <div class="flex items-center justify-between flex-wrap gap-2">
+              <h3 class="text-base font-bold text-stone-900">Norges tre folkevalgte styringsnivåer</h3>
+              <span class="text-xs text-stone-500">Nærhetsprinsippet i praksis</span>
+            </div>
+            <svg viewBox="0 0 680 230" class="w-full h-auto" role="img" aria-label="Diagram over Norges tre forvaltningsnivåer: Stat, Fylkeskommune og Kommune">
+              <!-- Nasjonalt nivå -->
+              <rect x="40" y="15" width="600" height="54" rx="10" class="svg-box-slate" stroke-width="1.5" />
+              <text x="60" y="38" class="svg-label-slate text-xs font-bold" style="font-size:13px;font-weight:700;">1. Nasjonalt nivå: Staten (Storting og regjering)</text>
+              <text x="60" y="57" class="svg-muted" style="font-size:11.5px;">Oppgaver: Forsvar, utenrikspolitikk, lovgivning, sykehus, universiteter og riksveier</text>
+
+              <!-- Pil ned -->
+              <line x1="340" y1="69" x2="340" y2="87" class="svg-axis" stroke-width="1.5" />
+              <polygon points="335,84 345,84 340,91" class="svg-muted" />
+
+              <!-- Regionalt nivå -->
+              <rect x="40" y="92" width="600" height="54" rx="10" class="svg-box-teal" stroke-width="1.5" />
+              <text x="60" y="115" class="svg-label-teal" style="font-size:13px;font-weight:700;">2. Regionalt nivå: 15 fylker (14 fylkeskommuner + Oslo)</text>
+              <text x="60" y="134" class="svg-muted" style="font-size:11.5px;">Oppgaver: Videregående skoler, kollektivtrafikk, fylkesveier, tannhelse og regional utvikling</text>
+
+              <!-- Pil ned -->
+              <line x1="340" y1="146" x2="340" y2="164" class="svg-axis" stroke-width="1.5" />
+              <polygon points="335,161 345,161 340,168" class="svg-muted" />
+
+              <!-- Lokalt nivå -->
+              <rect x="40" y="169" width="600" height="54" rx="10" class="svg-box-amber" stroke-width="1.5" />
+              <text x="60" y="192" class="svg-label-amber" style="font-size:13px;font-weight:700;">3. Lokalt nivå: 357 kommuner (Kommunestyret)</text>
+              <text x="60" y="211" class="svg-muted" style="font-size:11.5px;">Oppgaver: Barnehager, grunnskole, eldreomsorg, vann/avløp og lokal arealplanlegging</text>
+            </svg>
+            <p class="text-xs text-stone-500 leading-relaxed">
+              <strong>Hvorfor tre nivåer?</strong> Oppgavene fordeles etter størrelse og nærhet. Kommunene kjenner lokalmiljøet best og styrer barnehager og grunnskole, mens fylkene er store nok til å drifte videregående skoler og regionale buss- og fergelinjer.
+            </p>
+          </div>
+        </section>
+
+        <!-- 2. STRID OM FYLKESINNDELING -->
+        <section id="fylkesstrid" class="scroll-mt-20 space-y-6">
+          <div class="border-b border-stone-200 pb-3">
+            <span class="text-xs font-semibold uppercase tracking-wider text-nordic-600">Del 2</span>
+            <h2 class="text-2xl font-bold text-stone-900 mt-1">Striden om Norges fylkesinndeling</h2>
+          </div>
+
+          <div class="space-y-4 text-stone-700 leading-relaxed">
+            <p>
+              Administrative grenser kan virke faste, men de er ofte gjenstand for sterk politisk strid. Hvor stort bør et fylke være for å gi gode tjenester, samtidig som innbyggerne føler tilhørighet og nærhet til politikerne?
+            </p>
+            <p>
+              I Norge ble amtene erstattet av <strong>20 fylker i 1919</strong>, der både Oslo og Bergen var egne byfylker. I <strong>1972</strong> ble Bergen innlemmet i Hordaland, og tallet sank til 19 fylker – en inndeling som sto uendret i over førti år.
+            </p>
+            <p>
+              Under Solberg-regjeringens regionreform ble Nord- og Sør-Trøndelag slått sammen til Trøndelag i 2018, og fra <strong>1. januar 2020</strong> gikk Norge fra 19 til <strong>11 fylker</strong>. Bare Oslo, Rogaland, Møre og Romsdal og Nordland besto som før, mens resten ble slått sammen til store enheter som Viken, Innlandet, Vestfold og Telemark, Agder, Vestland og Troms og Finnmark.
+            </p>
+            <p>
+              Sammenslåingene møtte kraftig motstand mange steder, særlig i Viken, Vestfold og Telemark og Troms og Finnmark. Senterpartiet gjorde oppløsning av tvangssammenslåtte fylker til en hovedsak i stortingsvalget i 2021. Etter søknad fra fylkestingene vedtok Stortinget delvis reversering: Fra <strong>1. januar 2024</strong> ble tre av storfylkene delt opp igjen, slik at Norge i dag har <strong>15 fylker</strong>. I Innlandet vedtok fylkestinget å beholde fylket, til tross for et knapt flertall (50,75 %) for oppløsning i en rådgivende folkeavstemning.
+            </p>
+          </div>
+
+          <div class="grid md:grid-cols-12 gap-6 items-start">
+            <!-- Kart over 15 fylker -->
+            <figure class="md:col-span-6 rounded-2xl overflow-hidden border border-stone-200 bg-white shadow-sm">
+              <img src="Images/norge_fylker_2024.webp" alt="Kart over Norges 15 fylker fra 1. januar 2024" class="w-full h-auto max-h-[480px] object-contain mx-auto p-2" loading="lazy" decoding="async" />
+              <figcaption class="px-4 py-3 text-xs text-stone-500 bg-stone-50 border-t border-stone-200">
+                Norges <strong>15 fylker</strong> slik inndelingen har vært fra 1. januar 2024 (kilde: Kommunal- og distriktsdepartementet / Wikimedia Commons).
+              </figcaption>
+            </figure>
+
+            <!-- Tidslinje-kort -->
+            <div class="md:col-span-6 bg-white border border-stone-200 rounded-2xl p-5 shadow-sm space-y-4">
+              <h3 class="text-base font-bold text-stone-900">Fylkesinndelingen gjennom 100 år</h3>
+              <div class="space-y-3.5 text-sm">
+                <div class="border-l-2 border-stone-300 pl-3.5">
+                  <p class="font-bold text-stone-900">1919: 20 fylker</p>
+                  <p class="text-xs text-stone-600 mt-0.5">Betegnelsen «amt» erstattes av «fylke». Oslo og Bergen er egne byfylker.</p>
+                </div>
+                <div class="border-l-2 border-stone-400 pl-3.5">
+                  <p class="font-bold text-stone-900">1972: 19 fylker</p>
+                  <p class="text-xs text-stone-600 mt-0.5">Bergen slås sammen med Hordaland fylke. Stabil struktur frem til 2018.</p>
+                </div>
+                <div class="border-l-2 border-amber-500 pl-3.5">
+                  <p class="font-bold text-stone-900">2020: 11 fylker</p>
+                  <p class="text-xs text-stone-600 mt-0.5">Regionreformen skaper storfylker som Viken, Vestfold og Telemark, og Troms og Finnmark.</p>
+                </div>
+                <div class="border-l-2 border-nordic-600 pl-3.5">
+                  <p class="font-bold text-stone-900">2024–i dag: 15 fylker</p>
+                  <p class="text-xs text-stone-600 mt-0.5">Viken (→ Østfold, Akershus, Buskerud), Vestfold og Telemark, samt Troms og Finnmark splittes opp igjen.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 3. FUNKSJONELLE REGIONER -->
+        <section id="funksjonelle" class="scroll-mt-20 space-y-6">
+          <div class="border-b border-stone-200 pb-3">
+            <span class="text-xs font-semibold uppercase tracking-wider text-nordic-600">Del 3</span>
+            <h2 class="text-2xl font-bold text-stone-900 mt-1">Funksjonelle regioner og bo- og arbeidsmarkedsregioner</h2>
+          </div>
+
+          <div class="space-y-4 text-stone-700 leading-relaxed">
+            <p>
+              Mens administrative regioner tegnes opp av politikere, oppstår <span class="glossary-term" data-term="funksjonell_region">funksjonelle regioner</span> nedenfra – gjennom menneskers daglige handlinger, reiser og avhengighet av hverandre. En funksjonell region bryr seg ikke om hvor kommune- eller fylkesgrensen går, og kan til og med strekke seg over landegrenser.
+            </p>
+            <p>
+              Den vanligste formen for funksjonell region i norsk samfunnsplanlegging er en <span class="glossary-term" data-term="ba_region">bo- og arbeidsmarkedsregion (BA-region)</span>. Det er et geografisk område der folk i stor grad både bor og arbeider, og der arbeidstakere pendler mellom ulike kommuner.
+            </p>
+            <p>
+              I Transportøkonomisk institutts (TØI) kartlegging fra 2020 ble Norge delt inn i <strong>159 bo- og arbeidsmarkedsregioner</strong>. For å regne to kommuner til samme BA-region brukte forskerne en grense på at minst <strong>8 prosent</strong> av arbeidstakerne pendler mellom dem. Eksempler på Sørvestlandet viser hvordan dette fungerer i praksis:
+            </p>
+            <ul class="list-disc pl-5 space-y-1.5">
+              <li><strong>Lyngdal</strong> danner én BA-region sammen med Farsund og Hægebostad.</li>
+              <li><strong>Flekkefjord</strong> danner en annen sammen med Kvinesdal.</li>
+              <li><strong>Eigersund</strong> danner en tredje (Dalane) sammen med Sokndal, Lund og Bjerkreim.</li>
+              <li><strong>Haugesund</strong> BA-region krysser fylkesgrensen mellom Rogaland og <strong>Sveio</strong> i Vestland.</li>
+            </ul>
+            <p>
+              I Telemark er <strong>Grenland</strong> (Skien, Porsgrunn, Bamble og Siljan) et tydelig eksempel på en tett sammenvevd BA-region der tusenvis pendler over kommunegrensene hver dag. For myndighetene er kunnskap om BA-regioner helt avgjørende når man skal planlegge nye veier, busstilbud, boligfelt og næringsområder – fordi innbyggernes hverdag går på tvers av kommunegrensene.
+            </p>
+          </div>
+
+          <!-- SVG: Hub-and-spoke BA-region -->
+          <div class="bg-white border border-stone-200 rounded-2xl p-6 shadow-sm space-y-3">
+            <h3 class="text-base font-bold text-stone-900">Slik fungerer en bo- og arbeidsmarkedsregion (BA-region)</h3>
+            <svg viewBox="0 0 680 210" class="w-full h-auto" role="img" aria-label="Diagram av en funksjonell bo- og arbeidsmarkedsregion med pendlingsstrømmer på tvers av kommunegrenser">
+              <!-- Bakgrunnsgrenser (stiplet kommunegrense) -->
+              <line x1="220" y1="20" x2="220" y2="190" class="svg-grid" stroke-width="2" stroke-dasharray="6 5" />
+              <line x1="460" y1="20" x2="460" y2="190" class="svg-grid" stroke-width="2" stroke-dasharray="6 5" />
+              <text x="110" y="28" text-anchor="middle" class="svg-muted" style="font-size:11px;">Kommune A (omland)</text>
+              <text x="340" y="28" text-anchor="middle" class="svg-muted" style="font-size:11px;">Kommune B (regionsenter)</text>
+              <text x="570" y="28" text-anchor="middle" class="svg-muted" style="font-size:11px;">Kommune C (omland)</text>
+
+              <!-- Pendlingsbuer -->
+              <path d="M 125 95 Q 220 45 310 95" fill="none" class="svg-line-amber" stroke-width="3" />
+              <path d="M 125 115 Q 220 165 310 115" fill="none" class="svg-line-teal" stroke-width="2" stroke-dasharray="4 3" />
+              <path d="M 555 95 Q 460 45 370 95" fill="none" class="svg-line-amber" stroke-width="3" />
+              <path d="M 555 115 Q 460 165 370 115" fill="none" class="svg-line-teal" stroke-width="2" stroke-dasharray="4 3" />
+
+              <!-- Noder -->
+              <circle cx="110" cy="105" r="24" class="svg-box-slate" stroke-width="2" />
+              <text x="110" y="109" text-anchor="middle" class="svg-label-slate" style="font-size:11px;font-weight:700;">Bolig</text>
+
+              <circle cx="340" cy="105" r="34" class="svg-box-teal" stroke-width="2.5" />
+              <text x="340" y="101" text-anchor="middle" class="svg-label-teal" style="font-size:12px;font-weight:700;">By /</text>
+              <text x="340" y="116" text-anchor="middle" class="svg-label-teal" style="font-size:12px;font-weight:700;">Senter</text>
+
+              <circle cx="570" cy="105" r="24" class="svg-box-slate" stroke-width="2" />
+              <text x="570" y="109" text-anchor="middle" class="svg-label-slate" style="font-size:11px;font-weight:700;">Bolig</text>
+
+              <!-- Forklaring -->
+              <line x1="150" y1="185" x2="180" y2="185" class="svg-line-amber" stroke-width="3" />
+              <text x="188" y="189" class="svg-muted" style="font-size:11px;">Daglig arbeidspendling (≥ 8 % terskel)</text>
+              <line x1="400" y1="185" x2="430" y2="185" class="svg-line-teal" stroke-width="2" stroke-dasharray="4 3" />
+              <text x="438" y="189" class="svg-muted" style="font-size:11px;">Handel, skole & tjenester</text>
+            </svg>
+          </div>
+        </section>
+
+        <!-- 4. ØKONOMISKE REGIONER -->
+        <section id="okonomiske" class="scroll-mt-20 space-y-6">
+          <div class="border-b border-stone-200 pb-3">
+            <span class="text-xs font-semibold uppercase tracking-wider text-nordic-600">Del 4</span>
+            <h2 class="text-2xl font-bold text-stone-900 mt-1">Økonomiske regioner og Nordsjøregionen</h2>
+          </div>
+
+          <div class="space-y-4 text-stone-700 leading-relaxed">
+            <p>
+              En nært beslektet type funksjonell region er en <span class="glossary-term" data-term="okonomisk_region">økonomisk region</span>. Den avgrenses ikke bare av arbeidsreiser, men av hvor folk handler varer og tjenester, og hvor bedrifter har sine viktigste leverandører og kunder.
+            </p>
+            <p>
+              Et godt eksempel er øykommunen <strong>Utsira</strong> i Rogaland. Fordi få pendler daglig med båt inn til fastlandet, regnes Utsira som sin egen BA-region. Likevel er innbyggerne og næringslivet avhengige av handel, sykehus og tjenester på fastlandet – og derfor inngår Utsira i den økonomiske regionen <strong>Haugalandet</strong> sammen med Haugesund, Karmøy og Tysvær. Statistisk sentralbyrå (SSB) deler inn Norge i <strong>85 økonomiske regioner</strong> (standard KLASS 108 per 2024).
+            </p>
+
+            <h3 class="text-lg font-bold text-stone-900 pt-2">Nordsjøregionen – en tusenårig handelsregion</h3>
+            <p>
+              Økonomiske regioner stopper ikke ved landegrensene. I lange perioder av historien var havet en raskere transportvei enn landjorda, og landene rundt Nordsjøen utgjorde en tett sammenvevd økonomisk og kulturell region:
+            </p>
+            <ul class="list-disc pl-5 space-y-2">
+              <li><strong>Vikingtiden (800-tallet):</strong> Sjøfart, handel og plyndring knyttet Vest-Norge til De britiske øyer og kontinentet, og bidro til innføringen av kristendommen og samlingen av Norge som stat.</li>
+              <li><strong>Hansaforbundet (senmiddelalderen):</strong> Tyske kjøpmenn med kontor på <strong>Bryggen i Bergen</strong> dominerte handelen i Nord-Europa. De byttet tørrfisk fra Nord-Norge mot salt fra Lübeck og korn fra Østersjøområdet og Polen.</li>
+              <li><strong>1600- og 1700-tallet:</strong> Norsk trelast ble eksportert i enorme mengder til Nederland (blant annet til å fundamentere Amsterdam på peler i myrgrunn). Senere førte de tette sjøfartsbåndene til at teknologi fra den industrielle revolusjon i Storbritannia spredte seg tidlig til Norge.</li>
+            </ul>
+          </div>
+
+          <figure class="rounded-2xl overflow-hidden border border-stone-200 bg-white shadow-sm">
+            <img src="Images/bryggen_bergen.jpg" alt="Bryggen i Bergen med de historiske trebygningene fra hanseatisk tid" class="w-full h-auto" loading="lazy" decoding="async" />
+            <figcaption class="px-5 py-3 text-xs text-stone-500 bg-stone-50 border-t border-stone-200">
+              <strong>Bryggen i Bergen:</strong> I flere hundre år var dette hovedknutepunktet for <span class="glossary-term" data-term="hansaforbundet">Hansaforbundets</span> handel mellom Norge, Tyskland og Østersjøen – et historisk eksempel på en grenseoverskridende økonomisk region (foto: Wikimedia Commons).
+            </figcaption>
+          </figure>
+        </section>
+
+        <!-- 5. REGIONAL INTEGRASJON & EØS -->
+        <section id="integrasjon" class="scroll-mt-20 space-y-6">
+          <div class="border-b border-stone-200 pb-3">
+            <span class="text-xs font-semibold uppercase tracking-wider text-nordic-600">Del 5</span>
+            <h2 class="text-2xl font-bold text-stone-900 mt-1">Regional integrasjon, handel og EØS</h2>
+          </div>
+
+          <div class="space-y-4 text-stone-700 leading-relaxed">
+            <p>
+              Selv om vi lever i en globalisert verden der varer kan sendes rundt hele kloden, skjer mesteparten av verdenshandelen fortsatt <strong>innenfor</strong> geografiske regioner – altså mellom naboland. Ferske tall fra Statistisk sentralbyrå (SSB) for <strong>2025</strong> viser hvor tett norsk økonomi er knyttet til Europa:
+            </p>
+          </div>
+
+          <!-- Infografikk: Norges handel med Europa 2025 -->
+          <div class="bg-white border border-stone-200 rounded-2xl p-6 shadow-sm space-y-5">
+            <div>
+              <h3 class="text-base font-bold text-stone-900">Europas andel av Norges varehandel (2025)</h3>
+              <p class="text-xs text-stone-500 mt-0.5">Kilde: Statistisk sentralbyrå (SSB), utenrikshandel med varer (tabell 08800 og 11009)</p>
+            </div>
+
+            <div class="space-y-4 text-sm">
+              <!-- Bar 1 -->
+              <div class="space-y-1.5">
+                <div class="flex justify-between font-medium text-stone-800">
+                  <span>Samlet vareeksport til Europa (inkl. olje & gass)</span>
+                  <span class="font-bold text-nordic-700">86,1 % (1 532,4 mrd. kr)</span>
+                </div>
+                <div class="w-full bg-stone-100 rounded-full h-3.5 overflow-hidden">
+                  <div class="bg-nordic-600 h-3.5 rounded-full" style="width: 86.1%"></div>
+                </div>
+                <p class="text-xs text-stone-500">Av total vareeksport på 1 778,8 mrd. kr. EU-landene alene mottok 66,1 %.</p>
+              </div>
+
+              <!-- Bar 2 -->
+              <div class="space-y-1.5">
+                <div class="flex justify-between font-medium text-stone-800">
+                  <span>Fastlandseksport til Europa (fisk, metall, industri m.m.)</span>
+                  <span class="font-bold text-amber-700">om lag 70 % (ca. 538 mrd. kr)</span>
+                </div>
+                <div class="w-full bg-stone-100 rounded-full h-3.5 overflow-hidden">
+                  <div class="bg-amber-500 h-3.5 rounded-full" style="width: 70%"></div>
+                </div>
+                <p class="text-xs text-stone-500">Fastlandseksporten nådde 768,1 mrd. kr i 2025 (+7,9 % fra 2024), hvorav 56 % gikk til EU og Storbritannia var største enkeltmarked.</p>
+              </div>
+
+              <!-- Bar 3 -->
+              <div class="space-y-1.5">
+                <div class="flex justify-between font-medium text-stone-800">
+                  <span>Samlet vareimport fra Europa</span>
+                  <span class="font-bold text-stone-700">62,0 % (693,2 mrd. kr)</span>
+                </div>
+                <div class="w-full bg-stone-100 rounded-full h-3.5 overflow-hidden">
+                  <div class="bg-stone-600 h-3.5 rounded-full" style="width: 62.0%"></div>
+                </div>
+                <p class="text-xs text-stone-500">Av total vareimport på 1 117,9 mrd. kr. EU-landene sto for 54,8 % av importen.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="space-y-4 text-stone-700 leading-relaxed">
+            <p>
+              Hvorfor handler vi så mye mer med nabolandene våre enn med fjerne markeder? Det skyldes både lavere transportkostnader og det vi kan kalle <em>kulturell og institusjonell nærhet</em>: felles språkforståelse, like lover og høy tillit.
+            </p>
+            <p>
+              I tillegg støttes handelen av politiske avtaler. Mens Verdens handelsorganisasjon (<span class="glossary-term" data-term="wto">WTO</span>) jobber for å senke tollmurer globalt, går <span class="glossary-term" data-term="regional_integrasjon">regional integrasjon</span> mye lenger. I Europa er <strong>EU</strong> (Den europeiske union) det mest omfattende eksempelet. Gjennom det indre markedet og <em>de fire frihetene</em> – fri flyt av varer, tjenester, kapital og personer – fungerer Europa i praksis som én felles økonomisk region med felles tekniske standarder og direktiver. For eksempel kan norske bedrifter levere aluminiumsdeler rett inn i tysk bilproduksjon uten toll og tidkrevende grensekontroller.
+            </p>
+            <p>
+              Norge har valgt å stå utenfor EU som medlemsland, blant annet for å beholde nasjonal kontroll over landbruk og fiskeri. Samtidig deltar Norge fullt ut i det indre markedet gjennom <span class="glossary-term" data-term="eos_avtalen">EØS-avtalen</span>, og samarbeider tett med EU også om klima, sikkerhet og utenrikspolitikk.
+            </p>
+          </div>
+
+          <figure class="rounded-2xl overflow-hidden border border-stone-200 bg-white shadow-sm">
+            <img src="Images/berlaymont_eu.jpg" alt="EU-flaggene utenfor Berlaymont-bygningen i Brussel, hovedkvarteret til Europakommisjonen" class="w-full h-auto" loading="lazy" decoding="async" />
+            <figcaption class="px-5 py-3 text-xs text-stone-500 bg-stone-50 border-t border-stone-200">
+              <strong>Brussel:</strong> Utenfor Europakommisjonens hovedkvarter (Berlaymont) vaier EU-flaggene. Gjennom EØS-avtalen er Norge tett integrert i EUs indre marked (foto: Wikimedia Commons).
+            </figcaption>
+          </figure>
+        </section>
+
+        <!-- 6. REFLEKSJON & QUIZ -->
+        <section id="refleksjon" class="scroll-mt-20 space-y-8">
+          <div class="border-b border-stone-200 pb-3">
+            <span class="text-xs font-semibold uppercase tracking-wider text-nordic-600">Del 6</span>
+            <h2 class="text-2xl font-bold text-stone-900 mt-1">Refleksjon og kunnskapssjekk</h2>
+          </div>
+
+          <!-- Refleksjonsoppgave -->
+          <div class="bg-amber-50/70 border border-amber-200 rounded-2xl p-6 space-y-3">
+            <div class="flex items-center gap-2 text-amber-900 font-bold text-base">
+              <span>🧭</span>
+              <h3>Reflekter og diskuter: Ditt eget hjemsted</h3>
+            </div>
+            <p class="text-sm text-stone-700 leading-relaxed">
+              Tenk på ditt eget hjemsted (for eksempel der du bor eller går på videregående skole):
+            </p>
+            <ol class="list-decimal pl-5 space-y-1.5 text-sm text-stone-700">
+              <li>Hvilke <strong>administrative</strong> regioner er hjemstedet ditt en del av (kommune og fylke)?</li>
+              <li>Hvilke <strong>funksjonelle</strong> regioner tilhører det (hvor pendler folk til jobb, skole og handel)?</li>
+              <li>Har noen av disse grensene eller forbindelsene endret seg de siste årene – og har det i så fall påvirket hverdagen din?</li>
+            </ol>
+            <p class="text-xs text-stone-600 pt-1">
+              <em>Eksempel:</em> Bor du i Porsgrunn eller Bamble, tilhører du Porsgrunn/Bamble kommune (lokalt) og Telemark fylke (regionalt, gjenopprettet i 2024 etter Vestfold og Telemark). Funksjonelt er du del av Grenland BA-region og EØS/Europa.
+            </p>
+          </div>
+
+          <!-- Interaktiv Quiz -->
+          <div class="bg-white border border-stone-200 rounded-2xl p-6 shadow-sm space-y-6">
+            <div>
+              <h3 class="text-lg font-bold text-stone-900">Test deg selv</h3>
+              <p class="text-xs text-stone-500 mt-1">Velg det alternativet du mener passer best for hvert spørsmål.</p>
+            </div>
+            <div id="quiz-container" class="space-y-6"></div>
+          </div>
+        </section>
+
+        <!-- 7. SAMMENDRAG & ORDLISTE -->
+        <section id="ordliste" class="scroll-mt-20 space-y-6">
+          <div class="border-b border-stone-200 pb-3">
+            <span class="text-xs font-semibold uppercase tracking-wider text-nordic-600">Del 7</span>
+            <h2 class="text-2xl font-bold text-stone-900 mt-1">Sammendrag og ordliste</h2>
+          </div>
+
+          <div class="bg-nordic-50 border border-nordic-200 rounded-2xl p-6 space-y-3 text-sm text-stone-700 leading-relaxed">
+            <h3 class="font-bold text-nordic-900 text-base">Kort oppsummert</h3>
+            <ul class="list-disc pl-5 space-y-1.5">
+              <li><strong>Administrative regioner</strong> (som kommuner og fylkeskommuner) opprettes ovenfra for å styre og fordele offentlige oppgaver. Norge har i dag <strong>15 fylker</strong> og <strong>357 kommuner</strong>.</li>
+              <li><strong>Funksjonelle regioner</strong> vokser fram nedenfra gjennom menneskers daglige pendling, handel og samhandling (f.eks. 159 BA-regioner og 85 økonomiske regioner i Norge).</li>
+              <li><strong>Regional integrasjon</strong> binder også land sammen: I 2025 gikk <strong>86,1 %</strong> av Norges vareeksport til Europa, og gjennom <strong>EØS-avtalen</strong> deltar Norge i EUs indre marked.</li>
+            </ul>
+          </div>
+
+          <div class="grid sm:grid-cols-2 gap-4" id="glossary-cards"></div>
+        </section>
+
+        <!-- 8. KILDER -->
+        <section id="kilder" class="scroll-mt-20 space-y-6 pt-4 border-t border-stone-200">
+          <h2 class="text-xl font-bold text-stone-900">8. Kilder</h2>
+          <ul class="text-xs text-stone-600 space-y-2 list-disc pl-5 leading-relaxed">
+            <li>Statistisk sentralbyrå (SSB): <em>Utenrikshandel med varer</em>, tabell 08800 og 11009 (tall for 2024 og 2025).</li>
+            <li>Kommunal- og distriktsdepartementet / Regjeringen.no: <em>Fylkesinndeling fra 1. januar 2024</em> (15 fylker og 357 kommuner).</li>
+            <li>Transportøkonomisk institutt (TØI, 2020): <em>Inndeling av Norge i 159 bo- og arbeidsmarkedsregioner (BA-regioner)</em>.</li>
+            <li>Indenrigs- og Sundhedsministeriet (Danmark, 2024): <em>Sundhedsreformen – sammenslåing til Region Østdanmark fra 2027</em>.</li>
+            <li>Bildekreditering (Wikimedia Commons, åpne lisenser): Bryggen i Bergen, Berlaymont EU flags (Brussel), og offisielt fylkeskart 2024. Kontrastillustrasjon av administrative og funksjonelle regioner generert til dette læreverket.</li>
+          </ul>
+
+          <!-- Bunnnavigasjon mellom kapitler -->
+          <div class="pt-6 flex flex-wrap items-center justify-between gap-3 border-t border-stone-200">
+            <a href="befolkningspolitikk.html" class="px-3 py-1.5 rounded-lg bg-nordic-50 hover:bg-nordic-100 border border-nordic-200 text-xs font-semibold text-nordic-800">← 8.2 Befolkningspolitikk</a>
+            <span class="px-3 py-1.5 rounded-lg bg-nordic-100 text-xs font-semibold text-nordic-900">9.1 Regioner</span>
+            <a href="index.html" class="px-3 py-1.5 rounded-lg bg-nordic-50 hover:bg-nordic-100 border border-nordic-200 text-xs font-semibold text-nordic-800">Forside →</a>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- Flytende ordliste-tooltip -->
+  <div id="glossary-tooltip" class="fixed z-50 hidden max-w-xs bg-stone-900 text-white text-xs rounded-xl p-3.5 shadow-xl pointer-events-none opacity-0">
+    <p id="tooltip-title" class="font-bold text-nordic-300 mb-1"></p>
+    <p id="tooltip-body" class="leading-relaxed text-stone-200"></p>
+  </div>
+
+  <script>
+    const GLOSSARY = {
+      region: {
+        title: "Region",
+        desc: "Et avgrenset geografisk område som skiller seg ut fra omgivelsene gjennom bestemte kjennetegn eller indre forbindelser."
+      },
+      administrativ_region: {
+        title: "Administrativ region",
+        desc: "En region opprettet ovenfra av myndigheter gjennom lover og vedtak, med faste grenser på kartet (f.eks. kommune eller fylke)."
+      },
+      fylkeskommune: {
+        title: "Fylkeskommune",
+        desc: "Det regionale folkevalgte styringsnivået i Norge mellom kommunene og staten (15 fylker fra 2024), med ansvar for bl.a. videregående skole og kollektivtrafikk."
+      },
+      funksjonell_region: {
+        title: "Funksjonell region",
+        desc: "En region som oppstår nedenfra gjennom menneskers daglige samhandling, pendling og handel – ofte på tvers av administrative grenser."
+      },
+      ba_region: {
+        title: "Bo- og arbeidsmarkedsregion (BA-region)",
+        desc: "En funksjonell region der folk i stor grad både bor og jobber. TØI (2020) deler Norge inn i 159 BA-regioner basert på minst 8 % pendling."
+      },
+      okonomisk_region: {
+        title: "Økonomisk region",
+        desc: "Et område knyttet sammen gjennom handel, tjenester og næringsliv. SSB bruker 85 økonomiske regioner i Norge (KLASS 108)."
+      },
+      hansaforbundet: {
+        title: "Hansaforbundet",
+        desc: "Et mektig nordtysk handelsforbund i middelalderen og tidlig nytid, med viktig kontor på Bryggen i Bergen."
+      },
+      wto: {
+        title: "WTO (Verdens handelsorganisasjon)",
+        desc: "Global organisasjon som lager felles kjøreregler for internasjonal handel og arbeider for å redusere toll og handelshindre."
+      },
+      regional_integrasjon: {
+        title: "Regional integrasjon",
+        desc: "Når land i samme verdensdel binder økonomiene og regelverkene sine tettere sammen gjennom frihandelsavtaler eller unioner som EU."
+      },
+      eos_avtalen: {
+        title: "EØS-avtalen",
+        desc: "Avtalen om Det europeiske økonomiske samarbeidsområde, som gir Norge (samt Island og Liechtenstein) tilgang til EUs indre marked uten fullt EU-medlemskap."
+      }
+    };
+
+    const QUIZ_DATA = [
+      {
+        q: "1. Hva kjennetegner forskjellen på en administrativ og en funksjonell region?",
+        options: [
+          "Administrative regioner er alltid større enn funksjonelle regioner.",
+          "Administrative regioner vedtas ovenfra med faste grenser, mens funksjonelle regioner vokser fram nedenfra gjennom pendling og handel.",
+          "Funksjonelle regioner finnes bare på tvers av landegrenser."
+        ],
+        correct: 1,
+        feedback: "Riktig! Administrative regioner er politisk bestemt (f.eks. fylker), mens funksjonelle regioner skapes av menneskers faktiske samhandling."
+      },
+      {
+        q: "2. Hvor mange fylker og kommuner har Norge etter endringene 1. januar 2024?",
+        options: [
+          "11 fylker og 356 kommuner",
+          "19 fylker og 422 kommuner",
+          "15 fylker og 357 kommuner"
+        ],
+        correct: 2,
+        feedback: "Riktig! Etter delingen av Viken, Vestfold og Telemark, og Troms og Finnmark fra 1. januar 2024 har Norge 15 fylker og 357 kommuner."
+      },
+      {
+        q: "3. Hvilken terskel brukte TØI (2020) for å avgrense de 159 bo- og arbeidsmarkedsregionene (BA-regionene) i Norge?",
+        options: [
+          "Minst 8 % inn- eller utpendling mellom kommunene",
+          "Minst 50 % av befolkningen må jobbe i nabokommunen",
+          "Kommunene må ligge i samme fylkeskommune"
+        ],
+        correct: 0,
+        feedback: "Riktig! TØI brukte en grense på 8 % pendling, og BA-regioner kan derfor fint krysse fylkesgrenser (som Haugesund og Sveio)."
+      },
+      {
+        q: "4. Hvorfor regnes Nordsjøregionen i senmiddelalderen som en tidlig økonomisk region?",
+        options: [
+          "Fordi Norge og Tyskland hadde felles konge og felles grunnlov.",
+          "Fordi sjøtransport og Hansaforbundets handel knyttet tørrfisk fra Norge til salt og korn fra kontinentet og Østersjøen.",
+          "Fordi all handel foregikk gjennom Verdens handelsorganisasjon (WTO)."
+        ],
+        correct: 1,
+        feedback: "Riktig! Havet var en effektiv transportvei som bandt havner som Bergen, Lübeck og Østersjø-byene tett sammen økonomisk."
+      },
+      {
+        q: "5. Hva viser SSB-tallene for 2025 om Norges utenrikshandel med varer?",
+        options: [
+          "At over 86 % av samlet vareeksport og rundt 62 % av vareimporten skjer med Europa.",
+          "At Norge handler mest med Asia og bare 20 % med Europa.",
+          "At EØS-avtalen forbyr Norge å eksportere fisk og metaller til EU."
+        ],
+        correct: 0,
+        feedback: "Riktig! Europa er fortsatt vår desidert viktigste handelspartner (86,1 % av eksporten og 62,0 % av importen i 2025)."
+      }
+    ];
+
+    // Render ordliste-kort
+    const glossaryContainer = document.getElementById('glossary-cards');
+    Object.values(GLOSSARY).forEach(item => {
+      const card = document.createElement('div');
+      card.className = 'bg-white border border-stone-200 rounded-xl p-4 shadow-sm';
+      card.innerHTML = `<h4 class="font-bold text-nordic-800 text-sm">${item.title}</h4><p class="text-xs text-stone-600 mt-1 leading-relaxed">${item.desc}</p>`;
+      glossaryContainer.appendChild(card);
+    });
+
+    // Render quiz
+    const quizContainer = document.getElementById('quiz-container');
+    QUIZ_DATA.forEach((item, qIdx) => {
+      const wrap = document.createElement('div');
+      wrap.className = 'space-y-2.5';
+      const title = document.createElement('p');
+      title.className = 'font-semibold text-sm text-stone-900';
+      title.textContent = item.q;
+      wrap.appendChild(title);
+
+      const optsDiv = document.createElement('div');
+      optsDiv.className = 'space-y-2';
+      const fb = document.createElement('p');
+      fb.className = 'hidden text-xs rounded-lg p-2.5 mt-2';
+
+      item.options.forEach((optText, oIdx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'w-full text-left px-4 py-2.5 rounded-xl border border-stone-200 text-xs sm:text-sm text-stone-700 hover:bg-nordic-50 hover:border-nordic-300 transition';
+        btn.textContent = optText;
+        btn.addEventListener('click', () => {
+          Array.from(optsDiv.children).forEach(b => {
+            b.classList.remove('border-emerald-500', 'bg-emerald-50', 'text-emerald-900', 'border-rose-400', 'bg-rose-50', 'text-rose-900', 'font-medium');
+            b.classList.add('hover:bg-nordic-50');
+          });
+          btn.classList.remove('hover:bg-nordic-50');
+          if (oIdx === item.correct) {
+            btn.classList.add('border-emerald-500', 'bg-emerald-50', 'text-emerald-900', 'font-medium');
+            fb.className = 'block text-xs rounded-lg p-2.5 mt-2 bg-emerald-50 text-emerald-900 border border-emerald-200';
+            fb.textContent = item.feedback;
+          } else {
+            btn.classList.add('border-rose-400', 'bg-rose-50', 'text-rose-900');
+            fb.className = 'block text-xs rounded-lg p-2.5 mt-2 bg-rose-50 text-rose-900 border border-rose-200';
+            fb.textContent = 'Ikke helt. Prøv et annet alternativ eller les avsnittet over på nytt.';
+          }
+        });
+        optsDiv.appendChild(btn);
+      });
+
+      wrap.appendChild(optsDiv);
+      wrap.appendChild(fb);
+      quizContainer.appendChild(wrap);
+    });
+
+    // Tooltip for ordliste-begreper
+    const tooltip = document.getElementById('glossary-tooltip');
+    const tTitle = document.getElementById('tooltip-title');
+    const tBody = document.getElementById('tooltip-body');
+
+    function showTooltip(el) {
+      const key = el.getAttribute('data-term');
+      const data = GLOSSARY[key];
+      if (!data) return;
+      tTitle.textContent = data.title;
+      tBody.textContent = data.desc;
+      tooltip.classList.remove('hidden');
+      const rect = el.getBoundingClientRect();
+      const top = Math.min(window.innerHeight - 130, Math.max(12, rect.bottom + 8));
+      const left = Math.min(window.innerWidth - 330, Math.max(12, rect.left));
+      tooltip.style.top = `${top}px`;
+      tooltip.style.left = `${left}px`;
+      requestAnimationFrame(() => tooltip.classList.remove('opacity-0'));
+    }
+
+    function hideTooltip() {
+      tooltip.classList.add('opacity-0');
+      setTimeout(() => { if (tooltip.classList.contains('opacity-0')) tooltip.classList.add('hidden'); }, 150);
+    }
+
+    document.querySelectorAll('.glossary-term').forEach(el => {
+      el.addEventListener('mouseenter', () => showTooltip(el));
+      el.addEventListener('mouseleave', hideTooltip);
+      el.addEventListener('click', (e) => { e.stopPropagation(); showTooltip(el); });
+    });
+    document.addEventListener('click', hideTooltip);
+
+    // Mobilmeny & tema
+    const mobileBtn = document.getElementById('mobile-menu-btn');
+    const mobileDrawer = document.getElementById('mobile-drawer');
+    const mobileClose = document.getElementById('mobile-drawer-close');
+    const mobileBackdrop = document.getElementById('mobile-drawer-backdrop');
+    const desktopNav = document.getElementById('desktop-nav-list');
+    const mobileNav = document.getElementById('mobile-nav-list');
+    if (desktopNav && mobileNav) mobileNav.innerHTML = desktopNav.innerHTML;
+
+    const toggleDrawer = (open) => mobileDrawer.classList.toggle('hidden', !open);
+    mobileBtn?.addEventListener('click', () => toggleDrawer(true));
+    mobileClose?.addEventListener('click', () => toggleDrawer(false));
+    mobileBackdrop?.addEventListener('click', () => toggleDrawer(false));
+    mobileNav?.addEventListener('click', (e) => { if (e.target.tagName === 'A') toggleDrawer(false); });
+
+    function applyClassicTheme(d) {
+      document.documentElement.classList.toggle('dark-mode', d);
+      document.querySelectorAll('.theme-toggle-btn').forEach(b => b.textContent = d ? '☀️' : '🌙');
+    }
+    function toggleClassicTheme() {
+      const n = !document.documentElement.classList.contains('dark-mode');
+      localStorage.setItem('samfgeo_classic_dark', n ? '1' : '0');
+      applyClassicTheme(n);
+    }
+    if (localStorage.getItem('samfgeo_classic_dark') === '1') applyClassicTheme(true);
+  </script>
+  <script src="nav.js"></script>
+</body>
+</html>
