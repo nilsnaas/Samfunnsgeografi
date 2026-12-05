@@ -362,6 +362,27 @@
         border-radius: 1rem;
         padding: 1rem;
         box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+        max-height: calc(100vh - 2.5rem);
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        scrollbar-width: thin;
+        scrollbar-color: rgba(120, 113, 108, 0.35) transparent;
+      }
+      .sg-sidebar-shell::-webkit-scrollbar {
+        width: 6px;
+      }
+      .sg-sidebar-shell::-webkit-scrollbar-track {
+        background: transparent;
+      }
+      .sg-sidebar-shell::-webkit-scrollbar-thumb {
+        background: rgba(120, 113, 108, 0.35);
+        border-radius: 9999px;
+      }
+      html.dark-mode .sg-sidebar-shell {
+        scrollbar-color: rgba(148, 163, 184, 0.35) transparent;
+      }
+      html.dark-mode .sg-sidebar-shell::-webkit-scrollbar-thumb {
+        background: rgba(148, 163, 184, 0.35);
       }
       @view-transition {
         navigation: auto;
