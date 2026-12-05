@@ -97,6 +97,20 @@
             { id: 'ordliste', label: '8. Sammendrag & Ordliste' },
             { id: 'kilder', label: '9. Kilder' }
           ]
+        },
+        {
+          title: '2.3 Byplanlegging',
+          href: 'byplanlegging.html',
+          sections: [
+            { id: 'innledning', label: '1. Hva er byplanlegging?' },
+            { id: 'antikk-og-industriby', label: '2. Fra antikk til industriby' },
+            { id: 'hageby-og-tarnby', label: '3. Hageby og tårnby' },
+            { id: 'norge-i-dag', label: '4. Byplanlegging i Norge' },
+            { id: 'offentlige-rom-og-klima', label: '5. Offentlige rom og klima' },
+            { id: 'aktiviteter', label: '6. Quiz & Oppgaver' },
+            { id: 'ordliste', label: '7. Sammendrag & Ordliste' },
+            { id: 'kilder', label: '8. Kilder' }
+          ]
         }
       ]
     },

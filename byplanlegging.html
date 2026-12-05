@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="nb" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2.3 Byplanlegging og bærekraftige byer – Nils sin samfunnsgeografi</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'], serif: ['Source Serif 4', 'Georgia', 'serif'] },
+          colors: { nordic: { 50: '#f4f7f6', 100: '#e3ebe8', 200: '#c6d8d2', 600: '#1f6f66', 700: '#185952', 800: '#154742', 900: '#123a36' } }
+        }
+      }
+    }
+  </script>
+  <style>
+    body { background-color: #fafaf9; color: #1c1917; font-feature-settings: "cv02", "cv03", "cv04", "cv11"; }
+    .scroll-mt-header { scroll-margin-top: 2rem; }
+    .glossary-term { font-weight: 700; color: #185952; border-bottom: 1.5px dotted #1f6f66; padding: 0 2px; border-radius: 3px; cursor: help; text-align: left; }
+    .glossary-term:hover, .glossary-term:focus-visible { background-color: #e3ebe8; color: #123a36; outline: none; }
+    #glossary-tooltip { transition: opacity 150ms ease, transform 150ms ease; }
+    #glossary-tooltip.hidden-tooltip { opacity: 0; pointer-events: none; transform: translateY(4px); }
+    @media print { aside, header, #mobile-drawer, #reading-progress, #glossary-tooltip, .no-print { display: none !important; } body { background: #fff !important; color: #000 !important; } }
+    html.dark-mode body { background-color: #0b111e !important; color: #e2e8f0 !important; }
+    html.dark-mode header, html.dark-mode aside > div, html.dark-mode #mobile-drawer nav { background-color: #111827 !important; border-color: rgba(148,163,184,0.18) !important; }
+    html.dark-mode .bg-white { background-color: #111827 !important; border-color: rgba(148,163,184,0.18) !important; }
+    html.dark-mode .bg-stone-50, html.dark-mode .bg-stone-50\/70, html.dark-mode .bg-stone-100, html.dark-mode .bg-stone-200 { background-color: #1e293b !important; border-color: rgba(148,163,184,0.18) !important; }
+    html.dark-mode .bg-nordic-50, html.dark-mode .bg-nordic-50\/70, html.dark-mode .bg-nordic-100 { background-color: rgba(16,185,129,0.12) !important; border-color: rgba(16,185,129,0.28) !important; }
+    html.dark-mode .bg-amber-50\/70, html.dark-mode .bg-amber-50 { background-color: rgba(245,158,11,0.12) !important; border-color: rgba(245,158,11,0.3) !important; }
+    html.dark-mode .bg-rose-50\/70 { background-color: rgba(244,63,94,0.12) !important; border-color: rgba(244,63,94,0.3) !important; }
+    html.dark-mode .bg-emerald-50\/70 { background-color: rgba(16,185,129,0.15) !important; border-color: rgba(16,185,129,0.35) !important; }
+    html.dark-mode .h-full.bg-nordic-700, html.dark-mode #reading-progress { background-color: #10b981 !important; }
+    html.dark-mode .border-nordic-200 { border-color: rgba(16,185,129,0.28) !important; }
+    html.dark-mode .divide-stone-200 > :not([hidden]) ~ :not([hidden]) { border-color: rgba(148,163,184,0.22) !important; }
+    html.dark-mode .bg-teal-400.text-stone-900 { color: #0f172a !important; }
+    html.dark-mode .text-stone-900, html.dark-mode .text-stone-800 { color: #f1f5f9 !important; }
+    html.dark-mode .text-stone-700, html.dark-mode .text-stone-600 { color: #cbd5e1 !important; }
+    html.dark-mode .text-stone-500 { color: #94a3b8 !important; }
+    html.dark-mode .text-nordic-900, html.dark-mode .text-nordic-800, html.dark-mode .text-nordic-700, html.dark-mode .text-nordic-600 { color: #6ee7b7 !important; }
+    html.dark-mode .text-amber-900, html.dark-mode .text-amber-800 { color: #fcd34d !important; }
+    html.dark-mode .text-rose-800, html.dark-mode .text-rose-700 { color: #fda4af !important; }
+    html.dark-mode .text-emerald-700 { color: #6ee7b7 !important; }
+    html.dark-mode .border-stone-200, html.dark-mode .border-stone-300 { border-color: rgba(148,163,184,0.22) !important; }
+    html.dark-mode .hover\:bg-stone-100:hover { background-color: #334155 !important; }
+    html.dark-mode .hover\:bg-nordic-50:hover, html.dark-mode .hover\:bg-nordic-100:hover { background-color: rgba(16,185,129,0.22) !important; }
+    html.dark-mode .glossary-term { color: #5eead4; border-bottom-color: #2dd4bf; }
+    html.dark-mode .glossary-term:hover { background-color: rgba(45,212,191,0.16); color: #99f6e4; }
+  </style>
+</head>
+<body class="antialiased selection:bg-nordic-100 selection:text-nordic-900">
+
+  <div class="fixed top-0 left-0 right-0 h-1 bg-stone-200 z-50">
+    <div id="reading-progress" class="h-full bg-nordic-600 transition-all duration-150" style="width: 0%"></div>
+  </div>
+
+  <header class="lg:hidden sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-stone-200 px-4 py-3 flex items-center justify-between">
+    <div class="flex items-center gap-3">
+      <div class="w-8 h-8 rounded-lg bg-teal-400 text-stone-900 font-bold text-xs flex items-center justify-center shrink-0">NN</div>
+      <div>
+        <span class="text-[11px] font-semibold uppercase tracking-wider text-nordic-700 block">Kapittel 2.3 · Bosetting og mønstre</span>
+        <span class="font-serif font-bold text-lg text-stone-900 leading-tight block">Byplanlegging og bærekraft</span>
+      </div>
+    </div>
+    <div class="flex items-center gap-2">
+      <button type="button" onclick="toggleClassicTheme()" aria-label="Bytt mørk/lys modus" class="theme-toggle-btn p-1.5 rounded-lg border border-stone-300 text-sm hover:bg-stone-100">🌙</button>
+      <button id="mobile-menu-btn" type="button" class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg border border-stone-300 text-sm font-medium text-stone-700 hover:bg-stone-100">Meny</button>
+    </div>
+  </header>
+
+  <div id="mobile-drawer" class="fixed inset-0 z-50 hidden lg:hidden">
+    <div id="mobile-drawer-backdrop" class="fixed inset-0 bg-stone-900/40 backdrop-blur-xs"></div>
+    <nav class="fixed top-0 left-0 bottom-0 w-72 bg-white shadow-xl p-6 overflow-y-auto">
+      <div class="flex items-center justify-between mb-6 pb-4 border-b border-stone-200">
+        <span class="font-serif font-bold text-base text-stone-900">2.3 Byplanlegging</span>
+        <button id="mobile-drawer-close" type="button" class="p-1.5 rounded-md text-stone-500">✕</button>
+      </div>
+      <ul id="mobile-nav-list" class="space-y-1 text-sm"></ul>
+    </nav>
+  </div>
+
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 lg:py-12">
+    <div class="lg:grid lg:grid-cols-12 lg:gap-10">
+
+      <aside class="hidden lg:block lg:col-span-3 sticky top-5 self-start">
+        <div class="bg-white border border-stone-200/90 rounded-2xl p-4 shadow-xs">
+          <nav aria-label="Innholdsfortegnelse">
+            <ul id="desktop-nav-list" class="space-y-0.5 text-xs">
+              <li><a href="#innledning" class="nav-link block px-2.5 py-1 rounded-md text-stone-600 hover:bg-stone-100">1. Hva er byplanlegging?</a></li>
+              <li><a href="#antikk-og-industriby" class="nav-link block px-2.5 py-1 rounded-md text-stone-600 hover:bg-stone-100">2. Fra antikk til industriby</a></li>
+              <li><a href="#hageby-og-tarnby" class="nav-link block px-2.5 py-1 rounded-md text-stone-600 hover:bg-stone-100">3. Hageby og tårnby</a></li>
+              <li><a href="#norge-i-dag" class="nav-link block px-2.5 py-1 rounded-md text-stone-600 hover:bg-stone-100">4. Byplanlegging i Norge</a></li>
+              <li><a href="#offentlige-rom-og-klima" class="nav-link block px-2.5 py-1 rounded-md text-stone-600 hover:bg-stone-100">5. Offentlige rom og klima</a></li>
+              <li><a href="#aktiviteter" class="nav-link block px-2.5 py-1 rounded-md text-stone-600 hover:bg-stone-100">6. Quiz &amp; Oppgaver</a></li>
+              <li><a href="#ordliste" class="nav-link block px-2.5 py-1 rounded-md text-stone-600 hover:bg-stone-100">7. Sammendrag &amp; Ordliste</a></li>
+              <li><a href="#kilder" class="nav-link block px-2.5 py-1 rounded-md text-stone-600 hover:bg-stone-100">8. Kilder</a></li>
+            </ul>
+          </nav>
+        </div>
+      </aside>
+
+      <main class="lg:col-span-9 space-y-16">
+
+        <!-- 1. Innledning -->
+        <section id="innledning" class="scroll-mt-header space-y-8">
+          <div class="bg-white border border-stone-200 rounded-3xl p-6 sm:p-10 shadow-xs space-y-6">
+            <div class="flex flex-wrap items-center gap-2 text-xs font-medium text-nordic-700">
+              <a href="index.html" class="px-2.5 py-1 rounded-full bg-nordic-50 hover:bg-nordic-100 border border-nordic-200">← Kunnskapstreet</a>
+              <span class="px-2.5 py-1 rounded-full bg-nordic-50">Kapittel 2 · Del 2.3</span>
+              <span class="px-2.5 py-1 rounded-full bg-stone-100 text-stone-600">Byplanlegging · Bærekraft · Klima</span>
+            </div>
+
+            <div class="space-y-4">
+              <h1 class="font-serif text-3xl sm:text-5xl font-bold text-stone-900 tracking-tight leading-[1.12]">
+                Byplanlegging og bærekraftige byer
+              </h1>
+              <p class="text-lg sm:text-xl text-stone-600 leading-relaxed max-w-3xl">
+                Hvordan planlegger vi byer som både er gode å leve i, økonomisk levedyktige og rustet for klimaendringer? Fra romerske rutenett og britiske hagebyer til dagens kamp om fortetting, offentlige rom og klimatilpasning.
+              </p>
+            </div>
+
+            <div class="bg-nordic-50/70 border border-nordic-200 rounded-2xl p-6">
+              <h2 class="font-serif text-lg font-bold text-nordic-900 mb-3">Du skal lære</h2>
+              <ul class="space-y-2 text-sm text-stone-700 leading-relaxed">
+                <li class="flex items-start gap-2.5"><span class="text-nordic-700 font-bold">→</span><span>Hvordan ressursgrunnlag, beliggenhet, globalisering og bærekraft påvirker bosettingsmønstre og urbanisering.</span></li>
+                <li class="flex items-start gap-2.5"><span class="text-nordic-700 font-bold">→</span><span>Hvordan byer har utviklet seg historisk, og hvilke idealer som har styrt <button type="button" class="glossary-term" data-term="byplanlegging">byplanlegging</button> fra antikken til i dag.</span></li>
+                <li class="flex items-start gap-2.5"><span class="text-nordic-700 font-bold">→</span><span>Hvordan vi kan planlegge framtidige bo- og nærmiljøer som legger til rette for sosial, økonomisk og miljømessig bærekraft.</span></li>
+              </ul>
+            </div>
+
+            <div class="bg-amber-50/70 border border-amber-200 rounded-2xl p-5 space-y-2">
+              <span class="text-xs font-bold uppercase tracking-wider text-amber-800 block">Tenk over før du leser</span>
+              <ul class="space-y-1.5 text-sm text-stone-700 leading-relaxed list-disc list-inside">
+                <li>Hva kjennetegner et sted eller nabolag der du trives godt? Hva gjør at noen byrom føles levende og trygge, mens andre virker kalde eller utilgjengelige?</li>
+                <li>Hvis du skulle styre utviklingen av din egen hjemby de neste 30 årene – hva ville vært viktigst å bevare, og hva burde endres?</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. Fra antikk til industriby -->
+        <section id="antikk-og-industriby" class="scroll-mt-header space-y-8">
+          <div class="border-l-4 border-nordic-600 pl-4">
+            <span class="text-xs font-semibold uppercase tracking-wider text-nordic-700">Del 1 · Historiske røtter</span>
+            <h2 class="font-serif text-3xl font-bold text-stone-900 mt-1">Fra antikke rutenett til 1800-tallets industribyer</h2>
+          </div>
+
+          <div class="bg-white border border-stone-200 rounded-2xl p-6 sm:p-8 shadow-xs space-y-5">
+            <p class="text-stone-700 leading-relaxed">
+              Mennesker har planlagt byer i flere tusen år. Allerede i oldtidens Mesopotamia og Egypt ble byer som Ur og El-Amarna utformet etter bevisste planer, og grekeren Hippodamos fra Milet (400-tallet fvt.) laget tidlige rutenettsplaner for byer som Pireus. I mange deler av verden har byer likevel oppstått som <strong>selvgrodde byer</strong> uten formell regulering – noe vi i dag fortsatt ser i raskt voksende uformelle bosettinger i det globale sør.
+            </p>
+            <h3 class="font-serif text-xl font-bold text-stone-900">Romersk byplanlegging</h3>
+            <p class="text-stone-700 leading-relaxed">
+              Da Romerriket vokste fram, ble nye byer og kolonier (<em>coloniae</em>) ofte anlagt etter et stramt militært rutenett. I sentrum lå det offentlige torget (<em>forum</em>) der to hovedakser krysset hverandre: <button type="button" class="glossary-term" data-term="cardo-decumanus">cardo og decumanus</button>. Rundt gatene lå rektangulære kvartaler kalt <button type="button" class="glossary-term" data-term="insulae">insulae</button>, og byene fikk akvedukter for rent drikkevann og underjordiske kloakksystemer. Spor av denne planen lever fortsatt i dagens gatebilder i Verona, Split, Pompeii, Herculaneum og Ostia.
+            </p>
+
+            <figure class="rounded-xl overflow-hidden border border-stone-200 bg-stone-50">
+              <img src="Images/romersk-byplan.jpg" alt="Ruinene av den romerske byen Timgad i Algerie sett langs hovedaksen med tydelig rutenett og søyler" loading="lazy" decoding="async" class="w-full h-auto bg-stone-50" />
+              <figcaption class="p-3 text-xs text-stone-600 bg-stone-50 border-t border-stone-200">
+                <strong>Romersk rutenett i Timgad (Algerie):</strong> Grunnlagt rundt år 100 evt. under keiser Trajan med tydelige rette gater og rektangulære kvartaler (<em>insulae</em>). Foto: Wikimedia Commons (CC BY-SA).
+              </figcaption>
+            </figure>
+
+            <h3 class="font-serif text-xl font-bold text-stone-900 pt-2">Tidlig byregulering i Norge og Europa</h3>
+            <p class="text-stone-700 leading-relaxed">
+              I Norge ble behovet for orden og brannsikkerhet nedfelt allerede i <em>Magnus Lagabøtes landslov</em> (1274) og <em>Bergens bylov</em> (1276), med regler for gatebredder, avløp og hvor ulike håndverk kunne ligge. På 1600- og 1700-tallet kom renessansens stjerneformede festningsbyer – i Norge særlig Gamlebyen i Fredrikstad (1660-tallet) og Christiania etter bybrannen i 1624.
+            </p>
+          </div>
+
+          <div class="bg-white border border-stone-200 rounded-2xl p-6 sm:p-8 shadow-xs space-y-5">
+            <h3 class="font-serif text-xl font-bold text-stone-900">Industribyene: Da planlegging ble et helsespørsmål</h3>
+            <p class="text-stone-700 leading-relaxed">
+              Moderne, organisert byplanlegging vokste fram på slutten av 1800-tallet som et svar på den industrielle revolusjonen. Verdens første industriby, <strong>Manchester</strong>, og storbyer som London, Paris, Berlin, New York og Ruhrområdet opplevde en eksplosiv befolkningsvekst. Arbeiderne ble stuet sammen i trange, mørke leiegårder uten skikkelig vann, renovasjon eller lys – rett ved forurensende fabrikker.
+            </p>
+            <p class="text-stone-700 leading-relaxed">
+              I London gjennomførte <button type="button" class="glossary-term" data-term="charles-booth">Charles Booth</button> en banebrytende kartlegging av fattigdom i Øst-London (1887–1889). Resultatene sjokkerte offentligheten: rundt 35 % av befolkningen levde under fattigdomsgrensen (og over 12 % i ekstrem fattigdom). Samtidig viste eldre 1800-tallsstatistikk fra arbeiderstrøk som Lambeth enorme helseforskjeller: gjennomsnittlig dødsalder for arbeidere lå rundt 29 år mot 55 år blant overklassen, og over ett av fem spedbarn døde før fylte ett år i de trangeste slumområdene. Myndighetene fryktet både epidemier, sosial uro og at arbeiderklasseungdom skulle være for svake til militærtjeneste.
+            </p>
+
+            <!-- Infografikk: Booth 1889 + 1800-tallets reformer -->
+            <div class="bg-stone-50 border border-stone-200 rounded-xl p-5 space-y-4">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <h4 class="font-serif font-bold text-base text-stone-900">Helse og fattigdom i 1800-tallets London (Booth, 1889 &amp; levekårstall)</h4>
+                <span class="text-[11px] font-medium px-2.5 py-0.5 rounded-full bg-nordic-50 text-nordic-800 border border-nordic-200">Historisk vendepunkt</span>
+              </div>
+              <div class="grid sm:grid-cols-3 gap-3 text-center">
+                <div class="bg-white border border-stone-200 rounded-lg p-3">
+                  <span class="text-2xl font-bold text-rose-700 block">~35 %</span>
+                  <span class="text-xs text-stone-600">under fattigdomsgrensen i Øst-London (Booth 1889)</span>
+                </div>
+                <div class="bg-white border border-stone-200 rounded-lg p-3">
+                  <span class="text-2xl font-bold text-amber-800 block">29 vs. 55 år</span>
+                  <span class="text-xs text-stone-600">gjennomsnittlig dødsalder: arbeidere i Lambeth mot overklasse</span>
+                </div>
+                <div class="bg-white border border-stone-200 rounded-lg p-3">
+                  <span class="text-2xl font-bold text-nordic-800 block">&gt; 20 %</span>
+                  <span class="text-xs text-stone-600">spedbarnsdødelighet i de trangeste slumområdene</span>
+                </div>
+              </div>
+              <p class="text-xs text-stone-600 leading-relaxed">
+                Samtidig i Europa ble hele bydeler omformet for lys, luft og infrastruktur: Georges-Eugène Haussmann skar brede bulevarder og kloakker gjennom Paris, Ildefons Cerdà tegnet Barcelonas berømte <em>Eixample</em>-rutenett (1867) med grønne bakgårder, og Wien anla praktgaten <em>Ringstrasse</em>.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <!-- 3. Hageby og tårnby -->
+        <section id="hageby-og-tarnby" class="scroll-mt-header space-y-8">
+          <div class="border-l-4 border-nordic-600 pl-4">
+            <span class="text-xs font-semibold uppercase tracking-wider text-nordic-700">Del 2 · Byidealer i det 20. århundre</span>
+            <h2 class="font-serif text-3xl font-bold text-stone-900 mt-1">Hagebybevegelsen og funksjonalismens tårnbyer</h2>
+          </div>
+
+          <div class="bg-white border border-stone-200 rounded-2xl p-6 sm:p-8 shadow-xs space-y-5">
+            <h3 class="font-serif text-xl font-bold text-stone-900">Hagebybevegelsen: Det beste fra by og land</h3>
+            <p class="text-stone-700 leading-relaxed">
+              Som direkte reaksjon på de overfylte industribyene lanserte briten Ebenezer Howard boken <em>To-Morrow: A Peaceful Path to Real Reform</em> (1898), bedre kjent som <em>Garden Cities of To-morrow</em> (1902). En <button type="button" class="glossary-term" data-term="hageby">hageby</button> skulle kombinere byens arbeidsplasser og kulturliv med landsbygdens rene luft, sollys og hager. Howard så for seg selvforsynte byer med maksimalt rundt 30 000–32 000 innbyggere, omkranset av et varig grønt belte med jordbruk og bundet sammen av jernbane. Tomtene skulle eies kollektivt slik at verdistigningen kom fellesskapet til gode.
+            </p>
+            <p class="text-stone-700 leading-relaxed">
+              Verdens første hageby, <strong>Letchworth</strong> nord for London, ble tegnet av Barry Parker og Raymond Unwin fra 1903. I 1920 besøkte Howard Norge, og sammen med Halfdan Bryn ga han i 1921 ut boken <em>Havebyer og jordbruksbyer i Norge</em>. I Oslo førte hagebyidéene til kjente hageforsteder som <strong>Ullevål hageby</strong> (tegnet av Harald Hals, Oscar Hoff og Adolf Jensen), <strong>Arctanderbyen</strong>, <strong>Lille Tøyen hageby</strong> (1917–1922) og <strong>Holtet hageby</strong>. Kritikerne påpekte riktignok at de fleste hagebyene i praksis ble trivelige middelklasseforsteder heller enn arbeidsplass-selvforsynte arbeiderbyer.
+            </p>
+
+            <figure class="rounded-xl overflow-hidden border border-stone-200 bg-stone-50">
+              <img src="Images/ulleval-hageby.jpg" alt="Damplass i Ullevål hageby i Oslo med lave bolighus i pusset mur og grønne trær" loading="lazy" decoding="async" class="w-full h-auto bg-stone-50" />
+              <figcaption class="p-3 text-xs text-stone-600 bg-stone-50 border-t border-stone-200">
+                <strong>Ullevål hageby (Damplass, Oslo):</strong> Norges mest kjente eksempel på hagebyidealet, bygget 1918–1926 med småhus, hager og et tydelig lokalt torg. Foto: Wikimedia Commons (CC BY-SA).
+              </figcaption>
+            </figure>
+          </div>
+
+          <div class="bg-white border border-stone-200 rounded-2xl p-6 sm:p-8 shadow-xs space-y-5">
+            <h3 class="font-serif text-xl font-bold text-stone-900">Tårnbyer og funksjonalisme: «Bomaskiner» i parken</h3>
+            <p class="text-stone-700 leading-relaxed">
+              På 1920-tallet utviklet den sveitsisk-franske arkitekten Le Corbusier et radikalt motsatt ideal: <button type="button" class="glossary-term" data-term="funksjonalisme">funksjonalismen</button>. I stedet for lave småhus ville han bygge standardiserte høyhus – kalt «bomaskiner» – med store grøntområder og motorveier mellom blokkene. Gjennom <em>Athen-charteret</em> (1933) ble byens funksjoner strengt adskilt i soner for bolig, arbeid, rekreasjon og trafikk.
+            </p>
+            <p class="text-stone-700 leading-relaxed">
+              Etter andre verdenskrig preget dette idealet gjenreisningen i Europa og planlagte byer og anlegg som <em>Unité d'habitation</em> i Frankrike og Berlin, Chandigarh i India (overtatt av Le Corbusier i 1951) og Brasils nye hovedstad <strong>Brasília</strong> (tegnet av Lucio Costa og Oscar Niemeyer). I Norge ble krigsskadde byer først gjenreist gjennom <em>Brente steders regulering</em> (1940–1952, ledet av Sverre Pedersen fram til 1945, for 27 byer), før Oslo bygde ut store <button type="button" class="glossary-term" data-term="drabantby">drabantbyer</button> som Lambertseter (1951–1958, 3 311 boliger) og høyhuskonsentrasjoner som <strong>Ammerudblokkene</strong> på 1960-tallet. På 1960- og 1970-tallet kom også en bølge av «tett-og-lav»-bebyggelse som Risvollan i Trondheim, Tjensvoll i Stavanger og Skjettenbyen i Lillestrøm.
+            </p>
+
+            <figure class="rounded-xl overflow-hidden border border-stone-200 bg-stone-50">
+              <img src="Images/ammerud-tarnby.jpg" alt="Luftfoto av Ammerud i Groruddalen i Oslo med lange høyblokker omgitt av grøntområder og skog" loading="lazy" decoding="async" class="w-full h-auto bg-stone-50" />
+              <figcaption class="p-3 text-xs text-stone-600 bg-stone-50 border-t border-stone-200">
+                <strong>Ammerud i Oslo:</strong> Typisk 1960-talls drabantby inspirert av funksjonalismens «hus i park»-ideal, med høyblokker, adskilt biltrafikk og nærhet til Lillomarka. Foto: Wikimedia Commons (CC BY-SA).
+              </figcaption>
+            </figure>
+
+            <!-- Sammenligningstabell -->
+            <div class="overflow-x-auto pt-2">
+              <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                <thead>
+                  <tr class="border-b border-stone-300 bg-stone-50">
+                    <th class="p-3 font-semibold text-stone-900">Kjennetegn</th>
+                    <th class="p-3 font-semibold text-nordic-800">Hagebybevegelsen (Howard)</th>
+                    <th class="p-3 font-semibold text-nordic-800">Tårnbyer / funksjonalisme (Le Corbusier)</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-stone-200 text-stone-700">
+                  <tr>
+                    <td class="p-3 font-medium text-stone-900">Bebyggelse</td>
+                    <td class="p-3">Lave småhus og rekkehus med private hager og grønt belte.</td>
+                    <td class="p-3">Høye, standardiserte betongblokker i åpne parkområder.</td>
+                  </tr>
+                  <tr>
+                    <td class="p-3 font-medium text-stone-900">Byens funksjoner</td>
+                    <td class="p-3">Blandet nærmiljø med torg, kultur og arbeid i gangavstand.</td>
+                    <td class="p-3">Streng sonedeling mellom bolig, arbeid, fritid og motorvei.</td>
+                  </tr>
+                  <tr>
+                    <td class="p-3 font-medium text-stone-900">Typisk kritikk</td>
+                    <td class="p-3">Areal- og transportkrevende; ble ofte dyre middelklasseforsteder.</td>
+                    <td class="p-3">Opplevd som upersonlig, vindfull, bilavhengig og lite demokratisk.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- 4. Byplanlegging i Norge i dag -->
+        <section id="norge-i-dag" class="scroll-mt-header space-y-8">
+          <div class="border-l-4 border-nordic-600 pl-4">
+            <span class="text-xs font-semibold uppercase tracking-wider text-nordic-700">Del 3 · Lover, verktøy og fortetting</span>
+            <h2 class="font-serif text-3xl font-bold text-stone-900 mt-1">Byplanlegging i Norge i dag</h2>
+          </div>
+
+          <div class="bg-white border border-stone-200 rounded-2xl p-6 sm:p-8 shadow-xs space-y-5">
+            <p class="text-stone-700 leading-relaxed">
+              Norsk arealstyring har utviklet seg fra bygningsloven av 1845 og 1924, via den landsdekkende bygningsloven av 1965 og markedsliberaliseringen i 1985 (som blant annet åpnet for private planforslag og deregulering av borettslagsmarkedet), fram til dagens <button type="button" class="glossary-term" data-term="plan-og-bygningsloven">plan- og bygningslov</button> av 2008. Loven slår fast at all planlegging skal fremme bærekraftig utvikling og god ressursforvaltning.
+            </p>
+
+            <div class="grid md:grid-cols-2 gap-4">
+              <div class="bg-nordic-50/70 border border-nordic-200 rounded-xl p-5 space-y-2">
+                <h3 class="font-serif font-bold text-lg text-nordic-900">Kommunens to hovedplaner</h3>
+                <ul class="space-y-2 text-sm text-stone-700 leading-relaxed">
+                  <li><strong><button type="button" class="glossary-term" data-term="kommuneplan">Kommuneplan</button>:</strong> Den overordnede planen for hele kommunen. Består av en langsiktig <em>samfunnsdel</em> (mål og strategier) og en juridisk bindende <em>arealdel</em> (hvor det kan bygges).</li>
+                  <li><strong><button type="button" class="glossary-term" data-term="reguleringsplan">Reguleringsplan</button>:</strong> Detaljert plan for et mindre område, enten som <em>områderegulering</em> (ofte laget av kommunen) eller <em>detaljregulering</em> (ofte etter privat planinitiativ fra utbygger).</li>
+                </ul>
+              </div>
+              <div class="bg-stone-50 border border-stone-200 rounded-xl p-5 space-y-2">
+                <h3 class="font-serif font-bold text-lg text-stone-900">To sentrale lovkrav</h3>
+                <ul class="space-y-2 text-sm text-stone-700 leading-relaxed">
+                  <li><strong><button type="button" class="glossary-term" data-term="universell-utforming">Universell utforming</button>:</strong> Byer, bygg, fortau og kollektivtransport skal utformes slik at alle kan bruke dem – uavhengig av alder, rullestol, barnevogn eller syns- og hørselshemming.</li>
+                  <li><strong><button type="button" class="glossary-term" data-term="medvirkning">Medvirkning</button>:</strong> Innbyggere, naboer og organisasjoner har lovfestet rett til å bli hørt gjennom offentlige høringer, merknader og folkemøter før planer vedtas.</li>
+                </ul>
+              </div>
+            </div>
+
+            <h3 class="font-serif text-xl font-bold text-stone-900 pt-2">Kompakt byutvikling og fire former for fortetting</h3>
+            <p class="text-stone-700 leading-relaxed">
+              For å kutte biltrafikk og verne matjord og naturområder rundt byene satser norske kommuner på <button type="button" class="glossary-term" data-term="kompakt-byutvikling">kompakt byutvikling</button>. Nøkkelverktøyet er <button type="button" class="glossary-term" data-term="fortetting">fortetting</button> – å bygge tettere innenfor eksisterende bygrenser, særlig rundt kollektivknutepunkter. I praksis skjer dette på fire måter:
+            </p>
+            <div class="grid sm:grid-cols-2 gap-3 text-sm">
+              <div class="border border-stone-200 rounded-xl p-4 bg-stone-50/70">
+                <span class="font-bold text-nordic-800 block mb-1">1. Transformasjon (brune arealer)</span>
+                <p class="text-stone-700 text-xs leading-relaxed">Gamle industri-, havne- eller jernbaneområder bygges om til bolig, kultur og næring – som Aker Brygge og Bjørvika i Oslo eller Nedre Elvehavn i Trondheim.</p>
+              </div>
+              <div class="border border-stone-200 rounded-xl p-4 bg-stone-50/70">
+                <span class="font-bold text-nordic-800 block mb-1">2. Eplehage- og lukefortetting</span>
+                <p class="text-stone-700 text-xs leading-relaxed">Nye hus eller leilighetsbygg oppføres på ubebygde tomter, parkeringsplasser eller i store villahager i etablerte strøk.</p>
+              </div>
+              <div class="border border-stone-200 rounded-xl p-4 bg-stone-50/70">
+                <span class="font-bold text-nordic-800 block mb-1">3. Påbygg i høyden</span>
+                <p class="text-stone-700 text-xs leading-relaxed">Eksisterende bygninger får én eller flere nye etasjer på toppen uten at det krever nytt tomteareal.</p>
+              </div>
+              <div class="border border-stone-200 rounded-xl p-4 bg-stone-50/70">
+                <span class="font-bold text-nordic-800 block mb-1">4. Grønne lommer innenfor bygrensen</span>
+                <p class="text-stone-700 text-xs leading-relaxed">Utbygging av tidligere ubebygde grøntdrag inne i byen – ofte den mest konfliktfylte formen fordi naboer mister nærnatur.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 5. Offentlige rom og klima -->
+        <section id="offentlige-rom-og-klima" class="scroll-mt-header space-y-8">
+          <div class="border-l-4 border-nordic-600 pl-4">
+            <span class="text-xs font-semibold uppercase tracking-wider text-nordic-700">Del 4 · Bykultur, makt og klimatilpasning</span>
+            <h2 class="font-serif text-3xl font-bold text-stone-900 mt-1">Offentlige rom, privat eierskap og klimaendringer</h2>
+          </div>
+
+          <div class="bg-white border border-stone-200 rounded-2xl p-6 sm:p-8 shadow-xs space-y-5">
+            <h3 class="font-serif text-xl font-bold text-stone-900">Byrenessanse og kampen om offentlige rom</h3>
+            <p class="text-stone-700 leading-relaxed">
+              På 1980-tallet fikk den tette, blandede byen en renessanse, sterkt inspirert av bytenkeren <strong>Jane Jacobs</strong> (1961). Hun viste at trygge og levende nabolag trenger variasjon i bygningers alder, prisnivå og bruk gjennom hele døgnet – ikke døde soner. I Norge førte dette til store havne- og sentrumsprosjekter som Aker Brygge, Østre bydel i Stavanger og Bjørvika/Barcode i Oslo.
+            </p>
+            <p class="text-stone-700 leading-relaxed">
+              Samtidig oppstår det konflikter når utbyggere finansierer nye byrom. Gode <button type="button" class="glossary-term" data-term="offentlige-rom">offentlige rom</button> som parker, torg og gågater skal være åpne møteplasser for alle uten kjøpepress. Men når slike plasser eies privat, kan eierne begrense bruken. Et kjent norsk eksempel er badebryggen og stranden ved <strong>Tjuvholmen / Astrup Fearnley-museet</strong> i Oslo, der overvåkningskameraer, vektere og forbud mot grilling, fiske, høy musikk og opphold etter kl. 20:00 har utløst debatt om hvem byen egentlig tilhører.
+            </p>
+
+            <figure class="rounded-xl overflow-hidden border border-stone-200 bg-stone-50">
+              <img src="Images/bjorvika-barcode.jpg" alt="Barcode-rekken i Bjørvika i Oslo sett fra nordsiden under utbygging med høyhus, byggekraner og anleggsarbeid" loading="lazy" decoding="async" class="w-full h-auto bg-stone-50" />
+              <figcaption class="p-3 text-xs text-stone-600 bg-stone-50 border-t border-stone-200">
+                <strong>Bjørvika og Barcode i Oslo under transformasjon:</strong> Tidligere havne-, jernbane- og trafikkområde som ble bygget om til tett blanding av kontor, bolig, kultur og nye byrom. Foto: Wikimedia Commons (CC BY-SA).
+              </figcaption>
+            </figure>
+          </div>
+
+          <div class="bg-white border border-stone-200 rounded-2xl p-6 sm:p-8 shadow-xs space-y-5">
+            <h3 class="font-serif text-xl font-bold text-stone-900">Fortetting i møte med klimaendringer</h3>
+            <p class="text-stone-700 leading-relaxed">
+              Kompakte byer er bra for klimaet fordi folk kan gå, sykle og ta kollektivtransport. Men sterk fortetting skaper også en ny sårbarhet: når jord, gress og trær erstattes av asfalt, betong og tak, kan ikke regnvannet trekke ned i bakken. Med hyppigere styrtregn og havnivåstigning øker faren for alvorlig <button type="button" class="glossary-term" data-term="overvann">overvann</button> og byflom.
+            </p>
+            <p class="text-stone-700 leading-relaxed">
+              Derfor jobber norske byer nå aktivt med <strong>blågrønn klimatilpasning</strong>: å åpne gamle bekker og elver som tidligere ble lagt i rør (som Akerselva-sidebekker og Alnaelva i Oslo), etablere regnbed og anlegge grønne tak som holder tilbake vann.
+            </p>
+
+            <!-- Målkonflikt-boks -->
+            <div class="bg-nordic-50/70 border border-nordic-200 rounded-xl p-5 space-y-3">
+              <h4 class="font-serif font-bold text-base text-nordic-900">Målkonflikt: De tre dimensjonene av bærekraftig byutvikling</h4>
+              <div class="grid sm:grid-cols-3 gap-3 text-xs leading-relaxed">
+                <div class="bg-white border border-stone-200 rounded-lg p-3.5">
+                  <strong class="text-stone-900 block mb-1">Økonomisk bærekraft</strong>
+                  <span class="text-stone-600">Utbyggere vil bygge tett og høyt på attraktive tomter for å få lønnsomhet og skatteinntekter til kommunen.</span>
+                </div>
+                <div class="bg-white border border-stone-200 rounded-lg p-3.5">
+                  <strong class="text-stone-900 block mb-1">Sosial bærekraft</strong>
+                  <span class="text-stone-600">Innbyggere trenger rimelige boliger, solrike gårdsrom, skoler og åpne møteplasser uten kommersielt press.</span>
+                </div>
+                <div class="bg-white border border-stone-200 rounded-lg p-3.5">
+                  <strong class="text-stone-900 block mb-1">Miljømessig bærekraft</strong>
+                  <span class="text-stone-600">Byen må kutte transportutslipp gjennom fortetting, men samtidig bevare nok grøntareal til naturmangfold og overvannshåndtering.</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 6. Quiz & Oppgaver -->
+        <section id="aktiviteter" class="scroll-mt-header space-y-8">
+          <div class="border-l-4 border-nordic-600 pl-4">
+            <span class="text-xs font-semibold uppercase tracking-wider text-nordic-700">Del 5 · Aktiviteter</span>
+            <h2 class="font-serif text-3xl font-bold text-stone-900 mt-1">Test deg selv og reflekter</h2>
+          </div>
+
+          <div class="bg-white border border-stone-200 rounded-2xl p-6 sm:p-8 shadow-xs space-y-6">
+            <h3 class="font-serif text-xl font-bold text-stone-900">Kunnskapssjekk</h3>
+            <div id="quiz-container" class="space-y-5"></div>
+          </div>
+
+          <div class="bg-white border border-stone-200 rounded-2xl p-6 sm:p-8 shadow-xs space-y-4">
+            <h3 class="font-serif text-xl font-bold text-stone-900">Reflekter og diskuter</h3>
+            <ol class="list-decimal list-inside space-y-2.5 text-sm text-stone-700 leading-relaxed">
+              <li>Dersom du skulle planlegge en ny by fra bunnen av: Hvordan ville du planlagt den, og hvilke prinsipper fra dette kapittelet ville du brukt?</li>
+              <li>Hva er de viktigste fordelene og ulempene med henholdsvis <strong>hagebyer</strong> og <strong>tårnbyer</strong>?</li>
+              <li>Finn eksempler fra ditt eget nærområde som ligner på hagebyer, funksjonalistiske drabantbyer eller moderne fortetting. Hva fungerer godt, og hva fungerer dårlig?</li>
+              <li>Identifiser to konkrete utfordringer på hjemstedet ditt (f.eks. trafikk, mangel på møteplasser, flom eller boligpriser), og foreslå hvordan god byplanlegging kan løse dem.</li>
+              <li>Hvilke utfordringer kan en rullestolbruker møte i det offentlige rom der du bor? Hvordan kan universell utforming gjøre området bedre?</li>
+              <li>Hvilke utfordringer kan en blind eller svaksynt person møte i nærmiljøet ditt, og hvilke enkle tiltak (f.eks. ledelinjer, lydsignaler, kontraster) mangler eller fungerer godt?</li>
+            </ol>
+          </div>
+        </section>
+
+        <!-- 7. Sammendrag & Ordliste -->
+        <section id="ordliste" class="scroll-mt-header space-y-6">
+          <div class="border-l-4 border-nordic-600 pl-4">
+            <span class="text-xs font-semibold uppercase tracking-wider text-nordic-700">Del 6 · Oppsummering</span>
+            <h2 class="font-serif text-3xl font-bold text-stone-900 mt-1">Sammendrag og ordliste</h2>
+          </div>
+
+          <div class="bg-white border border-stone-200 rounded-2xl p-6 sm:p-8 shadow-xs space-y-3">
+            <h3 class="font-serif text-xl font-bold text-stone-900">Kort oppsummert</h3>
+            <ul class="space-y-2 text-sm text-stone-700 leading-relaxed">
+              <li class="flex items-start gap-2.5"><span class="text-nordic-600 font-bold">✓</span><span><strong>Historiske idealer:</strong> Romerrikets rutenett (<em>cardo/decumanus</em>) ga struktur og infrastruktur, mens 1800-tallets helsekriser i industribyene (dokumentert av Charles Booth) gjorde byplanlegging til et offentlig ansvar.</span></li>
+              <li class="flex items-start gap-2.5"><span class="text-nordic-600 font-bold">✓</span><span><strong>1900-tallets motsetninger:</strong> Ebenezer Howards hagebyer (Ullevål hageby) søkte nærhet til natur og fellesskap, mens Le Corbusiers funksjonalisme satset på høyhus i park og streng sonedeling (Ammerud).</span></li>
+              <li class="flex items-start gap-2.5"><span class="text-nordic-600 font-bold">✓</span><span><strong>Norsk styring i dag:</strong> Plan- og bygningsloven (2008) styrer arealbruk gjennom kommuneplan og reguleringsplan, med lovkrav om universell utforming og medvirkning.</span></li>
+              <li class="flex items-start gap-2.5"><span class="text-nordic-600 font-bold">✓</span><span><strong>Kompakt by og målkonflikter:</strong> Fortetting kutter utslipp og sparer natur rundt byen, men utfordrer åpne offentlige rom (Tjuvholmen-debatten) og øker faren for overvann uten blågrønn klimatilpasning.</span></li>
+            </ul>
+          </div>
+
+          <div>
+            <h3 class="font-serif text-2xl font-bold text-stone-900 mb-4">Viktige begreper (Ordliste)</h3>
+            <div id="glossary-grid" class="grid sm:grid-cols-2 gap-4"></div>
+          </div>
+        </section>
+
+        <!-- 8. Kilder -->
+        <section id="kilder" class="scroll-mt-header pb-16 space-y-6">
+          <div class="no-print bg-white border border-stone-200 rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex flex-wrap items-center gap-2">
+              <a href="bosettingsmonstre.html" class="px-3 py-1.5 rounded-lg bg-nordic-50 hover:bg-nordic-100 border border-nordic-200 text-xs font-semibold text-nordic-800">← 2.2 Bosettingsmønstre</a>
+              <span class="px-3 py-1.5 rounded-lg bg-nordic-100 text-xs font-semibold text-nordic-900">2.3 Byplanlegging</span>
+              <a href="urfolk.html" class="px-3 py-1.5 rounded-lg bg-nordic-50 hover:bg-nordic-100 border border-nordic-200 text-xs font-semibold text-nordic-800">Kapittel 3: Urfolk →</a>
+            </div>
+            <button type="button" onclick="window.print()" class="px-3.5 py-1.5 rounded-lg bg-nordic-700 hover:bg-nordic-800 text-xs font-semibold text-white">📄 Last ned som PDF</button>
+          </div>
+          <div class="bg-stone-100 border border-stone-200 rounded-2xl p-6 text-xs text-stone-600 space-y-1.5">
+            <h2 class="font-serif text-xl font-bold text-stone-900 mb-2">Kilder</h2>
+            <ul class="list-disc list-inside space-y-1">
+              <li>Harboe, Lisbet (Store norske leksikon, oppdatert 8. jan. 2026) – <em>Byplanlegging</em> og <em>Hageby</em>.</li>
+              <li>Lovdata – <em>Lov om planlegging og byggesaksbehandling (plan- og bygningsloven)</em>, vedtatt 2008.</li>
+              <li>Booth, Charles (1889) – <em>Life and Labour of the People in London</em> (fattigdomskartlegging i Øst-London).</li>
+              <li>Howard, Ebenezer (1898/1902) – <em>To-Morrow: A Peaceful Path to Real Reform</em> / <em>Garden Cities of To-morrow</em> (og Howard &amp; Bryn, 1921: <em>Havebyer og jordbruksbyer i Norge</em>).</li>
+              <li>Jacobs, Jane (1961) – <em>The Death and Life of Great American Cities</em>.</li>
+              <li>Cappelen Damm / NDLA-fagstoff – Byplanlegging fra antikken til i dag, fortetting, offentlige rom og klimatilpasning.</li>
+              <li>Bilder: Wikimedia Commons (Timgad, Ullevål hageby, Ammerud luftfoto, Bjørvika Barcode – CC BY-SA / åpne lisenser).</li>
+            </ul>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <div id="glossary-tooltip" role="tooltip" class="hidden-tooltip fixed z-50 max-w-xs bg-stone-900 text-stone-100 text-xs rounded-xl p-3.5 shadow-xl border border-stone-700">
+    <div class="flex items-start justify-between gap-2 mb-1">
+      <strong id="tooltip-title" class="text-emerald-300 font-semibold"></strong>
+      <button type="button" id="tooltip-close" aria-label="Lukk begrep" class="text-stone-400 hover:text-white leading-none">✕</button>
+    </div>
+    <p id="tooltip-body" class="text-stone-200 leading-relaxed"></p>
+  </div>
+
+  <script>
+    const GLOSSARY = {
+      'byplanlegging': { title: 'Byplanlegging', definition: 'Bevisst utforming og regulering av byens fysiske miljø, arealbruk, infrastruktur, boliger og grøntområder.' },
+      'cardo-decumanus': { title: 'Cardo og decumanus', definition: 'De to hovedgatene i en romersk byplan: cardo gikk nord–sør og decumanus øst–vest, og møttes ved torget (forum).' },
+      'insulae': { title: 'Insulae', definition: 'Rektangulære bykvartaler eller leiegårdsblokker i romersk byplanlegging, avgrenset av rette gater.' },
+      'charles-booth': { title: 'Charles Booth (1840–1916)', definition: 'Britisk samfunnsforsker som kartla fattigdom og levealder i Øst-London (1887–1889) og dokumenterte slumproblemene i industribyen.' },
+      'hageby': { title: 'Hageby', definition: 'Byideal lansert av Ebenezer Howard (1898): små, grønne og selvforsynte byer (maks ca. 30 000 innb.) med kollektivt tomteeie og grønt belte rundt.' },
+      'funksjonalisme': { title: 'Funksjonalisme', definition: 'Arkitektur- og planideal (bl.a. Le Corbusier, Athen-charteret 1933) med standardiserte høyhus i park og streng adskillelse av bolig, arbeid og trafikk.' },
+      'drabantby': { title: 'Drabantby', definition: 'Planlagt boligområde eller forstad i utkanten av en storby (særlig etter 1945) med T-bane eller god kollektivforbindelse til sentrum, f.eks. Lambertseter og Ammerud.' },
+      'plan-og-bygningsloven': { title: 'Plan- og bygningsloven (2008)', definition: 'Norges sentrale lov for arealplanlegging og byggesaksbehandling, med krav om bærekraftig utvikling, medvirkning og universell utforming.' },
+      'kommuneplan': { title: 'Kommuneplan', definition: 'Kommunens overordnede styringsplan, delt i en langsiktig samfunnsdel og en juridisk bindende arealdel.' },
+      'reguleringsplan': { title: 'Reguleringsplan', definition: 'Detaljert og rettslig bindende arealplan for et konkret område (områderegulering eller detaljregulering), ofte startet gjennom privat planinitiativ.' },
+      'universell-utforming': { title: 'Universell utforming', definition: 'Utforming av bygninger, uteområder og transport slik at de kan brukes av alle mennesker i størst mulig utstrekning uten særskilt tilpasning.' },
+      'kompakt-byutvikling': { title: 'Kompakt byutvikling', definition: 'Strategi der ny bebyggelse samles tett rundt sentrum og kollektivknutepunkter for å redusere bilbruk og spare matjord og natur.' },
+      'fortetting': { title: 'Fortetting', definition: 'Å bygge flere boliger og arbeidsplasser innenfor eksisterende bygrenser gjennom transformasjon, lukefortetting, påbygg eller grønne lommer.' },
+      'medvirkning': { title: 'Medvirkning', definition: 'Innbyggeres, naboers og organisasjoners lovfestede rett til å få informasjon og komme med innspill i offentlige planprosesser.' },
+      'offentlige-rom': { title: 'Offentlige rom', definition: 'Parker, torg, gater og strender som i utgangspunktet skal være fritt tilgjengelige møteplasser for alle, uten krav om kjøp.' },
+      'overvann': { title: 'Overvann', definition: 'Regn- og smeltevann som renner av på tette flater som asfalt og tak i stedet for å trekke ned i jorda, og som kan skape flom ved styrtregn.' }
+    };
+    const gg = document.getElementById('glossary-grid');
+    Object.values(GLOSSARY).forEach(item => {
+      const c = document.createElement('div'); c.className = 'bg-white border border-stone-200 rounded-xl p-5 shadow-xs';
+      c.innerHTML = `<dt class="font-serif font-bold text-lg text-nordic-800 mb-1.5">${item.title}</dt><dd class="text-sm text-stone-700 leading-relaxed">${item.definition}</dd>`;
+      gg.appendChild(c);
+    });
+    const tooltip = document.getElementById('glossary-tooltip'), tt = document.getElementById('tooltip-title'), tb = document.getElementById('tooltip-body');
+    function showTooltip(btn) {
+      const d = GLOSSARY[btn.dataset.term]; if (!d) return;
+      tt.textContent = d.title; tb.textContent = d.definition; tooltip.classList.remove('hidden-tooltip');
+      const r = btn.getBoundingClientRect(), tr = tooltip.getBoundingClientRect();
+      let top = r.bottom + 8, left = Math.min(Math.max(12, r.left), window.innerWidth - tr.width - 12);
+      if (top + tr.height > window.innerHeight - 12) top = r.top - tr.height - 8;
+      tooltip.style.top = `${top}px`; tooltip.style.left = `${left}px`;
+    }
+    document.querySelectorAll('.glossary-term').forEach(b => b.addEventListener('click', e => { e.stopPropagation(); showTooltip(b); }));
+    document.getElementById('tooltip-close').addEventListener('click', () => tooltip.classList.add('hidden-tooltip'));
+    document.addEventListener('click', e => { if (!tooltip.contains(e.target) && !e.target.classList.contains('glossary-term')) tooltip.classList.add('hidden-tooltip'); });
+
+    const QUIZ = [
+      {
+        q: '1. Hvorfor vokste moderne byplanlegging fram på slutten av 1800-tallet?',
+        options: [
+          'For å gjøre plass til privatbiler i middelalderbyene',
+          'Som svar på ekstrem fattigdom, trangboddhet, sykdom og høy dødelighet i de nye industribyene',
+          'Fordi Romerriket krevde at alle europeiske byer skulle bygges som rutenett'
+        ],
+        correct: 1,
+        feedback: 'Riktig! Kartlegginger som Charles Booths studie i Øst-London (1889) viste så alvorlige helse- og levekårsproblemer at myndighetene måtte gripe inn med regulering og infrastruktur.'
+      },
+      {
+        q: '2. Hva kjennetegner Ebenezer Howards hagebyideal (1898)?',
+        options: [
+          'Høyblokker i betong adskilt av brede motorveier',
+          'Planlagte byer med maks ca. 30 000 innbyggere, grønt belte rundt byen og kombinasjon av byens arbeid og landets natur',
+          'Fullstendig fravær av offentlige parker og kollektivtransport'
+        ],
+        correct: 1,
+        feedback: 'Riktig! Hagebyen skulle forene det beste fra by og land – i Norge inspirerte dette blant annet Ullevål hageby og Lille Tøyen hageby.'
+      },
+      {
+        q: '3. Hva er forskjellen på kommuneplanens arealdel og en reguleringsplan i Norge?',
+        options: [
+          'Kommuneplanen gjelder hele kommunen overordnet, mens reguleringsplanen gir detaljerte og bindende regler for et mindre område',
+          'Reguleringsplanen gjelder hele landet, mens kommuneplanen bare gjelder én tomt',
+          'Ingen av dem er juridisk bindende i Norge'
+        ],
+        correct: 0,
+        feedback: 'Riktig! Kommuneplanens arealdel setter de overordnede rammene for hele kommunen, mens reguleringsplaner (område- eller detaljregulering) styrer konkrete utbygginger.'
+      },
+      {
+        q: '4. Hvilken utfordring kan sterk fortetting skape i møte med klimaendringer?',
+        options: [
+          'At byene automatisk får lavere kollektivdekning',
+          'Flere tette flater av asfalt og betong øker faren for overvann og byflom når det blir mer styrtregn',
+          'At ingen kan bruke sykkel eller gå til fots'
+        ],
+        correct: 1,
+        feedback: 'Riktig! Derfor må kompakt byutvikling kombineres med blågrønn klimatilpasning som åpne bekker, regnbed og grønne tak.'
+      }
+    ];
+    const qc = document.getElementById('quiz-container');
+    QUIZ.forEach(item => {
+      const wrap = document.createElement('div'); wrap.className = 'border border-stone-200 rounded-xl p-4 space-y-3 bg-stone-50/70';
+      wrap.innerHTML = `<p class="font-semibold text-sm text-stone-900">${item.q}</p>`;
+      const opts = document.createElement('div'); opts.className = 'space-y-2';
+      const fb = document.createElement('p'); fb.className = 'text-xs hidden pt-1 font-medium';
+      item.options.forEach((opt, i) => {
+        const btn = document.createElement('button'); btn.type = 'button';
+        btn.className = 'w-full text-left px-3.5 py-2 rounded-lg border border-stone-200 bg-white hover:bg-nordic-50 text-xs sm:text-sm text-stone-800 transition-colors';
+        btn.textContent = opt;
+        btn.addEventListener('click', () => {
+          opts.querySelectorAll('button').forEach((b, bi) => { b.disabled = true; if (bi === item.correct) b.classList.add('border-emerald-500', 'bg-emerald-50/70', 'font-semibold'); else if (bi === i) b.classList.add('border-rose-400', 'bg-rose-50/70'); });
+          fb.textContent = i === item.correct ? item.feedback : 'Ikke helt – se det grønne alternativet over.';
+          fb.classList.remove('hidden'); fb.classList.add(i === item.correct ? 'text-emerald-700' : 'text-rose-700');
+        });
+        opts.appendChild(btn);
+      });
+      wrap.appendChild(opts); wrap.appendChild(fb); qc.appendChild(wrap);
+    });
+
+    document.getElementById('mobile-nav-list').innerHTML = document.getElementById('desktop-nav-list').innerHTML;
+    const md = document.getElementById('mobile-drawer');
+    document.getElementById('mobile-menu-btn').addEventListener('click', () => md.classList.remove('hidden'));
+    document.getElementById('mobile-drawer-close').addEventListener('click', () => md.classList.add('hidden'));
+    document.getElementById('mobile-drawer-backdrop').addEventListener('click', () => md.classList.add('hidden'));
+    function applyClassicTheme(d) { document.documentElement.classList.toggle('dark-mode', d); document.querySelectorAll('.theme-toggle-btn').forEach(b => b.textContent = d ? '☀️' : '🌙'); }
+    function toggleClassicTheme() { const n = !document.documentElement.classList.contains('dark-mode'); localStorage.setItem('samfgeo_classic_dark', n ? '1' : '0'); applyClassicTheme(n); }
+    if (localStorage.getItem('samfgeo_classic_dark') === '1') applyClassicTheme(true);
+  </script>
+  <script src="nav.js"></script>
+</body>
+</html>
