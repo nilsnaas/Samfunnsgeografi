@@ -304,6 +304,11 @@
           ]
         },
         {
+          title: '↳ 🎯 Oppgavegenerator (8.1)',
+          href: 'demografi-quiz.html',
+          sections: []
+        },
+        {
           title: '8.2 Befolkningspolitikk',
           href: 'befolkningspolitikk.html',
           sections: [
@@ -549,6 +554,7 @@
       }
       /* Global dark-mode surface & contrast overrides across all chapters */
       html.dark-mode .bg-white,
+      html.dark-mode .bg-white\/80,
       html.dark-mode .bg-white\/90,
       html.dark-mode .bg-white\/95 {
         background-color: #111827 !important;
@@ -667,6 +673,7 @@
   }
 
   function renderSectionsHtml(sections, prefixHref, isCurrentPage) {
+    if (!sections || sections.length === 0) return '';
     return `<ul class="space-y-0.5 pt-1 pb-2 pl-2 pr-1">
       ${sections.map(sec => {
         const href = isCurrentPage ? `#${sec.id}` : `${prefixHref}#${sec.id}`;

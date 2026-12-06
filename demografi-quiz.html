@@ -1,0 +1,878 @@
+<!DOCTYPE html>
+<html lang="nb" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Oppgavegenerator 8.1 Demografi — Samfunnsgeografi</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            nordic: {
+              50: '#f0f7f7',
+              100: '#d9ecec',
+              200: '#b7d9d9',
+              300: '#87bebe',
+              400: '#529b9c',
+              500: '#357f81',
+              600: '#2b6669',
+              700: '#275356',
+              800: '#244547',
+              900: '#213a3c',
+            },
+            slatewarm: '#fafaf8',
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            serif: ['Source Serif 4', 'Georgia', 'serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet">
+  <style>
+    body { background-color: #fafaf8; color: #1c1917; font-family: 'Inter', system-ui, sans-serif; }
+    .font-serif { font-family: 'Source Serif 4', Georgia, serif; }
+
+    html.dark-mode body { background-color: #0b111e !important; color: #e2e8f0 !important; }
+    html.dark-mode header, html.dark-mode aside > div, html.dark-mode #mobile-drawer nav { background-color: #111827 !important; border-color: rgba(148,163,184,0.18) !important; }
+    html.dark-mode .bg-white { background-color: #111827 !important; border-color: rgba(148,163,184,0.18) !important; }
+    html.dark-mode .bg-stone-50, html.dark-mode .bg-stone-100, html.dark-mode .bg-stone-200 { background-color: #1e293b !important; border-color: rgba(148,163,184,0.18) !important; }
+    html.dark-mode .bg-nordic-50, html.dark-mode .bg-nordic-100 { background-color: rgba(16,185,129,0.12) !important; border-color: rgba(16,185,129,0.28) !important; }
+    html.dark-mode .bg-amber-50, html.dark-mode .bg-amber-50\/70 { background-color: rgba(245,158,11,0.12) !important; border-color: rgba(245,158,11,0.3) !important; }
+    html.dark-mode .bg-emerald-50 { background-color: rgba(6, 78, 59, 0.35) !important; border-color: rgba(16,185,129,0.35) !important; }
+    html.dark-mode .bg-rose-50 { background-color: rgba(136, 19, 55, 0.35) !important; border-color: rgba(244,63,94,0.35) !important; }
+    html.dark-mode .text-stone-900, html.dark-mode .text-stone-800 { color: #f1f5f9 !important; }
+    html.dark-mode .text-stone-700, html.dark-mode .text-stone-600 { color: #cbd5e1 !important; }
+    html.dark-mode .text-stone-500 { color: #94a3b8 !important; }
+    html.dark-mode .text-nordic-900, html.dark-mode .text-nordic-800, html.dark-mode .text-nordic-700, html.dark-mode .text-nordic-600 { color: #6ee7b7 !important; }
+    html.dark-mode .text-amber-900, html.dark-mode .text-amber-700 { color: #fcd34d !important; }
+    html.dark-mode .text-emerald-900, html.dark-mode .text-emerald-800 { color: #a7f3d0 !important; }
+    html.dark-mode .text-rose-900, html.dark-mode .text-rose-800 { color: #fecdd3 !important; }
+    html.dark-mode .border-stone-200, html.dark-mode .border-stone-300 { border-color: rgba(148,163,184,0.22) !important; }
+    html.dark-mode .border-nordic-200 { border-color: rgba(16,185,129,0.28) !important; }
+    html.dark-mode button.border-nordic-600 { border-color: #2dd4bf !important; }
+    html.dark-mode button.border-emerald-500 { border-color: #10b981 !important; }
+    html.dark-mode button.border-rose-400 { border-color: #fb7185 !important; }
+    html.dark-mode .hover\:bg-stone-100:hover { background-color: #334155 !important; }
+    html.dark-mode .hover\:bg-nordic-50:hover { background-color: rgba(16,185,129,0.18) !important; }
+    html.dark-mode select, html.dark-mode input[type="number"] { background-color: #1e293b !important; color: #f1f5f9 !important; border-color: rgba(148,163,184,0.3) !important; }
+  </style>
+</head>
+<body class="antialiased selection:bg-nordic-200 selection:text-nordic-900">
+
+  <!-- Mobil toppbar -->
+  <header class="lg:hidden sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-stone-200 px-4 py-3 flex items-center justify-between">
+    <div>
+      <span class="text-xs font-semibold uppercase tracking-wider text-nordic-600">Kapittel 8.1 · Øving</span>
+      <h1 class="text-sm font-bold text-stone-900 truncate">Oppgavegenerator: Demografi</h1>
+    </div>
+    <div class="flex items-center gap-2">
+      <button type="button" onclick="toggleClassicTheme()" aria-label="Bytt mørk/lys modus" class="theme-toggle-btn p-1.5 rounded-lg border border-stone-300 text-sm hover:bg-stone-100">🌙</button>
+      <button id="mobile-menu-btn" class="p-2 rounded-lg border border-stone-200 text-stone-700 hover:bg-stone-100" aria-label="Åpne meny">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Mobil meny-drawer -->
+  <div id="mobile-drawer" class="fixed inset-0 z-50 hidden lg:hidden">
+    <div class="fixed inset-0 bg-stone-900/40 backdrop-blur-sm" id="mobile-drawer-backdrop"></div>
+    <nav class="fixed top-0 right-0 bottom-0 w-72 bg-white shadow-xl p-6 overflow-y-auto">
+      <div class="flex items-center justify-between mb-6">
+        <span class="font-bold text-nordic-800">Innhold</span>
+        <button id="mobile-drawer-close" class="p-1.5 rounded-lg text-stone-500 hover:bg-stone-100">✕</button>
+      </div>
+      <div class="space-y-1 text-sm" id="mobile-nav-list"></div>
+    </nav>
+  </div>
+
+  <!-- Hovedlayout -->
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 lg:py-12">
+    <div class="lg:grid lg:grid-cols-12 lg:gap-10">
+
+      <!-- Venstre sidepanel (Desktop) -->
+      <aside class="hidden lg:block lg:col-span-3 sticky top-5 self-start"></aside>
+
+      <!-- Hovedinnhold -->
+      <main class="lg:col-span-9 space-y-8 max-w-3xl">
+
+        <!-- Topp-header -->
+        <div class="space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-nordic-100 text-nordic-800 text-xs font-semibold tracking-wide">
+              <span>OPPGAVEGENERATOR</span>
+              <span>•</span>
+              <span>KAPITTEL 8.1 DEMOGRAFI</span>
+            </div>
+            <a href="demografi.html" class="text-xs font-semibold text-nordic-700 hover:underline">← Tilbake til 8.1 Demografi</a>
+          </div>
+          <h1 class="font-serif text-3xl sm:text-4xl font-bold text-stone-900 tracking-tight leading-tight">
+            Test deg selv i 8.1 Demografi
+          </h1>
+          <p class="text-stone-600 text-sm sm:text-base leading-relaxed">
+            Velg hvor mange multiple choice-oppgaver du vil ha og eventuelt hvilket tema du vil øve på. Når du er ferdig, får du regnet ut resultat i prosent, oversikt per tema og forklaring på hvert svar – og du kan generere så mange nye sett du vil.
+          </p>
+        </div>
+
+        <!-- Innstillinger / Generator-kontroll -->
+        <section class="bg-white border border-stone-200 rounded-2xl p-6 shadow-sm space-y-5" aria-label="Innstillinger for oppgavegenerator">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-stone-200 pb-3">
+            <h2 class="font-serif text-lg font-bold text-stone-900">1. Tilpass oppgavesettet ditt</h2>
+            <span class="text-xs text-stone-500" id="bank-info">25 oppgaver tilgjengelig i banken</span>
+          </div>
+
+          <div class="grid sm:grid-cols-2 gap-5">
+            <!-- Antall oppgaver -->
+            <div class="space-y-2">
+              <label class="block text-xs font-semibold uppercase tracking-wider text-stone-600">Antall oppgaver</label>
+              <div class="flex flex-wrap gap-2" id="count-presets">
+                <button type="button" data-count="5" class="preset-btn px-3 py-1.5 rounded-lg border border-stone-200 text-xs font-semibold text-stone-700 hover:bg-nordic-50">5</button>
+                <button type="button" data-count="10" class="preset-btn px-3 py-1.5 rounded-lg border border-nordic-600 bg-nordic-50 text-xs font-semibold text-nordic-900">10</button>
+                <button type="button" data-count="15" class="preset-btn px-3 py-1.5 rounded-lg border border-stone-200 text-xs font-semibold text-stone-700 hover:bg-nordic-50">15</button>
+                <button type="button" data-count="20" class="preset-btn px-3 py-1.5 rounded-lg border border-stone-200 text-xs font-semibold text-stone-700 hover:bg-nordic-50">20</button>
+                <button type="button" data-count="25" class="preset-btn px-3 py-1.5 rounded-lg border border-stone-200 text-xs font-semibold text-stone-700 hover:bg-nordic-50">Alle (25)</button>
+              </div>
+              <div class="flex items-center gap-2 pt-1">
+                <span class="text-xs text-stone-500">Eller velg antall:</span>
+                <input type="number" id="custom-count" min="1" max="25" value="10" class="w-16 px-2.5 py-1 rounded-lg border border-stone-300 text-xs font-semibold text-stone-900" />
+              </div>
+            </div>
+
+            <!-- Tema-filter -->
+            <div class="space-y-2">
+              <label for="topic-select" class="block text-xs font-semibold uppercase tracking-wider text-stone-600">Velg tema</label>
+              <select id="topic-select" class="w-full px-3 py-2 rounded-xl border border-stone-300 text-sm text-stone-800 bg-white">
+                <option value="all">Alle temaer i 8.1 Demografi (25 oppgaver)</option>
+                <option value="grunnbegreper">Demografiske grunnbegreper &amp; tall (5)</option>
+                <option value="malthus_overgang">Malthus &amp; den demografiske overgangen (7)</option>
+                <option value="pyramider_byrde">Befolkningspyramider &amp; forsørgerbyrde (5)</option>
+                <option value="klima_kvinner">Klima, matmangel &amp; kvinners utdanning (4)</option>
+                <option value="telemark">Lokalt case: Telemark, Grenland &amp; Drangedal (4)</option>
+              </select>
+              <label class="inline-flex items-center gap-2 text-xs text-stone-600 pt-1 cursor-pointer">
+                <input type="checkbox" id="shuffle-options" checked class="rounded border-stone-300 text-nordic-600" />
+                <span>Bland rekkefølgen på svaralternativene</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
+            <button type="button" id="generate-btn" class="px-5 py-2.5 rounded-xl bg-nordic-700 hover:bg-nordic-800 text-white text-sm font-semibold shadow-xs transition">
+              🎲 Generer nytt oppgavesett
+            </button>
+            <span class="text-xs text-stone-500" id="history-status"></span>
+          </div>
+        </section>
+
+        <!-- Resultatboks (vises etter beregning) -->
+        <section id="result-panel" class="hidden bg-white border border-stone-200 rounded-2xl p-6 shadow-sm space-y-5" aria-live="polite">
+          <div class="flex flex-wrap items-center justify-between gap-4 border-b border-stone-200 pb-4">
+            <div class="space-y-1">
+              <span class="text-xs font-semibold uppercase tracking-wider text-nordic-700">Ditt resultat</span>
+              <h2 id="result-headline" class="font-serif text-2xl font-bold text-stone-900"></h2>
+              <p id="result-subtext" class="text-sm text-stone-600"></p>
+            </div>
+            <div class="text-center px-5 py-3 rounded-2xl bg-nordic-50 border border-nordic-200">
+              <span id="result-percent" class="block text-3xl font-bold text-nordic-800">0 %</span>
+              <span id="result-fraction" class="text-xs font-medium text-nordic-700">0 / 0 riktige</span>
+            </div>
+          </div>
+
+          <!-- Fordeling per tema -->
+          <div class="space-y-2">
+            <h3 class="text-xs font-bold uppercase tracking-wider text-stone-600">Resultat per tema</h3>
+            <div id="topic-breakdown" class="grid sm:grid-cols-2 gap-2.5 text-xs"></div>
+          </div>
+
+          <div class="flex flex-wrap gap-3 pt-1">
+            <button type="button" id="generate-more-btn" class="px-4 py-2 rounded-xl bg-nordic-700 hover:bg-nordic-800 text-white text-xs sm:text-sm font-semibold transition">
+              🎲 Generer flere oppgaver
+            </button>
+            <button type="button" id="retry-same-btn" class="px-4 py-2 rounded-xl border border-stone-300 hover:bg-stone-100 text-xs sm:text-sm font-semibold text-stone-700 transition">
+              🔄 Prøv samme sett på nytt
+            </button>
+          </div>
+        </section>
+
+        <!-- Spørsmålskort -->
+        <section class="space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 px-1">
+            <h2 class="font-serif text-lg font-bold text-stone-900" id="active-set-title">Oppgavesett</h2>
+            <span class="text-xs font-semibold text-stone-600" id="progress-counter">0 av 10 besvart</span>
+          </div>
+
+          <div id="questions-list" class="space-y-4"></div>
+
+          <!-- Beregn resultat-knapp -->
+          <div class="bg-white border border-stone-200 rounded-2xl p-5 shadow-xs flex flex-wrap items-center justify-between gap-4">
+            <p class="text-xs text-stone-600" id="submit-hint">Svar på oppgavene over og trykk «Beregn resultat» for å se poengsum og forklaringer.</p>
+            <button type="button" id="grade-btn" class="px-5 py-2.5 rounded-xl bg-nordic-700 hover:bg-nordic-800 text-white text-sm font-semibold shadow-xs transition">
+              ✓ Beregn resultat
+            </button>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <script>
+    const TOPIC_LABELS = {
+      grunnbegreper: 'Grunnbegreper & tall',
+      malthus_overgang: 'Malthus & overgangsmodellen',
+      pyramider_byrde: 'Pyramider & forsørgerbyrde',
+      klima_kvinner: 'Klima, mat & utdanning',
+      telemark: 'Lokalt case: Telemark'
+    };
+
+    const QUESTION_BANK = [
+      // 1. Grunnbegreper & tall (5)
+      {
+        id: 'g1',
+        topic: 'grunnbegreper',
+        q: 'Hva måler fødselsrate og dødsrate i demografien?',
+        options: [
+          'Antall fødte og døde per år per 1000 innbyggere (promille)',
+          'Antall fødte og døde per måned i prosent av hele verdens befolkning',
+          'Gjennomsnittlig antall barn per kvinne i løpet av livet',
+          'Forskjellen mellom innvandring og utvandring i et land'
+        ],
+        correct: 0,
+        explanation: 'Fødselsrate og dødsrate oppgis per 1000 innbyggere per år (promille, ‰), slik at vi kan sammenligne land med helt ulikt folketall.'
+      },
+      {
+        id: 'g2',
+        topic: 'grunnbegreper',
+        q: 'Hvorfor vokser befolkningen prosentvis langt raskere i Somalia enn i India, selv om India får mange millioner flere nye barn hvert år?',
+        options: [
+          'Fordi Somalia har høyere naturlig tilvekst per 1000 innbyggere enn India',
+          'Fordi India har negativ naturlig tilvekst og høy utvandring',
+          'Fordi Somalia ikke har noen dødsfall blant spedbarn',
+          'Fordi India bare teller barn som bor i byene'
+        ],
+        correct: 0,
+        explanation: 'Absolutte tall kan lure oss: Somalia har mye høyere fødselsrate minus dødsrate (promille) enn India, og vokser derfor raskere i prosent.'
+      },
+      {
+        id: 'g3',
+        topic: 'grunnbegreper',
+        q: 'Hva er formelen for samlet befolkningsvekst i et land?',
+        options: [
+          '(Fødselsrate − Dødsrate) + Nettomigrasjon',
+          '(Fødselsrate + Dødsrate) − Nettomigrasjon',
+          'Samlet fruktbarhetstall × Forventet levealder',
+          'Immigranter + Emigranter delt på folketall'
+        ],
+        correct: 0,
+        explanation: 'Samlet befolkningsvekst består av naturlig tilvekst (fødselsrate minus dødsrate) pluss nettomigrasjon (immigranter minus emigranter per 1000 innbyggere).'
+      },
+      {
+        id: 'g4',
+        topic: 'grunnbegreper',
+        q: 'Hva menes med samlet fruktbarhetstall (SFT)?',
+        options: [
+          'Hvor mange barn kvinner i gjennomsnitt får i løpet av livet',
+          'Antall fødsler per 1000 innbyggere i et enkelt år',
+          'Andelen barn som overlever sitt første leveår',
+          'Gjennomsnittsalderen til mødre ved første fødsel'
+        ],
+        correct: 0,
+        explanation: 'Samlet fruktbarhetstall (SFT) angir gjennomsnittlig antall barn hver kvinne får gjennom sin fruktbare periode. Reproduksjonsnivået i rike land er ca. 2,1 barn per kvinne.'
+      },
+      {
+        id: 'g5',
+        topic: 'grunnbegreper',
+        q: 'Hva betyr negativ nettomigrasjon for et land eller en kommune?',
+        options: [
+          'At flere personer flytter ut enn inn i løpet av året',
+          'At dødsraten er høyere enn fødselsraten',
+          'At fruktbarhetstallet er under 2,1',
+          'At ingen har lov til å flytte til utlandet'
+        ],
+        correct: 0,
+        explanation: 'Nettomigrasjon er antall innflyttere minus antall utflyttere. Er tallet negativt, betyr det netto utflytting.'
+      },
+
+      // 2. Malthus & den demografiske overgangsmodellen (7)
+      {
+        id: 'm1',
+        topic: 'malthus_overgang',
+        q: 'Hva gikk Thomas Malthus’ teori om befolkningsvekst ut på?',
+        options: [
+          'At befolkningen vokser eksponentielt mens matproduksjonen vokser lineært, noe som ville føre til sultkatastrofer',
+          'At økonomisk vekst automatisk vil få fødselstallene til å synke til null',
+          'At matproduksjonen alltid vokser raskere enn befolkningen',
+          'At innvandring er den eneste årsaken til befolkningsvekst'
+        ],
+        correct: 0,
+        explanation: 'Malthus fryktet at eksponentiell befolkningsvekst ville passere den lineære matproduksjonen og skape matmangel og sult.'
+      },
+      {
+        id: 'm2',
+        topic: 'malthus_overgang',
+        q: 'Hvilken type befolkningspolitikk anbefalte Thomas Malthus i sin egen tid (før moderne prevensjon)?',
+        options: [
+          'Streng seksuell avholdenhet før ekteskap, høyere giftealder og å avvikle fattiglovene',
+          'Gratis barnehager og høyere barnetrygd for å øke befolkningen',
+          'Tvungen utvandring fra byene til landsbygda',
+          'Statlig ettbarnspolitikk med bøter'
+        ],
+        correct: 0,
+        explanation: 'Malthus mente fattighjelp bare førte til flere barn, og anbefalte antinatalistisk politikk gjennom høyere giftealder og seksuell avholdenhet.'
+      },
+      {
+        id: 'm3',
+        topic: 'malthus_overgang',
+        q: 'Hvorfor oppstår den raskeste befolkningsveksten i fase 2 og tidlig fase 3 i den demografiske overgangsmodellen?',
+        options: [
+          'Fordi dødsraten faller raskt mens fødselsraten fortsatt holder seg høy en stund',
+          'Fordi fødselsraten plutselig dobler seg mens dødsraten står stille',
+          'Fordi alle land i fase 2 har massiv arbeidsinnvandring',
+          'Fordi forventet levealder synker til under 30 år'
+        ],
+        correct: 0,
+        explanation: 'Gapet mellom høy fødselsrate og fallende dødsrate (bl.a. på grunn av vaksiner, såpe og nødhjelp) skaper høy naturlig tilvekst.'
+      },
+      {
+        id: 'm4',
+        topic: 'malthus_overgang',
+        q: 'Hva kjennetegner fase 1 i den demografiske overgangsmodellen?',
+        options: [
+          'Høy fødselsrate og høy, svingende dødsrate, som gir langsom befolkningsvekst over tid',
+          'Lav fødselsrate og lav dødsrate, som gir stabil befolkning',
+          'Høy dødsrate og svært lav fødselsrate, som gir rask nedgang',
+          'At alle innbyggerne bor i storbyer og har pensjonsordninger'
+        ],
+        correct: 0,
+        explanation: 'Fase 1 er en historisk fase der barn var alderdomsforsikring og krig, epidemier og avlingssvikt ga høy og svingende dødsrate.'
+      },
+      {
+        id: 'm5',
+        topic: 'malthus_overgang',
+        q: 'Hvilke faktorer bidrar særlig til at fødselsraten faller i fase 3?',
+        options: [
+          'Lavere barnedødelighet, urbanisering, utdanning for kvinner, prevensjon og pensjonsordninger',
+          'Mangel på rent drikkevann og flere kriger',
+          'At sønner slutter å gå på skolen og jobber i jordbruket',
+          'At forventet levealder faller under 45 år'
+        ],
+        correct: 0,
+        explanation: 'Når flere barn overlever, folk flytter til byer og kvinner får utdanning og jobb, synker behovet for å få mange barn.'
+      },
+      {
+        id: 'm6',
+        topic: 'malthus_overgang',
+        q: 'Hva skjer i fase 5 i den demografiske overgangsmodellen?',
+        options: [
+          'Dødsraten blir høyere enn fødselsraten fordi befolkningen eldes og fruktbarheten er lav',
+          'Fødselsraten skyter i været til over 40 promille',
+          'Barnedødeligheten øker til nivået i fase 1',
+          'Alle innbyggerne er under 15 år'
+        ],
+        correct: 0,
+        explanation: 'I fase 5 gir svært lav fruktbarhet over tid en stor andel eldre (eldrebølge), slik at flere dør enn det fødes.'
+      },
+      {
+        id: 'm7',
+        topic: 'malthus_overgang',
+        q: 'Hva skiller den demografiske overgangen i mange utviklingsland på 1900- og 2000-tallet fra Norges utvikling på 1800-tallet?',
+        options: [
+          'Dødsraten falt mye raskere takket være importert medisin og vaksiner, mens fødselsraten brukte lengre tid på å falle',
+          'Fødselsraten falt alltid før dødsraten i utviklingslandene',
+          'Ingen utviklingsland har kommet til fase 3 eller 4 ennå',
+          'Norge hadde høyere fødselsrate i 1990 enn i 1850'
+        ],
+        correct: 0,
+        explanation: 'Medisiner, vaksiner og nødhjelp senket dødsraten svært raskt i mange land, uten at økonomisk struktur og velferd rakk å endre seg like fort.'
+      },
+
+      // 3. Befolkningspyramider & forsørgerbyrde (5)
+      {
+        id: 'p1',
+        topic: 'pyramider_byrde',
+        q: 'Hvordan ser en typisk befolkningspyramide ut for et land i fase 2 (f.eks. Somalia eller DR Kongo)?',
+        options: [
+          'Svært bred bunn og smal topp (klassisk trekantform)',
+          'Smal bunn og svært bred topp (omvendt pyramide)',
+          'Rette sider hele veien fra 0 til 80 år',
+          'En stor bulk bare i aldersgruppen 50–70 år'
+        ],
+        correct: 0,
+        explanation: 'Høy fødselsrate gir veldig mange barn og unge nederst i pyramiden, mens færre når høy alder.'
+      },
+      {
+        id: 'p2',
+        topic: 'pyramider_byrde',
+        q: 'Hva forteller forsørgerbyrden i et samfunn?',
+        options: [
+          'Forholdet mellom hvor mange som må forsørges (barn og eldre) og hvor mange som er i arbeidsfør alder',
+          'Hvor mange prosent av statsbudsjettet som går til eksport',
+          'Gjennomsnittlig inntekt per husholdning i en by',
+          'Hvor mye gjeld et land har til Verdensbanken'
+        ],
+        correct: 0,
+        explanation: 'Høy forsørgerbyrde betyr at relativt få yrkesaktive må forsørge mange barn (som i fase 2) eller mange eldre (som i fase 5).'
+      },
+      {
+        id: 'p3',
+        topic: 'pyramider_byrde',
+        q: 'Hva menes med det «demografiske utbyttet» i fase 3 og tidlig fase 4?',
+        options: [
+          'At en uvanlig stor andel av befolkningen er i arbeidsfør alder (25–60 år), noe som gir lav forsørgerbyrde og mulighet for økonomisk vekst',
+          'At staten gir gratis bolig til alle nyfødte',
+          'At landet har flere pensjonister enn yrkesaktive',
+          'At befolkningsveksten er over 5 % i året'
+        ],
+        correct: 0,
+        explanation: 'Når fødselstallene synker etter en periode med store barnekull, blir arbeidsstyrken stor i forhold til antall barn og eldre.'
+      },
+      {
+        id: 'p4',
+        topic: 'pyramider_byrde',
+        q: 'Hvilken utfordring oppstår i fase 3 dersom et land ikke klarer å skape nok arbeidsplasser til de store ungdomskullene?',
+        options: [
+          'Høy ungdomsarbeidsledighet, sosial uro og utvandring',
+          'At landet umiddelbart går tilbake til fase 1',
+          'Mangel på eldreomsorg fordi alle er over 80 år',
+          'At fødselsraten automatisk stiger til 50 promille'
+        ],
+        correct: 0,
+        explanation: 'Store ungdomskull krever investeringer i utdanning og arbeidsplasser; ellers risikerer landet høy arbeidsledighet og utvandring.'
+      },
+      {
+        id: 'p5',
+        topic: 'pyramider_byrde',
+        q: 'Hvilke tiltak bruker land i fase 4 (som Norge) ofte for å motvirke at folketallet synker og forsørgerbyrden for eldre blir for tung?',
+        options: [
+          'Pronatalistisk politikk (barnehager, foreldrepermisjon, barnetrygd) og arbeidsinnvandring',
+          'Antinatalistisk politikk med bøter for å få flere enn ett barn',
+          'Å forby flytting mellom by og land',
+          'Å fjerne all alderspensjon'
+        ],
+        correct: 0,
+        explanation: 'Barnehager, foreldrepermisjon og innvandring skal gjøre det lettere å kombinere jobb og familie og holde arbeidsstyrken oppe.'
+      },
+
+      // 4. Klima, matmangel & kvinners utdanning (4)
+      {
+        id: 'k1',
+        topic: 'klima_kvinner',
+        q: 'Hvorfor regnes kvinners tilgang til utdanning og arbeid som et av de viktigste tiltakene for å dempe rask befolkningsvekst?',
+        options: [
+          'Kvinner med utdanning gifter seg ofte senere, får egen inntekt, bruker mer prevensjon og får færre og friskere barn',
+          'Fordi kvinner med utdanning får forbud mot å gifte seg',
+          'Fordi utdanning øker barnedødeligheten i landet',
+          'Fordi skoler bare ligger i land med fase 5'
+        ],
+        correct: 0,
+        explanation: 'Utdanning gir kvinner kunnskap om helse og prevensjon, høyere alder ved første fødsel og økonomisk trygghet uavhengig av mange sønner.'
+      },
+      {
+        id: 'k2',
+        topic: 'klima_kvinner',
+        q: 'Hva viser forskningen om årsakene til alvorlig sult og matmangel i verden i dag?',
+        options: [
+          'At politikk, krig og konflikt ofte er viktigere årsaker enn hvor mye mat som produseres globalt',
+          'At verden produserer bare halvparten av maten som trengs for å mette alle',
+          'At sult bare oppstår i rike land i fase 5',
+          'At klimaendringer ikke påvirker jordbruket i tørre områder'
+        ],
+        correct: 0,
+        explanation: 'Globalt produseres det nok mat til alle, men krig, konflikt, fattigdom og klimaendringer (tørke/flom) hindrer trygg mattilgang lokalt.'
+      },
+      {
+        id: 'k3',
+        topic: 'klima_kvinner',
+        q: 'Hvordan kan klimaendringer forsterke problemene i land med rask befolkningsvekst?',
+        options: [
+          'Tørke, hetebølger og flom ødelegger avlinger og beitemark i områder der folketallet øker raskt',
+          'Klimaendringer gjør alltid ørkenområder til fruktbar åkerjord',
+          'Klimaendringer påvirker bare land i fase 5',
+          'Klimaendringer gjør at ingen trenger ferskvann lenger'
+        ],
+        correct: 0,
+        explanation: 'Mange land i fase 2 ligger i sårbare klimasoner der ekstremvær rammer matproduksjon og vannforsyning mens folketallet vokser.'
+      },
+      {
+        id: 'k4',
+        topic: 'klima_kvinner',
+        q: 'Hvilken sammenheng er det mellom spedbarnsdødelighet og hvor mange barn foreldre velger å få?',
+        options: [
+          'Når spedbarnsdødeligheten faller og foreldre blir trygge på at barna vokser opp, synker behovet for å få mange barn',
+          'Lavere spedbarnsdødelighet fører alltid til høyere fødselsrate',
+          'Det er ingen sammenheng mellom barnedødelighet og barnetall',
+          'Foreldre får flere barn jo sikrere de er på at alle overlever'
+        ],
+        correct: 0,
+        explanation: 'Når færre barn dør av smittsomme sykdommer og urent vann, trenger ikke foreldre «sikre seg» ved å få svært mange barn.'
+      },
+
+      // 5. Lokalt case: Telemark, Grenland & Drangedal (4)
+      {
+        id: 't1',
+        topic: 'telemark',
+        q: 'Hvorfor vokste folketallet i Telemark svakt (til 177 923 innbyggere ved inngangen til 2026) til tross for fødselsunderskudd og innenlandsk utflytting?',
+        options: [
+          'På grunn av positiv nettoinnvandring fra utlandet',
+          'Fordi fødselsraten i Telemark var over 30 promille',
+          'Fordi ingen flyttet ut av fylket i 2025',
+          'Fordi Drangedal hadde et stort fødselsoverskudd'
+        ],
+        correct: 0,
+        explanation: 'Telemark hadde fødselsunderskudd (−347 i 2025) og netto utflytting til andre fylker, så veksten skyldtes utelukkende nettoinnvandring (~930 i 2025).'
+      },
+      {
+        id: 't2',
+        topic: 'telemark',
+        q: 'Hvilken kommune i Telemark skiller seg tydelig ut med høy medianalder (~46 år) og over 23 % av innbyggerne over 65 år (tydelige fase 5-trekk)?',
+        options: [
+          'Drangedal',
+          'Skien',
+          'Porsgrunn',
+          'Bamble'
+        ],
+        correct: 0,
+        explanation: 'Drangedal (~4 054 innb.) er en typisk distriktskommune preget av at mange unge flytter ut til utdanning og jobb, noe som gir høyere andel eldre.'
+      },
+      {
+        id: 't3',
+        topic: 'telemark',
+        q: 'Hvorfor klarer Skien, Porsgrunn og Bamble i Grenland å holde folketallet oppe bedre enn mange distriktskommuner?',
+        options: [
+          'Fordi Grenland er et felles bo- og arbeidsmarked med industri, sykehus og universitet (USN) som tiltrekker tilflyttere og innvandring',
+          'Fordi kommunene i Grenland befinner seg i fase 2 av den demografiske overgangen',
+          'Fordi det ikke finnes eldre over 65 år i Skien og Porsgrunn',
+          'Fordi det er forbudt for ungdom å flytte fra Grenland'
+        ],
+        correct: 0,
+        explanation: 'Arbeidsplasser, utdanningstilbud og tjenester i Grenland gir større tilflytting og innvandring som veier opp for et flatt fødselsoverskudd.'
+      },
+      {
+        id: 't4',
+        topic: 'telemark',
+        q: 'Hva viser sammenligningen mellom Grenland og Drangedal om befolkningsutvikling i norske kommuner i fase 4 og 5?',
+        options: [
+          'At nettomigrasjon (flytting inn og ut) ofte er viktigere enn fødselsoverskudd for om en kommune vokser eller krymper',
+          'At alle kommuner i Norge vokser like mye uansett arbeidsmarked',
+          'At fødselsraten alltid er høyest i kommuner med høyest alder',
+          'At innvandring ikke påvirker folketallet i norske fylker'
+        ],
+        correct: 0,
+        explanation: 'Når fødselsoverskuddet er nær null eller negativt i fase 4/5, blir flytting (ungdomsflytting og innvandring) avgjørende for folketallet.'
+      }
+    ];
+
+    let activeQuestions = [];
+    let userAnswers = {};
+    let isGraded = false;
+    let seenIds = new Set();
+
+    const customCountInput = document.getElementById('custom-count');
+    const topicSelect = document.getElementById('topic-select');
+    const shuffleCheckbox = document.getElementById('shuffle-options');
+    const presetBtns = document.querySelectorAll('.preset-btn');
+    const questionsList = document.getElementById('questions-list');
+    const progressCounter = document.getElementById('progress-counter');
+    const activeSetTitle = document.getElementById('active-set-title');
+    const resultPanel = document.getElementById('result-panel');
+    const gradeBtn = document.getElementById('grade-btn');
+    const bankInfo = document.getElementById('bank-info');
+    const historyStatus = document.getElementById('history-status');
+
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function updatePresetHighlight(val) {
+      presetBtns.forEach(btn => {
+        const match = Number(btn.dataset.count) === Number(val);
+        btn.classList.toggle('border-nordic-600', match);
+        btn.classList.toggle('bg-nordic-50', match);
+        btn.classList.toggle('text-nordic-900', match);
+        btn.classList.toggle('border-stone-200', !match);
+        btn.classList.toggle('text-stone-700', !match);
+      });
+    }
+
+    presetBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const count = Number(btn.dataset.count);
+        customCountInput.value = count;
+        updatePresetHighlight(count);
+        generateSet();
+      });
+    });
+
+    customCountInput.addEventListener('change', () => {
+      const poolSize = getFilteredPool().length;
+      const parsed = parseInt(customCountInput.value, 10);
+      let v = Number.isNaN(parsed) ? 5 : parsed;
+      v = Math.max(1, Math.min(poolSize, v));
+      customCountInput.value = v;
+      updatePresetHighlight(v);
+    });
+
+    topicSelect.addEventListener('change', () => {
+      const poolSize = getFilteredPool().length;
+      bankInfo.textContent = `${poolSize} oppgaver i valgt tema`;
+      if (Number(customCountInput.value) > poolSize) {
+        customCountInput.value = poolSize;
+      }
+      customCountInput.max = poolSize;
+      updatePresetHighlight(customCountInput.value);
+      generateSet();
+    });
+
+    function getFilteredPool() {
+      const t = topicSelect.value;
+      return t === 'all' ? QUESTION_BANK : QUESTION_BANK.filter(q => q.topic === t);
+    }
+
+    function generateSet() {
+      const pool = getFilteredPool();
+      const parsed = parseInt(customCountInput.value, 10);
+      let requested = Number.isNaN(parsed) ? 10 : parsed;
+      requested = Math.max(1, Math.min(pool.length, requested));
+      customCountInput.value = requested;
+      updatePresetHighlight(requested);
+
+      // Prioriter oppgaver som ikke er sett i denne økten først
+      const unseen = shuffleArray(pool.filter(q => !seenIds.has(q.id)));
+      const alreadySeen = shuffleArray(pool.filter(q => seenIds.has(q.id)));
+      const chosen = [...unseen, ...alreadySeen].slice(0, requested);
+
+      if (unseen.length < requested) {
+        pool.forEach(q => seenIds.delete(q.id));
+      }
+
+      chosen.forEach(q => seenIds.add(q.id));
+
+      activeQuestions = chosen.map(q => {
+        const indexedOptions = q.options.map((text, idx) => ({ text, isCorrect: idx === q.correct }));
+        const finalOptions = shuffleCheckbox.checked ? shuffleArray(indexedOptions) : indexedOptions;
+        return {
+          ...q,
+          renderedOptions: finalOptions,
+          correctIndex: finalOptions.findIndex(o => o.isCorrect)
+        };
+      });
+
+      userAnswers = {};
+      isGraded = false;
+      resultPanel.classList.add('hidden');
+      gradeBtn.disabled = false;
+      gradeBtn.classList.remove('opacity-50', 'cursor-not-allowed');
+      renderQuestions();
+      updateProgress();
+      historyStatus.textContent = `Sett generert (${activeQuestions.length} oppgaver)`;
+    }
+
+    function updateProgress() {
+      const answeredCount = Object.keys(userAnswers).length;
+      progressCounter.textContent = `${answeredCount} av ${activeQuestions.length} besvart`;
+      activeSetTitle.textContent = `Oppgavesett (${activeQuestions.length} oppgaver)`;
+    }
+
+    function renderQuestions() {
+      questionsList.innerHTML = '';
+      activeQuestions.forEach((item, qIdx) => {
+        const card = document.createElement('div');
+        card.className = 'bg-white border border-stone-200 rounded-2xl p-5 sm:p-6 shadow-xs space-y-3';
+        card.id = `q-card-${qIdx}`;
+
+        const header = document.createElement('div');
+        header.className = 'flex flex-wrap items-center justify-between gap-2';
+        header.innerHTML = `
+          <span class="text-xs font-bold uppercase tracking-wider text-nordic-700">Oppgave ${qIdx + 1}</span>
+          <span class="text-[11px] px-2.5 py-0.5 rounded-full bg-stone-100 text-stone-600 font-medium">${TOPIC_LABELS[item.topic]}</span>
+        `;
+        card.appendChild(header);
+
+        const qText = document.createElement('p');
+        qText.className = 'font-semibold text-sm sm:text-base text-stone-900 leading-snug';
+        qText.textContent = item.q;
+        card.appendChild(qText);
+
+        const optsWrap = document.createElement('div');
+        optsWrap.className = 'space-y-2 pt-1';
+
+        item.renderedOptions.forEach((opt, oIdx) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.dataset.qidx = qIdx;
+          btn.dataset.oidx = oIdx;
+          const isSelected = userAnswers[qIdx] === oIdx;
+          btn.className = getOptionClass(isSelected, false, false);
+          btn.innerHTML = `<span class="font-bold mr-2">${String.fromCharCode(65 + oIdx)}.</span><span>${opt.text}</span>`;
+
+          btn.addEventListener('click', () => {
+            if (isGraded) return;
+            userAnswers[qIdx] = oIdx;
+            Array.from(optsWrap.children).forEach((childBtn, childIdx) => {
+              childBtn.className = getOptionClass(childIdx === oIdx, false, false);
+            });
+            updateProgress();
+          });
+
+          optsWrap.appendChild(btn);
+        });
+
+        card.appendChild(optsWrap);
+
+        const fb = document.createElement('div');
+        fb.id = `q-fb-${qIdx}`;
+        fb.className = 'hidden text-xs rounded-xl p-3.5 leading-relaxed';
+        card.appendChild(fb);
+
+        questionsList.appendChild(card);
+      });
+    }
+
+    function getOptionClass(isSelected, graded, isCorrectOpt) {
+      const base = 'w-full text-left px-4 py-2.5 rounded-xl border text-xs sm:text-sm transition flex items-start ';
+      if (!graded) {
+        return base + (isSelected
+          ? 'border-nordic-600 bg-nordic-50 text-nordic-900 font-semibold'
+          : 'border-stone-200 text-stone-700 hover:bg-nordic-50');
+      }
+      if (isCorrectOpt) {
+        return base + 'border-emerald-500 bg-emerald-50 text-emerald-900 font-semibold';
+      }
+      if (isSelected && !isCorrectOpt) {
+        return base + 'border-rose-400 bg-rose-50 text-rose-900 font-medium';
+      }
+      return base + 'border-stone-200 text-stone-500 opacity-80';
+    }
+
+    function gradeQuiz() {
+      if (activeQuestions.length === 0) return;
+      isGraded = true;
+      let correctTotal = 0;
+      const byTopic = {};
+
+      activeQuestions.forEach((item, qIdx) => {
+        if (!byTopic[item.topic]) byTopic[item.topic] = { correct: 0, total: 0 };
+        byTopic[item.topic].total += 1;
+
+        const chosenIdx = userAnswers[qIdx];
+        const isCorrect = chosenIdx === item.correctIndex;
+        if (isCorrect) {
+          correctTotal += 1;
+          byTopic[item.topic].correct += 1;
+        }
+
+        const card = document.getElementById(`q-card-${qIdx}`);
+        const buttons = card.querySelectorAll('button[data-oidx]');
+        buttons.forEach((btn, oIdx) => {
+          btn.disabled = true;
+          btn.className = getOptionClass(chosenIdx === oIdx, true, oIdx === item.correctIndex);
+        });
+
+        const fb = document.getElementById(`q-fb-${qIdx}`);
+        fb.classList.remove('hidden');
+        if (isCorrect) {
+          fb.className = 'text-xs rounded-xl p-3.5 leading-relaxed bg-emerald-50 text-emerald-900 border border-emerald-200';
+          fb.innerHTML = `<strong>✓ Riktig!</strong> ${item.explanation}`;
+        } else if (chosenIdx === undefined) {
+          fb.className = 'text-xs rounded-xl p-3.5 leading-relaxed bg-amber-50 text-amber-900 border border-amber-200';
+          fb.innerHTML = `<strong>Ikke besvart.</strong> Riktig svar er <strong>${String.fromCharCode(65 + item.correctIndex)}</strong>. ${item.explanation}`;
+        } else {
+          fb.className = 'text-xs rounded-xl p-3.5 leading-relaxed bg-rose-50 text-rose-900 border border-rose-200';
+          fb.innerHTML = `<strong>✕ Ikke helt.</strong> Riktig svar er <strong>${String.fromCharCode(65 + item.correctIndex)}</strong>. ${item.explanation}`;
+        }
+      });
+
+      const pct = Math.round((correctTotal / activeQuestions.length) * 100);
+      document.getElementById('result-percent').textContent = `${pct} %`;
+      document.getElementById('result-fraction').textContent = `${correctTotal} / ${activeQuestions.length} riktige`;
+
+      let headline = 'Fin gjennomføring!';
+      let subtext = 'Se gjennom forklaringene nedenfor og prøv gjerne et nytt oppgavesett.';
+      if (pct >= 85) {
+        headline = 'Svært sterkt resultat!';
+        subtext = 'Du har veldig god kontroll på begrepene, modellene og tallene i 8.1 Demografi.';
+      } else if (pct >= 60) {
+        headline = 'Godt jobbet!';
+        subtext = 'Du kan mye allerede – se over oppgavene med rødt under og generer et nytt sett.';
+      } else {
+        headline = 'God øving!';
+        subtext = 'Bruk forklaringene under eller les gjennom 8.1 Demografi på nytt før neste runde.';
+      }
+
+      document.getElementById('result-headline').textContent = headline;
+      document.getElementById('result-subtext').textContent = subtext;
+
+      const breakdownEl = document.getElementById('topic-breakdown');
+      breakdownEl.innerHTML = '';
+      Object.entries(byTopic).forEach(([topicKey, stats]) => {
+        const tPct = Math.round((stats.correct / stats.total) * 100);
+        const box = document.createElement('div');
+        box.className = 'flex items-center justify-between px-3 py-2 rounded-xl bg-stone-50 border border-stone-200';
+        box.innerHTML = `
+          <span class="font-medium text-stone-700">${TOPIC_LABELS[topicKey]}</span>
+          <span class="font-bold ${tPct >= 70 ? 'text-nordic-700' : 'text-amber-700'}">${stats.correct}/${stats.total} (${tPct} %)</span>
+        `;
+        breakdownEl.appendChild(box);
+      });
+
+      resultPanel.classList.remove('hidden');
+      gradeBtn.disabled = true;
+      gradeBtn.classList.add('opacity-50', 'cursor-not-allowed');
+      resultPanel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    document.getElementById('generate-btn').addEventListener('click', generateSet);
+    document.getElementById('generate-more-btn').addEventListener('click', () => {
+      generateSet();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+    document.getElementById('retry-same-btn').addEventListener('click', () => {
+      userAnswers = {};
+      isGraded = false;
+      resultPanel.classList.add('hidden');
+      gradeBtn.disabled = false;
+      gradeBtn.classList.remove('opacity-50', 'cursor-not-allowed');
+      renderQuestions();
+      updateProgress();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+    gradeBtn.addEventListener('click', gradeQuiz);
+
+    // Mobilmeny & tema
+    const mobileBtn = document.getElementById('mobile-menu-btn');
+    const mobileDrawer = document.getElementById('mobile-drawer');
+    const mobileClose = document.getElementById('mobile-drawer-close');
+    const mobileBackdrop = document.getElementById('mobile-drawer-backdrop');
+    const toggleDrawer = (open) => mobileDrawer.classList.toggle('hidden', !open);
+    mobileBtn?.addEventListener('click', () => toggleDrawer(true));
+    mobileClose?.addEventListener('click', () => toggleDrawer(false));
+    mobileBackdrop?.addEventListener('click', () => toggleDrawer(false));
+
+    function applyClassicTheme(d) {
+      document.documentElement.classList.toggle('dark-mode', d);
+      document.querySelectorAll('.theme-toggle-btn').forEach(b => b.textContent = d ? '☀️' : '🌙');
+    }
+    function toggleClassicTheme() {
+      const n = !document.documentElement.classList.contains('dark-mode');
+      localStorage.setItem('samfgeo_classic_dark', n ? '1' : '0');
+      applyClassicTheme(n);
+    }
+    if (localStorage.getItem('samfgeo_classic_dark') === '1') applyClassicTheme(true);
+
+    // Init
+    generateSet();
+  </script>
+  <script src="nav.js"></script>
+</body>
+</html>
