@@ -194,27 +194,74 @@
 
       const parser = new DOMParser();
 
+      function extractJsObject(rawHtml, varName) {
+        const idx = rawHtml.indexOf(`const ${varName} = {`);
+        if (idx === -1) return null;
+        const start = rawHtml.indexOf('{', idx);
+        let depth = 0;
+        let inStr = null;
+        let escaped = false;
+        for (let i = start; i < rawHtml.length; i++) {
+          const ch = rawHtml[i];
+          if (escaped) { escaped = false; continue; }
+          if (ch === '\\') { escaped = true; continue; }
+          if (inStr) {
+            if (ch === inStr) inStr = null;
+            continue;
+          }
+          if (ch === "'" || ch === '"' || ch === '`') { inStr = ch; continue; }
+          if (ch === '{') depth++;
+          else if (ch === '}') {
+            depth--;
+            if (depth === 0) {
+              try {
+                return new Function(`return (${rawHtml.slice(start, i + 1)})`)();
+              } catch (_) {
+                return null;
+              }
+            }
+          }
+        }
+        return null;
+      }
+
       results.forEach(({ page, idx, html }) => {
         const doc = parser.parseFromString(html, 'text/html');
         const main = doc.querySelector('main');
         if (!main) return;
 
+        // Populer ordliste fra kapitlets GLOSSARY-objekt
+        const glossaryObj = extractJsObject(html, 'GLOSSARY');
+        const glossaryTarget = main.querySelector('#glossary-cards, #glossary-grid');
+        if (glossaryObj && glossaryTarget) {
+          glossaryTarget.innerHTML = Object.values(glossaryObj).map(item => `
+            <div class="bg-white border border-stone-200 rounded-xl p-4">
+              <h4 class="font-bold text-nordic-800 text-sm">${item.title || ''}</h4>
+              <p class="text-xs text-stone-600 mt-1 leading-relaxed">${item.desc || item.definition || ''}</p>
+            </div>
+          `).join('');
+        }
+
+        // Populer interaktive faner (f.eks. ILO-konvensjon 169 i Kap. 3)
+        const iloObj = extractJsObject(html, 'ILO_DATA');
+        const iloTarget = main.querySelector('#ilo-content');
+        if (iloObj && iloTarget) {
+          iloTarget.innerHTML = Object.values(iloObj).map(p => `<p class="mb-2 last:mb-0">${p}</p>`).join('');
+          main.querySelectorAll('.ilo-tab').forEach(btn => btn.closest('[role="tablist"]')?.remove());
+        }
+
+        // Erstatt tomt quiz-område med kort henvisning til nettutgaven
+        main.querySelectorAll('#quiz-container').forEach(el => {
+          el.innerHTML = '<p class="text-xs italic text-stone-500">Interaktive flervalgsoppgaver er tilgjengelige i nettutgaven.</p>';
+        });
+
         // Rydd opp elementer som ikke trengs i samlet PDF
-        main.querySelectorAll('script, button[onclick*="print"], #quiz-container').forEach(el => el.remove());
+        main.querySelectorAll('script, button[onclick*="print"]').forEach(el => el.remove());
 
         // Gjør alle bilder eager-loaded så alle kommer med i PDF
         main.querySelectorAll('img').forEach(img => {
           img.removeAttribute('loading');
           img.setAttribute('decoding', 'sync');
-        });
-
-        // Skjul tomme ordliste-containere hvis de fylles av JS på enkeltsidene
-        main.querySelectorAll('#glossary-cards, #glossary-grid').forEach(el => {
-          const parentSec = el.closest('section');
-          if (el.children.length === 0) el.remove();
-          if (parentSec && parentSec.querySelectorAll('p, ul, li, div').length === 0) {
-            parentSec.remove();
-          }
         });
 
         // Fjern dupliserte bunn-navigasjonsknapper mellom kapitler

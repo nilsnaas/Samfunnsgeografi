@@ -212,7 +212,6 @@
               <li class="flex items-start gap-2.5"><span class="text-nordic-600 font-bold">✓</span><span>Sammenligne <span class="glossary-term" data-term="kartprojeksjon">kartprojeksjoner</span> som Mercator og Gall–Peters, og forklare hvorfor alle verdenskart har feil.</span></li>
               <li class="flex items-start gap-2.5"><span class="text-nordic-600 font-bold">✓</span><span>Skille mellom <span class="glossary-term" data-term="vektordata">vektordata</span> og <span class="glossary-term" data-term="rasterdata">rasterdata</span>, og gi eksempler på hvordan GIS brukes i planlegging og logistikk.</span></li>
             </ul>
-          </div>
         </section>
 
         <!-- 1. DATUM OG KOORDINATER -->
@@ -261,7 +260,7 @@
               <img src="Images/mercator_projeksjon.jpg" alt="Verdenskart i Mercator-projeksjon" class="w-full h-auto" loading="lazy" decoding="async" />
               <figcaption class="px-4 py-3 text-xs text-stone-600 bg-stone-50 border-t border-stone-200 space-y-1">
                 <p class="font-bold text-stone-900">Mercator-projeksjon</p>
-                <p>Bevarer <strong>formen</strong> på land og vinkler (nyttig til sjøfart og nettkart), men forstørrer områder nær polene kraftig: Grønland ser omtrent like stort ut som Afrika, selv om Afrika egentlig er 14 ganger større (kart: Strebe / Wikimedia Commons, CC BY-SA 3.0).</p>
+                <p>Bevarer <strong>vinkler og lokale former</strong> for små områder (nyttig til sjøfart og nettkart), men forstørrer områder nær polene kraftig og forvrenger dermed både areal og overordnet form på store landmasser: Grønland ser omtrent like stort ut som Afrika, selv om Afrika egentlig er 14 ganger større (kart: Strebe / Wikimedia Commons, CC BY-SA 3.0).</p>
               </figcaption>
             </figure>
 
@@ -272,7 +271,6 @@
                 <p>Bevarer <strong>størrelsen (arealet)</strong> til kontinentene, slik at Afrika og Sør-Amerika får sine virkelige proporsjoner – men til gjengjeld blir formen på landene strukket ut (kart: Strebe / Wikimedia Commons, CC BY-SA 3.0).</p>
               </figcaption>
             </figure>
-          </div>
         </section>
 
         <!-- 3. VEKTORDATA OG RASTERDATA -->
@@ -340,7 +338,6 @@
               <text x="550" y="100" class="svg-muted" style="font-size:10.5px;">en verdi (f.eks.</text>
               <text x="550" y="115" class="svg-muted" style="font-size:10.5px;">høyde / folketall)</text>
             </svg>
-          </div>
         </section>
 
         <!-- 4. HVA KAN VI BRUKE GIS TIL? -->
@@ -364,6 +361,11 @@
                 Skal et budfirma levere 50 pakker, er det lite effektivt å kjøre alfabetisk etter gatenavn. Et forenklet GIS på mobil eller nettbrett bruker <span class="glossary-term" data-term="nettverksanalyse">nettverksanalyse</span>: Det tar hensyn til alle veier, enveiskjøringer og trafikkmengde, og regner ut den raskeste og mest effektive kjøreruta mellom alle adressene.
               </p>
             </div>
+          <div class="bg-nordic-50 border border-nordic-200 rounded-2xl p-6 space-y-2.5 text-sm text-stone-700 leading-relaxed">
+            <h3 class="font-bold text-nordic-900 text-base">🔐 Digitalisering, åpne geodata og makt over posisjonsdata</h3>
+            <p>
+              Digitalisering endrer hvordan samfunnet styres og planlegges: I Norge finansierer fellesskapet åpne kartdata gjennom <strong>Kartverket og Geonorge</strong>, slik at kommuner, forskere og innbyggere får lik tilgang til pålitelige data. Samtidig samler kommersielle plattformer (som Google Maps og sosiale medier) inn enorme mengder posisjons- og bevegelsesdata fra mobiltelefonene våre. Det reiser viktige spørsmål om <strong>makt og eierskap til data</strong>: Hvem eier sporene vi legger igjen, hvordan brukes de til målrettet reklame eller trafikkstyring, og hvem kontrollerer hva som vises på de digitale kartene vi bruker hver dag?
+            </p>
           </div>
         </section>
 
@@ -397,7 +399,6 @@
               <p class="text-xs text-stone-500 mt-1">Velg det alternativet du mener passer best for hvert spørsmål.</p>
             </div>
             <div id="quiz-container" class="space-y-6"></div>
-          </div>
         </section>
 
         <!-- 6. SAMMENDRAG & ORDLISTE -->
@@ -411,7 +412,7 @@
             <h3 class="font-bold text-nordic-900 text-base">Kort oppsummert</h3>
             <ul class="list-disc pl-5 space-y-1.5">
               <li><strong>GIS</strong> (som QGIS og ArcGIS) kobler data om samfunn og natur til nøyaktige posisjoner ved hjelp av et <strong>datum</strong> og et <strong>koordinatsystem</strong>.</li>
-              <li>Alle flate kart har feil: <strong>Mercator</strong> bevarer form men forvrenger størrelse, mens <strong>Gall–Peters</strong> bevarer areal men strekker ut formen.</li>
+              <li>Alle flate kart har feil: <strong>Mercator</strong> er vinkelriktig (bevarer lokale former) men forvrenger størrelse og form mot polene, mens <strong>Gall–Peters</strong> bevarer areal men strekker ut formen.</li>
               <li><strong>Vektordata</strong> (punkter, linjer, polygoner) og <strong>rasterdata</strong> (rutenett) kan kombineres i lag for planlegging og <strong>nettverksanalyse</strong>.</li>
             </ul>
           </div>
@@ -433,7 +434,6 @@
             <a href="kildekritikk.html" class="px-3 py-1.5 rounded-lg bg-nordic-50 hover:bg-nordic-100 border border-nordic-200 text-xs font-semibold text-nordic-800">← 10.2 Kildekritikk</a>
             <span class="px-3 py-1.5 rounded-lg bg-nordic-100 text-xs font-semibold text-nordic-900">10.3 GIS</span>
             <a href="index.html" class="px-3 py-1.5 rounded-lg bg-nordic-50 hover:bg-nordic-100 border border-nordic-200 text-xs font-semibold text-nordic-800">Forside →</a>
-          </div>
         </section>
 
       </main>
@@ -503,7 +503,7 @@
         q: "3. Hva er hovedforskjellen på Mercator-projeksjonen og Gall–Peters-projeksjonen?",
         options: [
           "Mercator bevarer arealet, mens Gall–Peters bevarer formen.",
-          "Mercator bevarer formen på landene (men gjør Grønland altfor stort), mens Gall–Peters bevarer arealet (men strekker formen).",
+          "Mercator bevarer vinkler og lokale former (men forstørrer og forvrenger polnære områder som Grønland), mens Gall–Peters bevarer arealet (men strekker formen).",
           "Ingen av dem har noen forvrengning."
         ],
         correct: 1,
