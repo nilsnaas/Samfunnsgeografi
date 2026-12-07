@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hele boken som PDF — Nils sin samfunnsgeografi</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            nordic: {
+              50: '#f0f7f7',
+              100: '#d9ecec',
+              200: '#b7d9d9',
+              300: '#87bebe',
+              400: '#529b9c',
+              500: '#357f81',
+              600: '#2b6669',
+              700: '#275356',
+              800: '#244547',
+              900: '#213a3c',
+            },
+            slatewarm: '#fafaf8',
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            serif: ['Source Serif 4', 'Georgia', 'serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet">
+  <style>
+    body { background-color: #fafaf8; color: #1c1917; font-family: 'Inter', system-ui, sans-serif; }
+    .font-serif, .prose-serif { font-family: 'Source Serif 4', Georgia, serif; }
+    .glossary-term { font-weight: 600; color: #185952; border-bottom: 1px dotted #357f81; }
+
+    /* SVG-klasser brukt på tvers av kapitlene */
+    .svg-line-teal { stroke: #0f766e; }
+    .svg-line-amber { stroke: #d97706; }
+    .svg-line-rose { stroke: #e11d48; }
+    .svg-line-slate { stroke: #475569; }
+    .svg-label-teal { fill: #0f766e; }
+    .svg-label-amber { fill: #b45309; }
+    .svg-label-rose { fill: #e11d48; }
+    .svg-label-slate { fill: #334155; }
+    .svg-muted { fill: #57534e; }
+    .svg-axis { stroke: #78716c; }
+    .svg-grid { stroke: #e7e5e4; }
+    .svg-box-teal { fill: #f0f7f7; stroke: #0f766e; }
+    .svg-box-amber { fill: #fffbeb; stroke: #d97706; }
+    .svg-box-slate { fill: #f8fafc; stroke: #64748b; }
+
+    .chapter-break {
+      border-top: 2px solid #e7e5e4;
+      padding-top: 2.5rem;
+      margin-top: 3rem;
+    }
+
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #ffffff !important; color: #000000 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .chapter-break {
+        border-top: none !important;
+        padding-top: 0 !important;
+        margin-top: 0 !important;
+        break-before: page;
+        page-break-before: always;
+      }
+      figure, .rounded-2xl { break-inside: avoid; page-break-inside: avoid; }
+    }
+  </style>
+</head>
+<body class="antialiased">
+
+  <!-- Toppbar (skjules ved utskrift) -->
+  <div class="no-print sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-stone-200 px-4 py-3">
+    <div class="max-w-4xl mx-auto flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <a href="index.html" class="px-3 py-1.5 rounded-lg border border-stone-200 hover:bg-stone-100 text-xs font-semibold text-stone-700">← Tilbake til forsiden</a>
+        <div>
+          <span class="text-xs font-bold text-stone-900 block">Hele boken – PDF-utgave</span>
+          <span id="status-text" class="text-[11px] text-stone-500">Forbereder kapitler…</span>
+        </div>
+      </div>
+      <div class="flex items-center gap-2">
+        <button type="button" id="print-btn" disabled onclick="window.print()" class="px-4 py-2 rounded-xl bg-nordic-700 hover:bg-nordic-800 disabled:opacity-50 disabled:cursor-not-allowed text-xs font-semibold text-white transition">
+          📄 Lagre / skriv ut hele boken som PDF
+        </button>
+      </div>
+    </div>
+    <div class="max-w-4xl mx-auto mt-2">
+      <div class="h-1.5 w-full bg-stone-200 rounded-full overflow-hidden">
+        <div id="load-progress" class="h-full bg-nordic-600 transition-all duration-200" style="width: 0%"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bokinnhold -->
+  <div class="max-w-3xl mx-auto px-6 py-10 space-y-10">
+
+    <!-- Tittelside for PDF -->
+    <section class="py-8 space-y-6 border-b border-stone-200">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-nordic-100 text-nordic-800 text-xs font-semibold tracking-wide">
+        <span>SAMFUNNSGEOGRAFI · VG2 / VG3 (LK20)</span>
+      </div>
+      <h1 class="font-serif text-4xl sm:text-5xl font-bold text-stone-900 tracking-tight leading-tight">
+        Nils sin samfunnsgeografi
+      </h1>
+      <p class="font-serif text-lg text-stone-600 leading-relaxed">
+        Komplett digital lærebok – samlet utgave av kapittel 0 til 10.3 for utskrift og PDF.
+      </p>
+
+      <!-- Innholdsfortegnelse -->
+      <div class="bg-stone-50 border border-stone-200 rounded-2xl p-6 space-y-3">
+        <h2 class="font-serif text-lg font-bold text-stone-900">Innholdsfortegnelse</h2>
+        <ol id="toc-list" class="grid sm:grid-cols-2 gap-x-6 gap-y-1.5 text-xs text-stone-700 list-none"></ol>
+      </div>
+    </section>
+
+    <!-- Feilmelding ved f.eks. file:// -->
+    <div id="error-box" class="hidden no-print bg-amber-50 border border-amber-200 rounded-2xl p-5 text-sm text-amber-900 space-y-2"></div>
+
+    <!-- Alle kapitler settes inn her -->
+    <div id="book-chapters" class="space-y-12"></div>
+  </div>
+
+  <script>
+    const BOOK_PAGES = [
+      { title: '0. Innledning & læreplan', href: 'innledning.html' },
+      { title: '1.1 Rom og sted', href: 'rom-og-sted.html' },
+      { title: '1.2 Stedsidentitet', href: 'stedsidentitet.html' },
+      { title: '1.3 Fire steder i Norge', href: 'fire-steder.html' },
+      { title: '2.1 Byer', href: 'byer.html' },
+      { title: '2.2 Bosettingsmønstre & byutvikling', href: 'bosettingsmonstre.html' },
+      { title: '2.3 Byplanlegging', href: 'byplanlegging.html' },
+      { title: '3. Urfolk', href: 'urfolk.html' },
+      { title: '4. Norges urfolk', href: 'samenes-hjemland.html' },
+      { title: '5.1 Ressurser og energi', href: 'ressurser.html' },
+      { title: '5.2 Mineraler og kraft', href: 'mineraler.html' },
+      { title: '6.1 Hvorfor er vi rike i Norge?', href: 'velstand.html' },
+      { title: '6.2 Fra jordbruk til tjenester', href: 'fra-jordbruk-til-tjenester.html' },
+      { title: '6.3 Næringsliv og bærekraft', href: 'naeringsliv-og-baerekraft.html' },
+      { title: '7.1 Utviklingsteorier', href: 'utviklingsteorier.html' },
+      { title: '7.2 Kina', href: 'kina.html' },
+      { title: '8.1 Demografi', href: 'demografi.html' },
+      { title: '8.2 Befolkningspolitikk', href: 'befolkningspolitikk.html' },
+      { title: '9.1 Regioner', href: 'regioner.html' },
+      { title: '9.2 Kulturelle regioner', href: 'kulturelle-regioner.html' },
+      { title: '10.1 Samfunnsgeografisk metode', href: 'metode.html' },
+      { title: '10.2 Kildekritikk og vitenskap', href: 'kildekritikk.html' },
+      { title: '10.3 GIS', href: 'gis.html' }
+    ];
+
+    const tocList = document.getElementById('toc-list');
+    BOOK_PAGES.forEach((p, idx) => {
+      const li = document.createElement('li');
+      li.innerHTML = `<a href="#chapter-${idx}" class="hover:underline text-nordic-800 font-medium">${p.title}</a>`;
+      tocList.appendChild(li);
+    });
+
+    async function loadWholeBook() {
+      const container = document.getElementById('book-chapters');
+      const statusText = document.getElementById('status-text');
+      const progressEl = document.getElementById('load-progress');
+      const printBtn = document.getElementById('print-btn');
+      const errorBox = document.getElementById('error-box');
+
+      if (window.location.protocol === 'file:') {
+        errorBox.classList.remove('hidden');
+        errorBox.innerHTML = '<strong>Merk:</strong> Nettleseren blokkerer henting av flere HTML-filer direkte fra <code>file://</code>. Åpne siden via GitHub Pages eller en lokal nettserver (<code>python3 -m http.server</code>) for å samle hele boken som PDF.';
+        statusText.textContent = 'Krever http/https for å hente alle kapitler';
+        return;
+      }
+
+      let loaded = 0;
+      const results = await Promise.all(
+        BOOK_PAGES.map(async (page, idx) => {
+          const res = await fetch(page.href);
+          if (!res.ok) throw new Error(`Kunne ikke laste ${page.href}`);
+          const html = await res.text();
+          loaded += 1;
+          const pct = Math.round((loaded / BOOK_PAGES.length) * 100);
+          progressEl.style.width = `${pct}%`;
+          statusText.textContent = `Laster kapitler: ${loaded} av ${BOOK_PAGES.length} (${pct} %)`;
+          return { page, idx, html };
+        })
+      );
+
+      const parser = new DOMParser();
+
+      results.forEach(({ page, idx, html }) => {
+        const doc = parser.parseFromString(html, 'text/html');
+        const main = doc.querySelector('main');
+        if (!main) return;
+
+        // Rydd opp elementer som ikke trengs i samlet PDF
+        main.querySelectorAll('script, button[onclick*="print"], #quiz-container').forEach(el => el.remove());
+
+        // Gjør alle bilder eager-loaded så alle kommer med i PDF
+        main.querySelectorAll('img').forEach(img => {
+          img.removeAttribute('loading');
+          img.setAttribute('decoding', 'sync');
+        });
+
+        // Skjul tomme ordliste-containere hvis de fylles av JS på enkeltsidene
+        main.querySelectorAll('#glossary-cards, #glossary-grid').forEach(el => {
+          const parentSec = el.closest('section');
+          if (el.children.length === 0) el.remove();
+          if (parentSec && parentSec.querySelectorAll('p, ul, li, div').length === 0) {
+            parentSec.remove();
+          }
+        });
+
+        // Fjern dupliserte bunn-navigasjonsknapper mellom kapitler
+        main.querySelectorAll('#kilder a[href$=".html"]').forEach(a => {
+          const row = a.closest('div');
+          if (row && row.querySelectorAll('a').length >= 1 && !row.closest('ul')) {
+            row.classList.add('no-print');
+          }
+        });
+
+        const wrapper = document.createElement('article');
+        wrapper.id = `chapter-${idx}`;
+        wrapper.className = 'chapter-break space-y-8';
+        wrapper.innerHTML = main.innerHTML;
+        container.appendChild(wrapper);
+      });
+
+      statusText.textContent = `Laster bilder… (${BOOK_PAGES.length} kapitler klare)`;
+
+      // Vent til alle bilder er ferdig lastet før utskrift aktiveres
+      const imgs = Array.from(container.querySelectorAll('img'));
+      await Promise.all(
+        imgs.map(img =>
+          img.complete
+            ? Promise.resolve()
+            : new Promise(resolve => {
+                img.addEventListener('load', resolve, { once: true });
+                img.addEventListener('error', resolve, { once: true });
+              })
+        )
+      );
+
+      statusText.textContent = `Hele boken er klar (${BOOK_PAGES.length} kapitler, ${imgs.length} bilder)`;
+      printBtn.disabled = false;
+
+      if (new URLSearchParams(window.location.search).get('autoprint') === '1') {
+        setTimeout(() => window.print(), 300);
+      }
+    }
+
+    loadWholeBook().catch(err => {
+      const errorBox = document.getElementById('error-box');
+      errorBox.classList.remove('hidden');
+      errorBox.textContent = `Kunne ikke samle hele boken: ${err.message}`;
+    });
+  </script>
+</body>
+</html>

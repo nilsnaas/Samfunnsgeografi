@@ -774,9 +774,13 @@
           <a href="index.html" class="flex items-center justify-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-stone-200 hover:bg-stone-100 text-xs font-medium text-stone-700 transition-colors">
             <span>🏠 Startside</span>
           </a>
-          <button type="button" onclick="window.print()" class="flex items-center justify-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-nordic-700 hover:bg-nordic-800 text-xs font-semibold text-white transition-colors">
-            <span>📄 PDF</span>
-          </button>
+          ${currentFile === 'index.html'
+            ? `<a href="hele-boken.html?autoprint=1" title="Samle og skriv ut hele boken som PDF" class="flex items-center justify-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-nordic-700 hover:bg-nordic-800 text-xs font-semibold text-white transition-colors">
+                <span>📄 Hele PDF</span>
+              </a>`
+            : `<button type="button" onclick="window.print()" class="flex items-center justify-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-nordic-700 hover:bg-nordic-800 text-xs font-semibold text-white transition-colors">
+                <span>📄 PDF</span>
+              </button>`}
         </div>
         <a href="https://nilsnaas.github.io/Startside/" class="flex items-center justify-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-stone-200 hover:bg-stone-100 text-xs font-semibold text-stone-700 transition-colors">
           <span>📚 Fagportal (velg fag/bok) ↗</span>
