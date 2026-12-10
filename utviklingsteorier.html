@@ -725,12 +725,14 @@
             <h2 class="font-serif text-3xl font-bold text-stone-900 mt-1">Test deg selv &amp; diskusjon</h2>
           </div>
 
-          <div class="bg-white border border-stone-200 rounded-2xl p-6 space-y-6 shadow-xs">
-            <div class="flex items-center justify-between border-b border-stone-200 pb-3">
-              <h3 class="font-serif text-xl font-bold text-stone-900">Quiz: Utviklingsteorier</h3>
-              <span id="quiz-score" class="text-xs font-semibold px-2.5 py-1 rounded-full bg-nordic-50 text-nordic-800">0 / 6 riktig</span>
+          <div class="no-print bg-white border border-stone-200 rounded-2xl p-6 flex flex-wrap items-center justify-between gap-4 shadow-xs">
+            <div class="space-y-1">
+              <h3 class="font-serif text-xl font-bold text-stone-900">Øv på begrepene (Flervalgsquiz &amp; Koble par)</h3>
+              <p class="text-xs sm:text-sm text-stone-600">Test forståelsen av alle de 26 fagbegrepene i kapittel 7.1 i den interaktive spillarenaen.</p>
             </div>
-            <div id="quiz-container" class="space-y-6"></div>
+            <a href="begreper-utviklingsteorier.html" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-nordic-700 hover:bg-nordic-800 text-xs sm:text-sm font-semibold text-white transition-colors shadow-xs">
+              Åpne begrepsspillet →
+            </a>
           </div>
 
           <div class="bg-nordic-50/70 border border-nordic-200 rounded-2xl p-6 space-y-3">
@@ -755,6 +757,17 @@
             <p>
               Utvikling handler både om økonomisk vekst og om levekår som utdanning, helse og levealder (HDI). Kolonitiden skapte en verdensøkonomi der mange land i sør ble låst til råvareeksport, men utviklingen etter 1960 viser store forskjeller: Mens land som Kina og Bangladesh har industrialisert raskt, har svakere institusjoner og konflikter bremset DR Kongo. Hovedteoriene gir ulike svar på veien ut av fattigdom – moderniseringsteori vektlegger teknologi og kultur, strukturalisme vektlegger urettferdige maktforhold og skjerming av egen industri, mens nyklassisk teori framhever frihandel og komparative fortrinn.
             </p>
+          </div>
+
+          <div class="no-print bg-nordic-50/80 border border-nordic-200 rounded-2xl p-5 flex flex-wrap items-center justify-between gap-4">
+            <div class="space-y-1">
+              <p class="text-xs font-bold uppercase tracking-wider text-nordic-800">Interaktiv begrepstrening</p>
+              <p class="font-serif text-lg font-bold text-stone-900">Øv på begrepene i kapittel 7.1</p>
+              <p class="text-xs sm:text-sm text-stone-600">Test deg selv med «Koble par (6 og 6)» eller «Flervalgsquiz» med valgfri retning og poengoversikt.</p>
+            </div>
+            <a href="begreper-utviklingsteorier.html" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-nordic-700 hover:bg-nordic-800 text-xs sm:text-sm font-semibold text-white transition-colors shadow-xs">
+              Start begrepsspillet →
+            </a>
           </div>
 
           <div class="bg-white border border-stone-200 rounded-2xl p-6 space-y-4 shadow-xs">
@@ -813,7 +826,15 @@
       kapitalintensiv: { title: 'Kapitalintensiv næring', def: 'Produksjon som krever store investeringer i avanserte maskiner, teknologi og energi, men relativt få arbeidere.' },
       arbeidsintensiv: { title: 'Arbeidsintensiv næring', def: 'Produksjon som krever mye menneskelig arbeidskraft og mindre avanserte maskiner (f.eks. klesproduksjon).' },
       'nic-land': { title: 'NIC-land', def: 'Newly Industrialized Countries – nylig industrialiserte land som har hatt svært rask industrivekst (f.eks. Kina).' },
-      'mul-land': { title: 'MUL-land', def: 'FNs betegnelse på verdens minst utviklede land, preget av svært lav inntekt, svak helse/utdanning og sårbar økonomi.' }
+      'mul-land': { title: 'MUL-land', def: 'FNs betegnelse på verdens minst utviklede land, preget av svært lav inntekt, svak helse/utdanning og sårbar økonomi.' },
+      bni: { title: 'Bruttonasjonalinntekt (BNI)', def: 'Samlede inntekter til et lands innbyggere og bedrifter, både fra produksjon i landet og fra investeringer i utlandet. Brukes i HDI justert for kjøpekraft.' },
+      'forventet-levealder': { title: 'Forventet levealder', def: 'Gjennomsnittlig antall år et nyfødt barn kan forvente å leve dersom dødelighetsmønsteret holder seg uendret.' },
+      selvbergingsjordbruk: { title: 'Selvbergingsjordbruk', def: 'Jordbruk der bøndene dyrker mat først og fremst til eget forbruk, ikke for salg i markedet. Fanges i liten grad opp av BNP.' },
+      kolonialisme: { title: 'Kolonialisme', def: 'System der europeiske stormakter styrte områder i Afrika og Asia politisk og økonomisk, ofte innrettet mot råvareeksport.' },
+      'sentrum-periferi': { title: 'Sentrum og periferi', def: 'Strukturalistisk modell der rike industriland i sentrum produserer lønnsomme ferdigvarer, mens fattige land i periferien leverer billige råvarer.' },
+      'rostows-faser': { title: 'Rostows utviklingsfaser', def: 'Walt W. Rostows femstegsmodell fra tradisjonelt jordbrukssamfunn til masseforbrukssamfunn, der «take-off» krever over 10 % investeringsrate.' },
+      institusjoner: { title: 'Institusjoner', def: 'Samfunnets spilleregler og ordninger – som rettsstat, eiendomsrett, skattesystem og utdanning – som skaper trygghet for investeringer og vekst.' },
+      utviklingsbistand: { title: 'Utviklingsbistand (bistand)', def: 'Økonomisk støtte, nødhjelp eller faglig samarbeid fra rike land til utviklingsland for å bekjempe fattigdom og styrke helse, utdanning og styresett.' }
     };
 
     const glossaryListEl = document.getElementById('glossary-list');
@@ -856,113 +877,6 @@
     });
     document.getElementById('tooltip-close').addEventListener('click', hideTooltip);
     document.addEventListener('click', e => { if (!tooltip.contains(e.target)) hideTooltip(); });
-
-    const QUIZ_QUESTIONS = [
-      {
-        q: '1. Hvilke tre dimensjoner måler FNs utviklingsindeks (HDI)?',
-        options: [
-          'Inntekt (BNI/innb.), utdanning og forventet levealder',
-          'BNP, CO₂-utslipp og antall fabrikker',
-          'Tollmurer, valutakurs og eksportverdi'
-        ],
-        correct: 0,
-        feedback: 'Riktig! HDI kombinerer inntekt, utdanningsnivå og forventet levealder på en skala fra 0 til 1.'
-      },
-      {
-        q: '2. Hva mente strukturalisten Raul Prebisch var hovedårsaken til fattigdom i utviklingsland?',
-        options: [
-          'At fattige land har for lite demokrati',
-          'At verdensøkonomien låser dem fast som råvareleverandører i periferien mens rike land i sentrum selger ferdigvarer',
-          'At lønningene er for høye i jordbruket'
-        ],
-        correct: 1,
-        feedback: 'Riktig! Strukturalister peker på at koloniale handelsmønstre mellom sentrum og periferi holder fattige land nede.'
-      },
-      {
-        q: '3. Hva var målet med strategien importsubstitusjonsindustrialisering (ISI)?',
-        options: [
-          'Å fjerne all toll så raskt som mulig',
-          'Å beskytte egen industri med toll og kvoter for å produsere forbruksvarer selv i stedet for å importere',
-          'Å nasjonalisere utenlandske banker i Europa'
-        ],
-        correct: 1,
-        feedback: 'Riktig! ISI skulle gjøre det lønnsomt å bygge opp egen industri for hjemmemarkedet.'
-      },
-      {
-        q: '4. Hva sier David Ricardos teori om komparative fortrinn?',
-        options: [
-          'At bare det mest effektive landet tjener på handel',
-          'At alle land tjener på å spesialisere seg på varene de produserer relativt mest effektivt, og handle med resten',
-          'At land alltid bør produsere all mat og alle varer selv'
-        ],
-        correct: 1,
-        feedback: 'Riktig! Selv om Portugal var bedre enn England i både vin og hvete, tjente begge på spesialisering og frihandel.'
-      },
-      {
-        q: '5. Hvorfor har ikke klesfabrikker flyttet i stor skala fra Asia til Kenya, selv om lønningene er lave i Kenya?',
-        options: [
-          'Fordi Kenya har for mye vannkraft',
-          'Fordi svak infrastruktur (strøm/transport) og mangel på teknisk kompetanse gir høyere totalkostnader',
-          'Fordi Kenya ikke er medlem i WTO'
-        ],
-        correct: 1,
-        feedback: 'Riktig! Lønnskostnader alene er ikke nok når strøm, transport og teknisk kompetanse mangler.'
-      },
-      {
-        q: '6. Hvor mye norsk bistand ble gitt i 2025 ifølge Norad?',
-        options: [
-          '21 milliarder kroner (0,4 % av BNI)',
-          '41 milliarder kroner (0,8 % av BNI)',
-          '58,9 milliarder kroner (1,03 % av BNI)'
-        ],
-        correct: 2,
-        feedback: 'Riktig! Norge ga 58,9 milliarder kroner (1,03 % av BNI) i 2025 og var det eneste OECD-landet over 1 %-målet.'
-      }
-    ];
-
-    const quizContainer = document.getElementById('quiz-container');
-    const quizScoreEl = document.getElementById('quiz-score');
-    const answeredState = {};
-
-    QUIZ_QUESTIONS.forEach((item, idx) => {
-      const block = document.createElement('div');
-      block.className = 'space-y-2.5';
-      block.innerHTML = `
-        <p class="font-semibold text-sm text-stone-900">${item.q}</p>
-        <div class="grid gap-2">
-          ${item.options.map((opt, i) => `
-            <button type="button" data-opt="${i}" class="quiz-opt text-left text-xs sm:text-sm px-4 py-2.5 rounded-xl border border-stone-200 hover:border-nordic-600/60 transition-colors text-stone-700">${opt}</button>
-          `).join('')}
-        </div>
-        <p class="quiz-feedback hidden text-xs rounded-lg px-3.5 py-2"></p>
-      `;
-      quizContainer.appendChild(block);
-
-      const opts = block.querySelectorAll('.quiz-opt');
-      const feedbackEl = block.querySelector('.quiz-feedback');
-      opts.forEach(btn => {
-        btn.addEventListener('click', () => {
-          const chosen = Number(btn.dataset.opt);
-          const isCorrect = chosen === item.correct;
-          answeredState[idx] = isCorrect;
-          opts.forEach((o, i) => {
-            o.classList.remove('border-nordic-600', 'bg-nordic-50', 'border-red-400', 'bg-red-50');
-            if (i === item.correct) o.classList.add('border-nordic-600', 'bg-nordic-50', 'font-medium');
-            else if (i === chosen && !isCorrect) o.classList.add('border-red-400', 'bg-red-50');
-          });
-          feedbackEl.classList.remove('hidden', 'bg-nordic-50', 'text-nordic-900', 'bg-red-50', 'text-red-900');
-          if (isCorrect) {
-            feedbackEl.classList.add('bg-nordic-50', 'text-nordic-900');
-            feedbackEl.textContent = item.feedback;
-          } else {
-            feedbackEl.classList.add('bg-red-50', 'text-red-900');
-            feedbackEl.textContent = 'Ikke helt riktig. Se det grønne alternativet over og prøv gjerne å lese avsnittet på nytt.';
-          }
-          const score = Object.values(answeredState).filter(Boolean).length;
-          quizScoreEl.textContent = `${score} / ${QUIZ_QUESTIONS.length} riktig`;
-        });
-      });
-    });
 
     const mobileDrawer = document.getElementById('mobile-drawer');
     const openDrawer = () => mobileDrawer.classList.remove('hidden');

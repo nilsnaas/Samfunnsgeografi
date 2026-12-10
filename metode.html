@@ -412,13 +412,15 @@
             </ol>
           </div>
 
-          <!-- Interaktiv Quiz -->
-          <div class="bg-white border border-stone-200 rounded-2xl p-6 shadow-sm space-y-6">
-            <div>
-              <h3 class="text-lg font-bold text-stone-900">Test deg selv</h3>
-              <p class="text-xs text-stone-500 mt-1">Velg det alternativet du mener passer best for hvert spørsmål.</p>
+          <!-- Lenkekort til interaktivt begrepsspill -->
+          <div class="no-print bg-white border border-stone-200 rounded-2xl p-6 flex flex-wrap items-center justify-between gap-4 shadow-xs">
+            <div class="space-y-1">
+              <h3 class="text-lg font-bold text-stone-900">Øv på begrepene (Flervalgsquiz &amp; Koble par)</h3>
+              <p class="text-xs sm:text-sm text-stone-600">Test forståelsen av alle de 22 fagbegrepene i kapittel 10.1 i den interaktive spillarenaen.</p>
             </div>
-            <div id="quiz-container" class="space-y-6"></div>
+            <a href="begreper-metode.html" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-nordic-700 hover:bg-nordic-800 text-xs sm:text-sm font-semibold text-white transition-colors shadow-xs">
+              Åpne begrepsspillet →
+            </a>
           </div>
         </section>
 
@@ -436,6 +438,17 @@
               <li><strong>Kvantitativ metode</strong> undersøker mange enheter med faste indikatorer (f.eks. kvadratmeterpris og boligtype) og tilfeldige utvalg for å finne representative mønstre.</li>
               <li><strong>Kvalitativ metode</strong> (som case-studier, observasjon og åpne intervjuer) går i dybden på få enheter for å forstå <em>hvorfor</em> fenomener og unntak oppstår.</li>
             </ul>
+          </div>
+
+          <div class="no-print bg-nordic-50/80 border border-nordic-200 rounded-2xl p-5 flex flex-wrap items-center justify-between gap-4">
+            <div class="space-y-1">
+              <p class="text-xs font-bold uppercase tracking-wider text-nordic-800">Interaktiv begrepstrening</p>
+              <p class="text-lg font-bold text-stone-900">Øv på begrepene i kapittel 10.1</p>
+              <p class="text-xs sm:text-sm text-stone-600">Test deg selv med «Koble par (6 og 6)» eller «Flervalgsquiz» med valgfri retning og poengoversikt.</p>
+            </div>
+            <a href="begreper-metode.html" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-nordic-700 hover:bg-nordic-800 text-xs sm:text-sm font-semibold text-white transition-colors shadow-xs">
+              Start begrepsspillet →
+            </a>
           </div>
 
           <div class="grid sm:grid-cols-2 gap-4" id="glossary-cards"></div>
@@ -513,61 +526,52 @@
       triangulering: {
         title: "Triangulering",
         desc: "Å bruke flere metoder, datakilder eller innfallsvinkler (f.eks. observasjon, intervjuer og historiske dokumenter) for å belyse samme fenomen."
+      },
+      sosial_segregering: {
+        title: "Teorien om sosial segregering",
+        desc: "Sosiologisk og geografisk teori om at grupper med ulik inntekt, utdanning og formue samler seg i ulike bydeler og boligtyper."
+      },
+      gjensidig_utelukkende: {
+        title: "Gjensidig utelukkende svaralternativer",
+        desc: "Kategorier i en undersøkelse som ikke overlapper hverandre (f.eks. «småhus» eller «blokk»), slik at hver enhet plasseres entydig."
+      },
+      utvalgsundersokelse: {
+        title: "Utvalgsundersøkelse",
+        desc: "En undersøkelse der forskeren samler inn data fra et mindre utvalg enheter for å si noe om hele gruppen (populasjonen)."
+      },
+      tilfeldig_utvalg: {
+        title: "Tilfeldig utvalg",
+        desc: "Et utvalg der alle enheter i populasjonen har lik sannsynlighet for å bli trukket ut, noe som motvirker systematisk skjevhet."
+      },
+      populasjon: {
+        title: "Populasjon (i metode)",
+        desc: "Alle enhetene (f.eks. alle gateadresser eller innbyggere i en by) som en undersøkelse ønsker å si noe om."
+      },
+      kvadratmeterpris: {
+        title: "Kvadratmeterpris (BRA-i)",
+        desc: "Boligpris delt på internt bruksareal, brukt som indikator på økonomisk og sosial fordeling mellom bydeler i Oslo."
+      },
+      apne_sporsmal: {
+        title: "Åpne spørsmål",
+        desc: "Intervjuspørsmål uten faste svaralternativer der informanten svarer fritt med egne ord for å avdekke årsaker og nyanser."
+      },
+      informant: {
+        title: "Informant",
+        desc: "En person som gir informasjon gjennom intervju eller samtale i en kvalitativ undersøkelse."
+      },
+      feltarbeid: {
+        title: "Feltarbeid",
+        desc: "Systematisk datainnsamling ute i virkeligheten (observasjon, telling, kartlegging eller intervjuer) i tre faser: forberedelse, innsamling og analyse."
+      },
+      problemstilling: {
+        title: "Problemstilling",
+        desc: "Et konkret, avgrenset spørsmål som styrer hva en vitenskapelig undersøkelse eller et feltarbeid skal finne svar på."
+      },
+      informert_samtykke: {
+        title: "Informert samtykke og anonymisering",
+        desc: "Forskningsetiske krav om at deltakere frivillig godtar å delta etter å ha fått informasjon, og at svar ikke kan spores tilbake til enkeltpersoner."
       }
     };
-
-    const QUIZ_DATA = [
-      {
-        q: "1. Hvorfor er det ofte nyttig å oppdage noe som avkrefter en hypotese?",
-        options: [
-          "Fordi det viser at man ikke trenger begreper i geografi.",
-          "Fordi det tvinger oss til å stille nye spørsmål og skape ny kunnskap utover det vi forventet.",
-          "Fordi man da slipper å samle inn mer data."
-        ],
-        correct: 1,
-        feedback: "Riktig! Når en observasjon bryter med hypotesen, oppdager vi noe nytt som kan nyansere eller forbedre teorien."
-      },
-      {
-        q: "2. Hvorfor er boligtype (småhus vs. blokk) alene ofte en utilstrekkelig indikator på sosial klasse i Oslo i dag?",
-        options: [
-          "Fordi det ikke finnes blokker i Oslo vest.",
-          "Fordi mange med høy inntekt og formue også velger å bo i dyre leiligheter, slik at kvadratmeterpris gir et bedre bilde.",
-          "Fordi alle eneboliger i Oslo ligger øst i byen."
-        ],
-        correct: 1,
-        feedback: "Riktig! Ved å kombinere boligtype med kvadratmeterpris får man en langt mer treffsikker indikator på sosioøkonomiske forskjeller."
-      },
-      {
-        q: "3. Hvordan unngår du systematisk skjevhet i en utvalgsundersøkelse av boligene i en storby?",
-        options: [
-          "Ved bare å gå langs én T-banelinje i vest og én toglinje i øst.",
-          "Ved å trekke et tilfeldig utvalg fra en komplett liste over alle gateadresser i byen.",
-          "Ved å spørre bare naboene i din egen gate."
-        ],
-        correct: 1,
-        feedback: "Riktig! Et tilfeldig utvalg fra hele populasjonen av adresser gir et representativt bilde uten systematisk skjevhet."
-      },
-      {
-        q: "4. Når egner kvalitativ metode (som case-studier og åpne intervjuer) seg bedre enn kvantitativ metode?",
-        options: [
-          "Når vi vil finne gjennomsnittsprisen på alle leiligheter i hele landet.",
-          "Når vi leter etter nye forklaringer på hvorfor et bestemt sted (som Høybråten eller Hovseter) skiller seg fra hovedmønsteret.",
-          "Når vi bare ønsker ja/nei-svar fra 10 000 personer."
-        ],
-        correct: 1,
-        feedback: "Riktig! Kvalitativ metode går i dybden med åpne spørsmål og flere kilder for å forstå årsaker og unntak."
-      },
-      {
-        q: "5. Hvordan kan kvantitativ og kvalitativ metode kombineres i et forskningsprosjekt?",
-        options: [
-          "Kvantitative kart kan vise hva som er representativt og hva som er unntak, slik at vi velger riktige steder for kvalitative dybdestudier.",
-          "De kan aldri brukes i samme prosjekt fordi de bygger på ulike teorier.",
-          "Kvalitativ metode erstatter alltid behovet for tall."
-        ],
-        correct: 0,
-        feedback: "Riktig! Kvantitative data gir oversikt over mønstre (f.eks. Furuset vs. Høybråten), mens kvalitative studier forklarer hvordan og hvorfor."
-      }
-    ];
 
     // Render ordliste-kort
     const glossaryContainer = document.getElementById('glossary-cards');
@@ -576,50 +580,6 @@
       card.className = 'bg-white border border-stone-200 rounded-xl p-4 shadow-sm';
       card.innerHTML = `<h4 class="font-bold text-nordic-800 text-sm">${item.title}</h4><p class="text-xs text-stone-600 mt-1 leading-relaxed">${item.desc}</p>`;
       glossaryContainer.appendChild(card);
-    });
-
-    // Render quiz
-    const quizContainer = document.getElementById('quiz-container');
-    QUIZ_DATA.forEach((item) => {
-      const wrap = document.createElement('div');
-      wrap.className = 'space-y-2.5';
-      const title = document.createElement('p');
-      title.className = 'font-semibold text-sm text-stone-900';
-      title.textContent = item.q;
-      wrap.appendChild(title);
-
-      const optsDiv = document.createElement('div');
-      optsDiv.className = 'space-y-2';
-      const fb = document.createElement('p');
-      fb.className = 'hidden text-xs rounded-lg p-2.5 mt-2';
-
-      item.options.forEach((optText, oIdx) => {
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = 'w-full text-left px-4 py-2.5 rounded-xl border border-stone-200 text-xs sm:text-sm text-stone-700 hover:bg-nordic-50 hover:border-nordic-300 transition';
-        btn.textContent = optText;
-        btn.addEventListener('click', () => {
-          Array.from(optsDiv.children).forEach(b => {
-            b.classList.remove('border-emerald-500', 'bg-emerald-50', 'text-emerald-900', 'border-rose-400', 'bg-rose-50', 'text-rose-900', 'font-medium');
-            b.classList.add('hover:bg-nordic-50', 'text-stone-700');
-          });
-          btn.classList.remove('hover:bg-nordic-50', 'text-stone-700');
-          if (oIdx === item.correct) {
-            btn.classList.add('border-emerald-500', 'bg-emerald-50', 'text-emerald-900', 'font-medium');
-            fb.className = 'block text-xs rounded-lg p-2.5 mt-2 bg-emerald-50 text-emerald-900 border border-emerald-200';
-            fb.textContent = item.feedback;
-          } else {
-            btn.classList.add('border-rose-400', 'bg-rose-50', 'text-rose-900');
-            fb.className = 'block text-xs rounded-lg p-2.5 mt-2 bg-rose-50 text-rose-900 border border-rose-200';
-            fb.textContent = 'Ikke helt. Prøv et annet alternativ eller les avsnittet over på nytt.';
-          }
-        });
-        optsDiv.appendChild(btn);
-      });
-
-      wrap.appendChild(optsDiv);
-      wrap.appendChild(fb);
-      quizContainer.appendChild(wrap);
     });
 
     // Tooltip for ordliste-begreper

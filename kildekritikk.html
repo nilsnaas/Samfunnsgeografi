@@ -374,13 +374,15 @@
             </ol>
           </div>
 
-          <!-- Interaktiv Quiz -->
-          <div class="bg-white border border-stone-200 rounded-2xl p-6 shadow-sm space-y-6">
-            <div>
-              <h3 class="text-lg font-bold text-stone-900">Test deg selv</h3>
-              <p class="text-xs text-stone-500 mt-1">Velg det alternativet du mener passer best for hvert spørsmål.</p>
+          <!-- Lenkekort til interaktivt begrepsspill -->
+          <div class="no-print bg-white border border-stone-200 rounded-2xl p-6 flex flex-wrap items-center justify-between gap-4 shadow-xs">
+            <div class="space-y-1">
+              <h3 class="text-lg font-bold text-stone-900">Øv på begrepene (Flervalgsquiz &amp; Koble par)</h3>
+              <p class="text-xs sm:text-sm text-stone-600">Test forståelsen av alle de 22 fagbegrepene i kapittel 10.2 i den interaktive spillarenaen.</p>
             </div>
-            <div id="quiz-container" class="space-y-6"></div>
+            <a href="begreper-kildekritikk.html" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-nordic-700 hover:bg-nordic-800 text-xs sm:text-sm font-semibold text-white transition-colors shadow-xs">
+              Åpne begrepsspillet →
+            </a>
           </div>
         </section>
 
@@ -398,6 +400,17 @@
               <li><strong>Metastudier</strong> og fagfellevurdert forskning gir langt tryggere kunnskap enn enkeltblogger eller påstander uten kontroll.</li>
               <li><strong>Vitenskap</strong> kan ta feil (slik historien viser), men er bygget opp for å oppdage og rette feil – i motsetning til konspirasjonsteorier og pseudovitenskap.</li>
             </ul>
+          </div>
+
+          <div class="no-print bg-nordic-50/80 border border-nordic-200 rounded-2xl p-5 flex flex-wrap items-center justify-between gap-4">
+            <div class="space-y-1">
+              <p class="text-xs font-bold uppercase tracking-wider text-nordic-800">Interaktiv begrepstrening</p>
+              <p class="text-lg font-bold text-stone-900">Øv på begrepene i kapittel 10.2</p>
+              <p class="text-xs sm:text-sm text-stone-600">Test deg selv med «Koble par (6 og 6)» eller «Flervalgsquiz» med valgfri retning og poengoversikt.</p>
+            </div>
+            <a href="begreper-kildekritikk.html" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-nordic-700 hover:bg-nordic-800 text-xs sm:text-sm font-semibold text-white transition-colors shadow-xs">
+              Start begrepsspillet →
+            </a>
           </div>
 
           <div class="grid sm:grid-cols-2 gap-4" id="glossary-cards"></div>
@@ -456,61 +469,72 @@
       pseudovitenskap: {
         title: "Pseudovitenskap",
         desc: "Påstander eller metoder som gir seg ut for å være vitenskapelige, men som mangler vitenskapelig metode og etterprøvbare bevis (f.eks. frenologi)."
+      },
+      informasjon: {
+        title: "Informasjon",
+        desc: "Bearbeidede og strukturerte data eller påstander (av latin «informo» – inn i en form) som må vurderes kritisk for å skille fakta fra rykter."
+      },
+      avsender: {
+        title: "Avsender (kilde)",
+        desc: "Personen, organisasjonen eller institusjonen som står bak en påstand, og eventuelle økonomiske eller politiske interesser de har."
+      },
+      publiseringsdato: {
+        title: "Publiseringsdato",
+        desc: "Tidspunktet en kilde ble laget eller oppdatert, avgjørende for å vurdere om kunnskapen er utdatert (som eldre råd om krybbedød)."
+      },
+      toppdomene: {
+        title: "Toppdomene (.no, .gov, .org)",
+        desc: "Slutten på en nettadresse som kan gi et hint om avsender, men som ikke alene garanterer nøytralitet eller kvalitetskontroll."
+      },
+      algoritme: {
+        title: "Algoritme",
+        desc: "Regelsett i sosiale medier og søkemotorer som samler brukerdata og styrer hvilket innhold og hvilke kilder som vises til deg."
+      },
+      filterboble: {
+        title: "Filterboble",
+        desc: "Når algoritmer hovedsakelig viser deg innhold som bekrefter det du allerede liker eller mener, og skjuler motstridende perspektiver."
+      },
+      redaktorstyrt_medie: {
+        title: "Redaktørstyrte medier",
+        desc: "Medier med redaksjonell kontroll og presseetiske regler, i motsetning til blogger og anonyme innlegg i sosiale medier."
+      },
+      kunnskapspanel: {
+        title: "Kunnskapspanel",
+        desc: "Brede forskergrupper (som FNs klimapanel eller FHI) som sammenstiller og kvalitetssikrer tilgjengelig forskning for samfunnet."
+      },
+      enkeltstudie: {
+        title: "Enkeltstudie",
+        desc: "Én enkelt vitenskapelig undersøkelse. Gir svakere grunnlag enn metastudier fordi enkeltforsøk kan ha feil eller tilfeldige utslag."
+      },
+      etterprovbarhet: {
+        title: "Etterprøvbarhet",
+        desc: "Krav om at andre uavhengige forskere skal kunne kontrollere og gjenta en undersøkelse for å se om de får samme resultat."
+      },
+      propaganda: {
+        title: "Propaganda",
+        desc: "Bevisst ensidig eller villedende informasjon laget for å påvirke holdninger og overbevise, ikke for å gi et nøytralt bilde."
+      },
+      sponset_innhold: {
+        title: "Sponset innhold",
+        desc: "Betalt reklame eller påvirkning som er utformet slik at den kan ligne på nøytrale nyheter eller fagartikler."
+      },
+      frenologi: {
+        title: "Frenologi",
+        desc: "Historisk eksempel på pseudovitenskap fra 1800-tallet som feilaktig hevdet at fasongen på hodeskallen bestemte personligheten."
+      },
+      thalidomid: {
+        title: "Thalidomid-skandalen",
+        desc: "Legemiddel lansert i 1957 mot svangerskapskvalme som viste seg å gi alvorlige fosterskader – et eksempel på at forskning kan ta feil."
+      },
+      mars_climate_orbiter: {
+        title: "Mars Climate Orbiter (1999)",
+        desc: "NASA-romsonde til ca. 125 mill. dollar som gikk tapt fordi produsenten og NASA blandet britiske måleenheter og SI-enheter."
+      },
+      si_enheter: {
+        title: "SI-enheter",
+        desc: "Det internasjonale målesystemet (meter, kilogram, sekund, newton) som brukes i vitenskap for å unngå misforståelser og feil."
       }
     };
-
-    const QUIZ_DATA = [
-      {
-        q: "1. Hvorfor viser eksempelet med krybbedød i Norge hvor viktig det er å sjekke hvor gammel en kilde er?",
-        options: [
-          "Fordi gamle helsebøker fra 1980-tallet anbefalte mageleie, mens ny forskning fra ca. 1990 viste at ryggleie reddet mange liv.",
-          "Fordi krybbedød har økt kraftig de siste årene.",
-          "Fordi eldre kilder alltid er mer pålitelige enn ny forskning."
-        ],
-        correct: 0,
-        feedback: "Riktig! Ny kunnskap førte til at anbefalingen ble endret til ryggleie, og dødsfallene falt fra ~140–150 i året sent på 1980-tallet til 7 tilfeller i 2024."
-      },
-      {
-        q: "2. Hva er en systematisk oversikt (metastudie), og hvorfor gir den tryggere kunnskap?",
-        options: [
-          "Et blogginnlegg skrevet av én enkelt person med sterke meninger.",
-          "En studie der anerkjente forskere samler og vurderer kvaliteten på alle tilgjengelige enkeltstudier på et felt.",
-          "En spørreundersøkelse på sosiale medier."
-        ],
-        correct: 1,
-        feedback: "Riktig! Ved å vurdere mange uavhengige studier samlet får man langt sikrere konklusjoner enn fra ett enkelt forsøk."
-      },
-      {
-        q: "3. Hva betyr det dersom en påstand ikke kan tilbakevises vitenskapelig (ikke kan falsifiseres)?",
-        options: [
-          "At påstanden automatisk er bevist som sann.",
-          "At påstanden faller utenfor vitenskapen – og at mangel på motbevis ikke gjør den sann.",
-          "At påstanden må publiseres i en lærebok."
-        ],
-        correct: 1,
-        feedback: "Riktig! Som eksempelet med den usynlige dragen i solas kjerne viser: At noe ikke kan motbevises, betyr ikke at det er sant."
-      },
-      {
-        q: "4. Hva kan vi lære av at NASA mistet Mars Climate Orbiter i 1999?",
-        options: [
-          "At vitenskap aldri fungerer i praksis.",
-          "At selv avanserte prosjekter kan gjøre menneskelige feil (blanding av måleenheter), og at etterprøving og kontroll er avgjørende.",
-          "At Lockheed Martin ikke brukte matematikk."
-        ],
-        correct: 1,
-        feedback: "Riktig! Enhetenes manglende samsvar (britiske enheter vs. SI) førte til tapet av sonden – og viste hvor viktig uavhengig kontroll er."
-      },
-      {
-        q: "5. Hva bør få varsellampene til å blinke når du vurderer en forskningspåstand på nettet?",
-        options: [
-          "At studien er fagfellevurdert og bekreftet av flere forskere.",
-          "At forfatteren mangler fagutdanning på området, bare publiserer på egen nettside og hevder at hele fagmiljøet skjuler sannheten.",
-          "At kilden oppgir dato og referanser til offentlige registre."
-        ],
-        correct: 1,
-        feedback: "Riktig! God forskning tåler fagfellevurdering og etterprøving av andre forskere."
-      }
-    ];
 
     // Render ordliste-kort
     const glossaryContainer = document.getElementById('glossary-cards');
@@ -519,50 +543,6 @@
       card.className = 'bg-white border border-stone-200 rounded-xl p-4 shadow-sm';
       card.innerHTML = `<h4 class="font-bold text-nordic-800 text-sm">${item.title}</h4><p class="text-xs text-stone-600 mt-1 leading-relaxed">${item.desc}</p>`;
       glossaryContainer.appendChild(card);
-    });
-
-    // Render quiz
-    const quizContainer = document.getElementById('quiz-container');
-    QUIZ_DATA.forEach((item) => {
-      const wrap = document.createElement('div');
-      wrap.className = 'space-y-2.5';
-      const title = document.createElement('p');
-      title.className = 'font-semibold text-sm text-stone-900';
-      title.textContent = item.q;
-      wrap.appendChild(title);
-
-      const optsDiv = document.createElement('div');
-      optsDiv.className = 'space-y-2';
-      const fb = document.createElement('p');
-      fb.className = 'hidden text-xs rounded-lg p-2.5 mt-2';
-
-      item.options.forEach((optText, oIdx) => {
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = 'w-full text-left px-4 py-2.5 rounded-xl border border-stone-200 text-xs sm:text-sm text-stone-700 hover:bg-nordic-50 hover:border-nordic-300 transition';
-        btn.textContent = optText;
-        btn.addEventListener('click', () => {
-          Array.from(optsDiv.children).forEach(b => {
-            b.classList.remove('border-emerald-500', 'bg-emerald-50', 'text-emerald-900', 'border-rose-400', 'bg-rose-50', 'text-rose-900', 'font-medium');
-            b.classList.add('hover:bg-nordic-50', 'hover:border-nordic-300', 'border-stone-200', 'text-stone-700');
-          });
-          btn.classList.remove('hover:bg-nordic-50', 'hover:border-nordic-300', 'border-stone-200', 'text-stone-700');
-          if (oIdx === item.correct) {
-            btn.classList.add('border-emerald-500', 'bg-emerald-50', 'text-emerald-900', 'font-medium');
-            fb.className = 'block text-xs rounded-lg p-2.5 mt-2 bg-emerald-50 text-emerald-900 border border-emerald-200';
-            fb.textContent = item.feedback;
-          } else {
-            btn.classList.add('border-rose-400', 'bg-rose-50', 'text-rose-900');
-            fb.className = 'block text-xs rounded-lg p-2.5 mt-2 bg-rose-50 text-rose-900 border border-rose-200';
-            fb.textContent = 'Ikke helt. Prøv et annet alternativ eller les avsnittet over på nytt.';
-          }
-        });
-        optsDiv.appendChild(btn);
-      });
-
-      wrap.appendChild(optsDiv);
-      wrap.appendChild(fb);
-      quizContainer.appendChild(wrap);
     });
 
     // Tooltip for ordliste-begreper

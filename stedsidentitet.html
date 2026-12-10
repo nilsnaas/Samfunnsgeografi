@@ -314,9 +314,14 @@
             <h2 class="font-serif text-3xl font-bold text-stone-900 mt-1">Test deg selv og arbeidsoppgaver</h2>
           </div>
 
-          <div class="bg-white border border-stone-200 rounded-2xl p-6 sm:p-8 shadow-xs space-y-6">
-            <h3 class="font-serif text-xl font-bold text-stone-900">Quiz: Stedsidentitet</h3>
-            <div id="quiz-container" class="space-y-6"></div>
+          <div class="no-print bg-white border border-stone-200 rounded-2xl p-6 flex flex-wrap items-center justify-between gap-4 shadow-xs">
+            <div class="space-y-1">
+              <h3 class="font-serif text-xl font-bold text-stone-900">Øv på begrepene (Flervalgsquiz &amp; Koble par)</h3>
+              <p class="text-xs sm:text-sm text-stone-600">Test forståelsen av alle de 22 fagbegrepene i kapittel 1.2 i den interaktive spillarenaen.</p>
+            </div>
+            <a href="begreper-stedsidentitet.html" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-nordic-700 hover:bg-nordic-800 text-xs sm:text-sm font-semibold text-white transition-colors shadow-xs">
+              Åpne begrepsspillet →
+            </a>
           </div>
 
           <div class="bg-nordic-50/70 border border-nordic-200 rounded-2xl p-6 sm:p-8 space-y-5">
@@ -362,6 +367,16 @@
             <span class="text-xs font-semibold uppercase tracking-wider text-nordic-700">Del 5 · Ordliste</span>
             <h2 class="font-serif text-3xl font-bold text-stone-900 mt-1">Viktige begreper</h2>
           </div>
+          <div class="no-print bg-nordic-50/80 border border-nordic-200 rounded-2xl p-5 flex flex-wrap items-center justify-between gap-4">
+            <div class="space-y-1">
+              <p class="text-xs font-bold uppercase tracking-wider text-nordic-800">Interaktiv begrepstrening</p>
+              <p class="font-serif text-lg font-bold text-stone-900">Øv på begrepene i kapittel 1.2</p>
+              <p class="text-xs sm:text-sm text-stone-600">Test deg selv med «Koble par (6 og 6)» eller «Flervalgsquiz» med valgfri retning og poengoversikt.</p>
+            </div>
+            <a href="begreper-stedsidentitet.html" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-nordic-700 hover:bg-nordic-800 text-xs sm:text-sm font-semibold text-white transition-colors shadow-xs">
+              Start begrepsspillet →
+            </a>
+          </div>
           <div id="glossary-grid" class="grid sm:grid-cols-2 gap-4"></div>
         </section>
 
@@ -406,7 +421,23 @@
       'place-images': { title: 'Stedsforestillinger (Place-images)', definition: 'Mentale bilder og stereotypier vi danner oss om steder gjennom medier, rykter og popkultur – ofte uten å ha vært der selv (Rob Shields).' },
       'place-branding': { title: 'Merkevarebygging (Place branding)', definition: 'Planlagte strategier for å styre hvordan omverdenen oppfatter et sted, for eksempel for å tiltrekke innbyggere, turister eller bedrifter.' },
       'innsider': { title: 'Innsider (Insider)', definition: 'En person som føler seg trygg, inkludert og hjemme i et steds normer og kultur (Edward Relph).' },
-      'utenforstaende': { title: 'Utenforstående (Outsider)', definition: 'En person som opplever fremmedgjøring og ekskludering fra et steds rådende normer og kultur (Edward Relph).' }
+      'utenforstaende': { title: 'Utenforstående (Outsider)', definition: 'En person som opplever fremmedgjøring og ekskludering fra et steds rådende normer og kultur (Edward Relph).' },
+      'identitet': { title: 'Identitet', definition: 'En persons eller et fellesskaps oppfatning av hvem man er – en kombinasjon av medfødte grupper og selvvalgte roller.' },
+      'livsfase': { title: 'Livsfase', definition: 'Stadiet i livet (ungdom, voksen, småbarnsforelder) som påvirker hva vi trenger og hvordan vi opplever hjemstedet vårt.' },
+      'stereotypi': { title: 'Stereotypi', definition: 'Forenklet og fastlåst forestilling om et sted eller en gruppe mennesker, ofte forsterket av medier og popkultur.' },
+      'rob-shields': { title: 'Rob Shields', definition: 'Sosiologen som utviklet begrepet «place-images» om de mentale bildene vi danner oss av steder uten nødvendigvis å ha vært der.' },
+      'gillian-rose': { title: 'Gillian Rose', definition: 'Geografen som beskrev tre forklaringsmodeller for stedsfølelse og tre former for identifikasjon med steder.' },
+      'edward-relph': { title: 'Edward Relph', definition: 'Geografen som skilte mellom «insiders» (innsidere) og «outsiders» (utenforstående) i opplevelsen av steder.' },
+      'maktstruktur': { title: 'Maktstruktur', definition: 'Formelle eller uskrevne maktforhold som avgjør hvem som bestemmer spillereglene i det offentlige rommet.' },
+      'offentlig-rom': { title: 'Offentlig rom', definition: 'Fellesområder som gater, torg og parker der ulike grupper møtes – og der det kan oppstå kamp om bruken.' },
+      'naturlig-stedsfolelse': { title: 'Stedsfølelse som noe naturlig', definition: 'Gillian Roses første modell: tilknytningen til bostedet forstått som et medfødt, eksistensielt behov for trygghet og forankring.' },
+      'kontrastidentitet': { title: 'Kontrast mot «de andre»', definition: 'Når vi skaper vår egen stedsfølelse ved å trekke sosiale og geografiske grenser mot andre grupper, for eksempel by mot bygd.' },
+      'identifikasjon-med': { title: 'Identifikasjon med et sted', definition: 'Når tilhørigheten til et sted er så sterk at stedets kultur og verdier blir en del av din egen selvforståelse.' },
+      'identifikasjon-mot': { title: 'Identifikasjon mot et sted', definition: 'Når man skaper sin identitet ved å ta aktiv avstand fra verdiene og livsstilen som dominerer på et sted.' },
+      'fremmedgjoring': { title: 'Fremmedgjøring (Ingen identifikasjon)', definition: 'Når et sted oppleves som irrelevant eller ekskluderende, slik at man føler seg som en fremmed på hjemstedet.' },
+      'sosial-ekskludering': { title: 'Sosial ekskludering', definition: 'Prosesser som stenger enkelte grupper ute fra fellesskapet, arenaer eller beslutninger på et sted.' },
+      'ranekultur': { title: 'Rånekultur', definition: 'Bilkultur som gir fellesskap og tilhørighet for innsidere i bl.a. Bø og på Notodden, men som kan oppleves som støy av utenforstående.' },
+      'rebranding': { title: 'Rebranding (Omforming)', definition: 'Bevisst arbeid for å snu et negativt eller utdatert bilde av et sted til en ny merkevare, som Klosterøya i Skien.' }
     };
     const gg = document.getElementById('glossary-grid');
     Object.values(GLOSSARY).forEach(item => {
@@ -427,29 +458,6 @@
     document.getElementById('tooltip-close').addEventListener('click', () => tooltip.classList.add('hidden-tooltip'));
     document.addEventListener('click', e => { if (!tooltip.contains(e.target) && !e.target.classList.contains('glossary-term')) tooltip.classList.add('hidden-tooltip'); });
 
-    const QUIZ = [
-      { q: '1. Hva betyr det at stedsidentiteten er «intersubjektiv»?', options: ['Den vedtas av kommunestyret hvert fjerde år', 'Den oppstår som en felles, delt oppfatning i en gruppe over tid', 'Den er helt lik for absolutt alle mennesker uansett alder'], correct: 1, feedback: 'Riktig! Stedsidentiteten forhandles og deles mellom mennesker i hverdagslivet.' },
-      { q: '2. Hvilken av Gillian Roses modeller forklarer konflikten om bruken av Storgata på Notodden?', options: ['Stedsfølelse som noe naturlig', 'Stedsfølelse som resultat av maktstrukturer', 'Stedsfølelse i kontrast til byen Oslo'], correct: 1, feedback: 'Riktig! Hvem som får bestemme spillereglene i det offentlige rommet handler om makt.' }
-    ];
-    const qc = document.getElementById('quiz-container');
-    QUIZ.forEach(item => {
-      const wrap = document.createElement('div'); wrap.className = 'border border-stone-200 rounded-xl p-4 space-y-3 bg-stone-50/70';
-      wrap.innerHTML = `<p class="font-semibold text-sm text-stone-900">${item.q}</p>`;
-      const opts = document.createElement('div'); opts.className = 'space-y-2';
-      const fb = document.createElement('p'); fb.className = 'text-xs hidden pt-1 font-medium';
-      item.options.forEach((opt, i) => {
-        const btn = document.createElement('button'); btn.type = 'button';
-        btn.className = 'w-full text-left px-3.5 py-2 rounded-lg border border-stone-200 bg-white hover:bg-nordic-50 text-xs sm:text-sm text-stone-800 transition-colors';
-        btn.textContent = opt;
-        btn.addEventListener('click', () => {
-          opts.querySelectorAll('button').forEach((b, bi) => { b.disabled = true; if (bi === item.correct) b.classList.add('border-emerald-500', 'bg-emerald-50/70', 'font-semibold'); else if (bi === i) b.classList.add('border-rose-400', 'bg-rose-50/70'); });
-          fb.textContent = i === item.correct ? item.feedback : 'Ikke helt – se det grønne alternativet over.';
-          fb.classList.remove('hidden'); fb.classList.add(i === item.correct ? 'text-emerald-700' : 'text-rose-700');
-        });
-        opts.appendChild(btn);
-      });
-      wrap.appendChild(opts); wrap.appendChild(fb); qc.appendChild(wrap);
-    });
 
     document.getElementById('mobile-nav-list').innerHTML = document.getElementById('desktop-nav-list').innerHTML;
     const md = document.getElementById('mobile-drawer');

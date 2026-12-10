@@ -303,9 +303,14 @@
             <h2 class="font-serif text-3xl font-bold text-stone-900 mt-1">Test deg selv og diskusjon</h2>
           </div>
 
-          <div class="bg-white border border-stone-200 rounded-2xl p-6 sm:p-8 shadow-xs space-y-6">
-            <h3 class="font-serif text-xl font-bold text-stone-900">Quiz: Fire steder i Norge</h3>
-            <div id="quiz-container" class="space-y-6"></div>
+          <div class="no-print bg-white border border-stone-200 rounded-2xl p-6 flex flex-wrap items-center justify-between gap-4 shadow-xs">
+            <div class="space-y-1">
+              <h3 class="font-serif text-xl font-bold text-stone-900">Øv på begrepene (Flervalgsquiz &amp; Koble par)</h3>
+              <p class="text-xs sm:text-sm text-stone-600">Test forståelsen av alle de 25 fagbegrepene i kapittel 1.3 i den interaktive spillarenaen.</p>
+            </div>
+            <a href="begreper-fire-steder.html" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-nordic-700 hover:bg-nordic-800 text-xs sm:text-sm font-semibold text-white transition-colors shadow-xs">
+              Åpne begrepsspillet →
+            </a>
           </div>
 
           <div class="bg-nordic-50/70 border border-nordic-200 rounded-2xl p-6 sm:p-8 space-y-3">
@@ -322,6 +327,16 @@
           <div class="border-l-4 border-nordic-600 pl-4">
             <span class="text-xs font-semibold uppercase tracking-wider text-nordic-700">Del 7 · Ordliste</span>
             <h2 class="font-serif text-3xl font-bold text-stone-900 mt-1">Viktige begreper</h2>
+          </div>
+          <div class="no-print bg-nordic-50/80 border border-nordic-200 rounded-2xl p-5 flex flex-wrap items-center justify-between gap-4">
+            <div class="space-y-1">
+              <p class="text-xs font-bold uppercase tracking-wider text-nordic-800">Interaktiv begrepstrening</p>
+              <p class="font-serif text-lg font-bold text-stone-900">Øv på begrepene i kapittel 1.3</p>
+              <p class="text-xs sm:text-sm text-stone-600">Test deg selv med «Koble par (6 og 6)» eller «Flervalgsquiz» med valgfri retning og poengoversikt.</p>
+            </div>
+            <a href="begreper-fire-steder.html" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-nordic-700 hover:bg-nordic-800 text-xs sm:text-sm font-semibold text-white transition-colors shadow-xs">
+              Start begrepsspillet →
+            </a>
           </div>
           <div id="glossary-grid" class="grid sm:grid-cols-2 gap-4"></div>
         </section>
@@ -365,7 +380,27 @@
       'drabantby': { title: 'Drabantby', definition: 'En planlagt boligbydel eller forstad utenfor bykjernen, ofte bygget i etterkrigstiden med blokker, grøntområder og eget lokalsenter.' },
       'stedsfolelse': { title: 'Stedsfølelse (Sense of Place)', definition: 'Den emosjonelle tilknytningen, tryggheten og tilhørigheten mennesker opplever til et sted.' },
       'relativt-rom': { title: 'Relativt rom', definition: 'Avstander målt i reisetid, kostnad og tilgjengelighet – som jernbanen fra Stabekk inn til Oslo.' },
-      'sosioekonomisk-status': { title: 'Sosioøkonomisk status', definition: 'En gruppes eller et områdes posisjon i samfunnet basert på inntekt, utdanning og yrke.' }
+      'sosioekonomisk-status': { title: 'Sosioøkonomisk status', definition: 'En gruppes eller et områdes posisjon i samfunnet basert på inntekt, utdanning og yrke.' },
+      'kystkultur': { title: 'Kystkultur', definition: 'Kultur og stedsidentitet knyttet til havn, skjærgård, sjøfart, fiske og maritim handel, slik som i Kragerø.' },
+      'trelasthandel': { title: 'Trelasthandel', definition: 'Historisk eksport av tømmer via vassdrag og havner som skapte velstand og trehusbebyggelse i kystbyer som Kragerø.' },
+      'sesongturisme': { title: 'Sesongturisme', definition: 'Turisme som topper seg i bestemte årstider, for eksempel sommerturismen i Kragerø, og skaper kontrast mot helårshverdagen.' },
+      'tettsted': { title: 'Tettsted', definition: 'Sammenhengende bebyggelse der folk bor tett, for eksempel selve Kragerø sentrum til forskjell fra hele kommunen.' },
+      'flerkulturelt-naermiljo': { title: 'Flerkulturelt nærmiljø', definition: 'Boligområde med innbyggere fra mange ulike land og kulturer, slik drabantbyen Gulset i Skien har utviklet seg.' },
+      'demografisk-endring': { title: 'Demografisk endring', definition: 'Endring i befolkningens sammensetning over tid, som aldersfordeling, innvandrerbakgrunn og husholdningstyper.' },
+      'arbeiderhistorie': { title: 'Arbeiderhistorie', definition: 'Lokal historie og identitet formet av industriarbeidsplasser og boligbygging for arbeidere, som Hydro og Union i Grenland.' },
+      'naermiljosenter': { title: 'Nærmiljøsenter', definition: 'Lokalt samlingspunkt og møtested i en bydel som styrker fellesskap og trivsel, som Gulset Nærmiljøsenter.' },
+      'forstad': { title: 'Forstad', definition: 'Boligområde i utkanten av en storby, ofte vokst fram langs jernbane eller hovedvei, som Stabekk i Bærum.' },
+      'pendlerforstad': { title: 'Pendlerforstad', definition: 'Forstad der en stor del av innbyggerne daglig reiser inn til en nærliggende storby for å jobbe eller studere.' },
+      'kulturell-kapital': { title: 'Kulturell kapital', definition: 'Kunnskap, utdanning, språk og smak som gir status og fordeler i samfunnet, ofte videreført i ressurssterke miljøer.' },
+      'ost-vest-skille': { title: 'Øst–vest-skille', definition: 'Historisk og sosialt skille mellom mer ressurssterke vestlige strøk og arbeiderpregede østlige bydeler i Oslo-området.' },
+      'villastrok': { title: 'Villastrøk', definition: 'Boligområde preget av større eneboliger og hager med høye boligpriser, som Stabekk i Bærum eller Frogner og Falkum i Skien.' },
+      'sapmi': { title: 'Sápmi', definition: 'Det tradisjonelle samiske bosettingsområdet på Nordkalotten, med Karasjok som et viktig politisk og kulturelt sentrum.' },
+      'samisk-selvstyre': { title: 'Samisk selvstyre', definition: 'Samisk politisk medbestemmelse og representasjon gjennom institusjoner som Sametinget i Karasjok (opprettet 1989).' },
+      'reindrift': { title: 'Reindrift', definition: 'Tradisjonell samisk næring og utmarksbruk som former både økonomi, landskap og stedsfølelse i Indre Finnmark.' },
+      'duodji': { title: 'Duodji', definition: 'Tradisjonelt samisk kunsthåndverk som uttrykker kultur, ferdigheter, tilhørighet og identitet.' },
+      'joik': { title: 'Joik', definition: 'Tradisjonell samisk vokal kunstform som brukes til å uttrykke tilknytning til personer, dyr og steder.' },
+      'distriktsidentitet': { title: 'Distriktsidentitet', definition: 'Sterk lokal og regional tilhørighet i rurale strøk knyttet til natur, folkekultur og språk, som i Karasjok og Vest-Telemark.' },
+      'komparativ-analyse': { title: 'Komparativ analyse', definition: 'Sammenligning av ulike steder (som Kragerø, Gulset, Stabekk og Karasjok) for å avdekke kontraster og geografiske mønstre.' }
     };
     const gg = document.getElementById('glossary-grid');
     Object.values(GLOSSARY).forEach(item => {
@@ -386,29 +421,6 @@
     document.getElementById('tooltip-close').addEventListener('click', () => tooltip.classList.add('hidden-tooltip'));
     document.addEventListener('click', e => { if (!tooltip.contains(e.target) && !e.target.classList.contains('glossary-term')) tooltip.classList.add('hidden-tooltip'); });
 
-    const QUIZ = [
-      { q: '1. Hvilken næring la historisk grunnlaget for den hvitmalte trehusbebyggelsen i Kragerø?', options: ['Oljeraffineri', 'Tømmereksport og seilskutefart', 'Jernbanedrift'], correct: 1, feedback: 'Riktig! Tømmereksport til bl.a. Nederland og Storbritannia skapte stor velstand i Kragerø.' },
-      { q: '2. Hvorfor ble drabantbyen Gulset i Skien bygget ut så raskt fra 1960-tallet?', options: ['For å huse industriarbeidere og familier knyttet til bl.a. Norsk Hydro og Union', 'Som ferieområde for turister fra Oslo', 'På grunn av gullfunn i Telemark'], correct: 0, feedback: 'Riktig! Industriekspansjonen i Grenland skapte stort behov for nye boligfelt på Gulset.' }
-    ];
-    const qc = document.getElementById('quiz-container');
-    QUIZ.forEach(item => {
-      const wrap = document.createElement('div'); wrap.className = 'border border-stone-200 rounded-xl p-4 space-y-3 bg-stone-50/70';
-      wrap.innerHTML = `<p class="font-semibold text-sm text-stone-900">${item.q}</p>`;
-      const opts = document.createElement('div'); opts.className = 'space-y-2';
-      const fb = document.createElement('p'); fb.className = 'text-xs hidden pt-1 font-medium';
-      item.options.forEach((opt, i) => {
-        const btn = document.createElement('button'); btn.type = 'button';
-        btn.className = 'w-full text-left px-3.5 py-2 rounded-lg border border-stone-200 bg-white hover:bg-nordic-50 text-xs sm:text-sm text-stone-800 transition-colors';
-        btn.textContent = opt;
-        btn.addEventListener('click', () => {
-          opts.querySelectorAll('button').forEach((b, bi) => { b.disabled = true; if (bi === item.correct) b.classList.add('border-emerald-500', 'bg-emerald-50/70', 'font-semibold'); else if (bi === i) b.classList.add('border-rose-400', 'bg-rose-50/70'); });
-          fb.textContent = i === item.correct ? item.feedback : 'Ikke helt – se det grønne alternativet over.';
-          fb.classList.remove('hidden'); fb.classList.add(i === item.correct ? 'text-emerald-700' : 'text-rose-700');
-        });
-        opts.appendChild(btn);
-      });
-      wrap.appendChild(opts); wrap.appendChild(fb); qc.appendChild(wrap);
-    });
 
     document.getElementById('mobile-nav-list').innerHTML = document.getElementById('desktop-nav-list').innerHTML;
     const md = document.getElementById('mobile-drawer');

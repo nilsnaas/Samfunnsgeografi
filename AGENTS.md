@@ -18,3 +18,5 @@ Dette bokprosjektet bruker et fast rammeverk basert på *Gemini 4 Agent Patterns
 - **Bilder & infografikker:** Bruk åpne lisenser (Wikimedia Commons / Public Domain) og `w-full h-auto` (eller `object-contain` for høydebilder) så motiver ikke beskjæres bort.
 - **Tema & design:** Alle nye bokser/farger må fungere i både lys og mørk modus (`html.dark-mode` i `nav.js`, `html.light-theme` i kunnskapstrærne).
 - **Navigasjon:** Oppdater alltid `nav.js` og `index.html` (og vurder `kunnskapstre-velstand.html`) når nye delkapitler legges til.
+- **Begreper & spill:** Hvert fagkapittel skal ha en fyldig ordliste (`GLOSSARY`, normalt 20–35 begreper) og én samlet lenke til sin interaktive spillside (`begreper-<kapittel>.html` med *Koble par 6×6* og *Flervalgsquiz 1–20* i `Plus Jakarta Sans` + `Inter`, lyst/mørkt tema, uten emojier). Fjern duplikat inline-quiz i kapittelet.
+- **Presentasjoner:** Lokale HTML-/PowerPoint-presentasjoner skal bruke moderne typografi (`Plus Jakarta Sans` + `Inter`), ha høy kontrast, unngå tomme flater og bruke bildeutsnitt som ikke beskjærer viktige motiver.

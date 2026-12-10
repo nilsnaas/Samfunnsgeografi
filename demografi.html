@@ -668,9 +668,14 @@
             </a>
           </div>
 
-          <div class="bg-white border border-stone-200 rounded-2xl p-6 sm:p-8 shadow-xs space-y-6">
-            <h3 class="font-serif text-xl font-bold text-stone-900">Kunnskapssjekk</h3>
-            <div id="quiz-container" class="space-y-5"></div>
+          <div class="no-print bg-white border border-stone-200 rounded-2xl p-6 flex flex-wrap items-center justify-between gap-4 shadow-xs">
+            <div class="space-y-1">
+              <h3 class="font-serif text-xl font-bold text-stone-900">Øv på begrepene (Flervalgsquiz &amp; Koble par)</h3>
+              <p class="text-xs sm:text-sm text-stone-600">Test forståelsen av alle de 26 fagbegrepene i kapittel 8.1 i den interaktive spillarenaen.</p>
+            </div>
+            <a href="begreper-demografi.html" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-nordic-700 hover:bg-nordic-800 text-xs sm:text-sm font-semibold text-white transition-colors shadow-xs">
+              Åpne begrepsspillet →
+            </a>
           </div>
 
           <div class="bg-white border border-stone-200 rounded-2xl p-6 sm:p-8 shadow-xs space-y-4">
@@ -704,6 +709,17 @@
               <li class="flex items-start gap-2.5"><span class="text-nordic-600 font-bold">✓</span><span><strong>Den demografiske overgangen:</strong> Dødsraten faller først (fase 2 → rask vekst), deretter faller fødselsraten når barn overlever og kvinner tar utdanning og jobb (fase 3–4), før eldrebølgen kan gi befolkningsnedgang (fase 5).</span></li>
               <li class="flex items-start gap-2.5"><span class="text-nordic-600 font-bold">✓</span><span><strong>Pyramider og forsørgerbyrde:</strong> Fase 2 har høy forsørgerbyrde av barn, fase 3–4 har mange i arbeidsfør alder, mens fase 5 sliter med eldrebølge og krympende arbeidsstyrke.</span></li>
             </ul>
+          </div>
+
+          <div class="no-print bg-nordic-50/80 border border-nordic-200 rounded-2xl p-5 flex flex-wrap items-center justify-between gap-4">
+            <div class="space-y-1">
+              <p class="text-xs font-bold uppercase tracking-wider text-nordic-800">Interaktiv begrepstrening</p>
+              <p class="font-serif text-lg font-bold text-stone-900">Øv på begrepene i kapittel 8.1</p>
+              <p class="text-xs sm:text-sm text-stone-600">Test deg selv med «Koble par (6 og 6)» eller «Flervalgsquiz» med valgfri retning og poengoversikt.</p>
+            </div>
+            <a href="begreper-demografi.html" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-nordic-700 hover:bg-nordic-800 text-xs sm:text-sm font-semibold text-white transition-colors shadow-xs">
+              Start begrepsspillet →
+            </a>
           </div>
 
           <div>
@@ -788,7 +804,14 @@
       'mul-land': { title: 'MUL-land', definition: 'De minst utviklede landene i verden (FN-kategori preget av lav inntekt, svak infrastruktur og høy sårbarhet; mange befinner seg i fase 2).' },
       'eldrebolge': { title: 'Eldrebølge', definition: 'At andelen av befolkningen over pensjonsalder øker kraftig sammenlignet med andelen i arbeidsfør alder.' },
       'befolkningspyramide': { title: 'Befolkningspyramide', definition: 'Diagram som viser hvor stor andel av befolkningen som er kvinner og menn i ulike aldersgrupper.' },
-      'forsorgerbyrde': { title: 'Forsørgerbyrde', definition: 'Forholdet mellom hvor mange som ikke er i arbeidsfør alder (barn og pensjonister) og hvor mange som er i arbeidsfør alder og skal forsørge dem.' }
+      'forsorgerbyrde': { title: 'Forsørgerbyrde', definition: 'Forholdet mellom hvor mange som ikke er i arbeidsfør alder (barn og pensjonister) og hvor mange som er i arbeidsfør alder og skal forsørge dem.' },
+      'befolkningsvekst': { title: 'Befolkningsvekst', definition: 'Den samlede endringen i folketallet i et område over tid, beregnet som naturlig tilvekst (fødte minus døde) pluss nettomigrasjon.' },
+      'spedbarnsdodelighet': { title: 'Spedbarnsdødelighet', definition: 'Antall barn per 1000 levendefødte som dør før de fyller ett år. Fallende spedbarnsdødelighet gjør at foreldre etter hvert får færre barn.' },
+      'malthus-befolkningsteori': { title: 'Malthus’ befolkningsteori', definition: 'Thomas Malthus’ teori (1798) om at befolkningen vokser eksponentielt mens matproduksjonen vokser lineært, noe han mente ville føre til sultkatastrofer.' },
+      'alderssammensetning': { title: 'Alderssammensetning', definition: 'Hvordan befolkningen fordeler seg på ulike aldersgrupper (barn, yrkesaktive og eldre), noe som blant annet forklarer hvorfor Japan har høyere dødsrate enn DR Kongo.' },
+      'reproduksjonsniva': { title: 'Reproduksjonsnivå', definition: 'Fruktbarhetsnivået som trengs for å holde folketallet stabilt på sikt uten innvandring – omtrent 2,1 barn per kvinne i land med lav dødelighet.' },
+      'fodselsunderskudd': { title: 'Fødselsunderskudd', definition: 'Når det dør flere enn det blir født i et område i løpet av et år, slik man blant annet ser i Telemark og i fase 5.' },
+      'nettoinnvandring': { title: 'Nettoinnvandring', definition: 'Overskudd av innflytting/innvandring minus utflytting/utvandring i et område. Forklarer hvorfor befolkningen i Norge og Telemark fortsatt vokser.' }
     };
     const gg = document.getElementById('glossary-grid');
     Object.values(GLOSSARY).forEach(item => {
@@ -808,78 +831,6 @@
     document.querySelectorAll('.glossary-term').forEach(b => b.addEventListener('click', e => { e.stopPropagation(); showTooltip(b); }));
     document.getElementById('tooltip-close').addEventListener('click', () => tooltip.classList.add('hidden-tooltip'));
     document.addEventListener('click', e => { if (!tooltip.contains(e.target) && !e.target.classList.contains('glossary-term')) tooltip.classList.add('hidden-tooltip'); });
-
-    const QUIZ = [
-      {
-        q: '1. Hvorfor bruker demografer fødselsrate og dødsrate (promille) i stedet for bare absolutte tall?',
-        options: [
-          'Fordi promille alltid er et høyere tall enn prosent',
-          'For å kunne sammenligne veksttempoet mellom land med helt ulikt folketall (f.eks. India og Somalia)',
-          'Fordi absolutte tall ikke tar hensyn til dødsfall'
-        ],
-        correct: 1,
-        feedback: 'Riktig! India har flere millioner flere fødsler enn Somalia i absolutte tall, men Somalia har langt høyere fødselsrate (42–44 ‰ mot ~16 ‰) og vokser derfor mye raskere.'
-      },
-      {
-        q: '2. Hvorfor er dødsraten høyere i Japan enn i DR Kongo, selv om japanerne lever over 20 år lenger?',
-        options: [
-          'Fordi Japan har dårligere helsevesen enn DR Kongo',
-          'Fordi hele 30 % av Japans befolkning er over 65 år, mot bare 3 % i DR Kongo',
-          'Fordi Japan har høyere spedbarnsdødelighet'
-        ],
-        correct: 1,
-        feedback: 'Riktig! Alderssammensetningen avgjør dødsraten – i en svært gammel befolkning dør en større andel hvert år selv om levealderen er høy.'
-      },
-      {
-        q: '3. Hva kjennetegner fase 2 i den demografiske overgangsmodellen?',
-        options: [
-          'Både fødselsrate og dødsrate er lav, og folketallet krymper',
-          'Dødsraten faller raskt takket være helse og nødhjelp, mens fødselsraten fortsatt er høy – som gir kraftig befolkningsvekst',
-          'Fødselsraten faller før dødsraten'
-        ],
-        correct: 1,
-        feedback: 'Riktig! Gapet mellom fallende dødsrate og fortsatt høy fødselsrate skaper høy naturlig tilvekst i fase 2.'
-      },
-      {
-        q: '4. Hva er det mest effektive tiltaket for å få fødselsraten ned fra fase 2 til fase 3?',
-        options: [
-          'Å redusere barnedødeligheten gjennom fred, rent vann, vaksiner og fødeklinikker – pluss utdanning for jenter',
-          'Å avvikle all nødhjelp og fattigdomsbekjempelse, slik Malthus foreslo',
-          'Å forby flytting fra landsbygda til byene'
-        ],
-        correct: 0,
-        feedback: 'Riktig! Når foreldre opplever at barna overlever, og kvinner får utdanning og egne inntekter, synker fruktbarhetstallet kraftig.'
-      },
-      {
-        q: '5. Hva har høy forsørgerbyrde i fase 2 og fase 5 til felles?',
-        options: [
-          'I begge fasene er flertallet av befolkningen i alderen 25–60 år',
-          'I begge fasene må en relativt mindre andel yrkesaktive forsørge en stor andel som ikke jobber (henholdsvis mange barn i fase 2 og mange eldre i fase 5)',
-          'Begge fasene har negativ naturlig tilvekst'
-        ],
-        correct: 1,
-        feedback: 'Riktig! Mens fase 3 og 4 gir lav forsørgerbyrde, gir både fase 2 (mange barn) og fase 5 (mange pensjonister) økonomisk press på de yrkesaktive.'
-      }
-    ];
-    const qc = document.getElementById('quiz-container');
-    QUIZ.forEach(item => {
-      const wrap = document.createElement('div'); wrap.className = 'border border-stone-200 rounded-xl p-4 space-y-3 bg-stone-50/70';
-      wrap.innerHTML = `<p class="font-semibold text-sm text-stone-900">${item.q}</p>`;
-      const opts = document.createElement('div'); opts.className = 'space-y-2';
-      const fb = document.createElement('p'); fb.className = 'text-xs hidden pt-1 font-medium';
-      item.options.forEach((opt, i) => {
-        const btn = document.createElement('button'); btn.type = 'button';
-        btn.className = 'w-full text-left px-3.5 py-2 rounded-lg border border-stone-200 bg-white hover:bg-nordic-50 text-xs sm:text-sm text-stone-800 transition-colors';
-        btn.textContent = opt;
-        btn.addEventListener('click', () => {
-          opts.querySelectorAll('button').forEach((b, bi) => { b.disabled = true; if (bi === item.correct) b.classList.add('border-emerald-500', 'bg-emerald-50/70', 'font-semibold'); else if (bi === i) b.classList.add('border-rose-400', 'bg-rose-50/70'); });
-          fb.textContent = i === item.correct ? item.feedback : 'Ikke helt – se det grønne alternativet over.';
-          fb.classList.remove('hidden'); fb.classList.add(i === item.correct ? 'text-emerald-700' : 'text-rose-700');
-        });
-        opts.appendChild(btn);
-      });
-      wrap.appendChild(opts); wrap.appendChild(fb); qc.appendChild(wrap);
-    });
 
     document.getElementById('mobile-nav-list').innerHTML = document.getElementById('desktop-nav-list').innerHTML;
     const md = document.getElementById('mobile-drawer');

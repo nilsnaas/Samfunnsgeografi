@@ -478,9 +478,14 @@
             <h2 class="font-serif text-3xl font-bold text-stone-900 mt-1">Test deg selv og diskusjon</h2>
           </div>
 
-          <div class="bg-white border border-stone-200 rounded-2xl p-6 sm:p-8 shadow-xs space-y-6">
-            <h3 class="font-serif text-xl font-bold text-stone-900">Quiz: Bosettingsmønstre, segregering og planlegging</h3>
-            <div id="quiz-container" class="space-y-6"></div>
+          <div class="no-print bg-white border border-stone-200 rounded-2xl p-6 flex flex-wrap items-center justify-between gap-4 shadow-xs">
+            <div class="space-y-1">
+              <h3 class="font-serif text-xl font-bold text-stone-900">Øv på begrepene (Flervalgsquiz &amp; Koble par)</h3>
+              <p class="text-xs sm:text-sm text-stone-600">Test forståelsen av alle de 26 fagbegrepene i kapittel 2.2 i den interaktive spillarenaen.</p>
+            </div>
+            <a href="begreper-bosettingsmonstre.html" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-nordic-700 hover:bg-nordic-800 text-xs sm:text-sm font-semibold text-white transition-colors shadow-xs">
+              Åpne begrepsspillet →
+            </a>
           </div>
 
           <div class="bg-nordic-50/70 border border-nordic-200 rounded-2xl p-6 sm:p-8 space-y-3">
@@ -513,6 +518,16 @@
 
           <div>
             <h3 class="font-serif text-2xl font-bold text-stone-900 mb-4">Viktige begreper (Ordliste)</h3>
+            <div class="no-print bg-nordic-50/80 border border-nordic-200 rounded-2xl p-5 mb-5 flex flex-wrap items-center justify-between gap-4">
+              <div class="space-y-1">
+                <p class="text-xs font-bold uppercase tracking-wider text-nordic-800">Interaktiv begrepstrening</p>
+                <p class="font-serif text-lg font-bold text-stone-900">Øv på begrepene i kapittel 2.2</p>
+                <p class="text-xs sm:text-sm text-stone-600">Test deg selv med «Koble par (6 og 6)» eller «Flervalgsquiz» med valgfri retning og poengoversikt.</p>
+              </div>
+              <a href="begreper-bosettingsmonstre.html" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-nordic-700 hover:bg-nordic-800 text-xs sm:text-sm font-semibold text-white transition-colors shadow-xs">
+                Start begrepsspillet →
+              </a>
+            </div>
             <div id="glossary-grid" class="grid sm:grid-cols-2 gap-4"></div>
           </div>
         </section>
@@ -574,7 +589,13 @@
       'samfunnsplanlegging': { title: 'Samfunnsplanlegging', definition: 'Offentlig styring av arealbruk, infrastruktur og samfunnsutvikling etter plan- og bygningsloven (2008), i samarbeid med private og sivilsamfunn.' },
       'interessekonflikt': { title: 'Interessekonflikt', definition: 'Uenighet mellom ulike aktører (utbyggere, kommuner, naboer, miljøvernere) om hvordan et areal eller en ressurs skal brukes.' },
       'patriotkapital': { title: 'Patriotkapital', definition: 'Lokal kapital fra investorer som tar risiko i sentrums- og stedsutvikling av lojalitet og engasjement for hjemstedet.' },
-      'gratispassasjer': { title: 'Gratispassasjer-problemet', definition: 'At aktører nyter godt av felles investeringer (f.eks. et penere bysentrum) uten selv å bidra til spleiselaget.' }
+      'gratispassasjer': { title: 'Gratispassasjer-problemet', definition: 'At aktører nyter godt av felles investeringer (f.eks. et penere bysentrum) uten selv å bidra til spleiselaget.' },
+      'desentralisert-konsentrert': { title: 'Desentralisert konsentrert', definition: 'Betegnelse på Norges bosettingsmønster: befolkningen bor konsentrert i tettsteder, men uvanlig mange bor fortsatt i små og mellomstore byer og bygder.' },
+      'fodselsunderskudd': { title: 'Fødselsunderskudd', definition: 'At det dør flere mennesker enn det fødes i en kommune, ofte fordi unge voksne har flyttet ut til byene.' },
+      'frivillig-ufrivillig-segregering': { title: 'Frivillig og ufrivillig segregering', definition: 'Skillet mellom å velge å bo nær familie eller likesinnede, og å bli presset inn i bestemte nabolag av høye boligpriser eller diskriminering.' },
+      'rent-gap': { title: 'Rent gap', definition: 'Et lønnsomt gap mellom dagens lave verdi på nedslitte bygårder og fremtidig verdi etter oppussing, som driver investordrevet gentrifisering.' },
+      'vedvarende-lavinntekt': { title: 'Vedvarende lavinntekt (EU60)', definition: 'Statistisk mål på husholdninger som over en treårsperiode har inntekt under 60 % av medianinntekten (98 700 barn i Norge i 2022–2024).' },
+      'differensiert-arbeidsgiveravgift': { title: 'Differensiert arbeidsgiveravgift', definition: 'Distriktspolitisk virkemiddel der bedrifter i distriktene betaler lavere skatt på arbeid for å stimulere til arbeidsplasser.' }
     };
     const gg = document.getElementById('glossary-grid');
     Object.values(GLOSSARY).forEach(item => {
@@ -595,63 +616,6 @@
     document.getElementById('tooltip-close').addEventListener('click', () => tooltip.classList.add('hidden-tooltip'));
     document.addEventListener('click', e => { if (!tooltip.contains(e.target) && !e.target.classList.contains('glossary-term')) tooltip.classList.add('hidden-tooltip'); });
 
-    const QUIZ = [
-      {
-        q: '1. Hvor stor andel av Norges befolkning bodde i tettsteder per 1. januar 2026 (SSB)?',
-        options: ['64,5 %', '83,45 %', '94,2 %'],
-        correct: 1,
-        feedback: 'Riktig! Per 1. januar 2026 bodde 83,45 % av Norges befolkning (4 696 257 personer) i tettsteder.'
-      },
-      {
-        q: '2. Hva viser NOU 2020:16 om boligsegregering i Norge sammenlignet med Sverige og Danmark?',
-        options: [
-          'Norge har lavere D-indeks (42,9) enn Danmark (47,5) og Sverige (48,9), og ingen norske områder oppfyller danske «getto»-kriterier',
-          'Norge har høyere D-indeks enn både Sverige og Danmark',
-          'Segregering finnes bare i Oslo, ikke i andre norske byer'
-        ],
-        correct: 0,
-        feedback: 'Riktig! NOU 2020:16 viser at Norge har noe lavere segregering enn nabolandene, men fant likevel levekårsutfordringer i 88 analyseområder i 11 kommuner.'
-      },
-      {
-        q: '3. Hva kjennetegner gentrifisering?',
-        options: [
-          'At alle nybygg i sentrum gjøres om til kommunale utleieboliger',
-          'At eldre, rimelige bydeler oppgraderes og blir dyrere, slik at mer ressurssterke grupper flytter inn mens lavinntektsgrupper kan presses ut',
-          'At folk flytter fra byene tilbake til spredtbygde strøk for å drive jordbruk'
-        ],
-        correct: 1,
-        feedback: 'Riktig! Grünerløkka og Tøyen i Oslo er klassiske norske eksempler på gentrifisering.'
-      },
-      {
-        q: '4. Hva menes med «patriotkapital» i norsk sentrumsutvikling?',
-        options: [
-          'Statlige overføringer til forsvarsanlegg i distriktene',
-          'Lokal kapital fra investorer som bidrar i sentrumsutvikling av engasjement og lojalitet til hjembyen',
-          'Bøter som gis til butikker som flytter ut av bysentrum'
-        ],
-        correct: 1,
-        feedback: 'Riktig! I flere norske kommuner (som Skien og Drammen) har lokale eiere og investorer stilt med patriotkapital i spleiselag med kommunen.'
-      }
-    ];
-    const qc = document.getElementById('quiz-container');
-    QUIZ.forEach(item => {
-      const wrap = document.createElement('div'); wrap.className = 'border border-stone-200 rounded-xl p-4 space-y-3 bg-stone-50/70';
-      wrap.innerHTML = `<p class="font-semibold text-sm text-stone-900">${item.q}</p>`;
-      const opts = document.createElement('div'); opts.className = 'space-y-2';
-      const fb = document.createElement('p'); fb.className = 'text-xs hidden pt-1 font-medium';
-      item.options.forEach((opt, i) => {
-        const btn = document.createElement('button'); btn.type = 'button';
-        btn.className = 'w-full text-left px-3.5 py-2 rounded-lg border border-stone-200 bg-white hover:bg-nordic-50 text-xs sm:text-sm text-stone-800 transition-colors';
-        btn.textContent = opt;
-        btn.addEventListener('click', () => {
-          opts.querySelectorAll('button').forEach((b, bi) => { b.disabled = true; if (bi === item.correct) b.classList.add('border-emerald-500', 'bg-emerald-50/70', 'font-semibold'); else if (bi === i) b.classList.add('border-rose-400', 'bg-rose-50/70'); });
-          fb.textContent = i === item.correct ? item.feedback : 'Ikke helt – se det grønne alternativet over.';
-          fb.classList.remove('hidden'); fb.classList.add(i === item.correct ? 'text-emerald-700' : 'text-rose-700');
-        });
-        opts.appendChild(btn);
-      });
-      wrap.appendChild(opts); wrap.appendChild(fb); qc.appendChild(wrap);
-    });
 
     document.getElementById('mobile-nav-list').innerHTML = document.getElementById('desktop-nav-list').innerHTML;
     const md = document.getElementById('mobile-drawer');

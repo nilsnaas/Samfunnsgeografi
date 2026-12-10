@@ -488,9 +488,14 @@
             <h2 class="font-serif text-3xl font-bold text-stone-900 mt-1">Test deg selv og diskusjon</h2>
           </div>
 
-          <div class="bg-white border border-stone-200 rounded-2xl p-6 sm:p-8 shadow-xs space-y-6">
-            <h3 class="font-serif text-xl font-bold text-stone-900">Quiz: Byer og urbanisering</h3>
-            <div id="quiz-container" class="space-y-6"></div>
+          <div class="no-print bg-white border border-stone-200 rounded-2xl p-6 flex flex-wrap items-center justify-between gap-4 shadow-xs">
+            <div class="space-y-1">
+              <h3 class="font-serif text-xl font-bold text-stone-900">Øv på begrepene (Flervalgsquiz &amp; Koble par)</h3>
+              <p class="text-xs sm:text-sm text-stone-600">Test forståelsen av alle de 27 fagbegrepene i kapittel 2.1 i den interaktive spillarenaen.</p>
+            </div>
+            <a href="begreper-byer.html" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-nordic-700 hover:bg-nordic-800 text-xs sm:text-sm font-semibold text-white transition-colors shadow-xs">
+              Åpne begrepsspillet →
+            </a>
           </div>
 
           <div class="bg-nordic-50/70 border border-nordic-200 rounded-2xl p-6 sm:p-8 space-y-3">
@@ -523,6 +528,16 @@
 
           <div>
             <h3 class="font-serif text-2xl font-bold text-stone-900 mb-4">Viktige begreper (Ordliste)</h3>
+            <div class="no-print bg-nordic-50/80 border border-nordic-200 rounded-2xl p-5 mb-5 flex flex-wrap items-center justify-between gap-4">
+              <div class="space-y-1">
+                <p class="text-xs font-bold uppercase tracking-wider text-nordic-800">Interaktiv begrepstrening</p>
+                <p class="font-serif text-lg font-bold text-stone-900">Øv på begrepene i kapittel 2.1</p>
+                <p class="text-xs sm:text-sm text-stone-600">Test deg selv med «Koble par (6 og 6)» eller «Flervalgsquiz» med valgfri retning og poengoversikt.</p>
+              </div>
+              <a href="begreper-byer.html" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-nordic-700 hover:bg-nordic-800 text-xs sm:text-sm font-semibold text-white transition-colors shadow-xs">
+                Start begrepsspillet →
+              </a>
+            </div>
             <div id="glossary-grid" class="grid sm:grid-cols-2 gap-4"></div>
           </div>
         </section>
@@ -577,7 +592,19 @@
       'forstad': { title: 'Forstad', definition: 'Mindre tettsted eller boligområde i utkanten av en storby/metropol med stor grad av pendling inn til sentrum.' },
       'megaby': { title: 'Megaby', definition: 'En metropol eller flerkjerneby med over 10 millioner innbyggere.' },
       'gigaby': { title: 'Gigaby / Megaregion', definition: 'Enorme sammenhengende bykorridorer på 40–80+ millioner innbyggere der flere storbyer og megabyer vokser sammen (som Perleelvas delta og Guineabukta).' },
-      'gis': { title: 'GIS (Geografiske informasjonssystemer)', definition: 'Digitale kartverktøy som kombinerer satellittdata og ulike temalag (befolkning, infrastruktur, topografi) for planlegging.' }
+      'gis': { title: 'GIS (Geografiske informasjonssystemer)', definition: 'Digitale kartverktøy som kombinerer satellittdata og ulike temalag (befolkning, infrastruktur, topografi) for planlegging.' },
+      'industrialisering': { title: 'Industrialisering', definition: 'Overgangen fra håndarbeid til maskinproduksjon, som har vært hoveddrivkraften bak urbaniseringen de siste 200 årene.' },
+      'stedshierarki': { title: 'Stedshierarki', definition: 'Rangordningen av små tettsteder, mindre byer og storbyer ut fra hvor mange og hvor spesialiserte funksjoner de tilbyr.' },
+      'sekskantmodell': { title: 'Sekskantmodell (Heksagoner)', definition: 'Christallers geometriske modell der sekskantede omland dekker hele kartet uten tomrom eller overlapp mellom byene.' },
+      'degurba': { title: 'DEGURBA-metoden', definition: 'FN og Verdensbankens felles klassifisering som skiller mellom småbyer (5 000–50 000 innb., ≥300/km²) og storbyer (>50 000 innb., ≥1 500/km²).' },
+      'spredtbygde-strok': { title: 'Spredtbygde strøk', definition: 'SSBs betegnelse på områder utenfor tettsteder, der ca. 16,38 % av Norges befolkning bor per 2026.' },
+      'funksjonelt-tettsted': { title: 'Teoretisk vs. funksjonelt tettsted', definition: 'Forskjellen mellom SSBs strenge 50-metersgrense på papiret og hvordan et byområde faktisk fungerer gjennom pendling (som Tromsø/Tromsdalen).' },
+      'hukou-systemet': { title: 'Hukou-systemet', definition: 'Kinas husholdningsregistrering («den usynlige muren») som knytter skole og helse til fødestedet, og gir rurale migrantarbeidere færre rettigheter i byene.' },
+      'uformell-sektor': { title: 'Uformell sektor', definition: 'Arbeid og bosetting uten kontrakter, skatt, offentlig planverk eller sikkerhetsnett – utgjør ca. 70 % i mange vestafrikanske byer.' },
+      'gated-communities': { title: 'Gated communities', definition: 'Inngjerdede og bevoktede boligområder for velstående innbyggere, ofte rett ved siden av uformelle slumområder som Makoko i Lagos.' },
+      'planstyrt-byvekst': { title: 'Planstyrt vs. organisk byvekst', definition: 'Kontrasten mellom Kinas modell (infrastruktur bygges før folk flytter) og Vest-Afrikas modell (folk flytter før infrastrukturen finnes).' },
+      'fjernmaling': { title: 'Fjernmåling', definition: 'Innhenting av data om jordoverflaten fra satellitter eller fly, brukt sammen med GIS for sanntids byplanlegging.' },
+      'sosial-kontroll': { title: 'Sosial kontroll', definition: 'Normer og uformell overvåking i lokalsamfunnet – ofte sterkere i småbyer enn i mer anonyme storbyer.' }
     };
     const gg = document.getElementById('glossary-grid');
     Object.values(GLOSSARY).forEach(item => {
@@ -598,30 +625,6 @@
     document.getElementById('tooltip-close').addEventListener('click', () => tooltip.classList.add('hidden-tooltip'));
     document.addEventListener('click', e => { if (!tooltip.contains(e.target) && !e.target.classList.contains('glossary-term')) tooltip.classList.add('hidden-tooltip'); });
 
-    const QUIZ = [
-      { q: '1. Hvor mange innbyggere kreves minst for at SSB skal definere en hussamling som et tettsted?', options: ['50 personer', '200 personer', '5 000 personer'], correct: 1, feedback: 'Riktig! SSB definerer tettsted som minst 200 bosatte med normalt maks 50 meter mellom husene.' },
-      { q: '2. Hvilket av disse norske byområdene er en flerkjerneby (konurbasjon)?', options: ['Porsgrunn–Skien', 'Oslo (som metropol)', 'Tromsø'], correct: 0, feedback: 'Riktig! Porsgrunn–Skien, Stavanger–Sandnes og Fredrikstad–Sarpsborg er norske flerkjernebyer.' },
-      { q: '3. Hva kjennetegner den kinesiske urbaniseringen sammenlignet med Vest-Afrika?', options: ['Infrastruktur bygges før folket flytter, men Hukou-systemet begrenser migranters rettigheter', 'Befolkningen flytter alltid før det finnes veier eller strøm', 'Det finnes ingen megabyer i Kina'], correct: 0, feedback: 'Riktig! Kina har planstyrt infrastrukturvekst kombinert med Hukou-registrering.' }
-    ];
-    const qc = document.getElementById('quiz-container');
-    QUIZ.forEach(item => {
-      const wrap = document.createElement('div'); wrap.className = 'border border-stone-200 rounded-xl p-4 space-y-3 bg-stone-50/70';
-      wrap.innerHTML = `<p class="font-semibold text-sm text-stone-900">${item.q}</p>`;
-      const opts = document.createElement('div'); opts.className = 'space-y-2';
-      const fb = document.createElement('p'); fb.className = 'text-xs hidden pt-1 font-medium';
-      item.options.forEach((opt, i) => {
-        const btn = document.createElement('button'); btn.type = 'button';
-        btn.className = 'w-full text-left px-3.5 py-2 rounded-lg border border-stone-200 bg-white hover:bg-nordic-50 text-xs sm:text-sm text-stone-800 transition-colors';
-        btn.textContent = opt;
-        btn.addEventListener('click', () => {
-          opts.querySelectorAll('button').forEach((b, bi) => { b.disabled = true; if (bi === item.correct) b.classList.add('border-emerald-500', 'bg-emerald-50/70', 'font-semibold'); else if (bi === i) b.classList.add('border-rose-400', 'bg-rose-50/70'); });
-          fb.textContent = i === item.correct ? item.feedback : 'Ikke helt – se det grønne alternativet over.';
-          fb.classList.remove('hidden'); fb.classList.add(i === item.correct ? 'text-emerald-700' : 'text-rose-700');
-        });
-        opts.appendChild(btn);
-      });
-      wrap.appendChild(opts); wrap.appendChild(fb); qc.appendChild(wrap);
-    });
 
     document.getElementById('mobile-nav-list').innerHTML = document.getElementById('desktop-nav-list').innerHTML;
     const md = document.getElementById('mobile-drawer');

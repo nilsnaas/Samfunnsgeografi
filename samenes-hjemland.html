@@ -778,16 +778,14 @@
             <h2 class="font-serif text-3xl font-bold text-stone-900 mt-1">Test deg selv &amp; diskuter</h2>
           </div>
 
-          <div class="bg-white border border-stone-200 rounded-2xl p-6 sm:p-8 shadow-xs space-y-6">
-            <div class="flex items-center justify-between border-b border-stone-200 pb-4">
-              <div>
-                <h3 class="font-serif text-xl font-bold text-stone-900">Kontrollspørsmål</h3>
-                <p class="text-xs text-stone-500 mt-0.5">Velg riktig svar på oppgavene under.</p>
-              </div>
-              <span id="quiz-score" class="text-xs font-semibold bg-nordic-50 text-nordic-800 px-3 py-1 rounded-full">0 / 4 riktig</span>
+          <div class="no-print bg-white border border-stone-200 rounded-2xl p-6 flex flex-wrap items-center justify-between gap-4 shadow-xs">
+            <div class="space-y-1">
+              <h3 class="font-serif text-xl font-bold text-stone-900">Øv på begrepene (Flervalgsquiz &amp; Koble par)</h3>
+              <p class="text-xs sm:text-sm text-stone-600">Test forståelsen av alle de 24 fagbegrepene i kapittel 4 i den interaktive spillarenaen.</p>
             </div>
-
-            <div id="quiz-container" class="space-y-6"></div>
+            <a href="begreper-samenes-hjemland.html" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-nordic-700 hover:bg-nordic-800 text-xs sm:text-sm font-semibold text-white transition-colors shadow-xs">
+              Åpne begrepsspillet →
+            </a>
           </div>
 
           <div class="bg-amber-50/60 border border-amber-200/80 rounded-2xl p-6 sm:p-8 space-y-3">
@@ -816,6 +814,17 @@
               <li class="flex items-start gap-2.5"><span class="text-nordic-600 font-bold">✓</span><span><strong>Alta-aksjonen</strong> førte til økt oppmerksomhet om samiske rettigheter, opprettelsen av <strong>Sametinget</strong> (1989), <strong>ratifikasjon</strong> av ILO-konvensjon 169 (1990) og <strong>Finnmarksloven</strong> (2005).</span></li>
               <li class="flex items-start gap-2.5"><span class="text-nordic-600 font-bold">✓</span><span>Vindkraftutbygging på Fosen, rovdyrforvaltning og truet laksefiske i Tanaelva viser at konflikter om natur og ressurser fortsatt er høyaktuelle.</span></li>
             </ul>
+          </div>
+
+          <div class="no-print bg-nordic-50/80 border border-nordic-200 rounded-2xl p-5 flex flex-wrap items-center justify-between gap-4">
+            <div class="space-y-1">
+              <p class="text-xs font-bold uppercase tracking-wider text-nordic-800">Interaktiv begrepstrening</p>
+              <p class="font-serif text-lg font-bold text-stone-900">Øv på begrepene i kapittel 4</p>
+              <p class="text-xs sm:text-sm text-stone-600">Test deg selv med «Koble par (6 og 6)» eller «Flervalgsquiz» med valgfri retning og poengoversikt.</p>
+            </div>
+            <a href="begreper-samenes-hjemland.html" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-nordic-700 hover:bg-nordic-800 text-xs sm:text-sm font-semibold text-white transition-colors shadow-xs">
+              Start begrepsspillet →
+            </a>
           </div>
 
           <div>
@@ -923,6 +932,62 @@
       'konsesjon': {
         title: 'Konsesjon',
         definition: 'Offentlig tillatelse fra myndighetene til å utnytte naturressurser eller bygge og drive bestemte anlegg, for eksempel vannkraft- eller vindkraftverk.'
+      },
+      'reindrift': {
+        title: 'Reindrift',
+        definition: 'Tradisjonell samisk næring og kulturbærer basert på flytting av reinflokker mellom sesongbeiter (vår-, sommer-, høst- og vinterbeite).'
+      },
+      'siida': {
+        title: 'Siida / Sijte',
+        definition: 'Tradisjonell samisk arbeids- og boenhet i reindriften der flere familier eller reineiere samarbeider om drift og beiteområder.'
+      },
+      'sjoesamer': {
+        title: 'Sjøsamer',
+        definition: 'Samer bosatt langs kysten og fjordene i Nord-Norge, tradisjonelt med kombinasjonsnæringer som fiske, småbruk og utmarksbruk.'
+      },
+      'nordsamisk': {
+        title: 'Nordsamisk',
+        definition: 'Det største av de samiske språkene i Norge (snakkes av flertallet av samisktalende, særlig i Finnmark og Troms).'
+      },
+      'lulesamisk': {
+        title: 'Lulesamisk',
+        definition: 'Samisk språk som tradisjonelt snakkes i deler av Nordland (særlig Tysfjord/Hamarøy) og på svensk side.'
+      },
+      'sorsamisk': {
+        title: 'Sørsamisk',
+        definition: 'Samisk språk som tradisjonelt snakkes i Trøndelag, sørlige Nordland og Innlandet, samt tilstøtende områder i Sverige; regnes som alvorlig truet.'
+      },
+      'jordloven-1902': {
+        title: 'Jordloven av 1902 (for Finnmark)',
+        definition: 'Lov som krevde at kjøpere av statlig jord i Finnmark kunne snakke og skrive norsk, og som var et sentralt virkemiddel i fornorskningspolitikken.'
+      },
+      'sametinget': {
+        title: 'Sametinget',
+        definition: 'Folkevalgt parlament for samene i Norge, åpnet i Karasjok i 1989 som en viktig oppfølging etter Alta-saken.'
+      },
+      'samemanntallet': {
+        title: 'Samemanntallet',
+        definition: 'Valgmanntallet for valg til Sametinget (25 676 innmeldte velgere ved valget i 2025).'
+      },
+      'grunnloven-108': {
+        title: 'Grunnloven § 108',
+        definition: 'Grunnlovsparagraf (opprinnelig § 110a fra 1988) som pålegger norske myndigheter å legge forholdene til rette for at den samiske folkegruppen kan sikre og utvikle sitt språk, sin kultur og sitt samfunnsliv.'
+      },
+      'fefo': {
+        title: 'Finnmarkseiendommen (FeFo)',
+        definition: 'Organet som siden 2006 forvalter rundt 95 % av grunnen i Finnmark (ca. 46 000 km²), med styre oppnevnt likt av Sametinget og Finnmark fylkesting.'
+      },
+      'finnmarkskommisjonen': {
+        title: 'Finnmarkskommisjonen',
+        definition: 'Statlig kommisjon opprettet under Finnmarksloven for å kartlegge og utrede eksisterende bruks- og eierrettigheter til land og vann i Finnmark.'
+      },
+      'karasjok-saken': {
+        title: 'Karasjok-saken (2024)',
+        definition: 'Høyesterettsdom (HR-2024-982-S) der flertallet (6 mot 5) konkluderte med at lokalbefolkningen i Karasjok ikke hadde kollektiv eiendomsrett til grunnen over FeFo.'
+      },
+      'tanaelva': {
+        title: 'Tanaelva (laksefiske)',
+        definition: 'En av verdens viktigste villakselver, der sviktende laksebestander har ført til fiskestopp og konflikt mellom tradisjonell samisk elvefiske-kultur og naturvern.'
       }
     };
 
@@ -995,107 +1060,6 @@
       if (!tooltip.contains(e.target) && !e.target.classList.contains('glossary-term')) {
         hideTooltip();
       }
-    });
-
-    // Quiz logic
-    const QUIZ_QUESTIONS = [
-      {
-        q: '1. Å bruke begrepet «lapp» om samer i dag oppfattes som…',
-        options: [
-          'En hedersbetegnelse.',
-          'Nedsettende og rasistisk.',
-          'En fornorskning av ordet same.',
-          'Et begrep som aldri har vært knyttet til den samiske befolkningen.'
-        ],
-        correct: 1,
-        feedback: 'Riktig! «Lapp» er et gammeldags ord som i dag oppfattes som nedsettende og rasistisk.'
-      },
-      {
-        q: '2. Hva er navnet på aksjonen som var mot utbyggingen av et vassdrag i Finnmark på 1970- og 1980-tallet?',
-        options: [
-          'Alta-aksjonen',
-          'Vadsø-aksjonen',
-          'Karasjok-aksjonen',
-          'Lakselv-aksjonen'
-        ],
-        correct: 0,
-        feedback: 'Riktig! Alta-aksjonen var rettet mot utbyggingen av Alta-Kautokeinovassdraget.'
-      },
-      {
-        q: '3. Hvilke tre samiske språk snakkes fortsatt i Norge i dag?',
-        options: [
-          'Østsamisk, vest-samisk og kystsamisk',
-          'Nordsamisk, lulesamisk og sørsamisk',
-          'Karesuandosamisk, pitesamisk og umesamisk',
-          'Kun nordsamisk og finsk'
-        ],
-        correct: 1,
-        feedback: 'Riktig! Av de seks gjenlevende samiske språkene snakkes nordsamisk, lulesamisk og sørsamisk i Norge.'
-      },
-      {
-        q: '4. Hvorfor ble Finnmarksloven vedtatt i 2005?',
-        options: [
-          'For å gjøre all grunn i Finnmark til privat eiendom',
-          'For å følge opp ILO-konvensjon 169 om at urfolk skal ha råderett over ressurser knyttet til land og vann',
-          'For å forby reindrift utenfor Karasjok og Kautokeino',
-          'For å erstatte Sametinget med fylkestinget'
-        ],
-        correct: 1,
-        feedback: 'Riktig! Finnmarksloven opprettet Finnmarkseiendommen (FeFo) for å gi samiske representanter medbestemmelse over statlig eiendom i Finnmark.'
-      }
-    ];
-
-    const quizContainer = document.getElementById('quiz-container');
-    const quizScoreEl = document.getElementById('quiz-score');
-    const answeredState = {};
-
-    QUIZ_QUESTIONS.forEach((item, idx) => {
-      const block = document.createElement('div');
-      block.className = 'space-y-2.5';
-      block.innerHTML = `
-        <p class="font-semibold text-stone-900 text-sm sm:text-base">${item.q}</p>
-        <div class="space-y-2">
-          ${item.options.map((opt, optIdx) => `
-            <button type="button" data-opt="${optIdx}" class="quiz-opt w-full text-left px-4 py-2.5 rounded-xl border border-stone-200 bg-stone-50/70 hover:bg-stone-100 text-sm text-stone-800 transition-colors">
-              ${opt}
-            </button>
-          `).join('')}
-        </div>
-        <p class="quiz-feedback hidden text-xs sm:text-sm rounded-lg px-3.5 py-2.5"></p>
-      `;
-      quizContainer.appendChild(block);
-
-      const opts = block.querySelectorAll('.quiz-opt');
-      const feedbackEl = block.querySelector('.quiz-feedback');
-
-      opts.forEach(btn => {
-        btn.addEventListener('click', () => {
-          const chosen = Number(btn.dataset.opt);
-          const isCorrect = chosen === item.correct;
-          answeredState[idx] = isCorrect;
-
-          opts.forEach((o, i) => {
-            o.classList.remove('border-nordic-600', 'bg-nordic-50', 'border-red-400', 'bg-red-50', 'font-medium');
-            if (i === item.correct) {
-              o.classList.add('border-nordic-600', 'bg-nordic-50', 'font-medium');
-            } else if (i === chosen && !isCorrect) {
-              o.classList.add('border-red-400', 'bg-red-50');
-            }
-          });
-
-          feedbackEl.classList.remove('hidden', 'bg-nordic-50', 'text-nordic-900', 'bg-red-50', 'text-red-900');
-          if (isCorrect) {
-            feedbackEl.classList.add('bg-nordic-50', 'text-nordic-900');
-            feedbackEl.textContent = item.feedback;
-          } else {
-            feedbackEl.classList.add('bg-red-50', 'text-red-900');
-            feedbackEl.textContent = 'Ikke helt riktig. Se det grønne alternativet over.';
-          }
-
-          const score = Object.values(answeredState).filter(Boolean).length;
-          quizScoreEl.textContent = `${score} / ${QUIZ_QUESTIONS.length} riktig`;
-        });
-      });
     });
 
     // Scroll-Spy + Mobile Drawer

@@ -540,13 +540,15 @@
             </p>
           </div>
 
-          <!-- Interaktiv Quiz -->
-          <div class="bg-white border border-stone-200 rounded-2xl p-6 shadow-sm space-y-6">
-            <div>
-              <h3 class="text-lg font-bold text-stone-900">Test deg selv</h3>
-              <p class="text-xs text-stone-500 mt-1">Velg det alternativet du mener passer best for hvert spørsmål.</p>
+          <!-- Lenkekort til interaktivt begrepsspill -->
+          <div class="no-print bg-white border border-stone-200 rounded-2xl p-6 flex flex-wrap items-center justify-between gap-4 shadow-xs">
+            <div class="space-y-1">
+              <h3 class="text-lg font-bold text-stone-900">Øv på begrepene (Flervalgsquiz &amp; Koble par)</h3>
+              <p class="text-xs sm:text-sm text-stone-600">Test forståelsen av alle de 24 fagbegrepene i kapittel 9.1 i den interaktive spillarenaen.</p>
             </div>
-            <div id="quiz-container" class="space-y-6"></div>
+            <a href="begreper-regioner.html" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-nordic-700 hover:bg-nordic-800 text-xs sm:text-sm font-semibold text-white transition-colors shadow-xs">
+              Åpne begrepsspillet →
+            </a>
           </div>
         </section>
 
@@ -564,6 +566,17 @@
               <li><strong>Funksjonelle regioner</strong> vokser fram nedenfra gjennom menneskers daglige pendling, handel og samhandling (f.eks. 159 BA-regioner og 85 økonomiske regioner i Norge).</li>
               <li><strong>Regional integrasjon</strong> binder også land sammen: I 2025 gikk <strong>86,1 %</strong> av Norges vareeksport til Europa, og gjennom <strong>EØS-avtalen</strong> deltar Norge i EUs indre marked.</li>
             </ul>
+          </div>
+
+          <div class="no-print bg-nordic-50/80 border border-nordic-200 rounded-2xl p-5 flex flex-wrap items-center justify-between gap-4">
+            <div class="space-y-1">
+              <p class="text-xs font-bold uppercase tracking-wider text-nordic-800">Interaktiv begrepstrening</p>
+              <p class="text-lg font-bold text-stone-900">Øv på begrepene i kapittel 9.1</p>
+              <p class="text-xs sm:text-sm text-stone-600">Test deg selv med «Koble par (6 og 6)» eller «Flervalgsquiz» med valgfri retning og poengoversikt.</p>
+            </div>
+            <a href="begreper-regioner.html" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-nordic-700 hover:bg-nordic-800 text-xs sm:text-sm font-semibold text-white transition-colors shadow-xs">
+              Start begrepsspillet →
+            </a>
           </div>
 
           <div class="grid sm:grid-cols-2 gap-4" id="glossary-cards"></div>
@@ -639,61 +652,64 @@
       eos_avtalen: {
         title: "EØS-avtalen",
         desc: "Avtalen om Det europeiske økonomiske samarbeidsområde, som gir Norge (samt Island og Liechtenstein) tilgang til EUs indre marked uten fullt EU-medlemskap."
+      },
+      naturgeografisk_region: {
+        title: "Naturgeografisk region",
+        desc: "Et geografisk område avgrenset av naturlige forhold som klimasoner, vegetasjon eller fjellkjeder."
+      },
+      samfunnsgeografisk_region: {
+        title: "Samfunnsgeografisk region",
+        desc: "Et geografisk område avgrenset av menneskeskapte forhold som politiske grenser, pendling, handel eller kultur."
+      },
+      regionalt_niva: {
+        title: "Regionalt nivå",
+        desc: "Det folkevalgte styringsnivået rett under nasjonalstaten, som i Norge utgjøres av de 15 fylkene."
+      },
+      kommune: {
+        title: "Kommune",
+        desc: "Det lokale folkevalgte styringsnivået i Norge (357 kommuner), med ansvar for bl.a. grunnskole, barnehager, eldreomsorg og lokal arealplanlegging."
+      },
+      naerhetsprinsippet: {
+        title: "Nærhetsprinsippet",
+        desc: "Prinsippet om at offentlige oppgaver bør løses så nært innbyggerne som mulig, og bare løftes til fylke eller stat når oppgavene krever større områder."
+      },
+      amt: {
+        title: "Amt",
+        desc: "Den historiske betegnelsen på norske og danske forvaltningsenheter før de ble erstattet av «fylker» i Norge i 1919 og «regioner» i Danmark i 2007."
+      },
+      regionreformen: {
+        title: "Regionreformen (2020)",
+        desc: "Reformen der Norge gikk fra 19 til 11 fylker fra 1. januar 2020, før tre storfylker ble delt opp igjen til 15 fylker fra 1. januar 2024."
+      },
+      byfylke: {
+        title: "Byfylke",
+        desc: "En by som fungerer som eget fylke. Oslo er Norges eneste gjenværende byfylke etter at Bergen ble innlemmet i Hordaland i 1972."
+      },
+      arbeidspendling: {
+        title: "Arbeidspendling",
+        desc: "Daglige eller ukentlige reiser mellom boligkommune og arbeidskommune. TØI bruker minst 8 % pendling som terskel for BA-regioner."
+      },
+      omland: {
+        title: "Omland",
+        desc: "Området rundt en by eller et regionsenter som er knyttet til senteret gjennom pendling, handel, skole og tjenester."
+      },
+      nordsjoregionen: {
+        title: "Nordsjøregionen",
+        desc: "En historisk økonomisk og kulturell region rundt Nordsjøen der sjøtransport knyttet Vest-Norge til De britiske øyer, Nederland og Nord-Tyskland."
+      },
+      vareeksport: {
+        title: "Vareeksport",
+        desc: "Salg av varer til utlandet. I 2025 gikk 86,1 % av Norges samlede vareeksport til Europa."
+      },
+      fastlandseksport: {
+        title: "Fastlandseksport",
+        desc: "Eksport av varer fra Norge utenom råolje og naturgass, som fisk, metaller og industrivarer (om lag 70 % til Europa i 2025)."
+      },
+      indre_marked: {
+        title: "EUs indre marked",
+        desc: "Et felles europeisk marked bygget på de fire frihetene (fri flyt av varer, tjenester, kapital og personer) uten toll og grensehindringer."
       }
     };
-
-    const QUIZ_DATA = [
-      {
-        q: "1. Hva kjennetegner forskjellen på en administrativ og en funksjonell region?",
-        options: [
-          "Administrative regioner er alltid større enn funksjonelle regioner.",
-          "Administrative regioner vedtas ovenfra med faste grenser, mens funksjonelle regioner vokser fram nedenfra gjennom pendling og handel.",
-          "Funksjonelle regioner finnes bare på tvers av landegrenser."
-        ],
-        correct: 1,
-        feedback: "Riktig! Administrative regioner er politisk bestemt (f.eks. fylker), mens funksjonelle regioner skapes av menneskers faktiske samhandling."
-      },
-      {
-        q: "2. Hvor mange fylker og kommuner har Norge etter endringene 1. januar 2024?",
-        options: [
-          "11 fylker og 356 kommuner",
-          "19 fylker og 422 kommuner",
-          "15 fylker og 357 kommuner"
-        ],
-        correct: 2,
-        feedback: "Riktig! Etter delingen av Viken, Vestfold og Telemark, og Troms og Finnmark fra 1. januar 2024 har Norge 15 fylker og 357 kommuner."
-      },
-      {
-        q: "3. Hvilken terskel brukte TØI (2020) for å avgrense de 159 bo- og arbeidsmarkedsregionene (BA-regionene) i Norge?",
-        options: [
-          "Minst 8 % inn- eller utpendling mellom kommunene",
-          "Minst 50 % av befolkningen må jobbe i nabokommunen",
-          "Kommunene må ligge i samme fylkeskommune"
-        ],
-        correct: 0,
-        feedback: "Riktig! TØI brukte en grense på 8 % pendling, og BA-regioner kan derfor fint krysse fylkesgrenser (som Haugesund og Sveio)."
-      },
-      {
-        q: "4. Hvorfor regnes Nordsjøregionen i senmiddelalderen som en tidlig økonomisk region?",
-        options: [
-          "Fordi Norge og Tyskland hadde felles konge og felles grunnlov.",
-          "Fordi sjøtransport og Hansaforbundets handel knyttet tørrfisk fra Norge til salt og korn fra kontinentet og Østersjøen.",
-          "Fordi all handel foregikk gjennom Verdens handelsorganisasjon (WTO)."
-        ],
-        correct: 1,
-        feedback: "Riktig! Havet var en effektiv transportvei som bandt havner som Bergen, Lübeck og Østersjø-byene tett sammen økonomisk."
-      },
-      {
-        q: "5. Hva viser SSB-tallene for 2025 om Norges utenrikshandel med varer?",
-        options: [
-          "At over 86 % av samlet vareeksport og rundt 62 % av vareimporten skjer med Europa.",
-          "At Norge handler mest med Asia og bare 20 % med Europa.",
-          "At EØS-avtalen forbyr Norge å eksportere fisk og metaller til EU."
-        ],
-        correct: 0,
-        feedback: "Riktig! Europa er fortsatt vår desidert viktigste handelspartner (86,1 % av eksporten og 62,0 % av importen i 2025)."
-      }
-    ];
 
     // Render ordliste-kort
     const glossaryContainer = document.getElementById('glossary-cards');
@@ -702,50 +718,6 @@
       card.className = 'bg-white border border-stone-200 rounded-xl p-4 shadow-sm';
       card.innerHTML = `<h4 class="font-bold text-nordic-800 text-sm">${item.title}</h4><p class="text-xs text-stone-600 mt-1 leading-relaxed">${item.desc}</p>`;
       glossaryContainer.appendChild(card);
-    });
-
-    // Render quiz
-    const quizContainer = document.getElementById('quiz-container');
-    QUIZ_DATA.forEach((item, qIdx) => {
-      const wrap = document.createElement('div');
-      wrap.className = 'space-y-2.5';
-      const title = document.createElement('p');
-      title.className = 'font-semibold text-sm text-stone-900';
-      title.textContent = item.q;
-      wrap.appendChild(title);
-
-      const optsDiv = document.createElement('div');
-      optsDiv.className = 'space-y-2';
-      const fb = document.createElement('p');
-      fb.className = 'hidden text-xs rounded-lg p-2.5 mt-2';
-
-      item.options.forEach((optText, oIdx) => {
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = 'w-full text-left px-4 py-2.5 rounded-xl border border-stone-200 text-xs sm:text-sm text-stone-700 hover:bg-nordic-50 hover:border-nordic-300 transition';
-        btn.textContent = optText;
-        btn.addEventListener('click', () => {
-          Array.from(optsDiv.children).forEach(b => {
-            b.classList.remove('border-emerald-500', 'bg-emerald-50', 'text-emerald-900', 'border-rose-400', 'bg-rose-50', 'text-rose-900', 'font-medium');
-            b.classList.add('hover:bg-nordic-50');
-          });
-          btn.classList.remove('hover:bg-nordic-50');
-          if (oIdx === item.correct) {
-            btn.classList.add('border-emerald-500', 'bg-emerald-50', 'text-emerald-900', 'font-medium');
-            fb.className = 'block text-xs rounded-lg p-2.5 mt-2 bg-emerald-50 text-emerald-900 border border-emerald-200';
-            fb.textContent = item.feedback;
-          } else {
-            btn.classList.add('border-rose-400', 'bg-rose-50', 'text-rose-900');
-            fb.className = 'block text-xs rounded-lg p-2.5 mt-2 bg-rose-50 text-rose-900 border border-rose-200';
-            fb.textContent = 'Ikke helt. Prøv et annet alternativ eller les avsnittet over på nytt.';
-          }
-        });
-        optsDiv.appendChild(btn);
-      });
-
-      wrap.appendChild(optsDiv);
-      wrap.appendChild(fb);
-      quizContainer.appendChild(wrap);
     });
 
     // Tooltip for ordliste-begreper

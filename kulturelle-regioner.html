@@ -411,13 +411,15 @@
             </ol>
           </div>
 
-          <!-- Interaktiv Quiz -->
-          <div class="bg-white border border-stone-200 rounded-2xl p-6 shadow-sm space-y-6">
-            <div>
-              <h3 class="text-lg font-bold text-stone-900">Test deg selv</h3>
-              <p class="text-xs text-stone-500 mt-1">Velg det alternativet du mener passer best for hvert spørsmål.</p>
+          <!-- Lenkekort til interaktivt begrepsspill -->
+          <div class="no-print bg-white border border-stone-200 rounded-2xl p-6 flex flex-wrap items-center justify-between gap-4 shadow-xs">
+            <div class="space-y-1">
+              <h3 class="text-lg font-bold text-stone-900">Øv på begrepene (Flervalgsquiz &amp; Koble par)</h3>
+              <p class="text-xs sm:text-sm text-stone-600">Test forståelsen av alle de 24 fagbegrepene i kapittel 9.2 i den interaktive spillarenaen.</p>
             </div>
-            <div id="quiz-container" class="space-y-6"></div>
+            <a href="begreper-kulturelle-regioner.html" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-nordic-700 hover:bg-nordic-800 text-xs sm:text-sm font-semibold text-white transition-colors shadow-xs">
+              Åpne begrepsspillet →
+            </a>
           </div>
         </section>
 
@@ -435,6 +437,17 @@
               <li><strong>Norden og Skandinavia</strong> bindes sammen av språkslektskap (dansk, norsk, svensk), felles historie, luthersk arv og velferdsstaten, samt samarbeid i Nordisk Råd siden 1952.</li>
               <li>Kulturelle regioner kan forme staters indre grenser (Belgia, Etiopia), krysse landegrenser (<strong>Sápmi</strong>) eller utløse konflikter når regioner krever uavhengighet eller nye grenser (etter 1989, Krim, Nagorno-Karabakh, Tigray).</li>
             </ul>
+          </div>
+
+          <div class="no-print bg-nordic-50/80 border border-nordic-200 rounded-2xl p-5 flex flex-wrap items-center justify-between gap-4">
+            <div class="space-y-1">
+              <p class="text-xs font-bold uppercase tracking-wider text-nordic-800">Interaktiv begrepstrening</p>
+              <p class="text-lg font-bold text-stone-900">Øv på begrepene i kapittel 9.2</p>
+              <p class="text-xs sm:text-sm text-stone-600">Test deg selv med «Koble par (6 og 6)» eller «Flervalgsquiz» med valgfri retning og poengoversikt.</p>
+            </div>
+            <a href="begreper-kulturelle-regioner.html" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-nordic-700 hover:bg-nordic-800 text-xs sm:text-sm font-semibold text-white transition-colors shadow-xs">
+              Start begrepsspillet →
+            </a>
           </div>
 
           <div class="grid sm:grid-cols-2 gap-4" id="glossary-cards"></div>
@@ -499,61 +512,76 @@
       etnisk_foderalisme: {
         title: "Etnisk føderalisme",
         desc: "Et politisk system der delstater eller regioner i et land er tegnet opp ut fra etniske eller språklige grupper, slik som i Etiopia."
+      },
+      latin_amerika: {
+        title: "Latin-Amerika",
+        desc: "Kulturell region i Sør- og Mellom-Amerika samt Karibia preget av romanske språk (spansk og portugisisk), romersk-katolsk kristendom og sterk urfolks- og blandingskultur."
+      },
+      romanske_sprak: {
+        title: "Romanske språk",
+        desc: "Språk som har utviklet seg fra latin, blant annet spansk og portugisisk som dominerer i Latin-Amerika."
+      },
+      den_arabiske_verden: {
+        title: "Den arabiske verden",
+        desc: "Kulturell region i Midtøsten og Nord-Afrika formet av arabisk språk og islam, med Den arabiske ligaen (22 medlemsland) som samarbeidsorganisasjon."
+      },
+      den_islamske_verden: {
+        title: "Den islamske verden",
+        desc: "Kulturell region som omfatter land der islam står sterkt, fra Nord-Afrika og Midtøsten til deler av Asia, Afrika sør for Sahara og Balkan (57 land i OIC)."
+      },
+      skandinavia: {
+        title: "Skandinavia",
+        desc: "Den kulturelle og språklige regionen bestående av Norge, Sverige og Danmark, knyttet sammen av gjensidig forståelige språk."
+      },
+      norden: {
+        title: "Norden",
+        desc: "Kulturell og politisk region som omfatter Norge, Sverige, Danmark, Finland, Island samt de selvstyrte områdene Færøyene, Åland og Grønland."
+      },
+      gjensidig_forstaelighet: {
+        title: "Gjensidig språkforståelse",
+        desc: "At personer med norsk, svensk eller dansk som morsmål normalt forstår hverandre uten tolk eller egen språkopplæring."
+      },
+      norront: {
+        title: "Norrønt",
+        desc: "Det felles nordiske språket i vikingtiden og middelalderen, som islandsk og færøysk har bevart flere trekk fra enn fastlandsspråkene."
+      },
+      reformasjonen: {
+        title: "Reformasjonen",
+        desc: "Den kirkelige omveltningen på 1500-tallet som gjorde luthersk-protestantisk kristendom dominerende i alle de nordiske landene."
+      },
+      kalmarunionen: {
+        title: "Kalmarunionen (1397–1523)",
+        desc: "Historisk personalunion som samlet de nordiske rikene under én felles monark."
+      },
+      den_nordiske_modellen: {
+        title: "Den nordiske modellen (velferdsstaten)",
+        desc: "Samfunnsmodell i Norden preget av parlamentarisk demokrati, høyt skattenivå, produktivt næringsliv og omfattende offentlige velferdsordninger."
+      },
+      eurasia: {
+        title: "Eurasia",
+        desc: "Den sammenhengende landmassen som består av både Europa og Asia, der skillet mellom verdensdelene hovedsakelig er historisk og kulturelt bestemt."
+      },
+      oppdagelsesreisene: {
+        title: "De store oppdagelsesreisene",
+        desc: "Europeiske sjøreiser på slutten av 1400-tallet (bl.a. rundt Afrika og til Amerika) utløst av at handelen med Asia over Middelhavet ble blokkert."
+      },
+      fleretnisk_stat: {
+        title: "Fleretnisk stat",
+        desc: "En stat der befolkningen består av flere ulike etniske og språklige grupper (f.eks. Belgia, India og Etiopia)."
+      },
+      belgiske_sprakregioner: {
+        title: "Belgias språkregioner",
+        desc: "Administrative grenser i Belgia tilpasset kulturelle regioner: nederlandstalende Flandern, fransktalende Vallonia og tospråklige Brussel."
+      },
+      statsopplosning: {
+        title: "Statsoppløsning",
+        desc: "Når en fleretnisk stat bryter sammen i flere nye stater, slik Sovjetunionen, Jugoslavia og Tsjekkoslovakia gjorde etter 1989."
+      },
+      pretoria_avtalen: {
+        title: "Pretoria-fredsavtalen (2022)",
+        desc: "Fredsavtalen fra november 2022 som stanset de store kampene i borgerkrigen mellom Etiopias sentralregjering og Tigray-regionen."
       }
     };
-
-    const QUIZ_DATA = [
-      {
-        q: "1. Hva kjennetegner en kulturell region?",
-        options: [
-          "At den alltid følger nøyaktige kommune- og fylkesgrenser.",
-          "At innbyggerne deler kulturelle fellestrekk som språk, religion, historie eller levemåte.",
-          "At alle innbyggerne pendler til samme by."
-        ],
-        correct: 1,
-        feedback: "Riktig! Kulturelle regioner bygger på felles språk, religion, historie og levemåte – og krysser ofte politiske grenser."
-      },
-      {
-        q: "2. Hva skiller Skandinavia fra resten av Norden når det gjelder språk?",
-        options: [
-          "Norsk, svensk og dansk er gjensidig forståelige språk, mens finsk, islandsk og færøysk ikke er det uten opplæring.",
-          "Finsk tilhører samme germanske språkgruppe som norsk.",
-          "Bare Danmark og Sverige har skriftstandarder."
-        ],
-        correct: 0,
-        feedback: "Riktig! Dansk, norsk og svensk er så like at de kan forstås på tvers, mens islandsk/færøysk har endret seg mindre fra norrønt og finsk er finsk-ugrisk."
-      },
-      {
-        q: "3. Hvorfor regnes Europa som en egen verdensdel selv om det fysisk henger sammen med Asia?",
-        options: [
-          "Fordi Uralfjellene er høyere enn Himalaya og umulige å krysse.",
-          "Fordi europeere på 1400-tallet begynte å klassifisere verden slik, og fordi Europa ble kulturelt og økonomisk adskilt fra islamske riker i Asia og Afrika.",
-          "Fordi Bosporosstredet er bredere enn Atlanterhavet."
-        ],
-        correct: 1,
-        feedback: "Riktig! Skillet mellom Europa og Asia er historisk og kulturelt bestemt snarere enn naturgeografisk."
-      },
-      {
-        q: "4. Hvorfor er Sápmi et godt eksempel på en grenseoverskridende kulturell region?",
-        options: [
-          "Fordi Sápmi bare ligger i Kautokeino og Karasjok.",
-          "Fordi området strekker seg over Norge, Sverige, Finland og Russland, noe som er avgjørende for samisk kultur og reindrift.",
-          "Fordi Sápmi er en egen medlemsstat i EU."
-        ],
-        correct: 1,
-        feedback: "Riktig! Sápmi knytter sammen tradisjonelle samiske leve- og beiteområder på tvers av fire stater."
-      },
-      {
-        q: "5. Hva skjedde med flere autonome regioner da Sovjetunionen og Jugoslavia ble oppløst etter 1989?",
-        options: [
-          "De fikk automatisk full uavhengighet uten konflikter.",
-          "De ble ikke selvstendige stater slik republikkene ble, noe som førte til konflikter og kriger i bl.a. Tsjetsjenia, Kosovo, Krim og Nagorno-Karabakh.",
-          "Alle ble innlemmet i Nordisk Råd."
-        ],
-        correct: 1,
-        feedback: "Riktig! Mens republikkene ble selvstendige stater, førte krav om uavhengighet eller grenseendringer i flere autonome regioner til langvarige konflikter."
-      }
-    ];
 
     // Render ordliste-kort
     const glossaryContainer = document.getElementById('glossary-cards');
@@ -562,50 +590,6 @@
       card.className = 'bg-white border border-stone-200 rounded-xl p-4 shadow-sm';
       card.innerHTML = `<h4 class="font-bold text-nordic-800 text-sm">${item.title}</h4><p class="text-xs text-stone-600 mt-1 leading-relaxed">${item.desc}</p>`;
       glossaryContainer.appendChild(card);
-    });
-
-    // Render quiz
-    const quizContainer = document.getElementById('quiz-container');
-    QUIZ_DATA.forEach((item) => {
-      const wrap = document.createElement('div');
-      wrap.className = 'space-y-2.5';
-      const title = document.createElement('p');
-      title.className = 'font-semibold text-sm text-stone-900';
-      title.textContent = item.q;
-      wrap.appendChild(title);
-
-      const optsDiv = document.createElement('div');
-      optsDiv.className = 'space-y-2';
-      const fb = document.createElement('p');
-      fb.className = 'hidden text-xs rounded-lg p-2.5 mt-2';
-
-      item.options.forEach((optText, oIdx) => {
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = 'w-full text-left px-4 py-2.5 rounded-xl border border-stone-200 text-xs sm:text-sm text-stone-700 hover:bg-nordic-50 hover:border-nordic-300 transition';
-        btn.textContent = optText;
-        btn.addEventListener('click', () => {
-          Array.from(optsDiv.children).forEach(b => {
-            b.classList.remove('border-emerald-500', 'bg-emerald-50', 'text-emerald-900', 'border-rose-400', 'bg-rose-50', 'text-rose-900', 'font-medium');
-            b.classList.add('hover:bg-nordic-50', 'text-stone-700');
-          });
-          btn.classList.remove('hover:bg-nordic-50', 'text-stone-700');
-          if (oIdx === item.correct) {
-            btn.classList.add('border-emerald-500', 'bg-emerald-50', 'text-emerald-900', 'font-medium');
-            fb.className = 'block text-xs rounded-lg p-2.5 mt-2 bg-emerald-50 text-emerald-900 border border-emerald-200';
-            fb.textContent = item.feedback;
-          } else {
-            btn.classList.add('border-rose-400', 'bg-rose-50', 'text-rose-900');
-            fb.className = 'block text-xs rounded-lg p-2.5 mt-2 bg-rose-50 text-rose-900 border border-rose-200';
-            fb.textContent = 'Ikke helt. Prøv et annet alternativ eller les avsnittet over på nytt.';
-          }
-        });
-        optsDiv.appendChild(btn);
-      });
-
-      wrap.appendChild(optsDiv);
-      wrap.appendChild(fb);
-      quizContainer.appendChild(wrap);
     });
 
     // Tooltip for ordliste-begreper

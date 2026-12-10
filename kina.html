@@ -595,12 +595,14 @@
             <h2 class="font-serif text-3xl font-bold text-stone-900 mt-1">Test deg selv &amp; diskusjon</h2>
           </div>
 
-          <div class="bg-white border border-stone-200 rounded-2xl p-6 space-y-6 shadow-xs">
-            <div class="flex items-center justify-between border-b border-stone-200 pb-3">
-              <h3 class="font-serif text-xl font-bold text-stone-900">Quiz: Kinas utvikling</h3>
-              <span id="quiz-score" class="text-xs font-semibold px-2.5 py-1 rounded-full bg-nordic-50 text-nordic-800">0 / 5 riktig</span>
+          <div class="no-print bg-white border border-stone-200 rounded-2xl p-6 flex flex-wrap items-center justify-between gap-4 shadow-xs">
+            <div class="space-y-1">
+              <h3 class="font-serif text-xl font-bold text-stone-900">Øv på begrepene (Flervalgsquiz &amp; Koble par)</h3>
+              <p class="text-xs sm:text-sm text-stone-600">Test forståelsen av alle de 25 fagbegrepene i kapittel 7.2 i den interaktive spillarenaen.</p>
             </div>
-            <div id="quiz-container" class="space-y-6"></div>
+            <a href="begreper-kina.html" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-nordic-700 hover:bg-nordic-800 text-xs sm:text-sm font-semibold text-white transition-colors shadow-xs">
+              Åpne begrepsspillet →
+            </a>
           </div>
 
           <div class="bg-nordic-50/70 border border-nordic-200 rounded-2xl p-6 space-y-3">
@@ -625,6 +627,17 @@
             <p>
               Etter tiår med planøkonomi og sultkatastrofer under Mao åpnet Kina økonomien fra 1978 gjennom spesielle økonomiske soner (SEZ) og senere WTO-medlemskap i 2001. Ved å kombinere komparative fortrinn i billig arbeidskraft med sterk statlig styring, infrastrukturutbygging og målrettet satsing på teknologi og utdanning har landet gått fra billigproduksjon til å bli verdens største industrinasjon. Samtidig skaper den raske veksten utfordringer med ulikhet, gjeld, handelskonflikter og ressurskappløp i land i sør gjennom Belte og vei-initiativet.
             </p>
+          </div>
+
+          <div class="no-print bg-nordic-50/80 border border-nordic-200 rounded-2xl p-5 flex flex-wrap items-center justify-between gap-4">
+            <div class="space-y-1">
+              <p class="text-xs font-bold uppercase tracking-wider text-nordic-800">Interaktiv begrepstrening</p>
+              <p class="font-serif text-lg font-bold text-stone-900">Øv på begrepene i kapittel 7.2</p>
+              <p class="text-xs sm:text-sm text-stone-600">Test deg selv med «Koble par (6 og 6)» eller «Flervalgsquiz» med valgfri retning og poengoversikt.</p>
+            </div>
+            <a href="begreper-kina.html" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-nordic-700 hover:bg-nordic-800 text-xs sm:text-sm font-semibold text-white transition-colors shadow-xs">
+              Start begrepsspillet →
+            </a>
           </div>
 
           <div class="bg-white border border-stone-200 rounded-2xl p-6 space-y-4 shadow-xs">
@@ -692,7 +705,17 @@
       sez: { title: 'Spesielle økonomiske soner (SEZ)', def: 'Utvalgte områder i Kina (som Shenzhen) som fra 1978–80 fikk egne regler for frihandel og utenlandske investeringer.' },
       statskapitalisme: { title: 'Statskapitalisme', def: 'Økonomisk modell der markedsøkonomi og private selskaper kombineres med sterk statlig kontroll over banker, jord og nøkkelindustri.' },
       verdenssystemteori: { title: 'Verdenssystemteori', def: 'Immanuel Wallersteins teori som deler verdensøkonomien inn i kjerne (rike teknologiland), semi-periferi (fremvoksende industriland) og periferi (råvareland).' },
-      bri: { title: 'Belt and Road Initiative (BRI)', def: '«Den nye silkeveien» – Kinas globale strategi for å finansiere og bygge havner, jernbaner og infrastruktur i Asia, Afrika og Europa.' }
+      bri: { title: 'Belt and Road Initiative (BRI)', def: '«Den nye silkeveien» – Kinas globale strategi for å finansiere og bygge havner, jernbaner og infrastruktur i Asia, Afrika og Europa.' },
+      folkekommuner: { title: 'Folkekommuner', def: 'Store kollektive enheter på landsbygda under Det store spranget (26 000 i Kina) der privat eiendomsrett ble avskaffet og bønder både skulle dyrke mat og smelte stål.' },
+      'det-store-spranget': { title: 'Det store spranget (1958–1961)', def: 'Mao Zedongs kampanje for rask industrialisering gjennom folkekommuner og bakgårdsovner, som endte med økologisk skade og alvorlig hungersnød.' },
+      'den-store-hungersnoden': { title: 'Den store hungersnøden (1958–1961)', def: 'Sultkatastrofe utløst av tvangsinnkreving på falske avlingstall, arbeidsflukt fra jordbruket og uår, der mellom 15 og 55 millioner mennesker døde.' },
+      basisindustri: { title: 'Basisindustri', def: 'Grunnleggende tungindustri som kull, jern, stål og energi som danner grunnlaget for annen industriproduksjon.' },
+      wto: { title: 'WTO (Verdens handelsorganisasjon)', def: 'Internasjonal organisasjon som regulerer global handel og jobber for å senke tollmurer; Kinas medlemskap i 2001 ga kraftig eksportvekst.' },
+      kjerne: { title: 'Kjerne (i verdenssystemteori)', def: 'Rike høyteknologiske land med høy lønn, avansert industri og størst makt i verdensøkonomien.' },
+      'semi-periferi': { title: 'Semi-periferi', def: 'Fremvoksende industriland (som Kina) som både importerer råvarer fra periferien og selger ferdigvarer til kjernen.' },
+      periferi: { title: 'Periferi', def: 'Fattigere land i verdenssystemet som hovedsakelig eksporterer råvarer og enkle varer med lav profitt.' },
+      gjeldsfelle: { title: 'Gjeldsfelle (skjult gjeld)', def: 'Situasjon der låntakerland får så store og ofte lite gjennomsiktige lån til infrastruktur at de får problemer med å betale tilbake.' },
+      'global-gateway': { title: 'Global Gateway', def: 'EUs globale investeringsprogram (150 mrd. euro til Afrika) som et demokratisk og bærekraftig alternativ til Kinas Belte og vei-initiativ.' }
     };
 
     const glossaryListEl = document.getElementById('glossary-list');
@@ -735,99 +758,6 @@
     });
     document.getElementById('tooltip-close').addEventListener('click', hideTooltip);
     document.addEventListener('click', e => { if (!tooltip.contains(e.target)) hideTooltip(); });
-
-    const QUIZ_QUESTIONS = [
-      {
-        q: '1. Hva mener Samir Amin med begrepet «superutbytting»?',
-        options: [
-          'At arbeidere i fattige land får høyere lønn enn i rike land',
-          'At industrialisering i periferiland først og fremst øker velstanden i rike sentrumsland',
-          'At staten tar over alle fabrikker'
-        ],
-        correct: 1,
-        feedback: 'Riktig! Avhengighetsteoretikere mener overskuddet (merverdien) havner i sentrumslandene fordi arbeidere i periferien hindres i å organisere seg.'
-      },
-      {
-        q: '2. Hva førte Mao Zedongs plan «Det store spranget» (1958) til?',
-        options: [
-          'En ekstrem sultkatastrofe og ubrukelig jern fra lokale smelteverk',
-          'At Kina umiddelbart ble verdens rikeste land',
-          'At Kina innførte frihandel med USA'
-        ],
-        correct: 0,
-        feedback: 'Riktig! Jordbruket ble forsømt, spurvekampanjen økte insektplagene, og millioner sultet før kursen ble lagt om.'
-      },
-      {
-        q: '3. Når ble Kina medlem av Verdens handelsorganisasjon (WTO)?',
-        options: ['1978', '1989', '2001'],
-        correct: 2,
-        feedback: 'Riktig! Kina ble medlem av WTO i 2001, noe som ga kinesiske bedrifter langt bedre tilgang til verdensmarkedet.'
-      },
-      {
-        q: '4. Hvorfor er Kinas enorme aluminiumproduksjon et brudd med teorien om komparative fortrinn?',
-        options: [
-          'Fordi aluminium krever mye strøm, og Kina har lite strøm per innbygger sammenlignet med land som Norge og Island',
-          'Fordi Kina ikke eksporterer biler',
-          'Fordi aluminium bare lages av treverk'
-        ],
-        correct: 0,
-        feedback: 'Riktig! Kina bygde ut aluminium gjennom statlig planlegging for å gi bil- og teknologiindustrien billige råvarer.'
-      },
-      {
-        q: '5. Hvordan ble teknologiselskapet Lenovo til?',
-        options: [
-          'Det ble grunnlagt av amerikanske IBM og solgt til Kina',
-          'Det sprang ut fra det statlige Kinesiske vitenskapsakademiet og kjøpte senere IBMs PC-divisjon i 2005',
-          'Det startet som et lite kollektivbruk under «Det store spranget»'
-        ],
-        correct: 1,
-        feedback: 'Riktig! Statlig finansiering av forskning gjorde at forskere kunne starte Lenovo, som i dag er verdens største PC-produsent.'
-      }
-    ];
-
-    const quizContainer = document.getElementById('quiz-container');
-    const quizScoreEl = document.getElementById('quiz-score');
-    const answeredState = {};
-
-    QUIZ_QUESTIONS.forEach((item, idx) => {
-      const block = document.createElement('div');
-      block.className = 'space-y-2.5';
-      block.innerHTML = `
-        <p class="font-semibold text-sm text-stone-900">${item.q}</p>
-        <div class="grid gap-2">
-          ${item.options.map((opt, i) => `
-            <button type="button" data-opt="${i}" class="quiz-opt text-left text-xs sm:text-sm px-4 py-2.5 rounded-xl border border-stone-200 hover:border-nordic-600/60 transition-colors text-stone-700">${opt}</button>
-          `).join('')}
-        </div>
-        <p class="quiz-feedback hidden text-xs rounded-lg px-3.5 py-2"></p>
-      `;
-      quizContainer.appendChild(block);
-
-      const opts = block.querySelectorAll('.quiz-opt');
-      const feedbackEl = block.querySelector('.quiz-feedback');
-      opts.forEach(btn => {
-        btn.addEventListener('click', () => {
-          const chosen = Number(btn.dataset.opt);
-          const isCorrect = chosen === item.correct;
-          answeredState[idx] = isCorrect;
-          opts.forEach((o, i) => {
-            o.classList.remove('border-nordic-600', 'bg-nordic-50', 'border-red-400', 'bg-red-50');
-            if (i === item.correct) o.classList.add('border-nordic-600', 'bg-nordic-50', 'font-medium');
-            else if (i === chosen && !isCorrect) o.classList.add('border-red-400', 'bg-red-50');
-          });
-          feedbackEl.classList.remove('hidden', 'bg-nordic-50', 'text-nordic-900', 'bg-red-50', 'text-red-900');
-          if (isCorrect) {
-            feedbackEl.classList.add('bg-nordic-50', 'text-nordic-900');
-            feedbackEl.textContent = item.feedback;
-          } else {
-            feedbackEl.classList.add('bg-red-50', 'text-red-900');
-            feedbackEl.textContent = 'Ikke helt riktig. Se det grønne alternativet over og prøv gjerne å lese avsnittet på nytt.';
-          }
-          const score = Object.values(answeredState).filter(Boolean).length;
-          quizScoreEl.textContent = `${score} / ${QUIZ_QUESTIONS.length} riktig`;
-        });
-      });
-    });
 
     const mobileDrawer = document.getElementById('mobile-drawer');
     const openDrawer = () => mobileDrawer.classList.remove('hidden');

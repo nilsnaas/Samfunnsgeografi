@@ -1,0 +1,1236 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Øv på begrepene – Kapittel 10.3: GIS: Digitale kartlag, koordinater og analyser</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-alt: #f1f5f9;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --text: #0f172a;
+      --text-body: #334155;
+      --text-muted: #64748b;
+      --accent: #0369a1;
+      --accent-hover: #075985;
+      --accent-soft: #e0f2fe;
+      --accent-text: #0c4a6e;
+      --success-bg: #ecfdf5;
+      --success-border: #10b981;
+      --success-text: #065f46;
+      --error-bg: #fef2f2;
+      --error-border: #ef4444;
+      --error-text: #991b1b;
+      --shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
+    }
+
+    html.dark {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-alt: #1e293b;
+      --border: #1f2937;
+      --border-strong: #334155;
+      --text: #f8fafc;
+      --text-body: #cbd5e1;
+      --text-muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-hover: #0ea5e9;
+      --accent-soft: rgba(56, 189, 248, 0.14);
+      --accent-text: #7dd3fc;
+      --success-bg: rgba(16, 185, 129, 0.14);
+      --success-border: #10b981;
+      --success-text: #6ee7b7;
+      --error-bg: rgba(239, 68, 68, 0.14);
+      --error-border: #ef4444;
+      --error-text: #fca5a5;
+      --shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.5;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    h1, h2, h3, .display {
+      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+      letter-spacing: -0.02em;
+    }
+
+    .container {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 20px 18px 48px;
+    }
+
+    /* Top bar */
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 24px;
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--accent-text);
+      text-decoration: none;
+    }
+    .back-link:hover {
+      text-decoration: underline;
+    }
+
+    .theme-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border-strong);
+      border-radius: 10px;
+      padding: 8px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+    .theme-btn:hover {
+      background: var(--surface-alt);
+    }
+
+    /* Page header */
+    .hero {
+      margin-bottom: 24px;
+    }
+    .hero-kicker {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent-text);
+      background: var(--accent-soft);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    .hero h1 {
+      font-size: clamp(26px, 3.2vw, 36px);
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+    .hero p {
+      color: var(--text-muted);
+      font-size: 15px;
+      max-width: 68ch;
+    }
+
+    /* Tabs & Controls */
+    .mode-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .tabs {
+      display: inline-flex;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 4px;
+      gap: 4px;
+    }
+
+    .tab-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+      font-size: 13.5px;
+      font-weight: 700;
+      padding: 9px 16px;
+      border-radius: 9px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .tab-btn.active {
+      background: var(--surface);
+      color: var(--text);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    }
+
+    .direction-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 4px 6px 4px 12px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .dir-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 6px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .dir-btn.active {
+      background: var(--accent-soft);
+      color: var(--accent-text);
+    }
+
+    /* Panel */
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* Progress & HUD bar */
+    .hud {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 20px;
+    }
+
+    .hud-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      align-items: center;
+    }
+
+    .stat-pill {
+      display: flex;
+      flex-direction: column;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 6px 12px;
+      min-width: 88px;
+    }
+    .stat-label {
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+    }
+    .stat-value {
+      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--text);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .progress-wrap {
+      flex: 1;
+      min-width: 180px;
+    }
+    .progress-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      background: var(--surface-alt);
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--accent);
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      font-family: 'Inter', sans-serif;
+      font-size: 13.5px;
+      font-weight: 600;
+      padding: 9px 16px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .btn:hover:not(:disabled) {
+      background: var(--surface-alt);
+    }
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+    html.dark .btn-primary {
+      color: #0b1120;
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
+    }
+
+    /* Mode 1: Match 6x6 */
+    .match-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.35fr;
+      gap: 18px;
+      align-items: start;
+    }
+
+    .match-col {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .match-col-title {
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      margin-bottom: 2px;
+    }
+
+    .match-card {
+      width: 100%;
+      text-align: left;
+      background: var(--surface-alt);
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      padding: 13px 15px;
+      color: var(--text);
+      font-family: 'Inter', sans-serif;
+      font-size: 13.5px;
+      line-height: 1.45;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      min-height: 68px;
+      display: flex;
+      align-items: center;
+    }
+    .match-card.term-card {
+      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+      font-weight: 700;
+      font-size: 14.5px;
+    }
+    .match-card:hover:not(:disabled) {
+      border-color: var(--accent);
+      background: var(--surface);
+    }
+    .match-card.selected {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent-text);
+    }
+    .match-card.matched {
+      border-color: var(--success-border);
+      background: var(--success-bg);
+      color: var(--success-text);
+      cursor: default;
+      opacity: 0.85;
+    }
+    .match-card.wrong {
+      border-color: var(--error-border);
+      background: var(--error-bg);
+      color: var(--error-text);
+      animation: shake 0.3s ease;
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-5px); }
+      75% { transform: translateX(5px); }
+    }
+
+    /* Mode 2: Quiz Setup */
+    .setup-box {
+      max-width: 620px;
+      margin: 12px auto;
+      text-align: left;
+    }
+    .setup-box h2 {
+      font-size: 22px;
+      margin-bottom: 8px;
+    }
+    .setup-box p {
+      color: var(--text-muted);
+      font-size: 14px;
+      margin-bottom: 18px;
+    }
+
+    .preset-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+    .preset-btn {
+      min-width: 56px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+    }
+    .preset-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+    html.dark .preset-btn.active {
+      color: #0b1120;
+    }
+
+    .num-input-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-left: 4px;
+      font-size: 13.5px;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+    .num-input {
+      width: 72px;
+      padding: 9px 10px;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 14px;
+      font-weight: 700;
+      text-align: center;
+    }
+
+    /* Quiz Question */
+    .q-prompt-label {
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+    .q-prompt-box {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px 22px;
+      margin-bottom: 18px;
+    }
+    .q-prompt-text {
+      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+      font-size: clamp(18px, 2.2vw, 23px);
+      font-weight: 700;
+      line-height: 1.35;
+      color: var(--text);
+    }
+    .q-prompt-text.is-def {
+      font-family: 'Inter', sans-serif;
+      font-size: 16px;
+      font-weight: 600;
+      line-height: 1.5;
+    }
+
+    .options-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .option-btn {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      text-align: left;
+      width: 100%;
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      color: var(--text-body);
+      font-family: 'Inter', sans-serif;
+      font-size: 13.5px;
+      line-height: 1.45;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--accent);
+      background: var(--surface-alt);
+    }
+    .option-btn:disabled {
+      cursor: default;
+    }
+    .option-badge {
+      flex-shrink: 0;
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border-strong);
+      color: var(--text);
+      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+      font-weight: 800;
+      font-size: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .option-btn.correct {
+      border-color: var(--success-border);
+      background: var(--success-bg);
+      color: var(--success-text);
+    }
+    .option-btn.correct .option-badge {
+      background: var(--success-border);
+      border-color: var(--success-border);
+      color: #ffffff;
+    }
+    .option-btn.wrong {
+      border-color: var(--error-border);
+      background: var(--error-bg);
+      color: var(--error-text);
+    }
+    .option-btn.wrong .option-badge {
+      background: var(--error-border);
+      border-color: var(--error-border);
+      color: #ffffff;
+    }
+
+    /* Feedback banner */
+    .feedback-box {
+      border-radius: 12px;
+      padding: 14px 18px;
+      border: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 8px;
+    }
+    .feedback-box.ok {
+      background: var(--success-bg);
+      border-color: var(--success-border);
+      color: var(--success-text);
+    }
+    .feedback-box.err {
+      background: var(--error-bg);
+      border-color: var(--error-border);
+      color: var(--error-text);
+    }
+
+    /* Results card */
+    .result-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin: 18px 0;
+    }
+    .result-stat {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      text-align: center;
+    }
+    .result-stat .num {
+      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+      font-size: 28px;
+      font-weight: 800;
+      color: var(--accent);
+    }
+    .result-stat .lbl {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .missed-list {
+      margin-top: 18px;
+      border-top: 1px solid var(--border);
+      padding-top: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .missed-item {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--error-border);
+      border-radius: 10px;
+      padding: 12px 14px;
+    }
+    .missed-item strong {
+      display: block;
+      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+      font-size: 14px;
+      margin-bottom: 3px;
+    }
+    .missed-item span {
+      font-size: 13px;
+      color: var(--text-body);
+    }
+
+    @media (max-width: 760px) {
+      .match-grid,
+      .options-grid,
+      .result-grid {
+        grid-template-columns: 1fr;
+      }
+      .panel {
+        padding: 18px 14px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="topbar">
+      <a href="gis.html#ordliste" class="back-link">← Tilbake til Kapittel 10.3: GIS og ordliste</a>
+      <button type="button" id="themeToggle" class="theme-btn" aria-label="Bytt mellom lyst og mørkt tema">
+        <span id="themeLabel">Mørkt tema</span>
+      </button>
+    </header>
+
+    <section class="hero">
+      <span class="hero-kicker">Kapittel 10.3 · Interaktiv begrepstrening</span>
+      <h1>Øv på begrepene</h1>
+      <p>Test deg selv i de 23 sentrale fagbegrepene fra kapittelet om geografiske informasjonssystemer, datum, koordinatsystemer, kartprojeksjoner og vektor- og rasterdata.</p>
+    </section>
+
+    <div class="mode-bar">
+      <div class="tabs" role="tablist" aria-label="Velg spillmodus">
+        <button type="button" class="tab-btn active" id="tabMatch" role="tab" aria-selected="true">Modus 1: Koble par (6 og 6)</button>
+        <button type="button" class="tab-btn" id="tabQuiz" role="tab" aria-selected="false">Modus 2: Flervalgsquiz</button>
+      </div>
+
+      <div class="direction-wrap" id="directionWrap">
+        <span>Retning:</span>
+        <button type="button" class="dir-btn active" data-dir="term-to-def">Begrep → Forklaring</button>
+        <button type="button" class="dir-btn" data-dir="def-to-term">Forklaring → Begrep</button>
+      </div>
+    </div>
+
+    <!-- MODUS 1: KOBLE PAR (6 og 6) -->
+    <section class="panel" id="matchPanel">
+      <div class="hud">
+        <div class="hud-stats">
+          <div class="stat-pill">
+            <span class="stat-label">Koblet</span>
+            <span class="stat-value" id="matchCount">0 / 6</span>
+          </div>
+          <div class="stat-pill">
+            <span class="stat-label">Forsøk</span>
+            <span class="stat-value" id="matchAttempts">0</span>
+          </div>
+        </div>
+        <div class="progress-wrap">
+          <div class="progress-meta">
+            <span>Fremdrift i runden</span>
+            <span id="matchPctLabel">0 %</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="matchProgress"></div>
+          </div>
+        </div>
+        <button type="button" class="btn btn-primary" id="newMatchBtn">Ny runde</button>
+      </div>
+
+      <div class="match-grid" id="matchGrid">
+        <div class="match-col">
+          <div class="match-col-title" id="matchLeftTitle">Begreper</div>
+          <div id="matchLeft" class="match-col"></div>
+        </div>
+        <div class="match-col">
+          <div class="match-col-title" id="matchRightTitle">Forklaringer</div>
+          <div id="matchRight" class="match-col"></div>
+        </div>
+      </div>
+
+      <div id="matchResult" class="feedback-box ok hidden" style="margin-top: 20px;">
+        <div>
+          <strong id="matchResultTitle" style="font-size: 15px; display: block;">Runden er fullført</strong>
+          <span id="matchResultText" style="font-size: 13.5px;"></span>
+        </div>
+        <button type="button" class="btn btn-primary" id="matchPlayAgainBtn">Spill ny runde</button>
+      </div>
+    </section>
+
+    <!-- MODUS 2: FLERVALGSQUIZ -->
+    <section class="panel hidden" id="quizPanel">
+      <!-- Setup -->
+      <div class="setup-box" id="quizSetup">
+        <h2>Velg antall spørsmål</h2>
+        <p>Velg mellom 1 og 20 spørsmål fra begrepslisten i kapittel 10.3. Du kan bytte retning øverst når som helst før du starter.</p>
+
+        <div class="preset-row">
+          <button type="button" class="preset-btn" data-count="5">5</button>
+          <button type="button" class="preset-btn active" data-count="10">10</button>
+          <button type="button" class="preset-btn" data-count="15">15</button>
+          <button type="button" class="preset-btn" data-count="20">20</button>
+          <label class="num-input-wrap">
+            <span>Eller velg (1–20):</span>
+            <input type="number" id="quizCountInput" class="num-input" min="1" max="20" value="10" />
+          </label>
+        </div>
+
+        <button type="button" class="btn btn-primary" id="startQuizBtn">Start quiz</button>
+      </div>
+
+      <!-- Active Quiz Arena -->
+      <div id="quizArena" class="hidden">
+        <div class="hud">
+          <div class="hud-stats">
+            <div class="stat-pill">
+              <span class="stat-label">Poeng</span>
+              <span class="stat-value" id="quizScore">0</span>
+            </div>
+            <div class="stat-pill">
+              <span class="stat-label">Serie</span>
+              <span class="stat-value" id="quizStreak">0</span>
+            </div>
+          </div>
+          <div class="progress-wrap">
+            <div class="progress-meta">
+              <span id="quizProgressLabel">Spørsmål 1 av 10</span>
+              <span id="quizProgressPct">0 %</span>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill" id="quizProgress"></div>
+            </div>
+          </div>
+          <button type="button" class="btn" id="restartQuizBtn">Avbryt</button>
+        </div>
+
+        <div class="q-prompt-label" id="qPromptLabel">Begrep</div>
+        <div class="q-prompt-box">
+          <div class="q-prompt-text" id="qPromptText"></div>
+        </div>
+
+        <div class="options-grid" id="optionsGrid"></div>
+
+        <div id="quizFeedback" class="feedback-box hidden">
+          <div>
+            <strong id="quizFeedbackTitle" style="display:block; font-size:14.5px;"></strong>
+            <span id="quizFeedbackBody" style="font-size:13px;"></span>
+          </div>
+          <button type="button" class="btn btn-primary" id="nextQuestionBtn">Neste spørsmål →</button>
+        </div>
+      </div>
+
+      <!-- Quiz Results -->
+      <div id="quizResult" class="hidden">
+        <h2 style="font-size: 24px; margin-bottom: 6px;">Resultat</h2>
+        <p id="quizVerdict" style="color: var(--text-body); font-size: 14.5px;"></p>
+
+        <div class="result-grid">
+          <div class="result-stat">
+            <div class="num" id="resPct">0 %</div>
+            <div class="lbl">Treffsikkerhet</div>
+          </div>
+          <div class="result-stat">
+            <div class="num" id="resScore">0 / 0</div>
+            <div class="lbl">Riktige svar</div>
+          </div>
+          <div class="result-stat">
+            <div class="num" id="resStreak">0</div>
+            <div class="lbl">Beste serie</div>
+          </div>
+        </div>
+
+        <div id="missedWrap" class="missed-list hidden">
+          <h3 style="font-size: 16px;">Begreper du bør repetere</h3>
+          <div id="missedItems" class="missed-list" style="margin-top:0; border-top:none; padding-top:0;"></div>
+        </div>
+
+        <div style="margin-top: 20px; display: flex; flex-wrap: wrap; gap: 10px;">
+          <button type="button" class="btn btn-primary" id="quizNewRoundBtn">Ta ny quiz</button>
+          <button type="button" class="btn" id="quizSwitchMatchBtn">Prøv Koble par (6 og 6)</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const CONCEPTS = [
+      { id: "gis", term: "GIS (Geografisk informasjonssystem)", def: "Et datasystem (som QGIS eller ArcGIS) som samler inn, lagrer, analyserer og presenterer stedfestede data på digitale kartlag." },
+      { id: "datum", term: "Datum", def: "En matematisk modell av jordklodens form og plassering (inkl. poler, ekvator og nullmeridian). I Norge brukes særlig EUREF89 og WGS84." },
+      { id: "nullmeridianen", term: "Nullmeridianen", def: "Den tenkte linjen fra nordpol til sørpol gjennom Greenwich i London (0° lengdegrad) som skiller østlig fra vestlig halvkule." },
+      { id: "kartprojeksjon", term: "Kartprojeksjon", def: "Matematisk metode for å overføre jordklodens runde overflate til et flatt kart. Ulike projeksjoner bevarer enten form (Mercator) eller areal (Gall–Peters)." },
+      { id: "vektordata", term: "Vektordata", def: "«Diskrete» geografiske data med klare grenser, representert som punkter, linjer eller polygoner (flater)." },
+      { id: "rasterdata", term: "Rasterdata", def: "«Sammenhengende» geografiske data bygget opp som et rutenett med like store celler (piksler), brukt til f.eks. satellittbilder, høyde og befolkningstetthet." },
+      { id: "nettverksanalyse", term: "Nettverksanalyse", def: "GIS-analyse som beregner raskeste eller korteste rute langs et sammenhengende nettverk av veier, gater og trafikkforhold." },
+      { id: "geografiske-data", term: "Geografiske data (geodata)", def: "Opplysninger om natur eller samfunn (f.eks. folketall, inntekt eller veier) som er knyttet til en presis posisjon på jorda." },
+      { id: "kartlag", term: "Kartlag", def: "Separate tematiske datalag (som høyderaster, veinett og bygninger) som kan legges oppå hverandre og analyseres samlet i et GIS." },
+      { id: "qgis", term: "QGIS", def: "Gratis GIS-programvare med åpen kildekode som kan brukes sammen med åpne norske kartdata fra Kartverket og Geonorge." },
+      { id: "arcgis", term: "ArcGIS", def: "Utbredt kommersielt GIS-program som brukes mye i offentlig forvaltning, planlegging og næringsliv." },
+      { id: "euref89", term: "EUREF89", def: "Det offisielle nasjonale datumet (geodetisk referanseramme) for norske kartdata." },
+      { id: "wgs84", term: "WGS84", def: "Det globale datumet som brukes av GPS-satellitter (avviker under én meter fra EUREF89 i Norge)." },
+      { id: "koordinatsystem", term: "Koordinatsystem", def: "Et rutenett av tallverdier lagt oppå et datum for å angi nøyaktige posisjoner på jorda (f.eks. geografiske koordinater eller UTM)." },
+      { id: "geografiske-koordinater", term: "Geografiske koordinater", def: "Posisjonsangivelse i grader bredde (nord/sør for ekvator) og grader lengde (øst/vest for nullmeridianen)." },
+      { id: "ekvator", term: "Ekvator", def: "Tenkt linje ved 0° breddegrad midt mellom Nordpolen og Sørpolen som deler jorda i nordlig og sørlig halvkule." },
+      { id: "utm", term: "UTM (Universal Transverse Mercator)", def: "Koordinatsystem som deler jorda inn i smale nord–sør-soner (sone 32–35 i Norge) for å måle avstander presist i meter." },
+      { id: "mercator", term: "Mercator-projeksjonen", def: "Vinkelriktig kartprojeksjon som bevarer lokale former (nyttig til sjøfart og nettkart), men forstørrer og forvrenger polnære områder kraftig." },
+      { id: "gall-peters", term: "Gall–Peters-projeksjonen", def: "Arealriktig kartprojeksjon som viser kontinentenes virkelige størrelsesforhold, men strekker ut formen på landene." },
+      { id: "punkter", term: "Punkter (vektordata)", def: "Enkelte koordinatpar i vektordata som viser bestemte steder, for eksempel busstopp, skoler eller T-banestasjoner." },
+      { id: "linjer", term: "Linjer (vektordata)", def: "Kjeder av punkter med start- og sluttnode i vektordata, brukt til å representere veier, kraftlinjer og rørledninger." },
+      { id: "polygoner", term: "Polygoner (flater)", def: "Lukkede områder med en yttergrense i vektordata, brukt til bygninger, innsjøer, kommunegrenser og land." },
+      { id: "apne-geodata", term: "Åpne geodata (Kartverket / Geonorge)", def: "Offentlig finansierte kartdata som er fritt tilgjengelige for kommuner, forskere og innbyggere, i motsetning til kommersielle plattformdata." }
+    ];
+
+    function shuffle(arr) {
+      const a = arr.slice();
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    // Theme management (saved in localStorage)
+    const themeToggle = document.getElementById('themeToggle');
+    const themeLabel = document.getElementById('themeLabel');
+    function applyTheme(theme) {
+      const isDark = theme === 'dark';
+      document.documentElement.classList.toggle('dark', isDark);
+      themeLabel.textContent = isDark ? 'Lyst tema' : 'Mørkt tema';
+      localStorage.setItem('begrep_spill_tema', theme);
+    }
+    applyTheme(localStorage.getItem('begrep_spill_tema') || 'light');
+    themeToggle.addEventListener('click', () => {
+      applyTheme(document.documentElement.classList.contains('dark') ? 'light' : 'dark');
+    });
+
+    // Mode & direction state
+    let currentMode = 'match';
+    let direction = 'term-to-def'; // 'term-to-def' | 'def-to-term'
+
+    const tabMatch = document.getElementById('tabMatch');
+    const tabQuiz = document.getElementById('tabQuiz');
+    const matchPanel = document.getElementById('matchPanel');
+    const quizPanel = document.getElementById('quizPanel');
+    const dirBtns = document.querySelectorAll('.dir-btn');
+
+    function setMode(mode) {
+      currentMode = mode;
+      tabMatch.classList.toggle('active', mode === 'match');
+      tabMatch.setAttribute('aria-selected', mode === 'match');
+      tabQuiz.classList.toggle('active', mode === 'quiz');
+      tabQuiz.setAttribute('aria-selected', mode === 'quiz');
+      matchPanel.classList.toggle('hidden', mode !== 'match');
+      quizPanel.classList.toggle('hidden', mode !== 'quiz');
+    }
+
+    tabMatch.addEventListener('click', () => setMode('match'));
+    tabQuiz.addEventListener('click', () => setMode('quiz'));
+
+    dirBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        direction = btn.dataset.dir;
+        dirBtns.forEach(b => b.classList.toggle('active', b === btn));
+        startMatchRound();
+        if (!quizArena.classList.contains('hidden')) {
+          startQuiz();
+        }
+      });
+    });
+
+    // =====================================
+    // MODUS 1: KOBLE PAR (6 og 6)
+    // =====================================
+    const matchLeftEl = document.getElementById('matchLeft');
+    const matchRightEl = document.getElementById('matchRight');
+    const matchLeftTitle = document.getElementById('matchLeftTitle');
+    const matchRightTitle = document.getElementById('matchRightTitle');
+    const matchCountEl = document.getElementById('matchCount');
+    const matchAttemptsEl = document.getElementById('matchAttempts');
+    const matchPctLabel = document.getElementById('matchPctLabel');
+    const matchProgress = document.getElementById('matchProgress');
+    const matchResult = document.getElementById('matchResult');
+    const matchResultTitle = document.getElementById('matchResultTitle');
+    const matchResultText = document.getElementById('matchResultText');
+
+    let matchItems = [];
+    let selectedLeft = null;
+    let selectedRight = null;
+    let matchedIds = new Set();
+    let matchAttempts = 0;
+    let matchLocked = false;
+
+    function startMatchRound() {
+      matchItems = shuffle(CONCEPTS).slice(0, 6);
+      matchedIds = new Set();
+      selectedLeft = null;
+      selectedRight = null;
+      matchAttempts = 0;
+      matchLocked = false;
+      matchResult.classList.add('hidden');
+      updateMatchHud();
+
+      const leftIsTerm = direction === 'term-to-def';
+      matchLeftTitle.textContent = leftIsTerm ? 'Begreper' : 'Forklaringer';
+      matchRightTitle.textContent = leftIsTerm ? 'Forklaringer' : 'Begreper';
+
+      const leftList = shuffle(matchItems);
+      const rightList = shuffle(matchItems);
+
+      matchLeftEl.innerHTML = '';
+      matchRightEl.innerHTML = '';
+
+      leftList.forEach(item => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'match-card' + (leftIsTerm ? ' term-card' : '');
+        btn.dataset.id = item.id;
+        btn.textContent = leftIsTerm ? item.term : item.def;
+        btn.addEventListener('click', () => handleMatchClick('left', btn, item.id));
+        matchLeftEl.appendChild(btn);
+      });
+
+      rightList.forEach(item => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'match-card' + (!leftIsTerm ? ' term-card' : '');
+        btn.dataset.id = item.id;
+        btn.textContent = leftIsTerm ? item.def : item.term;
+        btn.addEventListener('click', () => handleMatchClick('right', btn, item.id));
+        matchRightEl.appendChild(btn);
+      });
+    }
+
+    function updateMatchHud() {
+      const done = matchedIds.size;
+      const pct = Math.round((done / 6) * 100);
+      matchCountEl.textContent = `${done} / 6`;
+      matchAttemptsEl.textContent = `${matchAttempts}`;
+      matchPctLabel.textContent = `${pct} %`;
+      matchProgress.style.width = `${pct}%`;
+    }
+
+    function handleMatchClick(side, btn, id) {
+      if (matchLocked || matchedIds.has(id)) return;
+
+      if (side === 'left') {
+        if (selectedLeft) selectedLeft.el.classList.remove('selected');
+        selectedLeft = { el: btn, id };
+        btn.classList.add('selected');
+      } else {
+        if (selectedRight) selectedRight.el.classList.remove('selected');
+        selectedRight = { el: btn, id };
+        btn.classList.add('selected');
+      }
+
+      if (selectedLeft && selectedRight) {
+        matchAttempts++;
+        if (selectedLeft.id === selectedRight.id) {
+          matchedIds.add(selectedLeft.id);
+          selectedLeft.el.classList.remove('selected');
+          selectedRight.el.classList.remove('selected');
+          selectedLeft.el.classList.add('matched');
+          selectedRight.el.classList.add('matched');
+          selectedLeft.el.disabled = true;
+          selectedRight.el.disabled = true;
+          selectedLeft = null;
+          selectedRight = null;
+          updateMatchHud();
+
+          if (matchedIds.size === 6) {
+            const accuracy = Math.round((6 / matchAttempts) * 100);
+            let msg = 'Godt jobbet! Prøv en ny runde for å trene på enda flere begreper.';
+            if (accuracy === 100) msg = 'Feilfri runde! Du koblet alle seks parene på første forsøk.';
+            else if (accuracy >= 75) msg = 'Sterkt resultat! Du har god kontroll på disse begrepene.';
+            else msg = 'Bra gjennomført. Kjør en runde til for å øke treffsikkerheten.';
+            matchResultTitle.textContent = `Treffsikkerhet: ${accuracy} % (${matchAttempts} forsøk for 6 par)`;
+            matchResultText.textContent = msg;
+            matchResult.classList.remove('hidden');
+          }
+        } else {
+          matchLocked = true;
+          const lEl = selectedLeft.el;
+          const rEl = selectedRight.el;
+          lEl.classList.remove('selected');
+          rEl.classList.remove('selected');
+          lEl.classList.add('wrong');
+          rEl.classList.add('wrong');
+          updateMatchHud();
+          setTimeout(() => {
+            lEl.classList.remove('wrong');
+            rEl.classList.remove('wrong');
+            selectedLeft = null;
+            selectedRight = null;
+            matchLocked = false;
+          }, 420);
+        }
+      }
+    }
+
+    document.getElementById('newMatchBtn').addEventListener('click', startMatchRound);
+    document.getElementById('matchPlayAgainBtn').addEventListener('click', startMatchRound);
+
+    // =====================================
+    // MODUS 2: FLERVALGSQUIZ
+    // =====================================
+    const quizSetup = document.getElementById('quizSetup');
+    const quizArena = document.getElementById('quizArena');
+    const quizResult = document.getElementById('quizResult');
+    const quizCountInput = document.getElementById('quizCountInput');
+    const presetBtns = document.querySelectorAll('.preset-btn');
+
+    const quizScoreEl = document.getElementById('quizScore');
+    const quizStreakEl = document.getElementById('quizStreak');
+    const quizProgressLabel = document.getElementById('quizProgressLabel');
+    const quizProgressPct = document.getElementById('quizProgressPct');
+    const quizProgress = document.getElementById('quizProgress');
+    const qPromptLabel = document.getElementById('qPromptLabel');
+    const qPromptText = document.getElementById('qPromptText');
+    const optionsGrid = document.getElementById('optionsGrid');
+    const quizFeedback = document.getElementById('quizFeedback');
+    const quizFeedbackTitle = document.getElementById('quizFeedbackTitle');
+    const quizFeedbackBody = document.getElementById('quizFeedbackBody');
+    const nextQuestionBtn = document.getElementById('nextQuestionBtn');
+
+    let quizQuestions = [];
+    let qIndex = 0;
+    let score = 0;
+    let streak = 0;
+    let bestStreak = 0;
+    let missed = [];
+    let answered = false;
+
+    presetBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const val = parseInt(btn.dataset.count, 10);
+        quizCountInput.value = val;
+        presetBtns.forEach(b => b.classList.toggle('active', b === btn));
+      });
+    });
+
+    quizCountInput.addEventListener('input', () => {
+      const val = parseInt(quizCountInput.value, 10);
+      presetBtns.forEach(b => b.classList.toggle('active', parseInt(b.dataset.count, 10) === val));
+    });
+
+    function startQuiz() {
+      let count = parseInt(quizCountInput.value, 10);
+      if (!Number.isFinite(count)) count = 10;
+      count = Math.max(1, Math.min(20, count));
+      quizCountInput.value = count;
+
+      quizQuestions = shuffle(CONCEPTS).slice(0, count);
+      qIndex = 0;
+      score = 0;
+      streak = 0;
+      bestStreak = 0;
+      missed = [];
+
+      quizSetup.classList.add('hidden');
+      quizResult.classList.add('hidden');
+      quizArena.classList.remove('hidden');
+      renderQuestion();
+    }
+
+    function renderQuestion() {
+      answered = false;
+      quizFeedback.classList.add('hidden');
+      const total = quizQuestions.length;
+      const current = quizQuestions[qIndex];
+
+      quizScoreEl.textContent = `${score}`;
+      quizStreakEl.textContent = `${streak}`;
+      quizProgressLabel.textContent = `Spørsmål ${qIndex + 1} av ${total}`;
+      const pct = Math.round((qIndex / total) * 100);
+      quizProgressPct.textContent = `${pct} %`;
+      quizProgress.style.width = `${pct}%`;
+
+      const isTermToDef = direction === 'term-to-def';
+      qPromptLabel.textContent = isTermToDef ? 'Begrep' : 'Forklaring';
+      qPromptText.textContent = isTermToDef ? current.term : current.def;
+      qPromptText.classList.toggle('is-def', !isTermToDef);
+
+      const distractors = shuffle(CONCEPTS.filter(c => c.id !== current.id)).slice(0, 3);
+      const options = shuffle([current, ...distractors]);
+      const letters = ['A', 'B', 'C', 'D'];
+
+      optionsGrid.innerHTML = '';
+      options.forEach((opt, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'option-btn';
+        btn.dataset.id = opt.id;
+        btn.innerHTML = `<span class="option-badge">${letters[idx]}</span><span>${isTermToDef ? opt.def : opt.term}</span>`;
+        btn.addEventListener('click', () => handleAnswer(btn, opt.id, current, letters[idx], options));
+        optionsGrid.appendChild(btn);
+      });
+
+      nextQuestionBtn.textContent = qIndex === total - 1 ? 'Se resultat →' : 'Neste spørsmål →';
+    }
+
+    function handleAnswer(clickedBtn, chosenId, current, chosenLetter, options) {
+      if (answered) return;
+      answered = true;
+
+      const isCorrect = chosenId === current.id;
+      const letters = ['A', 'B', 'C', 'D'];
+      const correctIdx = options.findIndex(o => o.id === current.id);
+      const correctLetter = letters[correctIdx];
+
+      optionsGrid.querySelectorAll('.option-btn').forEach(b => {
+        b.disabled = true;
+        if (b.dataset.id === current.id) b.classList.add('correct');
+      });
+
+      if (isCorrect) {
+        score++;
+        streak++;
+        if (streak > bestStreak) bestStreak = streak;
+        quizFeedback.className = 'feedback-box ok';
+        quizFeedbackTitle.textContent = 'Riktig svar!';
+        quizFeedbackBody.textContent = `${current.term}: ${current.def}`;
+      } else {
+        streak = 0;
+        clickedBtn.classList.add('wrong');
+        missed.push(current);
+        quizFeedback.className = 'feedback-box err';
+        quizFeedbackTitle.textContent = `Feil (du valgte ${chosenLetter}, riktig svar er ${correctLetter})`;
+        quizFeedbackBody.textContent = `${current.term}: ${current.def}`;
+      }
+
+      quizScoreEl.textContent = `${score}`;
+      quizStreakEl.textContent = `${streak}`;
+      const donePct = Math.round(((qIndex + 1) / quizQuestions.length) * 100);
+      quizProgressPct.textContent = `${donePct} %`;
+      quizProgress.style.width = `${donePct}%`;
+      quizFeedback.classList.remove('hidden');
+    }
+
+    nextQuestionBtn.addEventListener('click', () => {
+      qIndex++;
+      if (qIndex < quizQuestions.length) {
+        renderQuestion();
+      } else {
+        showQuizResult();
+      }
+    });
+
+    function showQuizResult() {
+      quizArena.classList.add('hidden');
+      quizResult.classList.remove('hidden');
+
+      const total = quizQuestions.length;
+      const pct = Math.round((score / total) * 100);
+      document.getElementById('resPct').textContent = `${pct} %`;
+      document.getElementById('resScore').textContent = `${score} / ${total}`;
+      document.getElementById('resStreak').textContent = `${bestStreak}`;
+
+      let verdict = '';
+      if (pct >= 90) verdict = 'Svært sterkt resultat! Du har full oversikt over fagbegrepene i kapittel 10.3.';
+      else if (pct >= 70) verdict = 'Godt jobbet! Du kan de fleste begrepene godt, men repeter gjerne de siste under.';
+      else if (pct >= 50) verdict = 'God start! Bruk listen under til å øve litt mer på begrepene du bommet på.';
+      else verdict = 'Her lønner det seg med en ekstra runde. Prøv Koble par eller les ordlisten i kapittelet før neste forsøk.';
+      document.getElementById('quizVerdict').textContent = verdict;
+
+      const missedWrap = document.getElementById('missedWrap');
+      const missedItems = document.getElementById('missedItems');
+      missedItems.innerHTML = '';
+      if (missed.length > 0) {
+        missedWrap.classList.remove('hidden');
+        missed.forEach(item => {
+          const div = document.createElement('div');
+          div.className = 'missed-item';
+          div.innerHTML = `<strong>${item.term}</strong><span>${item.def}</span>`;
+          missedItems.appendChild(div);
+        });
+      } else {
+        missedWrap.classList.add('hidden');
+      }
+    }
+
+    document.getElementById('startQuizBtn').addEventListener('click', startQuiz);
+    document.getElementById('restartQuizBtn').addEventListener('click', () => {
+      quizArena.classList.add('hidden');
+      quizSetup.classList.remove('hidden');
+    });
+    document.getElementById('quizNewRoundBtn').addEventListener('click', () => {
+      quizResult.classList.add('hidden');
+      quizSetup.classList.remove('hidden');
+    });
+    document.getElementById('quizSwitchMatchBtn').addEventListener('click', () => {
+      setMode('match');
+      startMatchRound();
+    });
+
+    // Init
+    startMatchRound();
+  </script>
+</body>
+</html>

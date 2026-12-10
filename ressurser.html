@@ -500,15 +500,14 @@
             <h2 class="font-serif text-3xl font-bold text-stone-900 mt-1">Test deg selv &amp; diskuter</h2>
           </div>
 
-          <div class="bg-white border border-stone-200 rounded-2xl p-6 sm:p-8 shadow-xs space-y-6">
-            <div class="flex items-center justify-between border-b border-stone-200 pb-4">
-              <div>
-                <h3 class="font-serif text-xl font-bold text-stone-900">Kontrollspørsmål</h3>
-                <p class="text-xs text-stone-500 mt-0.5">Velg riktig svar på oppgavene under.</p>
-              </div>
-              <span id="quiz-score" class="text-xs font-semibold bg-nordic-50 text-nordic-800 px-3 py-1 rounded-full">0 / 4 riktig</span>
+          <div class="no-print bg-white border border-stone-200 rounded-2xl p-6 flex flex-wrap items-center justify-between gap-4 shadow-xs">
+            <div class="space-y-1">
+              <h3 class="font-serif text-xl font-bold text-stone-900">Øv på begrepene (Flervalgsquiz &amp; Koble par)</h3>
+              <p class="text-xs sm:text-sm text-stone-600">Test forståelsen av alle de 24 fagbegrepene i kapittel 5.1 i den interaktive spillarenaen.</p>
             </div>
-            <div id="quiz-container" class="space-y-6"></div>
+            <a href="begreper-ressurser.html" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-nordic-700 hover:bg-nordic-800 text-xs sm:text-sm font-semibold text-white transition-colors shadow-xs">
+              Åpne begrepsspillet →
+            </a>
           </div>
 
           <div class="bg-amber-50/60 border border-amber-200/80 rounded-2xl p-6 sm:p-8 space-y-3">
@@ -536,6 +535,17 @@
               <li class="flex items-start gap-2.5"><span class="text-nordic-600 font-bold">✓</span><span>Olje og gass gir 30 % av statens inntekter og har bygget opp Oljefondet (> 20 000 mrd. kr), men utløser store klimadilemmaer.</span></li>
               <li class="flex items-start gap-2.5"><span class="text-nordic-600 font-bold">✓</span><span>Både jordbruk (3 % areal), skogbruk (40 %), fiskeri, oppdrett og gruvedrift (Førdefjorden, Repparfjorden) krever bærekraftige kompromisser.</span></li>
             </ul>
+          </div>
+
+          <div class="no-print bg-nordic-50/80 border border-nordic-200 rounded-2xl p-5 flex flex-wrap items-center justify-between gap-4">
+            <div class="space-y-1">
+              <p class="text-xs font-bold uppercase tracking-wider text-nordic-800">Interaktiv begrepstrening</p>
+              <p class="font-serif text-lg font-bold text-stone-900">Øv på begrepene i kapittel 5.1</p>
+              <p class="text-xs sm:text-sm text-stone-600">Test deg selv med «Koble par (6 og 6)» eller «Flervalgsquiz» med valgfri retning og poengoversikt.</p>
+            </div>
+            <a href="begreper-ressurser.html" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-nordic-700 hover:bg-nordic-800 text-xs sm:text-sm font-semibold text-white transition-colors shadow-xs">
+              Start begrepsspillet →
+            </a>
           </div>
 
           <div>
@@ -627,6 +637,70 @@
       'baerekraftig-utvikling': {
         title: 'Bærekraftig utvikling',
         definition: 'En utvikling som dekker dagens behov uten å ødelegge mulighetene for at kommende generasjoner skal få dekket sine behov – i balanse mellom økonomi, klima og natur.'
+      },
+      'fornybare-ressurser': {
+        title: 'Fornybare ressurser',
+        definition: 'Naturressurser som fornyer seg kontinuerlig i naturens kretsløp og ikke tar slutt når de brukes, som vannkraft, vindkraft og solenergi.'
+      },
+      'betinget-fornybare-ressurser': {
+        title: 'Betinget fornybare ressurser',
+        definition: 'Naturressurser som fornyer seg naturlig så lenge de forvaltes bærekraftig, men som kan ødelegges eller tømmes ved overforbruk (f.eks. matjord, skog og fisk).'
+      },
+      'ikke-fornybare-ressurser': {
+        title: 'Ikke-fornybare ressurser',
+        definition: 'Lagerressurser som finnes i begrenset mengde og bruker millioner av år på å dannes, som olje, gass, kull og mineraler.'
+      },
+      'norges-fossile-paradoks': {
+        title: 'Norges fossile paradoks',
+        definition: 'At rundt 98 % av norsk strømproduksjon er fornybar (hovedsakelig vannkraft), mens ca. 45 % (124 TWh) av Norges totale energiforbruk fortsatt er fossilt.'
+      },
+      'elektrifisering': {
+        title: 'Elektrifisering',
+        definition: 'Å erstatte fossil energi (olje, kull, gass) med elektrisitet i transport, industri og på sokkelen for å kutte klimagassutslipp.'
+      },
+      'oljefondet': {
+        title: 'Oljefondet (SPU)',
+        definition: 'Statens pensjonsfond utland, der Norges statlige olje- og gassinntekter investeres i utlandet (over 20 000 milliarder kroner) for å sikre verdier for fremtidige generasjoner.'
+      },
+      'bioenergi': {
+        title: 'Bioenergi',
+        definition: 'Energi utvunnet fra biologisk materiale som ved, skogsavfall, biogass og matrester (utgjør ca. 7 % av Norges totale energiforbruk).'
+      },
+      'larvikitt': {
+        title: 'Larvikitt',
+        definition: 'Norges nasjonalbergart som finnes kun ved Larvik i Vestfold, kjent for sitt blå fargespill og eksportert som naturstein til hele verden.'
+      },
+      'bergverk': {
+        title: 'Bergverk (gruvedrift)',
+        definition: 'Utvinning av mineraler, metaller og bergarter fra jordskorpa, som jernmalm, kobber, titan, kalkstein og pukk.'
+      },
+      'dyrket-mark': {
+        title: 'Dyrket mark (matjord)',
+        definition: 'Areal som kan pløyes og brukes til matproduksjon; utgjør kun 3 % av Norges landareal og krever strengt jordvern.'
+      },
+      'karbonlager': {
+        title: 'Karbonlager',
+        definition: 'Skog, myr og jordsmonn som binder og lagrer karbon fra atmosfæren, og dermed demper global oppvarming så lenge de ikke bygges ned.'
+      },
+      'akvakultur': {
+        title: 'Akvakultur (havbruk)',
+        definition: 'Oppdrett av fisk, skalldyr og tare i sjø eller ferskvann, i Norge særlig lakseoppdrett langs kysten.'
+      },
+      'okonomisk-sone': {
+        title: 'Økonomisk sone (200 nautiske mil)',
+        definition: 'Havområdet utenfor kysten der kyststaten har enerett til å forvalte og utnytte naturressurser som fisk, olje og gass.'
+      },
+      'fiskekvoter': {
+        title: 'Fiskekvoter',
+        definition: 'Statlige begrensninger på hvor mye fisk hver båt eller nasjon har lov til å fange, for å sikre bærekraftige fiskebestander.'
+      },
+      'kraftkrevende-industri': {
+        title: 'Kraftkrevende industri',
+        definition: 'Industri som trenger svært store mengder elektrisk kraft i produksjonen, som aluminium, kunstgjødsel og sement (f.eks. i Grenland).'
+      },
+      'menneskelige-ressurser': {
+        title: 'Menneskelige ressurser',
+        definition: 'Kunnskapen, utdanningen, teknologien og arbeidskraften som gjør at naturressurser kan oppdages, utnyttes og videreforedles.'
       }
     };
 
@@ -687,84 +761,6 @@
     tooltipClose.addEventListener('click', hideTooltip);
     document.addEventListener('click', (e) => {
       if (!tooltip.contains(e.target) && !e.target.classList.contains('glossary-term')) hideTooltip();
-    });
-
-    const QUIZ_QUESTIONS = [
-      {
-        q: '1. Hva menes med «Norges fossile paradoks»?',
-        options: [
-          'At Norge ikke har vannkraftverk',
-          'At 98 % av strømproduksjonen er fornybar, men hele 45 % (ca. 124 TWh) av totalt energiforbruk fortsatt er fossilt',
-          'At Norge bare bruker kullkraft',
-          'At elbiler bruker mer bensin enn dieselbiler'
-        ],
-        correct: 1,
-        feedback: 'Riktig! Strøm er bare én del av energibruken – plattformer, tungtransport, skipsfart og industri gjør at 45 % av totalenergien er fossil.'
-      },
-      {
-        q: '2. Hvilken gruppe tilhører ressurser som matjord, skog og fisk?',
-        options: ['Ikke-fornybare ressurser', 'Betinget fornybare ressurser', 'Fossile lagerressurser', 'Syntetiske ressurser'],
-        correct: 1,
-        feedback: 'Riktig! Betinget fornybare ressurser fornyes hvis de forvaltes bærekraftig, men kan ødelegges ved overforbruk.'
-      },
-      {
-        q: '3. Hvilken bergart er Norges nasjonalbergart og finnes kun ved Larvik i Vestfold?',
-        options: ['Altaskifer', 'Larvikitt', 'Kalkstein', 'Pukk'],
-        correct: 1,
-        feedback: 'Riktig! Larvikitt er kjent for sitt blå fargespill og eksporteres til hele verden.'
-      },
-      {
-        q: '4. Hvor stor andel av Norges landareal er dyrket mark?',
-        options: ['Omtrent 40 %', 'Omtrent 25 %', 'Kun 3 %', 'Over 50 %'],
-        correct: 2,
-        feedback: 'Riktig! Kun 3 % av Norge er dyrket mark, noe som gjør vern av matjord ekstra viktig.'
-      }
-    ];
-
-    const quizContainer = document.getElementById('quiz-container');
-    const quizScoreEl = document.getElementById('quiz-score');
-    const answeredState = {};
-
-    QUIZ_QUESTIONS.forEach((item, idx) => {
-      const block = document.createElement('div');
-      block.className = 'space-y-2.5';
-      block.innerHTML = `
-        <p class="font-semibold text-stone-900 text-sm sm:text-base">${item.q}</p>
-        <div class="space-y-2">
-          ${item.options.map((opt, optIdx) => `
-            <button type="button" data-opt="${optIdx}" class="quiz-opt w-full text-left px-4 py-2.5 rounded-xl border border-stone-200 bg-stone-50/70 hover:bg-stone-100 text-sm text-stone-800 transition-colors">
-              ${opt}
-            </button>
-          `).join('')}
-        </div>
-        <p class="quiz-feedback hidden text-xs sm:text-sm rounded-lg px-3.5 py-2.5"></p>
-      `;
-      quizContainer.appendChild(block);
-
-      const opts = block.querySelectorAll('.quiz-opt');
-      const feedbackEl = block.querySelector('.quiz-feedback');
-      opts.forEach(btn => {
-        btn.addEventListener('click', () => {
-          const chosen = Number(btn.dataset.opt);
-          const isCorrect = chosen === item.correct;
-          answeredState[idx] = isCorrect;
-          opts.forEach((o, i) => {
-            o.classList.remove('border-nordic-600', 'bg-nordic-50', 'border-red-400', 'bg-red-50', 'font-medium');
-            if (i === item.correct) o.classList.add('border-nordic-600', 'bg-nordic-50', 'font-medium');
-            else if (i === chosen && !isCorrect) o.classList.add('border-red-400', 'bg-red-50');
-          });
-          feedbackEl.classList.remove('hidden', 'bg-nordic-50', 'text-nordic-900', 'bg-red-50', 'text-red-900');
-          if (isCorrect) {
-            feedbackEl.classList.add('bg-nordic-50', 'text-nordic-900');
-            feedbackEl.textContent = item.feedback;
-          } else {
-            feedbackEl.classList.add('bg-red-50', 'text-red-900');
-            feedbackEl.textContent = 'Ikke helt riktig. Se det grønne alternativet over.';
-          }
-          const score = Object.values(answeredState).filter(Boolean).length;
-          quizScoreEl.textContent = `${score} / ${QUIZ_QUESTIONS.length} riktig`;
-        });
-      });
     });
 
     const desktopNavList = document.getElementById('desktop-nav-list');

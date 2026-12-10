@@ -392,13 +392,16 @@
             </ol>
           </div>
 
-          <!-- Interaktiv Quiz -->
-          <div class="bg-white border border-stone-200 rounded-2xl p-6 shadow-sm space-y-6">
-            <div>
-              <h3 class="text-lg font-bold text-stone-900">Test deg selv</h3>
-              <p class="text-xs text-stone-500 mt-1">Velg det alternativet du mener passer best for hvert spørsmål.</p>
+          <!-- Lenkekort til interaktivt begrepsspill -->
+          <div class="no-print bg-white border border-stone-200 rounded-2xl p-6 flex flex-wrap items-center justify-between gap-4 shadow-xs">
+            <div class="space-y-1">
+              <h3 class="text-lg font-bold text-stone-900">Øv på begrepene (Flervalgsquiz &amp; Koble par)</h3>
+              <p class="text-xs sm:text-sm text-stone-600">Test forståelsen av alle de 23 fagbegrepene i kapittel 10.3 i den interaktive spillarenaen.</p>
             </div>
-            <div id="quiz-container" class="space-y-6"></div>
+            <a href="begreper-gis.html" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-nordic-700 hover:bg-nordic-800 text-xs sm:text-sm font-semibold text-white transition-colors shadow-xs">
+              Åpne begrepsspillet →
+            </a>
+          </div>
         </section>
 
         <!-- 6. SAMMENDRAG & ORDLISTE -->
@@ -415,6 +418,17 @@
               <li>Alle flate kart har feil: <strong>Mercator</strong> er vinkelriktig (bevarer lokale former) men forvrenger størrelse og form mot polene, mens <strong>Gall–Peters</strong> bevarer areal men strekker ut formen.</li>
               <li><strong>Vektordata</strong> (punkter, linjer, polygoner) og <strong>rasterdata</strong> (rutenett) kan kombineres i lag for planlegging og <strong>nettverksanalyse</strong>.</li>
             </ul>
+          </div>
+
+          <div class="no-print bg-nordic-50/80 border border-nordic-200 rounded-2xl p-5 flex flex-wrap items-center justify-between gap-4">
+            <div class="space-y-1">
+              <p class="text-xs font-bold uppercase tracking-wider text-nordic-800">Interaktiv begrepstrening</p>
+              <p class="text-lg font-bold text-stone-900">Øv på begrepene i kapittel 10.3</p>
+              <p class="text-xs sm:text-sm text-stone-600">Test deg selv med «Koble par (6 og 6)» eller «Flervalgsquiz» med valgfri retning og poengoversikt.</p>
+            </div>
+            <a href="begreper-gis.html" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-nordic-700 hover:bg-nordic-800 text-xs sm:text-sm font-semibold text-white transition-colors shadow-xs">
+              Start begrepsspillet →
+            </a>
           </div>
 
           <div class="grid sm:grid-cols-2 gap-4" id="glossary-cards"></div>
@@ -475,61 +489,72 @@
       nettverksanalyse: {
         title: "Nettverksanalyse",
         desc: "GIS-analyse som beregner raskeste eller korteste rute langs et sammenhengende nettverk av veier, gater og trafikkforhold."
+      },
+      geografiske_data: {
+        title: "Geografiske data (geodata)",
+        desc: "Opplysninger om natur eller samfunn (f.eks. folketall, inntekt eller veier) som er knyttet til en presis posisjon på jorda."
+      },
+      kartlag: {
+        title: "Kartlag",
+        desc: "Separate tematiske datalag (som høyderaster, veinett og bygninger) som kan legges oppå hverandre og analyseres samlet i et GIS."
+      },
+      qgis: {
+        title: "QGIS",
+        desc: "Gratis GIS-programvare med åpen kildekode som kan brukes sammen med åpne norske kartdata fra Kartverket og Geonorge."
+      },
+      arcgis: {
+        title: "ArcGIS",
+        desc: "Utbredt kommersielt GIS-program som brukes mye i offentlig forvaltning, planlegging og næringsliv."
+      },
+      euref89: {
+        title: "EUREF89",
+        desc: "Det offisielle nasjonale datumet (geodetisk referanseramme) for norske kartdata."
+      },
+      wgs84: {
+        title: "WGS84",
+        desc: "Det globale datumet som brukes av GPS-satellitter (avviker under én meter fra EUREF89 i Norge)."
+      },
+      koordinatsystem: {
+        title: "Koordinatsystem",
+        desc: "Et rutenett av tallverdier lagt oppå et datum for å angi nøyaktige posisjoner på jorda (f.eks. geografiske koordinater eller UTM)."
+      },
+      geografiske_koordinater: {
+        title: "Geografiske koordinater",
+        desc: "Posisjonsangivelse i grader bredde (nord/sør for ekvator) og grader lengde (øst/vest for nullmeridianen)."
+      },
+      ekvator: {
+        title: "Ekvator",
+        desc: "Tenkt linje ved 0° breddegrad midt mellom Nordpolen og Sørpolen som deler jorda i nordlig og sørlig halvkule."
+      },
+      utm: {
+        title: "UTM (Universal Transverse Mercator)",
+        desc: "Koordinatsystem som deler jorda inn i smale nord–sør-soner (sone 32–35 i Norge) for å måle avstander presist i meter."
+      },
+      mercator: {
+        title: "Mercator-projeksjonen",
+        desc: "Vinkelriktig kartprojeksjon som bevarer lokale former (nyttig til sjøfart og nettkart), men forstørrer og forvrenger polnære områder kraftig."
+      },
+      gall_peters: {
+        title: "Gall–Peters-projeksjonen",
+        desc: "Arealriktig kartprojeksjon som viser kontinentenes virkelige størrelsesforhold, men strekker ut formen på landene."
+      },
+      punkter: {
+        title: "Punkter (vektordata)",
+        desc: "Enkelte koordinatpar i vektordata som viser bestemte steder, for eksempel busstopp, skoler eller T-banestasjoner."
+      },
+      linjer: {
+        title: "Linjer (vektordata)",
+        desc: "Kjeder av punkter med start- og sluttnode i vektordata, brukt til å representere veier, kraftlinjer og rørledninger."
+      },
+      polygoner: {
+        title: "Polygoner (flater)",
+        desc: "Lukkede områder med en yttergrense i vektordata, brukt til bygninger, innsjøer, kommunegrenser og land."
+      },
+      apne_geodata: {
+        title: "Åpne geodata (Kartverket / Geonorge)",
+        desc: "Offentlig finansierte kartdata som er fritt tilgjengelige for kommuner, forskere og innbyggere, i motsetning til kommersielle plattformdata."
       }
     };
-
-    const QUIZ_DATA = [
-      {
-        q: "1. Hva skiller et fullverdig GIS (som QGIS eller ArcGIS) fra vanlige karttjenester som Google Maps?",
-        options: [
-          "Google Maps kan ikke vise satellittbilder.",
-          "Et fullverdig GIS kan lagre egne datasett, kombinere vektor- og rasterlag og gjøre avanserte romlige analyser.",
-          "GIS fungerer bare uten internett."
-        ],
-        correct: 1,
-        feedback: "Riktig! Et fullverdig GIS lar deg analysere, transformere og kombinere mange egne geografiske datasett."
-      },
-      {
-        q: "2. Hva kan skje hvis du legger inn to kartlag med ulikt datum i et GIS uten å konvertere dem?",
-        options: [
-          "Kartlagene kan havne forskjøvet i forhold til hverandre slik at veier og bygg ikke stemmer.",
-          "Fargene på kartet blir automatisk svart-hvitt.",
-          "Dataene slettes fra datamaskinen."
-        ],
-        correct: 0,
-        feedback: "Riktig! Fordi et datum definerer jordas modell og referansepunkter, må ulike datum konverteres så kartlagene treffer samme sted."
-      },
-      {
-        q: "3. Hva er hovedforskjellen på Mercator-projeksjonen og Gall–Peters-projeksjonen?",
-        options: [
-          "Mercator bevarer arealet, mens Gall–Peters bevarer formen.",
-          "Mercator bevarer vinkler og lokale former (men forstørrer og forvrenger polnære områder som Grønland), mens Gall–Peters bevarer arealet (men strekker formen).",
-          "Ingen av dem har noen forvrengning."
-        ],
-        correct: 1,
-        feedback: "Riktig! Alle flate verdenskart må velge et kompromiss mellom riktig form (Mercator) og riktig areal (Gall–Peters)."
-      },
-      {
-        q: "4. Hvilken datatype passer best for å representere henholdsvis veier og befolkningstetthet per rute?",
-        options: [
-          "Veier som vektordata (linjer) og befolkningstetthet som rasterdata (rutenett).",
-          "Veier som rasterdata og befolkningstetthet som punkter.",
-          "Begge må alltid lagres som polygoner."
-        ],
-        correct: 0,
-        feedback: "Riktig! Veier har tydelig forløp (linjer/vektor), mens befolkningstetthet i rutenett er sammenhengende celledata (raster)."
-      },
-      {
-        q: "5. Hvilken GIS-metode bruker et budfirma når det skal finne den raskeste ruta mellom 50 pakkeadresser?",
-        options: [
-          "Kartprojeksjon",
-          "Nettverksanalyse",
-          "Datum-konvertering"
-        ],
-        correct: 1,
-        feedback: "Riktig! Nettverksanalyse beregner den mest effektive ruta ut fra veinettet og trafikken."
-      }
-    ];
 
     // Render ordliste-kort
     const glossaryContainer = document.getElementById('glossary-cards');
@@ -538,50 +563,6 @@
       card.className = 'bg-white border border-stone-200 rounded-xl p-4 shadow-sm';
       card.innerHTML = `<h4 class="font-bold text-nordic-800 text-sm">${item.title}</h4><p class="text-xs text-stone-600 mt-1 leading-relaxed">${item.desc}</p>`;
       glossaryContainer.appendChild(card);
-    });
-
-    // Render quiz
-    const quizContainer = document.getElementById('quiz-container');
-    QUIZ_DATA.forEach((item) => {
-      const wrap = document.createElement('div');
-      wrap.className = 'space-y-2.5';
-      const title = document.createElement('p');
-      title.className = 'font-semibold text-sm text-stone-900';
-      title.textContent = item.q;
-      wrap.appendChild(title);
-
-      const optsDiv = document.createElement('div');
-      optsDiv.className = 'space-y-2';
-      const fb = document.createElement('p');
-      fb.className = 'hidden text-xs rounded-lg p-2.5 mt-2';
-
-      item.options.forEach((optText, oIdx) => {
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = 'w-full text-left px-4 py-2.5 rounded-xl border border-stone-200 text-xs sm:text-sm text-stone-700 hover:bg-nordic-50 hover:border-nordic-300 transition';
-        btn.textContent = optText;
-        btn.addEventListener('click', () => {
-          Array.from(optsDiv.children).forEach(b => {
-            b.classList.remove('border-emerald-500', 'bg-emerald-50', 'text-emerald-900', 'border-rose-400', 'bg-rose-50', 'text-rose-900', 'font-medium');
-            b.classList.add('hover:bg-nordic-50', 'hover:border-nordic-300', 'border-stone-200', 'text-stone-700');
-          });
-          btn.classList.remove('hover:bg-nordic-50', 'hover:border-nordic-300', 'border-stone-200', 'text-stone-700');
-          if (oIdx === item.correct) {
-            btn.classList.add('border-emerald-500', 'bg-emerald-50', 'text-emerald-900', 'font-medium');
-            fb.className = 'block text-xs rounded-lg p-2.5 mt-2 bg-emerald-50 text-emerald-900 border border-emerald-200';
-            fb.textContent = item.feedback;
-          } else {
-            btn.classList.add('border-rose-400', 'bg-rose-50', 'text-rose-900');
-            fb.className = 'block text-xs rounded-lg p-2.5 mt-2 bg-rose-50 text-rose-900 border border-rose-200';
-            fb.textContent = 'Ikke helt. Prøv et annet alternativ eller les avsnittet over på nytt.';
-          }
-        });
-        optsDiv.appendChild(btn);
-      });
-
-      wrap.appendChild(optsDiv);
-      wrap.appendChild(fb);
-      quizContainer.appendChild(wrap);
     });
 
     // Tooltip for ordliste-begreper

@@ -302,9 +302,14 @@
             <h2 class="font-serif text-3xl font-bold text-stone-900 mt-1">Test deg selv og arbeidsoppgaver</h2>
           </div>
 
-          <div class="bg-white border border-stone-200 rounded-2xl p-6 sm:p-8 shadow-xs space-y-6">
-            <h3 class="font-serif text-xl font-bold text-stone-900">Quiz: Rom og sted</h3>
-            <div id="quiz-container" class="space-y-6"></div>
+          <div class="no-print bg-white border border-stone-200 rounded-2xl p-6 flex flex-wrap items-center justify-between gap-4 shadow-xs">
+            <div class="space-y-1">
+              <h3 class="font-serif text-xl font-bold text-stone-900">Øv på begrepene (Flervalgsquiz &amp; Koble par)</h3>
+              <p class="text-xs sm:text-sm text-stone-600">Test forståelsen av alle de 22 fagbegrepene i kapittel 1.1 i den interaktive spillarenaen.</p>
+            </div>
+            <a href="begreper-rom-og-sted.html" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-nordic-700 hover:bg-nordic-800 text-xs sm:text-sm font-semibold text-white transition-colors shadow-xs">
+              Åpne begrepsspillet →
+            </a>
           </div>
 
           <div class="bg-nordic-50/70 border border-nordic-200 rounded-2xl p-6 sm:p-8 space-y-4">
@@ -321,6 +326,16 @@
           <div class="border-l-4 border-nordic-600 pl-4">
             <span class="text-xs font-semibold uppercase tracking-wider text-nordic-700">Del 4 · Oppsummering</span>
             <h2 class="font-serif text-3xl font-bold text-stone-900 mt-1">Sammendrag og ordliste</h2>
+          </div>
+          <div class="no-print bg-nordic-50/80 border border-nordic-200 rounded-2xl p-5 flex flex-wrap items-center justify-between gap-4">
+            <div class="space-y-1">
+              <p class="text-xs font-bold uppercase tracking-wider text-nordic-800">Interaktiv begrepstrening</p>
+              <p class="font-serif text-lg font-bold text-stone-900">Øv på begrepene i kapittel 1.1</p>
+              <p class="text-xs sm:text-sm text-stone-600">Test deg selv med «Koble par (6 og 6)» eller «Flervalgsquiz» med valgfri retning og poengoversikt.</p>
+            </div>
+            <a href="begreper-rom-og-sted.html" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-nordic-700 hover:bg-nordic-800 text-xs sm:text-sm font-semibold text-white transition-colors shadow-xs">
+              Start begrepsspillet →
+            </a>
           </div>
           <div id="glossary-grid" class="grid sm:grid-cols-2 gap-4"></div>
         </section>
@@ -365,7 +380,23 @@
       'relasjonelt-rom': { title: 'Relasjonelt rom', definition: 'Rommet slik det oppleves subjektivt gjennom menneskers relasjoner, følelser, minner og kultur.' },
       'lokalisering': { title: 'Lokalisering (Location)', definition: 'Det absolutte punktet på kartet der et sted ligger fysisk (John Agnew).' },
       'arena': { title: 'Arena (Locale)', definition: 'Den fysiske og sosiale rammen for menneskers hverdagsaktiviteter, som skole, kafé eller stadion (John Agnew).' },
-      'stedsfolelse': { title: 'Stedsfølelse (Sense of Place)', definition: 'Den personlige, emosjonelle og kulturelle tilknytningen mennesker har til et sted (John Agnew).' }
+      'stedsfolelse': { title: 'Stedsfølelse (Sense of Place)', definition: 'Den personlige, emosjonelle og kulturelle tilknytningen mennesker har til et sted (John Agnew).' },
+      'samfunnsgeografi': { title: 'Samfunnsgeografi', definition: 'Fagfeltet som studerer hvordan mennesker lever livene sine, knytter seg til omgivelsene og former steder og samfunn.' },
+      'rom': { title: 'Rom (Space)', definition: 'Geografisk begrep for utstrekning og omgivelser, som kan analyseres gjennom absolutte, relative og relasjonelle perspektiver.' },
+      'sted': { title: 'Sted (Place)', definition: 'Et område eller punkt på jorda som har fått mening gjennom menneskers hverdagsaktiviteter, relasjoner og følelser.' },
+      'david-harvey': { title: 'David Harvey', definition: 'Geografen som utviklet de tre romforståelsene: absolutt rom, relativt rom og relasjonelt rom.' },
+      'john-agnew': { title: 'John Agnew', definition: 'Samfunnsgeografen som delte stedsbegrepet inn i tre sammenhengende dimensjoner: lokalisering, arena og stedsfølelse.' },
+      'koordinater': { title: 'Koordinater', definition: 'Bredde- og lengdegrader (f.eks. 59.2077° N, 9.6053° Ø) som angir et steds eksakte plassering i det absolutte rommet.' },
+      'fysisk-avstand': { title: 'Fysisk avstand', definition: 'Avstand målt i meter eller kilometer i det absolutte rommet, helt uavhengig av reisetid eller transportkostnad.' },
+      'relativ-avstand': { title: 'Relativ avstand', definition: 'Avstand målt i reisetid, kostnad eller tilgjengelighet – kan krympe når ny transport åpner, selv om antall kilometer er likt.' },
+      'tilgjengelighet': { title: 'Tilgjengelighet', definition: 'Hvor lett eller vanskelig det er å nå et sted, avhengig av transporttilbud, reisetid og økonomiske kostnader.' },
+      'kostnadsbarriere': { title: 'Kostnadsbarriere', definition: 'Økonomisk hinder, som prisen på en bussbillett eller bilhold, som gjør den relative avstanden større for enkelte grupper.' },
+      'transportare': { title: 'Transportåre', definition: 'Ferdselsvei som elv, kanal, vei eller busskorridor som knytter steder sammen og endrer den relative avstanden.' },
+      'telemarkskanalen': { title: 'Telemarkskanalen', definition: 'Historisk vannvei og sluseanlegg som krympet den relative avstanden mellom kysten av Grenland og indre Telemark.' },
+      'moteplass': { title: 'Møteplass', definition: 'Fysisk sted der mennesker treffes og bygger sosiale bånd, som Langbryggene i Skien, en skolegård eller et stadion.' },
+      'hverdagsarena': { title: 'Hverdagsarena', definition: 'Stedet der daglige rutiner og sosiale møter utspiller seg, som klasserom, kantine, idrettsbane eller bussholdeplass.' },
+      'tilhorighet': { title: 'Tilhørighet', definition: 'Følelsen av å høre hjemme på et sted og være en del av et sosialt fellesskap der.' },
+      'subjektiv-opplevelse': { title: 'Subjektiv opplevelse', definition: 'At samme fysiske sted oppleves helt ulikt av ulike mennesker ut fra minner, interesser og relasjoner.' }
     };
     const glossaryGrid = document.getElementById('glossary-grid');
     Object.values(GLOSSARY).forEach(item => {
@@ -392,30 +423,6 @@
     document.getElementById('tooltip-close').addEventListener('click', () => tooltip.classList.add('hidden-tooltip'));
     document.addEventListener('click', e => { if (!tooltip.contains(e.target) && !e.target.classList.contains('glossary-term')) tooltip.classList.add('hidden-tooltip'); });
 
-    const QUIZ = [
-      { q: '1. Hvilken romforståelse bruker vi når vi sier at det tar 15 minutter å sykle fra Hjalmar Johansen VGS til Herkules?', options: ['Absolutt rom', 'Relativt rom', 'Relasjonelt rom'], correct: 1, feedback: 'Riktig! Når vi måler avstand i tid, kostnad eller tilgjengelighet, bruker vi relativt rom.' },
-      { q: '2. Hva kaller John Agnew den fysiske og sosiale rammen for hverdagsaktivitetene våre (f.eks. skolen)?', options: ['Lokalisering (Location)', 'Arena (Locale)', 'Stedsfølelse (Sense of Place)'], correct: 1, feedback: 'Riktig! Arena (locale) er den fysiske og sosiale rammen for hverdagslivet.' }
-    ];
-    const qc = document.getElementById('quiz-container');
-    QUIZ.forEach(item => {
-      const wrap = document.createElement('div');
-      wrap.className = 'border border-stone-200 rounded-xl p-4 space-y-3 bg-stone-50/70';
-      wrap.innerHTML = `<p class="font-semibold text-sm text-stone-900">${item.q}</p>`;
-      const opts = document.createElement('div'); opts.className = 'space-y-2';
-      const fb = document.createElement('p'); fb.className = 'text-xs hidden pt-1 font-medium';
-      item.options.forEach((opt, i) => {
-        const btn = document.createElement('button'); btn.type = 'button';
-        btn.className = 'w-full text-left px-3.5 py-2 rounded-lg border border-stone-200 bg-white hover:bg-nordic-50 text-xs sm:text-sm text-stone-800 transition-colors';
-        btn.textContent = opt;
-        btn.addEventListener('click', () => {
-          opts.querySelectorAll('button').forEach((b, bi) => { b.disabled = true; if (bi === item.correct) b.classList.add('border-emerald-500', 'bg-emerald-50/70', 'font-semibold'); else if (bi === i) b.classList.add('border-rose-400', 'bg-rose-50/70'); });
-          fb.textContent = i === item.correct ? item.feedback : 'Ikke helt – se det grønne alternativet over.';
-          fb.classList.remove('hidden'); fb.classList.add(i === item.correct ? 'text-emerald-700' : 'text-rose-700');
-        });
-        opts.appendChild(btn);
-      });
-      wrap.appendChild(opts); wrap.appendChild(fb); qc.appendChild(wrap);
-    });
 
     const mobileNavList = document.getElementById('mobile-nav-list');
     mobileNavList.innerHTML = document.getElementById('desktop-nav-list').innerHTML;

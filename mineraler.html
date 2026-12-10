@@ -456,15 +456,14 @@
             <h2 class="font-serif text-3xl font-bold text-stone-900 mt-1">Test deg selv &amp; diskuter</h2>
           </div>
 
-          <div class="bg-white border border-stone-200 rounded-2xl p-6 sm:p-8 shadow-xs space-y-6">
-            <div class="flex items-center justify-between border-b border-stone-200 pb-4">
-              <div>
-                <h3 class="font-serif text-xl font-bold text-stone-900">Kontrollspørsmål</h3>
-                <p class="text-xs text-stone-500 mt-0.5">Velg riktig svar på oppgavene under.</p>
-              </div>
-              <span id="quiz-score" class="text-xs font-semibold bg-nordic-50 text-nordic-800 px-3 py-1 rounded-full">0 / 4 riktig</span>
+          <div class="no-print bg-white border border-stone-200 rounded-2xl p-6 flex flex-wrap items-center justify-between gap-4 shadow-xs">
+            <div class="space-y-1">
+              <h3 class="font-serif text-xl font-bold text-stone-900">Øv på begrepene (Flervalgsquiz &amp; Koble par)</h3>
+              <p class="text-xs sm:text-sm text-stone-600">Test forståelsen av alle de 22 fagbegrepene i kapittel 5.2 i den interaktive spillarenaen.</p>
             </div>
-            <div id="quiz-container" class="space-y-6"></div>
+            <a href="begreper-mineraler.html" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-nordic-700 hover:bg-nordic-800 text-xs sm:text-sm font-semibold text-white transition-colors shadow-xs">
+              Åpne begrepsspillet →
+            </a>
           </div>
 
           <div class="bg-amber-50/60 border border-amber-200/80 rounded-2xl p-6 sm:p-8 space-y-3">
@@ -492,6 +491,17 @@
               <li class="flex items-start gap-2.5"><span class="text-nordic-600 font-bold">✓</span><span><strong>Havbunnsmineraler</strong> på norsk sokkel rommer store mengder kobber og kobolt, men konsesjonsrunden er satt på politisk pause på grunn av miljørisiko og strid om moratorium.</span></li>
               <li class="flex items-start gap-2.5"><span class="text-nordic-600 font-bold">✓</span><span><strong>Dalane</strong> i Rogaland har store forekomster av fosfat (matsikkerhet), titan og vanadium (energilagring).</span></li>
             </ul>
+          </div>
+
+          <div class="no-print bg-nordic-50/80 border border-nordic-200 rounded-2xl p-5 flex flex-wrap items-center justify-between gap-4">
+            <div class="space-y-1">
+              <p class="text-xs font-bold uppercase tracking-wider text-nordic-800">Interaktiv begrepstrening</p>
+              <p class="font-serif text-lg font-bold text-stone-900">Øv på begrepene i kapittel 5.2</p>
+              <p class="text-xs sm:text-sm text-stone-600">Test deg selv med «Koble par (6 og 6)» eller «Flervalgsquiz» med valgfri retning og poengoversikt.</p>
+            </div>
+            <a href="begreper-mineraler.html" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-nordic-700 hover:bg-nordic-800 text-xs sm:text-sm font-semibold text-white transition-colors shadow-xs">
+              Start begrepsspillet →
+            </a>
           </div>
 
           <div>
@@ -589,6 +599,58 @@
       'geopolitikk': {
         title: 'Geopolitikk',
         definition: 'Samspillet mellom geografi, naturressurser og internasjonal politisk makt – for eksempel hvordan kontroll over mineraler gir strategisk innflytelse.'
+      },
+      'crma': {
+        title: 'Critical Raw Materials Act (CRMA)',
+        definition: 'EUs råvarelov fra 2024 som skal sikre europeisk selvforsyning og bryte avhengigheten av enkeltland som Kina for kritiske mineraler.'
+      },
+      'fensfeltet': {
+        title: 'Fensfeltet',
+        definition: 'Geologisk kompleks i Nome kommune i Telemark med Europas største forekomst av sjeldne jordarter (anslått til 15,9 mill. tonn antatte REE-ressurser).'
+      },
+      'neodym-praseodym': {
+        title: 'Neodym og praseodym',
+        definition: 'To av de viktigste sjeldne jordartene på Fensfeltet, uunnværlige i sterke permanentmagneter for elbilmotorer og vindturbiner.'
+      },
+      'permanentmagnet': {
+        title: 'Permanentmagnet',
+        definition: 'Svært kraftig magnet (ofte laget med neodym og praseodym) som brukes i elektriske motorer og generatorer i elbiler og vindturbiner.'
+      },
+      'thorium': {
+        title: 'Thorium',
+        definition: 'Svakt radioaktivt grunnstoff som finnes naturlig sammen med sjeldne jordarter på Fensfeltet og krever streng håndtering av gruveavfall.'
+      },
+      'havbunnsmineraler': {
+        title: 'Havbunnsmineraler',
+        definition: 'Metallrike forekomster på dyphavsbunnen (som manganskorper og sulfider med kobber og kobolt) på norsk sokkel.'
+      },
+      'dyphavsokosystem': {
+        title: 'Dyphavsøkosystem',
+        definition: 'Særegne og sårbare økosystemer på store havdyp med svært langsom vekst, der kunnskapen om konsekvenser av gruvedrift er begrenset.'
+      },
+      'dalane': {
+        title: 'Dalane (Rogaland)',
+        definition: 'Geologisk provins i Rogaland med svært store forekomster av fosfat, titan og vanadium (bl.a. Bjerkreim–Sokndal).'
+      },
+      'titan': {
+        title: 'Titan',
+        definition: 'Lett og sterkt metall som utvinnes i Dalane og brukes i blant annet luftfart, forsvar, medisin og hvite pigmenter.'
+      },
+      'lfp-batteri': {
+        title: 'LFP-batteri (litium-jern-fosfat)',
+        definition: 'Moderne batteritype som bruker fosfat i stedet for kobolt og nikkel, mye brukt i elbiler og stasjonær energilagring.'
+      },
+      'statlig-omraderegulering': {
+        title: 'Statlig områderegulering',
+        definition: 'Når staten overtar planleggingen av et større areal (slik som på Fensfeltet) for å sikre raskere og samordnet utbygging, noe som kan utfordre lokaldemokratiet.'
+      },
+      'teknologisk-kritikalitet': {
+        title: 'Teknologisk kritikalitet',
+        definition: 'Når et mineral (som sjeldne jordarter) er nødvendig i små mengder for at avansert teknologi som elbiler og vindturbiner skal fungere.'
+      },
+      'eksistensiell-kritikalitet': {
+        title: 'Eksistensiell kritikalitet',
+        definition: 'Når et mineral (som fosfat til kunstgjødsel) er helt uerstattelig for grunnleggende menneskelige behov som global matproduksjon.'
       }
     };
 
@@ -649,89 +711,6 @@
     tooltipClose.addEventListener('click', hideTooltip);
     document.addEventListener('click', (e) => {
       if (!tooltip.contains(e.target) && !e.target.classList.contains('glossary-term')) hideTooltip();
-    });
-
-    const QUIZ_QUESTIONS = [
-      {
-        q: '1. Hvor mye anslår IEA at etterspørselen etter kritiske mineraler vil øke innen 2040 for å nå klimamålene?',
-        options: ['Den vil dobles (2×)', 'Den vil seksdobles (6×)', 'Den vil holde seg stabil', 'Den vil halveres'],
-        correct: 1,
-        feedback: 'Riktig! IEA anslår at etterspørselen etter kritiske mineraler vil seksdobles innen 2040.'
-      },
-      {
-        q: '2. Hvilke sjeldne jordarter på Fensfeltet er spesielt viktige for permanentmagneter i elbiler og vindturbiner?',
-        options: ['Gull og sølv', 'Neodym og praseodym', 'Jern og bly', 'Natrium og kalium'],
-        correct: 1,
-        feedback: 'Riktig! Neodym og praseodym er nøkkelmetaller i permanentmagneter for elbilmotorer og vindturbiner.'
-      },
-      {
-        q: '3. Hvorfor har EU og miljøorganisasjoner bedt om et moratorium på havbunnsmineraler?',
-        options: [
-          'Fordi det ikke finnes metaller på havbunnen',
-          'Fordi det er stor usikkerhet om miljøkonsekvensene for sårbare dyphavsøkosystemer',
-          'Fordi Norge ikke har lov til å forske i Norskehavet',
-          'Fordi kobber ikke trengs til elektrifisering'
-        ],
-        correct: 1,
-        feedback: 'Riktig! Et moratorium er et midlertidig forbud mens man skaffer mer kunnskap om sårbare dyphavsøkosystemer.'
-      },
-      {
-        q: '4. Hvor i verdikjeden ligger den største økonomiske verdiskapingen ifølge materialstrategien?',
-        options: [
-          'Å eksportere ubehandlet råstein rett fra gruven (X)',
-          'Å separere metaller (5X) og produsere ferdige magneter og batterier (20X)',
-          'Å la mineralene ligge urørt uten industri',
-          'Å importere ferdige magneter fra Kina'
-        ],
-        correct: 1,
-        feedback: 'Riktig! Jo lenger ut i verdikjeden Norge bearbeider råvarene, desto større blir verdiskapingen og antall arbeidsplasser.'
-      }
-    ];
-
-    const quizContainer = document.getElementById('quiz-container');
-    const quizScoreEl = document.getElementById('quiz-score');
-    const answeredState = {};
-
-    QUIZ_QUESTIONS.forEach((item, idx) => {
-      const block = document.createElement('div');
-      block.className = 'space-y-2.5';
-      block.innerHTML = `
-        <p class="font-semibold text-stone-900 text-sm sm:text-base">${item.q}</p>
-        <div class="space-y-2">
-          ${item.options.map((opt, optIdx) => `
-            <button type="button" data-opt="${optIdx}" class="quiz-opt w-full text-left px-4 py-2.5 rounded-xl border border-stone-200 bg-stone-50/70 hover:bg-stone-100 text-sm text-stone-800 transition-colors">
-              ${opt}
-            </button>
-          `).join('')}
-        </div>
-        <p class="quiz-feedback hidden text-xs sm:text-sm rounded-lg px-3.5 py-2.5"></p>
-      `;
-      quizContainer.appendChild(block);
-
-      const opts = block.querySelectorAll('.quiz-opt');
-      const feedbackEl = block.querySelector('.quiz-feedback');
-      opts.forEach(btn => {
-        btn.addEventListener('click', () => {
-          const chosen = Number(btn.dataset.opt);
-          const isCorrect = chosen === item.correct;
-          answeredState[idx] = isCorrect;
-          opts.forEach((o, i) => {
-            o.classList.remove('border-nordic-600', 'bg-nordic-50', 'border-red-400', 'bg-red-50', 'font-medium');
-            if (i === item.correct) o.classList.add('border-nordic-600', 'bg-nordic-50', 'font-medium');
-            else if (i === chosen && !isCorrect) o.classList.add('border-red-400', 'bg-red-50');
-          });
-          feedbackEl.classList.remove('hidden', 'bg-nordic-50', 'text-nordic-900', 'bg-red-50', 'text-red-900');
-          if (isCorrect) {
-            feedbackEl.classList.add('bg-nordic-50', 'text-nordic-900');
-            feedbackEl.textContent = item.feedback;
-          } else {
-            feedbackEl.classList.add('bg-red-50', 'text-red-900');
-            feedbackEl.textContent = 'Ikke helt riktig. Se det grønne alternativet over.';
-          }
-          const score = Object.values(answeredState).filter(Boolean).length;
-          quizScoreEl.textContent = `${score} / ${QUIZ_QUESTIONS.length} riktig`;
-        });
-      });
     });
 
     const desktopNavList = document.getElementById('desktop-nav-list');

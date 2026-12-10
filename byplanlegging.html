@@ -401,9 +401,14 @@
             <h2 class="font-serif text-3xl font-bold text-stone-900 mt-1">Test deg selv og reflekter</h2>
           </div>
 
-          <div class="bg-white border border-stone-200 rounded-2xl p-6 sm:p-8 shadow-xs space-y-6">
-            <h3 class="font-serif text-xl font-bold text-stone-900">Kunnskapssjekk</h3>
-            <div id="quiz-container" class="space-y-5"></div>
+          <div class="no-print bg-white border border-stone-200 rounded-2xl p-6 flex flex-wrap items-center justify-between gap-4 shadow-xs">
+            <div class="space-y-1">
+              <h3 class="font-serif text-xl font-bold text-stone-900">Øv på begrepene (Flervalgsquiz &amp; Koble par)</h3>
+              <p class="text-xs sm:text-sm text-stone-600">Test forståelsen av alle de 26 fagbegrepene i kapittel 2.3 i den interaktive spillarenaen.</p>
+            </div>
+            <a href="begreper-byplanlegging.html" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-nordic-700 hover:bg-nordic-800 text-xs sm:text-sm font-semibold text-white transition-colors shadow-xs">
+              Åpne begrepsspillet →
+            </a>
           </div>
 
           <div class="bg-white border border-stone-200 rounded-2xl p-6 sm:p-8 shadow-xs space-y-4">
@@ -434,6 +439,17 @@
               <li class="flex items-start gap-2.5"><span class="text-nordic-600 font-bold">✓</span><span><strong>Norsk styring i dag:</strong> Plan- og bygningsloven (2008) styrer arealbruk gjennom kommuneplan og reguleringsplan, med lovkrav om universell utforming og medvirkning.</span></li>
               <li class="flex items-start gap-2.5"><span class="text-nordic-600 font-bold">✓</span><span><strong>Kompakt by og målkonflikter:</strong> Fortetting kutter utslipp og sparer natur rundt byen, men utfordrer åpne offentlige rom (Tjuvholmen-debatten) og øker faren for overvann uten blågrønn klimatilpasning.</span></li>
             </ul>
+          </div>
+
+          <div class="no-print bg-nordic-50/80 border border-nordic-200 rounded-2xl p-5 flex flex-wrap items-center justify-between gap-4">
+            <div class="space-y-1">
+              <p class="text-xs font-bold uppercase tracking-wider text-nordic-800">Interaktiv begrepstrening</p>
+              <p class="font-serif text-lg font-bold text-stone-900">Øv på begrepene i kapittel 2.3</p>
+              <p class="text-xs sm:text-sm text-stone-600">Test deg selv med «Koble par (6 og 6)» eller «Flervalgsquiz» med valgfri retning og poengoversikt.</p>
+            </div>
+            <a href="begreper-byplanlegging.html" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-nordic-700 hover:bg-nordic-800 text-xs sm:text-sm font-semibold text-white transition-colors shadow-xs">
+              Start begrepsspillet →
+            </a>
           </div>
 
           <div>
@@ -496,7 +512,17 @@
       'fortetting': { title: 'Fortetting', definition: 'Å bygge flere boliger og arbeidsplasser innenfor eksisterende bygrenser gjennom transformasjon, lukefortetting, påbygg eller grønne lommer.' },
       'medvirkning': { title: 'Medvirkning', definition: 'Innbyggeres, naboers og organisasjoners lovfestede rett til å få informasjon og komme med innspill i offentlige planprosesser.' },
       'offentlige-rom': { title: 'Offentlige rom', definition: 'Parker, torg, gater og strender som i utgangspunktet skal være fritt tilgjengelige møteplasser for alle, uten krav om kjøp.' },
-      'overvann': { title: 'Overvann', definition: 'Regn- og smeltevann som renner av på tette flater som asfalt og tak i stedet for å trekke ned i jorda, og som kan skape flom ved styrtregn.' }
+      'overvann': { title: 'Overvann', definition: 'Regn- og smeltevann som renner av på tette flater som asfalt og tak i stedet for å trekke ned i jorda, og som kan skape flom ved styrtregn.' },
+      'selvgrodde-byer': { title: 'Selvgrodde byer', definition: 'Byer som vokser fram organisk uten formell regulering eller overordnet plan, slik man fortsatt ser i mange uformelle bosettinger i det globale sør.' },
+      'forum': { title: 'Forum', definition: 'Det sentrale offentlige torget i en romersk byplan, plassert der hovedgatene cardo og decumanus møttes.' },
+      'akvedukt': { title: 'Akvedukt', definition: 'Rør- eller brokonstruksjon som frakter rent drikkevann inn til byer, utviklet i stor skala i Romerriket.' },
+      'gront-belte': { title: 'Grønt belte', definition: 'Et varig vernet område med jordbruk, skog eller park rundt en by (sentralt i Ebenezer Howards hagebyideal) for å hindre ukontrollert byspredning.' },
+      'athen-charteret': { title: 'Athen-charteret (1933)', definition: 'Internasjonalt manifest for funksjonalistisk byplanlegging, som slo fast streng sonedeling mellom bolig, arbeid, rekreasjon og trafikk.' },
+      'sonedeling': { title: 'Sonedeling', definition: 'Planprinsipp der ulike byfunksjoner som boliger, industri, kontorer og handel skilles fra hverandre i egne områder.' },
+      'transformasjon': { title: 'Transformasjon (brune arealer)', definition: 'Omdanning av gamle industri-, havne- eller jernbaneområder til nye bydeler med bolig, kultur og næring, som Bjørvika i Oslo.' },
+      'eplehagefortetting': { title: 'Eplehage- og lukefortetting', definition: 'Fortetting der nye boliger bygges på ubebygde tomter, parkeringsplasser eller i store villahager i etablerte boligstrøk.' },
+      'blagronn-klimatilpasning': { title: 'Blågrønn klimatilpasning', definition: 'Naturbaserte løsninger i byen som kombinerer vann (blått) og vegetasjon (grønt), som åpne bekker, regnbed og grønne tak for å dempe byflom.' },
+      'jane-jacobs': { title: 'Jane Jacobs (1916–2006)', definition: 'Innflytelsesrik bytenker som kritiserte sonedeling og viste at trygge, levende nabolag trenger blandet bruk, ulike bygninger og aktivitet hele døgnet.' }
     };
     const gg = document.getElementById('glossary-grid');
     Object.values(GLOSSARY).forEach(item => {
@@ -516,68 +542,6 @@
     document.querySelectorAll('.glossary-term').forEach(b => b.addEventListener('click', e => { e.stopPropagation(); showTooltip(b); }));
     document.getElementById('tooltip-close').addEventListener('click', () => tooltip.classList.add('hidden-tooltip'));
     document.addEventListener('click', e => { if (!tooltip.contains(e.target) && !e.target.classList.contains('glossary-term')) tooltip.classList.add('hidden-tooltip'); });
-
-    const QUIZ = [
-      {
-        q: '1. Hvorfor vokste moderne byplanlegging fram på slutten av 1800-tallet?',
-        options: [
-          'For å gjøre plass til privatbiler i middelalderbyene',
-          'Som svar på ekstrem fattigdom, trangboddhet, sykdom og høy dødelighet i de nye industribyene',
-          'Fordi Romerriket krevde at alle europeiske byer skulle bygges som rutenett'
-        ],
-        correct: 1,
-        feedback: 'Riktig! Kartlegginger som Charles Booths studie i Øst-London (1889) viste så alvorlige helse- og levekårsproblemer at myndighetene måtte gripe inn med regulering og infrastruktur.'
-      },
-      {
-        q: '2. Hva kjennetegner Ebenezer Howards hagebyideal (1898)?',
-        options: [
-          'Høyblokker i betong adskilt av brede motorveier',
-          'Planlagte byer med maks ca. 30 000 innbyggere, grønt belte rundt byen og kombinasjon av byens arbeid og landets natur',
-          'Fullstendig fravær av offentlige parker og kollektivtransport'
-        ],
-        correct: 1,
-        feedback: 'Riktig! Hagebyen skulle forene det beste fra by og land – i Norge inspirerte dette blant annet Ullevål hageby og Lille Tøyen hageby.'
-      },
-      {
-        q: '3. Hva er forskjellen på kommuneplanens arealdel og en reguleringsplan i Norge?',
-        options: [
-          'Kommuneplanen gjelder hele kommunen overordnet, mens reguleringsplanen gir detaljerte og bindende regler for et mindre område',
-          'Reguleringsplanen gjelder hele landet, mens kommuneplanen bare gjelder én tomt',
-          'Ingen av dem er juridisk bindende i Norge'
-        ],
-        correct: 0,
-        feedback: 'Riktig! Kommuneplanens arealdel setter de overordnede rammene for hele kommunen, mens reguleringsplaner (område- eller detaljregulering) styrer konkrete utbygginger.'
-      },
-      {
-        q: '4. Hvilken utfordring kan sterk fortetting skape i møte med klimaendringer?',
-        options: [
-          'At byene automatisk får lavere kollektivdekning',
-          'Flere tette flater av asfalt og betong øker faren for overvann og byflom når det blir mer styrtregn',
-          'At ingen kan bruke sykkel eller gå til fots'
-        ],
-        correct: 1,
-        feedback: 'Riktig! Derfor må kompakt byutvikling kombineres med blågrønn klimatilpasning som åpne bekker, regnbed og grønne tak.'
-      }
-    ];
-    const qc = document.getElementById('quiz-container');
-    QUIZ.forEach(item => {
-      const wrap = document.createElement('div'); wrap.className = 'border border-stone-200 rounded-xl p-4 space-y-3 bg-stone-50/70';
-      wrap.innerHTML = `<p class="font-semibold text-sm text-stone-900">${item.q}</p>`;
-      const opts = document.createElement('div'); opts.className = 'space-y-2';
-      const fb = document.createElement('p'); fb.className = 'text-xs hidden pt-1 font-medium';
-      item.options.forEach((opt, i) => {
-        const btn = document.createElement('button'); btn.type = 'button';
-        btn.className = 'w-full text-left px-3.5 py-2 rounded-lg border border-stone-200 bg-white hover:bg-nordic-50 text-xs sm:text-sm text-stone-800 transition-colors';
-        btn.textContent = opt;
-        btn.addEventListener('click', () => {
-          opts.querySelectorAll('button').forEach((b, bi) => { b.disabled = true; if (bi === item.correct) b.classList.add('border-emerald-500', 'bg-emerald-50/70', 'font-semibold'); else if (bi === i) b.classList.add('border-rose-400', 'bg-rose-50/70'); });
-          fb.textContent = i === item.correct ? item.feedback : 'Ikke helt – se det grønne alternativet over.';
-          fb.classList.remove('hidden'); fb.classList.add(i === item.correct ? 'text-emerald-700' : 'text-rose-700');
-        });
-        opts.appendChild(btn);
-      });
-      wrap.appendChild(opts); wrap.appendChild(fb); qc.appendChild(wrap);
-    });
 
     document.getElementById('mobile-nav-list').innerHTML = document.getElementById('desktop-nav-list').innerHTML;
     const md = document.getElementById('mobile-drawer');
