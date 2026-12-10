@@ -384,15 +384,14 @@
             <h2 class="font-serif text-3xl font-bold text-stone-900 mt-1">Test deg selv &amp; diskusjon</h2>
           </div>
 
-          <div class="bg-white border border-stone-200 rounded-2xl p-6 sm:p-8 shadow-xs space-y-6">
-            <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-stone-200">
-              <div>
-                <h3 class="font-serif text-xl font-bold text-stone-900">Flervalgsquiz</h3>
-                <p class="text-xs text-stone-500">Test forståelsen av bærekraft, energi, olje og matforsyning</p>
-              </div>
-              <span id="quiz-score" class="text-xs font-semibold px-3 py-1 rounded-full bg-nordic-50 text-nordic-800 border border-nordic-200">0 / 5 riktig</span>
+          <div class="no-print bg-white border border-stone-200 rounded-2xl p-6 flex flex-wrap items-center justify-between gap-4 shadow-xs">
+            <div class="space-y-1">
+              <h3 class="font-serif text-xl font-bold text-stone-900">Øv på begrepene (Flervalgsquiz &amp; Koble par)</h3>
+              <p class="text-xs sm:text-sm text-stone-600">Test forståelsen av bærekraft, energi, oljedilemmaet og matforsyning i spillarenaen.</p>
             </div>
-            <div id="quiz-container" class="space-y-6"></div>
+            <a href="begreper-naeringsliv-og-baerekraft.html" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-nordic-700 hover:bg-nordic-800 text-xs sm:text-sm font-semibold text-white transition-colors shadow-xs">
+              Åpne begrepsspillet →
+            </a>
           </div>
 
           <div class="bg-stone-100/80 border border-stone-200 rounded-2xl p-6 space-y-4">
@@ -417,6 +416,17 @@
             <p>
               Norges næringsgrunnlag i dag er fortsatt sterkt knyttet til naturressurser som olje, gass, fisk, vannkraft, metaller og kjemikalier. Veien mot et mer bærekraftig samfunn innebærer krevende målkonflikter: mellom oljeinntekter og klimakutt, mellom strømeksport og rimelig industrikraft, mellom ny fornybar energi og urørt natur, og mellom jordvern, oppdrettsmiljø og matproduksjon.
             </p>
+          </div>
+
+          <div class="no-print bg-nordic-50/80 border border-nordic-200 rounded-2xl p-5 flex flex-wrap items-center justify-between gap-4">
+            <div class="space-y-1">
+              <p class="text-xs font-bold uppercase tracking-wider text-nordic-800">Interaktiv begrepstrening</p>
+              <p class="font-serif text-lg font-bold text-stone-900">Øv på begrepene i kapittel 6.3</p>
+              <p class="text-xs sm:text-sm text-stone-600">Test deg selv med «Koble par (6 og 6)» eller «Flervalgsquiz» med valgfri retning og poengoversikt.</p>
+            </div>
+            <a href="begreper-naeringsliv-og-baerekraft.html" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-nordic-700 hover:bg-nordic-800 text-xs sm:text-sm font-semibold text-white transition-colors shadow-xs">
+              Start begrepsspillet →
+            </a>
           </div>
 
           <div id="glossary-list" class="grid sm:grid-cols-2 gap-4"></div>
@@ -462,7 +472,22 @@
       'reservekraft': { title: 'Reservekraft', def: 'Kraftproduksjon som raskt kan skrus på når vind- og solkraft ikke leverer nok strøm – for eksempel norsk regulerbar vannkraft.' },
       'overskuddsstrom': { title: 'Overskuddsstrøm', def: 'Strøm som produseres i perioder med mye sol og vind og lavt forbruk, og som kan eksporteres billig til naboland.' },
       'kjernekraft': { title: 'Kjernekraft', def: 'Kraftproduksjon basert på spalting av uranatomer. Gir svært lave klimagassutslipp og bruker lite areal, men er kostbart og omstridt på grunn av avfall og ulykkesrisiko.' },
-      'jordvern': { title: 'Jordvern', def: 'Tiltak og regler for å hindre at dyrket og dyrkbar matjord bygges ned til boliger, veier eller næringsområder.' }
+      'jordvern': { title: 'Jordvern', def: 'Tiltak og regler for å hindre at dyrket og dyrkbar matjord bygges ned til boliger, veier eller næringsområder.' },
+      'sokkelvirksomhet': { title: 'Sokkelvirksomhet', def: 'Leting og utvinning av olje og gass på den norske kontinentalsokkelen i Nordsjøen, Norskehavet og Barentshavet.' },
+      'regulerbar-vannkraft': { title: 'Regulerbar vannkraft', def: 'Vannkraft med magasiner (dammer) der strømproduksjonen kan skrus raskt opp og ned etter behov, i motsetning til vind- og solkraft.' },
+      'sjokabler': { title: 'Sjøkabler (utenlandskabler)', def: 'Høyspentkabler under havet som knytter det norske strømnettet til Europa (f.eks. Storbritannia og Tyskland) for eksport og import av kraft.' },
+      'vindkraft': { title: 'Vindkraft', def: 'Fornybar energi fra vindturbiner på land eller til havs (havvind). Gir lite klimagassutslipp, men krever store naturarealer og gir variabel produksjon.' },
+      'selvforsyningsgrad': { title: 'Selvforsyningsgrad', def: 'Hvor stor andel av maten et land forbruker som er produsert innenlands.' },
+      'dyrket-mark': { title: 'Dyrket mark', def: 'Areal som brukes eller kan brukes til å dyrke matvekster og fôr. Bare rundt 3 % av Norges landareal er dyrket mark.' },
+      'naeringskjede': { title: 'Næringskjede (energitap)', def: 'Overføring av energi fra planter til planteetere og rovdyr. Rundt 90 % av energien går tapt for hvert ledd, slik at kjøttproduksjon krever mye mer areal enn korn.' },
+      'lakseoppdrett': { title: 'Lakseoppdrett (havbruk)', def: 'Oppdrett av laks i merder langs kysten. Norges nest største eksportnæring etter olje og gass.' },
+      'lakselus': { title: 'Lakselus', def: 'En naturlig parasitt som formerer seg raskt i tette oppdrettsanlegg og kan skade eller drepe villaks og sjøørret.' },
+      'romning': { title: 'Rømming (oppdrettslaks)', def: 'Når oppdrettslaks slipper ut av merdene og blander seg med villaks, noe som svekker villaksens genetiske tilpasning til elvene.' },
+      'gronn-omstilling': { title: 'Grønn omstilling', def: 'Overgangen fra fossil energi og høye utslipp til fornybar energi, elektrifisering og mer bærekraftig produksjon.' },
+      'sirkulaerokonomi': { title: 'Sirkulærøkonomi', def: 'Økonomisk modell der råvarer og produkter brukes lengst mulig, repareres og gjenvinnes i stedet for å kastes.' },
+      'karbonfangst': { title: 'Karbonfangst og -lagring (CCS)', def: 'Teknologi som fanger CO₂ fra industriutslipp (f.eks. sementproduksjon i Brevik) og lagrer den permanent under havbunnen.' },
+      'malkonflikt': { title: 'Målkonflikt', def: 'Når to eller flere viktige hensyn står mot hverandre – for eksempel utbygging av fornybar energi mot vern av urørt natur og reindrift.' },
+      'vernet-vassdrag': { title: 'Vernet vassdrag', def: 'Elver og fosser som Stortinget har fredet mot kraftutbygging for å ta vare på naturmangfold, friluftsliv og landskap.' }
     };
 
     const glossaryListEl = document.getElementById('glossary-list');
@@ -523,93 +548,6 @@
     tooltip.addEventListener('mouseleave', () => { hideTimeout = setTimeout(hideTooltip, 150); });
     document.addEventListener('click', (e) => {
       if (!tooltip.contains(e.target) && !e.target.classList.contains('glossary-term')) hideTooltip();
-    });
-
-    const QUIZ_QUESTIONS = [
-      {
-        q: '1. Hvilken industri i Norge har flest ansatte i dag?',
-        options: ['Oljeindustrien', 'Næringsmiddelindustrien (beskyttet av toll på matvarer)', 'Tekstilindustrien', 'Bilindustrien'],
-        correct: 1,
-        feedback: 'Riktig! Næringsmiddelindustrien sysselsetter flest i norsk industri, hjulpet av tollvernet rundt norsk landbruk.'
-      },
-      {
-        q: '2. Hvorfor kan norsk vannkraft fungere som reservekraft for europeisk vind- og solkraft?',
-        options: [
-          'Fordi vannkraftverk kan skrus raskt av og på ved å lagre eller slippe ut vann',
-          'Fordi det alltid blåser i Norge når det er vindstille i Tyskland',
-          'Fordi Norge bare bruker kjernekraft',
-          'Fordi sjøkabler ikke kan sende strøm til Europa'
-        ],
-        correct: 0,
-        feedback: 'Riktig! Regulerbare vannmagasiner gjør at produksjonen kan tilpasses raskt – i motsetning til kjernekraft.'
-      },
-      {
-        q: '3. Omtrent hvor stor andel av utbyggbare norske vassdrag er allerede bygget ut til vannkraft?',
-        options: ['Rundt 20 %', 'Rundt 40 %', 'Rundt 70 %', '100 %'],
-        correct: 2,
-        feedback: 'Riktig! Rundt 70 % er bygget ut, mens resten er vernet etter harde naturvern- og urfolksstrider.'
-      },
-      {
-        q: '4. Hvorfor tar det opp mot ti ganger så stort areal å produsere kjøtt som å spise kornet direkte?',
-        options: [
-          'Fordi 90 % av energien går tapt for hvert ledd oppover i næringskjeden',
-          'Fordi kyr ikke spiser korn',
-          'Fordi korn ikke vokser i Norge',
-          'Fordi poteter trenger mer vann enn kjøtt'
-        ],
-        correct: 0,
-        feedback: 'Riktig! Bare rundt 10 % av energien blir igjen når korn gjøres om til kjøtt gjennom husdyrhold.'
-      },
-      {
-        q: '5. Hvor stor andel av Norges landareal er dyrket mark (matjord)?',
-        options: ['Rundt 3 %', 'Rundt 18 %', 'Rundt 35 %', 'Rundt 50 %'],
-        correct: 0,
-        feedback: 'Riktig! Bare rundt 3 % av Norges areal er dyrket mark, noe som gjør jordvern til en viktig politisk sak.'
-      }
-    ];
-
-    const quizContainer = document.getElementById('quiz-container');
-    const quizScoreEl = document.getElementById('quiz-score');
-    const answeredState = {};
-
-    QUIZ_QUESTIONS.forEach((item, idx) => {
-      const block = document.createElement('div');
-      block.className = 'space-y-2.5';
-      block.innerHTML = `
-        <p class="font-semibold text-sm text-stone-900">${item.q}</p>
-        <div class="grid gap-2">
-          ${item.options.map((opt, i) => `
-            <button type="button" data-opt="${i}" class="quiz-opt text-left text-xs sm:text-sm px-4 py-2.5 rounded-xl border border-stone-200 hover:border-nordic-600/60 transition-colors text-stone-700">${opt}</button>
-          `).join('')}
-        </div>
-        <p class="quiz-feedback hidden text-xs rounded-lg px-3.5 py-2"></p>
-      `;
-      quizContainer.appendChild(block);
-
-      const opts = block.querySelectorAll('.quiz-opt');
-      const feedbackEl = block.querySelector('.quiz-feedback');
-      opts.forEach(btn => {
-        btn.addEventListener('click', () => {
-          const chosen = Number(btn.dataset.opt);
-          const isCorrect = chosen === item.correct;
-          answeredState[idx] = isCorrect;
-          opts.forEach((o, i) => {
-            o.classList.remove('border-nordic-600', 'bg-nordic-50', 'border-red-400', 'bg-red-50');
-            if (i === item.correct) o.classList.add('border-nordic-600', 'bg-nordic-50', 'font-medium');
-            else if (i === chosen && !isCorrect) o.classList.add('border-red-400', 'bg-red-50');
-          });
-          feedbackEl.classList.remove('hidden', 'bg-nordic-50', 'text-nordic-900', 'bg-red-50', 'text-red-900');
-          if (isCorrect) {
-            feedbackEl.classList.add('bg-nordic-50', 'text-nordic-900');
-            feedbackEl.textContent = item.feedback;
-          } else {
-            feedbackEl.classList.add('bg-red-50', 'text-red-900');
-            feedbackEl.textContent = 'Ikke helt riktig. Se det grønne alternativet over og prøv gjerne å lese avsnittet på nytt.';
-          }
-          const score = Object.values(answeredState).filter(Boolean).length;
-          quizScoreEl.textContent = `${score} / ${QUIZ_QUESTIONS.length} riktig`;
-        });
-      });
     });
 
     const mobileDrawer = document.getElementById('mobile-drawer');
