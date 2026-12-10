@@ -791,15 +791,14 @@
             <h2 class="font-serif text-3xl font-bold text-stone-900 mt-1">Test deg selv &amp; diskusjon</h2>
           </div>
 
-          <div class="bg-white border border-stone-200 rounded-2xl p-6 sm:p-8 shadow-xs space-y-6">
-            <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-stone-200">
-              <div>
-                <h3 class="font-serif text-xl font-bold text-stone-900">Flervalgsquiz</h3>
-                <p class="text-xs text-stone-500">Test forståelsen av hvorfor Norge ble et rikt land</p>
-              </div>
-              <span id="quiz-score" class="text-xs font-semibold px-3 py-1 rounded-full bg-nordic-50 text-nordic-800 border border-nordic-200">0 / 5 riktig</span>
+          <div class="no-print bg-white border border-stone-200 rounded-2xl p-6 flex flex-wrap items-center justify-between gap-4 shadow-xs">
+            <div class="space-y-1">
+              <h3 class="font-serif text-xl font-bold text-stone-900">Øv på begrepene (Flervalgsquiz &amp; Koble par)</h3>
+              <p class="text-xs sm:text-sm text-stone-600">Test forståelsen av alle de 32 fagbegrepene i kapittel 6.1 i den interaktive spillarenaen.</p>
             </div>
-            <div id="quiz-container" class="space-y-6"></div>
+            <a href="begreper-velstand.html" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-nordic-700 hover:bg-nordic-800 text-xs sm:text-sm font-semibold text-white transition-colors shadow-xs">
+              Åpne begrepsspillet →
+            </a>
           </div>
 
           <div class="bg-stone-100/80 border border-stone-200 rounded-2xl p-6 space-y-4">
@@ -970,100 +969,7 @@
       if (!tooltip.contains(e.target) && !e.target.classList.contains('glossary-term')) hideTooltip();
     });
 
-    // 2. Interactive Quiz
-    const QUIZ_QUESTIONS = [
-      {
-        q: '1. Hva er den viktigste forklaringen på forskjellen mellom rike og fattige land?',
-        options: [
-          'At folk i rike land jobber flere timer om dagen',
-          'Arbeidsproduktiviteten – hvor store verdier som skapes per person og time ved hjelp av teknologi',
-          'At rike land alltid har mer olje og mineraler enn fattige land',
-          'At fattige land mangler arbeidskraft'
-        ],
-        correct: 1,
-        feedback: 'Riktig! Arbeidsproduktivitet – kombinasjonen av menneskelige ressurser, maskiner og teknologi – avgjør hvor store verdier som skapes.'
-      },
-      {
-        q: '2. Hva er det motsatte av proteksjonisme?',
-        options: ['Merkantilisme', 'Tollmur', 'Frihandel', 'Eksportindustri'],
-        correct: 2,
-        feedback: 'Riktig! Proteksjonisme beskytter egen industri med toll eller importforbud, mens frihandel fjerner slike hindringer.'
-      },
-      {
-        q: '3. Hvilken industri startet industrialiseringen i Norge på 1840-tallet?',
-        options: ['Aluminiumsindustri', 'Oljeindustri', 'Bomullstekstilindustri', 'Bilindustri'],
-        correct: 2,
-        feedback: 'Riktig! Nydalens Compagnie (1845) og andre bomullsspinnerier i Oslo-området var Norges første moderne industribedrifter.'
-      },
-      {
-        q: '4. Hva gjorde Laugstol Brug i Skien (1885) historisk i norsk sammenheng?',
-        options: [
-          'Det var Norges første oljeraffineri',
-          'Det var det første vannkraftverket i Norge som solgte strøm til private abonnenter',
-          'Det produserte verdens første aluminium',
-          'Det var verdens største hermetikkfabrikk'
-        ],
-        correct: 1,
-        feedback: 'Riktig! Laugstol Brug i Skien startet 1. oktober 1885 med kommersielt strømsalg til abonnenter og slusedrift i Telemarkskanalen.'
-      },
-      {
-        q: '5. Hva menes med «kabeltrusselen» for norsk kraftkrevende industri i Høyanger og på Herøya?',
-        options: [
-          'At sjøkabler til Europa gjør strømmen billigere i Norge',
-          'At strømeksport via nye sjøkabler kan viske ut Norges tidligere strømprisfordel',
-          'At internettkabler bruker for mye strøm',
-          'At aluminiumskabler ruster i saltvann'
-        ],
-        correct: 1,
-        feedback: 'Riktig! Når strøm enkelt kan sendes til Europa med lavt energitap, stiger norske strømpriser nærmere europeisk nivå.'
-      }
-    ];
-
-    const quizContainer = document.getElementById('quiz-container');
-    const quizScoreEl = document.getElementById('quiz-score');
-    const answeredState = {};
-
-    QUIZ_QUESTIONS.forEach((item, idx) => {
-      const block = document.createElement('div');
-      block.className = 'space-y-2.5';
-      block.innerHTML = `
-        <p class="font-semibold text-sm text-stone-900">${item.q}</p>
-        <div class="grid gap-2">
-          ${item.options.map((opt, i) => `
-            <button type="button" data-opt="${i}" class="quiz-opt text-left text-xs sm:text-sm px-4 py-2.5 rounded-xl border border-stone-200 hover:border-nordic-600/60 transition-colors text-stone-700">${opt}</button>
-          `).join('')}
-        </div>
-        <p class="quiz-feedback hidden text-xs rounded-lg px-3.5 py-2"></p>
-      `;
-      quizContainer.appendChild(block);
-
-      const opts = block.querySelectorAll('.quiz-opt');
-      const feedbackEl = block.querySelector('.quiz-feedback');
-      opts.forEach(btn => {
-        btn.addEventListener('click', () => {
-          const chosen = Number(btn.dataset.opt);
-          const isCorrect = chosen === item.correct;
-          answeredState[idx] = isCorrect;
-          opts.forEach((o, i) => {
-            o.classList.remove('border-nordic-600', 'bg-nordic-50', 'border-red-400', 'bg-red-50');
-            if (i === item.correct) o.classList.add('border-nordic-600', 'bg-nordic-50', 'font-medium');
-            else if (i === chosen && !isCorrect) o.classList.add('border-red-400', 'bg-red-50');
-          });
-          feedbackEl.classList.remove('hidden', 'bg-nordic-50', 'text-nordic-900', 'bg-red-50', 'text-red-900');
-          if (isCorrect) {
-            feedbackEl.classList.add('bg-nordic-50', 'text-nordic-900');
-            feedbackEl.textContent = item.feedback;
-          } else {
-            feedbackEl.classList.add('bg-red-50', 'text-red-900');
-            feedbackEl.textContent = 'Ikke helt riktig. Se det grønne alternativet over og prøv gjerne å lese avsnittet på nytt.';
-          }
-          const score = Object.values(answeredState).filter(Boolean).length;
-          quizScoreEl.textContent = `${score} / ${QUIZ_QUESTIONS.length} riktig`;
-        });
-      });
-    });
-
-    // 3. Mobile drawer & Dark mode
+    // 2. Mobile drawer & Dark mode
     const mobileDrawer = document.getElementById('mobile-drawer');
     const openDrawer = () => mobileDrawer.classList.remove('hidden');
     const closeDrawer = () => mobileDrawer.classList.add('hidden');
