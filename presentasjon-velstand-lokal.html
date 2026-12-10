@@ -1,0 +1,1333 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Slik ble Norge – og Telemark – rikt | Presentasjon (Kap. 6.1)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-viewport: #111827;
+      --bg-slide: #f8fafc;
+      --bg-card: #ffffff;
+      --bg-muted: #f1f5f9;
+      --text-main: #0f172a;
+      --text-body: #334155;
+      --text-muted: #475569;
+      --accent: #0c4a6e;
+      --accent-mid: #0284c7;
+      --accent-soft: #e0f2fe;
+      --amber-soft: #fef3c7;
+      --amber-text: #92400e;
+      --border: #e2e8f0;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg-viewport);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, .display {
+      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+      letter-spacing: -0.02em;
+    }
+
+    /* Top control bar */
+    .toolbar {
+      width: 100%;
+      max-width: 1180px;
+      padding: 10px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      color: #e2e8f0;
+      font-size: 13px;
+    }
+
+    .toolbar-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .toolbar a {
+      color: #7dd3fc;
+      text-decoration: none;
+      font-weight: 500;
+    }
+    .toolbar a:hover {
+      text-decoration: underline;
+    }
+
+    .toolbar-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn {
+      background: #1e293b;
+      color: #f8fafc;
+      border: 1px solid #334155;
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+    .btn:hover:not(:disabled) {
+      background: #334155;
+    }
+    .btn:disabled {
+      opacity: 0.4;
+      cursor: default;
+    }
+    .btn-primary {
+      background: var(--accent-mid);
+      border-color: #0369a1;
+    }
+    .btn-primary:hover {
+      background: #0369a1;
+    }
+
+    .slide-counter {
+      font-variant-numeric: tabular-nums;
+      min-width: 56px;
+      text-align: center;
+      color: #cbd5e1;
+      font-weight: 600;
+    }
+
+    /* Stage */
+    .stage {
+      width: 100%;
+      max-width: 1180px;
+      padding: 0 20px 14px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .slide {
+      display: none;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: var(--bg-slide);
+      border-radius: 16px;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.45);
+      padding: 28px 42px 20px;
+      position: relative;
+      overflow: hidden;
+      grid-template-rows: auto minmax(0, 1fr) auto;
+      gap: 14px;
+    }
+
+    .slide.active {
+      display: grid;
+    }
+
+    .slide.slide-title-hero {
+      grid-template-rows: minmax(0, 1fr) auto;
+      background: linear-gradient(135deg, #082f49 0%, #0f172a 100%);
+      color: #ffffff;
+    }
+
+    /* Subtle atmospheric background image layer */
+    .slide-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.085;
+      filter: grayscale(35%) contrast(1.05);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .slide.slide-title-hero .slide-bg {
+      opacity: 0.22;
+      filter: grayscale(20%) contrast(1.08);
+    }
+
+    .slide-bg-wash {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(248, 250, 252, 0.86) 0%, rgba(248, 250, 252, 0.72) 100%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .slide.slide-title-hero .slide-bg-wash {
+      background: linear-gradient(135deg, rgba(12, 74, 110, 0.78) 0%, rgba(15, 23, 42, 0.88) 100%);
+    }
+
+    .slide-header,
+    .slide-body,
+    .slide-footer {
+      position: relative;
+      z-index: 1;
+    }
+
+    .slide-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .kicker {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+
+    .kicker-amber {
+      color: var(--amber-text);
+      background: var(--amber-soft);
+    }
+
+    .slide-title {
+      font-size: clamp(22px, 2.2vw, 31px);
+      line-height: 1.16;
+      color: var(--text-main);
+      font-weight: 800;
+    }
+
+    .slide-subtitle {
+      font-size: clamp(13px, 1.15vw, 15.5px);
+      color: var(--text-muted);
+      margin-top: 4px;
+      line-height: 1.4;
+    }
+
+    .slide-body {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      min-height: 0;
+    }
+
+    .slide-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11px;
+      color: #64748b;
+      border-top: 1px solid var(--border);
+      padding-top: 8px;
+    }
+
+    /* Layout helpers */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      align-items: stretch;
+      min-height: 0;
+    }
+
+    .grid-2.stretch {
+      flex: 1;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      align-items: stretch;
+      min-height: 0;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      align-items: stretch;
+      min-height: 0;
+    }
+
+    .grid-asymmetric {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 22px;
+      align-items: stretch;
+      min-height: 0;
+      flex: 1;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(4px);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 15px 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      gap: 8px;
+      min-height: 0;
+    }
+
+    .card-muted {
+      background: rgba(241, 245, 249, 0.92);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 13px 18px;
+    }
+
+    .card h3 {
+      font-size: 17px;
+      margin-bottom: 2px;
+      line-height: 1.25;
+      color: var(--text-main);
+      font-weight: 700;
+    }
+
+    .card p, .card li, .card-muted p {
+      font-size: 13px;
+      line-height: 1.45;
+      color: var(--text-body);
+    }
+
+    /* High-contrast dark card rules placed AFTER .card rules */
+    .card.card-dark,
+    .card-dark {
+      background: #0c4a6e;
+      color: #ffffff;
+      border-color: #082f49;
+    }
+
+    .card.card-dark h3,
+    .card-dark h3 {
+      color: #ffffff;
+    }
+
+    .card.card-dark p,
+    .card.card-dark li,
+    .card-dark p,
+    .card-dark li {
+      color: #f0f9ff;
+    }
+
+    .card.card-dark strong,
+    .card-dark strong {
+      color: #ffffff;
+    }
+
+    .quote-box {
+      background: #0c4a6e;
+      color: #ffffff;
+      border-radius: 12px;
+      padding: 12px 18px;
+      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+      font-weight: 600;
+      font-size: 15px;
+      line-height: 1.38;
+      flex-shrink: 0;
+    }
+
+    .photo-frame {
+      background: #f1f5f9;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      min-height: 170px;
+    }
+
+    .card-dark .photo-frame {
+      background: #082f49;
+    }
+
+    .photo-frame img {
+      width: 100%;
+      flex: 1;
+      min-height: 0;
+      object-fit: cover;
+      object-position: center 30%;
+      display: block;
+    }
+
+    .photo-caption {
+      font-size: 11px;
+      color: #475569;
+      padding: 6px 10px;
+      background: #ffffff;
+      border-top: 1px solid var(--border);
+      flex-shrink: 0;
+      line-height: 1.3;
+    }
+
+    .step-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 12px;
+      margin-bottom: 4px;
+    }
+
+    .flow-row {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr auto 1fr;
+      gap: 10px;
+      align-items: stretch;
+    }
+
+    .flow-arrow {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--accent-mid);
+    }
+
+    ul.clean {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    ul.clean li {
+      padding-left: 14px;
+      position: relative;
+    }
+    ul.clean li::before {
+      content: "•";
+      position: absolute;
+      left: 0;
+      color: var(--accent-mid);
+      font-weight: 700;
+    }
+    .card.card-dark ul.clean li::before {
+      color: #7dd3fc;
+    }
+
+    /* Title slide special */
+    .slide-title-hero .slide-title {
+      color: #ffffff;
+      font-size: clamp(30px, 3.4vw, 44px);
+    }
+    .slide-title-hero .slide-subtitle {
+      color: #e0f2fe;
+      font-size: clamp(15px, 1.4vw, 18px);
+    }
+    .slide-title-hero .kicker {
+      background: rgba(255, 255, 255, 0.16);
+      color: #e0f2fe;
+    }
+    .slide-title-hero .slide-footer {
+      border-top-color: rgba(255, 255, 255, 0.2);
+      color: #bae6fd;
+    }
+
+    /* Progress dots */
+    .dots {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #334155;
+      border: none;
+      cursor: pointer;
+      padding: 0;
+    }
+    .dot.active {
+      background: #38bdf8;
+      width: 22px;
+      border-radius: 999px;
+    }
+
+    @media (max-width: 960px) {
+      .slide {
+        aspect-ratio: auto;
+        padding: 22px 18px;
+      }
+      .grid-2, .grid-3, .grid-4, .grid-asymmetric, .flow-row {
+        grid-template-columns: 1fr;
+      }
+      .flow-arrow {
+        transform: rotate(90deg);
+      }
+    }
+
+    /* Print / PDF export: 1 slide per landscape 16:9 page */
+    @media print {
+      @page {
+        size: 16in 9in;
+        margin: 0;
+      }
+      body {
+        background: #ffffff;
+        display: block;
+      }
+      .toolbar, .dots {
+        display: none !important;
+      }
+      .stage {
+        max-width: none;
+        padding: 0;
+        display: block;
+      }
+      .slide {
+        display: grid !important;
+        width: 16in;
+        height: 9in;
+        border-radius: 0;
+        box-shadow: none;
+        page-break-after: always;
+        break-after: page;
+        padding: 0.55in 0.75in;
+      }
+      .slide:last-child {
+        page-break-after: auto;
+        break-after: auto;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="toolbar">
+    <div class="toolbar-left">
+      <a href="velstand.html">← Tilbake til Kapittel 6.1</a>
+      <span style="color:#475569;">|</span>
+      <span>Presentasjon: Kraft, teknologi og velstand (Telemark-utgave)</span>
+    </div>
+    <div class="toolbar-controls">
+      <button class="btn" id="prevBtn" type="button">← Forrige</button>
+      <span class="slide-counter" id="counter">1 / 17</span>
+      <button class="btn" id="nextBtn" type="button">Neste →</button>
+      <button class="btn btn-primary" onclick="window.print()" type="button">Lagre som PDF</button>
+    </div>
+  </div>
+
+  <main class="stage">
+
+    <!-- SLIDE 1: TITTEL (med historisk Vemork-bakgrunn!) -->
+    <section class="slide slide-title-hero active">
+      <img class="slide-bg" src="Images/vemork-1935.jpg" alt="" />
+      <div class="slide-bg-wash"></div>
+      <div class="slide-body" style="justify-content: center;">
+        <div class="grid-asymmetric" style="align-items: center;">
+          <div>
+            <span class="kicker">Samfunnsgeografi · Kapittel 6.1 · Lokalt perspektiv</span>
+            <h1 class="slide-title">Slik ble Norge – og Telemark – rikt</h1>
+            <p class="slide-subtitle" style="margin-top: 12px;">
+              En historie om teknologi, høy arbeidsproduktivitet og strategisk bruk av lokale naturressurser – fra Skien og Rjukan til Herøya og Rafnes.
+            </p>
+            <div style="margin-top: 22px; display: flex; flex-wrap: wrap; gap: 8px;">
+              <span style="background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.2); padding: 7px 13px; border-radius: 8px; font-size: 12.5px; color: #f0f9ff;">⚡ Laugstol Brug (1885)</span>
+              <span style="background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.2); padding: 7px 13px; border-radius: 8px; font-size: 12.5px; color: #f0f9ff;">🏭 Vemork / Herøya (1911–1927)</span>
+              <span style="background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.2); padding: 7px 13px; border-radius: 8px; font-size: 12.5px; color: #f0f9ff;">🛢️ Rafnes i Bamble (1977)</span>
+            </div>
+          </div>
+          <div class="photo-frame" style="border-color: rgba(255,255,255,0.25); max-height: 390px;">
+            <img src="Images/velstand-heroya.jpg" alt="Herøya industripark i Porsgrunn ved Frierfjorden" />
+            <div class="photo-caption" style="background: #0f172a; color: #cbd5e1; border-top-color: #1e293b;">
+              Bakgrunn: Vemork i Telemark (1935). Forgrunn: Herøya industripark i Porsgrunn ved Frierfjorden.
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>Nils sin samfunnsgeografi · Hjalmar Johansen vgs, Skien</span>
+        <span>Bruk piltastene (← / →) for å bla · 1 / 17</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 2: HVA ER EGENTLIG ET RIKT LAND? -->
+    <section class="slide">
+      <div class="slide-header">
+        <div>
+          <span class="kicker">1 · Ressurser vs. velstand</span>
+          <h2 class="slide-title">Hva er egentlig et rikt land?</h2>
+          <p class="slide-subtitle">Naturressurser alene skaper ikke velstand – verken i DR Kongo eller i Telemark.</p>
+        </div>
+      </div>
+      <div class="slide-body">
+        <div class="grid-2 stretch">
+          <div class="card">
+            <div>
+              <span class="kicker kicker-amber">Paradokset</span>
+              <h3>Enorme ressurser ≠ automatisk rikdom</h3>
+              <ul class="clean" style="margin-top: 6px;">
+                <li><strong>DR Kongo</strong> har enorme mengder kobolt, kobber og diamanter, men er fortsatt blant verdens fattigste land.</li>
+                <li>Råvarene eksporteres ofte ubearbeidet uten lokal videreforedling, teknologiutvikling og bred utdanning.</li>
+              </ul>
+            </div>
+            <div class="photo-frame" style="margin-top: 4px;">
+              <img src="Images/kongo-gruve.jpg" alt="Dagbruddsgruve i Kolwezi, DR Kongo" style="object-position: center;" />
+              <div class="photo-caption">Kolwezi i DR Kongo: Store mineralressurser gir ikke automatisk høy levestandard. Foto: Wikimedia Commons.</div>
+            </div>
+          </div>
+          <div class="card card-dark">
+            <div>
+              <span class="kicker" style="background: rgba(255,255,255,0.16); color: #e0f2fe;">Norge &amp; Telemark</span>
+              <h3>Rike før oljen</h3>
+              <ul class="clean" style="margin-top: 6px;">
+                <li>Norge var allerede blant verdens rikeste land <strong>før</strong> oljeproduksjonen startet på 1970-tallet.</li>
+                <li>Telemark hadde skog og fossefall i tusenvis av år, men velstanden kom først da ressursene møtte <strong>teknologi, kunnskap og politikk</strong>.</li>
+              </ul>
+            </div>
+            <div class="photo-frame" style="margin-top: 4px; border-color: rgba(255,255,255,0.2);">
+              <img src="Images/velstand-skien-sluse.jpg" alt="Skien sluse i Telemarkskanalen" style="object-position: center;" />
+              <div class="photo-caption" style="background: #082f49; color: #e0f2fe; border-top-color: #0369a1;">Skien sluse – allerede i 1885 fikk kanalen elektrisk kraft fra Laugstol Brug.</div>
+            </div>
+          </div>
+        </div>
+        <div class="quote-box">
+          «Velstand handler ikke om hvem som jobber hardest, men om hvordan naturressurser kombineres med teknologi, kunnskap og gode institusjoner.»
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>Kapittel 6.1 · Kraft, teknologi og velstand</span>
+        <span>2 / 17</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 3: ARBEIDSPRODUKTIVITET -->
+    <section class="slide">
+      <div class="slide-header">
+        <div>
+          <span class="kicker">2 · Kjernebegrep</span>
+          <h2 class="slide-title">Nøkkelen til rikdom er høy arbeidsproduktivitet</h2>
+          <p class="slide-subtitle">Det handler ikke om hvem som sliter mest, men hvor mye verdier som skapes per arbeidstime.</p>
+        </div>
+      </div>
+      <div class="slide-body">
+        <div class="grid-2 stretch">
+          <div class="card">
+            <div>
+              <span class="kicker kicker-amber">Enkle redskaper</span>
+              <h3>Tungt arbeid, lav produktivitet</h3>
+              <ul class="clean" style="margin-top: 6px;">
+                <li>Arbeidet gjøres med muskelkraft og enkle håndredskaper, som på et jorde i <strong>Sierra Leone</strong>.</li>
+                <li>Gir ofte bare nok mat til eget bruk eller et lite overskudd – selv med lange arbeidsdager.</li>
+              </ul>
+            </div>
+            <div class="photo-frame" style="margin-top: 4px;">
+              <img src="Images/sierra_leone_jordbruk.jpg" alt="Jordbruk med enkle håndredskaper i Sierra Leone" style="object-position: center 20%;" />
+              <div class="photo-caption">Sierra Leone: Høy arbeidsinnsats, men liten produksjon per arbeider. Foto: Wikimedia Commons.</div>
+            </div>
+          </div>
+          <div class="card">
+            <div>
+              <span class="kicker">Moderne teknologi</span>
+              <h3>Maskiner + energi = høy produktivitet</h3>
+              <ul class="clean" style="margin-top: 6px;">
+                <li>En norsk bonde med <strong>traktor og bred slåmaskin</strong> høster enorme arealer på kort tid.</li>
+                <li>Høy <strong>arbeidsproduktivitet</strong> skaper overskudd som gir grunnlag for høye lønninger og velferd.</li>
+              </ul>
+            </div>
+            <div class="photo-frame" style="margin-top: 4px;">
+              <img src="Images/traktor_bred_slamaskin.jpg" alt="Moderne norsk traktor med bred slåmaskin" style="object-position: center;" />
+              <div class="photo-caption">Norge: Én person med maskinkraft gjør jobben til titalls håndarbeidere. Foto: Wikimedia Commons.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>Kapittel 6.1 · Kraft, teknologi og velstand</span>
+        <span>3 / 17</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 4: BOMULLSREVOLUSJONEN I STORBRITANNIA -->
+    <section class="slide">
+      <img class="slide-bg" src="Images/velstand-uk-mill.jpg" alt="" />
+      <div class="slide-bg-wash"></div>
+      <div class="slide-header">
+        <div>
+          <span class="kicker">3 · Historisk bakteppe</span>
+          <h2 class="slide-title">Revolusjonen starter med bomull i Storbritannia</h2>
+          <p class="slide-subtitle">Hvordan Storbritannia tok over verdensmarkedet gjennom statlig beskyttelse og teknologisk sprang.</p>
+        </div>
+      </div>
+      <div class="slide-body">
+        <div class="grid-4">
+          <div class="card">
+            <div class="step-badge">1</div>
+            <h3>Status Quo (India)</h3>
+            <p>På 1700-tallet dominerte India verdensproduksjonen av bomullstøy med dyktige håndverkere og lave priser.</p>
+          </div>
+          <div class="card">
+            <div class="step-badge">2</div>
+            <h3>Proteksjonisme</h3>
+            <p>Storbritannia la høy toll og importforbud mot ferdige indiske stoffer for å skjerme sin egen unge tekstilindustri.</p>
+          </div>
+          <div class="card">
+            <div class="step-badge">3</div>
+            <h3>Innovasjon</h3>
+            <p>Oppfinnelser som <em>Spinning Jenny</em>, vannhjul og dampmaskiner gjorde tekstilproduksjonen titalls ganger raskere.</p>
+          </div>
+          <div class="card card-dark">
+            <div class="step-badge" style="background:#38bdf8; color:#082f49;">4</div>
+            <h3>Global dominans</h3>
+            <p>Britiske fabrikker produserte så billig at de utkonkurrerte håndverkere verden over – og ble «verdens verksted».</p>
+          </div>
+        </div>
+        <div class="card-muted" style="display: grid; grid-template-columns: 1.5fr 1fr; gap: 18px; align-items: center;">
+          <div>
+            <p style="font-size: 13.5px; color: var(--text-main);">
+              <strong>Koblingen til Norge og Telemark:</strong><br />
+              Da Storbritannia bygget fabrikker, byer og kullgruver, trengte de enorme mengder <strong>trelast</strong>. Det ga kraftig vekst i norsk tømmereksport – ikke minst ned <strong>Telemarksvassdraget til Skien</strong>.
+            </p>
+          </div>
+          <div class="photo-frame" style="max-height: 115px;">
+            <img src="Images/velstand-uk-mill.jpg" alt="Britisk tekstilfabrikk fra den industrielle revolusjon" />
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>Kapittel 6.1 · Kraft, teknologi og velstand</span>
+        <span>4 / 17</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 5: TEKNOLOGI SOM STATSHEMMELIGHET -->
+    <section class="slide">
+      <img class="slide-bg" src="Images/velstand-nydalen.jpg" alt="" />
+      <div class="slide-bg-wash"></div>
+      <div class="slide-header">
+        <div>
+          <span class="kicker">4 · Teknologispredning</span>
+          <h2 class="slide-title">Teknologi var en statshemmelighet som måtte beskyttes</h2>
+          <p class="slide-subtitle">Storbritannia prøvde å holde maskinene for seg selv – men kunnskap fant alltid veier ut i Europa.</p>
+        </div>
+      </div>
+      <div class="slide-body">
+        <div class="photo-frame" style="flex: 1; min-height: 215px; background: #faf8f5;">
+          <img src="Images/teknologi-statshemmelighet.jpg" alt="Illustrasjon av teknologispredning fra Storbritannia via Belgia (1798) til Norge (1843)" style="object-fit: contain; object-position: center;" />
+        </div>
+        <div class="grid-3">
+          <div class="card" style="padding: 11px 14px;">
+            <h3 style="font-size: 14.5px;">🔒 1700-tallet: Eksportforbud</h3>
+            <p style="font-size: 12.5px;">Ulovlig å eksportere tekstilmaskiner og tegninger ut av Storbritannia; fagarbeidere fikk forbud mot å utvandre.</p>
+          </div>
+          <div class="card" style="padding: 11px 14px;">
+            <h3 style="font-size: 14.5px;">⛵ 1798: Smugling til Belgia</h3>
+            <p style="font-size: 12.5px;">Maskindeler og tegninger ble smuglet over Kanalen (bl.a. av William Cockerill). Belgia ble fastlandets første industriland.</p>
+          </div>
+          <div class="card card-dark" style="padding: 11px 14px;">
+            <h3 style="font-size: 14.5px;">🚢 1843: Åpning til Norge</h3>
+            <p style="font-size: 12.5px;">Da forbudet falt i 1843, kunne norske gründere kjøpe britiske maskiner – og hente eksperter til å bygge opp lokal kompetanse.</p>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>Kapittel 6.1 · Kraft, teknologi og velstand</span>
+        <span>5 / 17</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 6: NORGE OG TELEMARK KOPIERER -->
+    <section class="slide">
+      <div class="slide-header">
+        <div>
+          <span class="kicker">5 · Tidlig norsk industrialisering</span>
+          <h2 class="slide-title">Norge – og Skien – kopierte suksessoppskriften</h2>
+          <p class="slide-subtitle">Britiske maskiner, lokal vannkraft og århundrer med trelasthandel bygget norsk industrikompetanse.</p>
+        </div>
+      </div>
+      <div class="slide-body">
+        <div class="grid-2 stretch">
+          <div class="card">
+            <div>
+              <span class="kicker">Nasjonalt eksempel · Oslo (1845)</span>
+              <h3>Nydalens Compagnie</h3>
+              <ul class="clean" style="margin-top: 6px;">
+                <li><strong>Adam Hiorth</strong> kjøpte britiske spinnemaskiner etter at eksportforbudet falt i 1843.</li>
+                <li>Ansatte den britiske eksperten <strong>Hargreaves Jameson</strong> ved Akerselva; fabrikken vokste til ca. <strong>1 000 ansatte</strong>.</li>
+              </ul>
+            </div>
+            <div class="photo-frame" style="margin-top: 4px;">
+              <img src="Images/velstand-nydalen.jpg" alt="Nydalens Compagnie ved Akerselva" style="object-position: center;" />
+              <div class="photo-caption">Nydalens Compagnie – Norges første storindustri basert på kopiert britisk teknologi.</div>
+            </div>
+          </div>
+          <div class="card card-dark">
+            <div>
+              <span class="kicker" style="background: rgba(255,255,255,0.16); color: #e0f2fe;">Lokalt · Skien &amp; Klosterfossen</span>
+              <h3>Fra tømmerfløting til papirindustri</h3>
+              <ul class="clean" style="margin-top: 6px;">
+                <li>Fra 1600-tallet ble tømmer fløtet ned Telemarksvassdraget til sagbruk ved <strong>Klosterfossen</strong>.</li>
+                <li>På 1870-tallet ble tømmeret videreforedlet til tremasse og papir ved <strong>Laugstol Brug (1873)</strong> og <strong>Union Co.</strong> på Klosterøya – rett ved Hjalmar Johansen vgs!</li>
+              </ul>
+            </div>
+            <div class="photo-frame" style="margin-top: 4px; border-color: rgba(255,255,255,0.2);">
+              <img src="Images/klosterfoss-skien.jpg" alt="Klosterfoss kraftverk og vassdrag i Skien" style="object-position: center;" />
+              <div class="photo-caption" style="background: #082f49; color: #e0f2fe; border-top-color: #0369a1;">Klosterfossen i Skien – vannkraften her drev både sagbruk, papirindustri og kraftverk. Foto: Wikimedia Commons.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>Kapittel 6.1 · Lokalt eksempel: Skien &amp; Klosterfossen</span>
+        <span>6 / 17</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 7: KONSEPT: PROTEKSJONISME (RIKT INNHOLD + BAKGRUNN!) -->
+    <section class="slide">
+      <img class="slide-bg" src="Images/klosterfoss-skien.jpg" alt="" />
+      <div class="slide-bg-wash"></div>
+      <div class="slide-header">
+        <div>
+          <span class="kicker">6 · Økonomisk strategi</span>
+          <h2 class="slide-title">Konsept: Proteksjonisme – Slik bygget man egen industri</h2>
+          <p class="slide-subtitle">Staten brukte tollmurer bevisst for å gi norske «barneindustrier» tid til å vokse seg konkurransedyktige.</p>
+        </div>
+      </div>
+      <div class="slide-body">
+        <div class="grid-2">
+          <div class="card">
+            <span class="kicker kicker-amber">Virkemiddel 1 · Beskyttelse</span>
+            <h3>Høy toll på ferdige varer</h3>
+            <ul class="clean">
+              <li>Gjorde importerte klær, sko, møbler og porselen dyrt for norske kjøpere.</li>
+              <li>Ga unge norske bedrifter et trygt <strong>hjemmemarked</strong> slik at de kunne bygge erfaring og stordriftsfordeler.</li>
+              <li><strong>Lokalt eksempel:</strong> <em>Porsgrunds Porselænsfabrik</em> (1885) og papirproduksjonen på <em>Union</em> i Skien vokste bak tollvern.</li>
+            </ul>
+          </div>
+          <div class="card">
+            <span class="kicker">Virkemiddel 2 · Billige innsatsfaktorer</span>
+            <h3>Lav eller ingen toll på råvarer og maskiner</h3>
+            <ul class="clean">
+              <li>Norge manglet bomull, kull og avanserte tekstilmaskiner selv.</li>
+              <li>Ved å fjerne toll på <strong>maskiner og råvarer</strong> ble det billig å starte og drive fabrikker i Norge.</li>
+              <li><strong>Poenget:</strong> Selve verdiskapingen, lønningene og teknologilæringen skjedde i norske fabrikker.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="card card-dark" style="padding: 15px 20px;">
+          <h3>Resultatet rundt 1960 – og overgangen til frihandel</h3>
+          <p>
+            Rundt <strong>1960</strong> ble de aller fleste industrivarer nordmenn kjøpte – fra sko og tekstiler til papir fra Skien og porselen fra Porsgrunn – produsert i Norge. Først da norsk industri var blitt sterk nok, åpnet Norge gradvis for frihandel gjennom <strong>EFTA (1960)</strong> og senere <strong>EØS (1994)</strong>.
+          </p>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>Kapittel 6.1 · Begrep: Proteksjonisme</span>
+        <span>7 / 17</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 8: FRA KOPIERING TIL TILPASNING -->
+    <section class="slide">
+      <img class="slide-bg" src="Images/velstand-skien-sluse.jpg" alt="" />
+      <div class="slide-bg-wash"></div>
+      <div class="slide-header">
+        <div>
+          <span class="kicker">7 · Norsk egenart</span>
+          <h2 class="slide-title">Fra kopiering til tilpasning: Eksportindustrien vokser frem</h2>
+          <p class="slide-subtitle">Det lille hjemmemarkedet var ikke nok – Norge måtte bruke ny teknologi på sine egne unike ressurser.</p>
+        </div>
+      </div>
+      <div class="slide-body">
+        <div class="flow-row">
+          <div class="card">
+            <span class="kicker">Steg 1 · Råvarer</span>
+            <h3>Unike naturressurser</h3>
+            <p>Fisk langs kysten, enorme skoger i Telemark, bratte fossefall og dype, isfrie fjorder.</p>
+          </div>
+          <div class="flow-arrow">+</div>
+          <div class="card">
+            <span class="kicker">Steg 2 · Teknologi</span>
+            <h3>Tilpasset innovasjon</h3>
+            <p>Konservering, vannturbiner, elektrokjemi og maskinell videreforedling av trevirke.</p>
+          </div>
+          <div class="flow-arrow">=</div>
+          <div class="card card-dark">
+            <span class="kicker" style="background: rgba(255,255,255,0.16); color: #e0f2fe;">Steg 3 · Marked</span>
+            <h3>Verdensledende eksport</h3>
+            <p>Norge solgte høyverdiprodukter globalt – fra papir og kunstgjødsel til sjømat.</p>
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="card-muted">
+            <p style="color: var(--text-main);">
+              <strong>Hvorfor var eksport avgjørende?</strong><br />
+              Med bare ca. 2–3 millioner innbyggere på 1900-tallet var det norske hjemmemarkedet for lite til å bære storindustri alene. Eksport ga stordriftsfordeler og valutainntekter.
+            </p>
+          </div>
+          <div class="card-muted">
+            <p style="color: var(--text-main);">
+              <strong>Telemarkskanalen som eksportåre (1892):</strong><br />
+              Slusene fra Dalen ned til isfri havn i <strong>Skien og Porsgrunn</strong> knyttet innlandets tømmer- og vannkraftressurser direkte til verdenshavene.
+            </p>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>Kapittel 6.1 · Fra hjemmemarked til eksport</span>
+        <span>8 / 17</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 9: CASE 1 – FRA TØMMER I SKIEN TIL SJØMAT -->
+    <section class="slide">
+      <div class="slide-header">
+        <div>
+          <span class="kicker">8 · Case 1: Naturressurser + teknologi</span>
+          <h2 class="slide-title">Fra tørrfisk og Stavanger-brisling til papir fra Skien</h2>
+          <p class="slide-subtitle">Når ny teknologi forvandler råvarer til eksportvarer med mye høyere verdi.</p>
+        </div>
+      </div>
+      <div class="slide-body">
+        <div class="grid-asymmetric">
+          <div style="display: flex; flex-direction: column; gap: 12px;">
+            <div class="card">
+              <h3>🐟 Havet industrialiseres (Stavanger &amp; kysten)</h3>
+              <ul class="clean">
+                <li><strong>1300-tallet:</strong> Tørrfisk utgjorde rundt <strong>80 %</strong> av Norges eksport.</li>
+                <li><strong>Rundt 1900:</strong> Hermetikkteknologi gjorde brisling til «norske sardiner» – i 1912 hadde Stavanger over <strong>4 000 ansatte</strong> i 44 hermetikkfabrikker.</li>
+                <li><strong>I dag:</strong> Fryseteknologi og <strong>lakseoppdrett</strong> står for rundt to tredeler av norsk sjømateksport.</li>
+              </ul>
+            </div>
+            <div class="card card-dark">
+              <h3>🌲 Telemark gjør rått tømmer om til papir</h3>
+              <p>
+                I stedet for bare å eksportere ubearbeidede tømmerstokker, bygget Skien tremasse- og papirfabrikker ved <strong>Klosterfossen (Union Co.)</strong>. Dermed ble både arbeidsplassene og verdiene igjen lokalt i Grenland.
+              </p>
+            </div>
+          </div>
+          <div class="photo-frame" style="max-height: 360px;">
+            <img src="Images/velstand-torrfisk.jpg" alt="Tørrfisk på hjell i Lofoten" />
+            <div class="photo-caption">
+              Tørrfisk i Lofoten – Norges første store eksportvare basert på naturressurser. Foto: Wikimedia Commons (CC BY-SA 2.0).
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>Kapittel 6.1 · Eksportindustri i Norge og Telemark</span>
+        <span>9 / 17</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 10: GRENLANDS ENORME ISPRODUKSJON -->
+    <section class="slide">
+      <div class="slide-header">
+        <div>
+          <span class="kicker">9 · Lokalt eksporteventyr (ca. 1850–1914)</span>
+          <h2 class="slide-title">Da Grenland eksporterte «hvitt gull» – den enorme isproduksjonen</h2>
+          <p class="slide-subtitle">Før kjøleskapet fantes, var Telemark og Grenland blant verdens største eksportører av naturis til Europa.</p>
+        </div>
+      </div>
+      <div class="slide-body">
+        <div class="grid-asymmetric">
+          <div style="display: flex; flex-direction: column; gap: 10px;">
+            <div class="card" style="padding: 13px 16px;">
+              <h3>🧊 Hvor og hvorfor? (Eidangerfjorden, Brevik &amp; Kragerø)</h3>
+              <ul class="clean" style="margin-top: 4px;">
+                <li>Storbritannias voksende byer, bryggerier og fiskeflåte trengte enorme mengder is til nedkjøling av fersk fisk og mat.</li>
+                <li>Fra 1839 og med topp rundt år 1900 hadde <strong>Eidangerfjorden, Brevik, Bamble og Kragerø</strong> titalls isbruk og over 50 ishus langs fjorden.</li>
+              </ul>
+            </div>
+            <div class="card" style="padding: 13px 16px;">
+              <h3>🪚 Isdammer og vinterarbeid</h3>
+              <p>Bønder og sesongarbeidere demmet opp <strong>isdammer</strong>, måkte snø, saget opptil 50 cm tykke blokker og pakket dem i sagflis i ishus for eksport gjennom hele sommeren.</p>
+            </div>
+            <div class="card card-dark" style="padding: 13px 16px;">
+              <h3>❄️ Hva skjedde med isnæringen?</h3>
+              <p>På 1900-tallet kom <strong>elektriske kjøleskap og kunstis-maskiner</strong>. Eksporten stupte på 1920–30-tallet (siste last fra Grenland på 1960-tallet). Ny teknologi skapte først eventyret – og gjorde det senere overflødig.</p>
+            </div>
+          </div>
+          <div class="photo-frame">
+            <img src="Images/grenland-isdrift-kragero.jpg" alt="Isskjæring med hest og slede på innsjø i Kragerø, Telemark" style="object-position: center;" />
+            <div class="photo-caption">
+              Isskjæring i Kragerø, Telemark (illustrasjon fra 1919). Naturis fra Grenland og Kragerø holdt Londons fiskemarked kaldt. Foto: Wikimedia Commons.
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>Kapittel 6.1 · Lokalt perspektiv: Isdrift i Grenland &amp; Telemark</span>
+        <span>10 / 17</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 11: VANNKRAFT – VERDENSHISTORIE I SKIEN -->
+    <section class="slide">
+      <div class="slide-header">
+        <div>
+          <span class="kicker">9 · Norges ultimate fortrinn</span>
+          <h2 class="slide-title">Kraften i fallende vann – verdenshistorie i Skien (1885)</h2>
+          <p class="slide-subtitle">Nedbørrike fjell, bratte fossefall og dyktige ingeniører ga Norge verdens billigste rene energi.</p>
+        </div>
+      </div>
+      <div class="slide-body">
+        <div class="grid-asymmetric">
+          <div style="display: flex; flex-direction: column; gap: 12px;">
+            <div class="card card-dark">
+              <span class="kicker" style="background: rgba(255,255,255,0.16); color: #e0f2fe;">1. oktober 1885 · Skien</span>
+              <h3>Laugstol Brug startet Norges første kraftsalg</h3>
+              <p>
+                Ved Bryggevannet/Hjellevannet – bare et steinkast fra <strong>Hjalmar Johansen vgs</strong> – startet Laugstol Brug Norges første kommersielle elektrisitetsverk med strøm til private abonnenter og slusedrift i Telemarkskanalen.
+              </p>
+            </div>
+            <div class="card">
+              <h3>Hvorfor ble industrien lagt til bygd og fjord?</h3>
+              <p>
+                Tidlig teknologi tapte mye strøm over lange kraftlinjer. Derfor måtte nye fabrikker bygges rett ved fossefallene og ved isfrie fjorder – som i <strong>Telemark</strong> og på Vestlandet.
+              </p>
+            </div>
+          </div>
+          <div class="photo-frame" style="max-height: 360px;">
+            <img src="Images/skien-hjellevannet.jpg" alt="Hjellevannet i Skien" />
+            <div class="photo-caption">
+              Hjellevannet i Skien – i dette vassdraget startet det kommersielle strømeventyret i Norge i 1885.
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>Kapittel 6.1 · Lokalt gjennombrudd: Laugstol Brug i Skien</span>
+        <span>11 / 17</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 11: CASE 2 – TELEMARKS INDUSTRIAKSE (MED GRENLAND-ILLUSTRASJON!) -->
+    <section class="slide">
+      <div class="slide-header">
+        <div>
+          <span class="kicker">10 · Case 2: Fra fossefall til verdensmarked</span>
+          <h2 class="slide-title">Industriutviklingen i Telemark og Grenland (1885–i dag)</h2>
+          <p class="slide-subtitle">Hvordan vannkraft, dype fjorder og ny teknologi bygget en av Norges viktigste industriklynger.</p>
+        </div>
+      </div>
+      <div class="slide-body">
+        <div class="photo-frame" style="flex: 1; min-height: 215px; background: #faf8f5;">
+          <img src="Images/grenland-industri-utvikling.jpg" alt="Illustrasjon av industriutviklingen i Grenland og Telemark fra Skien 1885 og Rjukan 1911 til Herøya 1927, Rafnes 1977 og grønn omstilling i dag" style="object-fit: contain; object-position: center;" />
+        </div>
+        <div class="grid-3">
+          <div class="card" style="padding: 11px 14px;">
+            <h3 style="font-size: 14.5px;">⚡ 1885–1911: Skien &amp; Rjukan</h3>
+            <p style="font-size: 12.5px;">Laugstol Brug (1885) ga første kommersielle strøm. I 1905–1911 skapte Sam Eyde og Kristian Birkeland <strong>Norsk Hydro</strong> og verdens største vannkraftverk på <strong>Vemork</strong>.</p>
+          </div>
+          <div class="card" style="padding: 11px 14px;">
+            <h3 style="font-size: 14.5px;">🏭 1927: Herøya i Porsgrunn</h3>
+            <p style="font-size: 12.5px;">Hydro flyttet produksjonen til isfri havn ved Frierfjorden. På 1960-tallet jobbet over <strong>6 500</strong> her; i dag huser parken ca. <strong>90 bedrifter</strong> (Yara, Eramet, Vianode).</p>
+          </div>
+          <div class="card card-dark" style="padding: 11px 14px;">
+            <h3 style="font-size: 14.5px;">🛢️ 1977 → I dag: Rafnes &amp; grønn omstilling</h3>
+            <p style="font-size: 12.5px;">Olje og gass skapte petrokjemi på <strong>Rafnes i Bamble</strong> (rør under fjorden til Herøya). I dag konkurrerer grønn industriomstilling og datasentre om kraften.</p>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>Kapittel 6.1 · Telemark: Fra Skien og Rjukan til Herøya og Rafnes</span>
+        <span>12 / 17</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 12: KONSEPT: HJØRNESTEINSBEDRIFTEN & KRAFTKLEMMA -->
+    <section class="slide">
+      <div class="slide-header">
+        <div>
+          <span class="kicker">11 · Samfunnsbygging &amp; dagens dilemma</span>
+          <h2 class="slide-title">Hjørnesteinsbedriften – og kampen om kraften i Telemark</h2>
+          <p class="slide-subtitle">Når én fabrikk bygger et helt lokalsamfunn – og hva som skjer når strømmen blir knapp.</p>
+        </div>
+      </div>
+      <div class="slide-body">
+        <div class="flow-row">
+          <div class="card">
+            <h3>🏭 Bedrift + kraftverk</h3>
+            <p>Hydro på <strong>Rjukan/Notodden</strong>, <strong>Herøya</strong> i Porsgrunn, <strong>Union</strong> i Skien eller aluminium i <strong>Høyanger</strong>.</p>
+          </div>
+          <div class="flow-arrow">→</div>
+          <div class="card">
+            <h3>🏘️ Bygger lokalsamfunn</h3>
+            <p>Gir arbeidsplasser, skoler, boliger, helsetjenester og idrettslag rundt fabrikken.</p>
+          </div>
+          <div class="flow-arrow">→</div>
+          <div class="card card-dark">
+            <h3>⚡ Dagens kraftklemme</h3>
+            <p>Strømkabler til Europa og enorme <strong>datasentre</strong> (f.eks. Gromstul i Skien) konkurrerer med grønn industriomstilling.</p>
+          </div>
+        </div>
+        <div class="grid-asymmetric" style="align-items: center; flex: 0 0 auto;">
+          <div class="card-muted">
+            <p style="color: var(--text-main);">
+              <strong>Tall fra Telemark i dag (NVE / Statnett):</strong><br />
+              Telemark produserer ca. <strong>13,5 TWh</strong> strøm i året og bruker 5–6,1 TWh. Men nye datasentre og industriprosjekter i kø ber om opptil <strong>2 658 MW (~18,6 TWh/år)</strong> – langt mer enn hele fylkets produksjon! Hvem skal få strømmen?
+            </p>
+          </div>
+          <div class="photo-frame" style="max-height: 135px;">
+            <img src="Images/notodden.jpg" alt="Industrihistorie på Notodden" />
+            <div class="photo-caption">Notodden – UNESCO verdensarv for vannkraft og industri.</div>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>Kapittel 6.1 · Begrep: Hjørnesteinsbedrift &amp; kraftklemma</span>
+        <span>13 / 17</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 14: TRE EKSEMPLER PÅ HJØRNESTEINSBEDRIFTER -->
+    <section class="slide">
+      <div class="slide-header">
+        <div>
+          <span class="kicker">13 · Case: Norske hjørnesteinsbedrifter</span>
+          <h2 class="slide-title">Tre hjørnesteinsbedrifter: Historie og utfordringer i dag</h2>
+          <p class="slide-subtitle">Store industribedrifter bærer hele lokalsamfunn – men møter tøffe krav til kraftpris, nettkapasitet og klimaomstilling.</p>
+        </div>
+      </div>
+      <div class="slide-body">
+        <div class="grid-3">
+          <div class="card" style="padding: 12px 14px;">
+            <div class="photo-frame" style="min-height: 125px; max-height: 145px; flex: 0 0 auto;">
+              <img src="Images/velstand-heroya.jpg" alt="Herøya industripark i Porsgrunn" style="object-position: center;" />
+            </div>
+            <h3 style="font-size: 15.5px;">1. Herøya / Yara (Porsgrunn)</h3>
+            <p style="font-size: 12.5px;"><strong>Historie:</strong> Etablert av Hydro i 1927 ved isfri fjord; over 6 500 ansatte på 1960-tallet. I dag ~90 bedrifter i industriparken.</p>
+            <p style="font-size: 12.5px;"><strong>Utfordring:</strong> Grønn omstilling og kraftmangel – bare Yara trenger 4–5 TWh ren strøm for å bli utslippsfri, i konkurranse med datasentre.</p>
+          </div>
+          <div class="card" style="padding: 12px 14px;">
+            <div class="photo-frame" style="min-height: 125px; max-height: 145px; flex: 0 0 auto;">
+              <img src="Images/hoyanger-aluminium.jpg" alt="Aluminiumsbarrer ved Norsk Aluminium Company i Høyanger" style="object-position: center;" />
+            </div>
+            <h3 style="font-size: 15.5px;">2. Hydro Høyanger (Vestland)</h3>
+            <p style="font-size: 12.5px;"><strong>Historie:</strong> Bygget fra 1915 med kraftverk, fabrikk, skole og legebolig. I dag produserer 156 ansatte ca. 64 000 tonn aluminium/år.</p>
+            <p style="font-size: 12.5px;"><strong>Utfordring:</strong> Sårbare for høye strømpriser («kabeltrusselen») og hard global priskonkurranse på primæraluminium.</p>
+          </div>
+          <div class="card card-dark" style="padding: 12px 14px;">
+            <div class="photo-frame" style="min-height: 125px; max-height: 145px; flex: 0 0 auto; border-color: rgba(255,255,255,0.2);">
+              <img src="Images/boliden-odda.jpg" alt="Boliden Odda sinkverk i Hardanger" style="object-position: center;" />
+            </div>
+            <h3 style="font-size: 15.5px;">3. Boliden Odda (Hardanger)</h3>
+            <p style="font-size: 12.5px;"><strong>Historie:</strong> Startet i 1924 (Det Norske Zinkkompani) på vannkraft fra Tyssefallene; i dag en av Europas største sinkprodusenter.</p>
+            <p style="font-size: 12.5px;"><strong>Utfordring:</strong> Store utvidelser krever enorme mengder ny fornybar kraft, nettilgang og langsiktige kraftavtaler.</p>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>Kapittel 6.1 · Tre hjørnesteinsbedrifter i Norge</span>
+        <span>14 / 17</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 15: HJØRNESTEINSBEDRIFTER SOM FORSVANT / KONKURS -->
+    <section class="slide">
+      <img class="slide-bg" src="Images/klosterfoss-skien.jpg" alt="" />
+      <div class="slide-bg-wash"></div>
+      <div class="slide-header">
+        <div>
+          <span class="kicker">14 · Sårbarhet og omstilling</span>
+          <h2 class="slide-title">Når hjørnesteinsbedriften blir borte: Nedleggelse og omstilling</h2>
+          <p class="slide-subtitle">Hva skjer med et lokalsamfunn når den viktigste fabrikken går konkurs eller legges ned?</p>
+        </div>
+      </div>
+      <div class="slide-body">
+        <div class="grid-3">
+          <div class="card">
+            <span class="kicker kicker-amber">Skien · Nedlagt 2006</span>
+            <h3>Union Co. (Klosterøya)</h3>
+            <ul class="clean">
+              <li><strong>Historie:</strong> Papirfabrikk siden 1873 og Skiens største industrisymbol i over 130 år.</li>
+              <li><strong>Krise:</strong> Nedleggelsen i 2006 kostet ca. <strong>350–380 arbeidsplasser</strong> direkte.</li>
+              <li><strong>Hvordan det gikk:</strong> Tung omstilling, men Klosterøya ble bygget om til kunnskaps-, kultur- og boligbydel (med bl.a. Hjalmar Johansen vgs).</li>
+            </ul>
+          </div>
+          <div class="card">
+            <span class="kicker">Mo i Rana · Avviklet 1988</span>
+            <h3>Norsk Jernverk</h3>
+            <ul class="clean">
+              <li><strong>Historie:</strong> Statlig stålflaggskip fra 1955 som bygget opp hele byen Mo i Rana.</li>
+              <li><strong>Krise:</strong> Stortinget vedtok avvikling av den malmbaserte driften i <strong>1988</strong> etter store underskudd.</li>
+              <li><strong>Hvordan det gikk:</strong> Området ble delt opp til <strong>Mo Industripark</strong> (over 100 bedrifter i dag) + statlig tilflytting (Nasjonalbiblioteket).</li>
+            </ul>
+          </div>
+          <div class="card card-dark">
+            <span class="kicker" style="background: rgba(255,255,255,0.16); color: #e0f2fe;">Kirkenes · Konkurs 2015</span>
+            <h3>Sydvaranger Gruve</h3>
+            <ul class="clean">
+              <li><strong>Historie:</strong> Jernmalmgruve siden 1910, gjenåpnet privat i 2009.</li>
+              <li><strong>Krise:</strong> Gikk <strong>konkurs i november 2015</strong> etter kraftig prisfall på jernmalm (~400 jobber borte).</li>
+              <li><strong>Hvordan det gikk:</strong> Økt arbeidsledighet i lokalsamfunnet; statlige omstillingsmidler og satsing på havn, reiseliv og tjenester.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="card-muted">
+          <p style="color: var(--text-main);">
+            <strong>Viktig geografilærdom:</strong> Ensidige industristeder er sårbare når markeder eller teknologi snur. Steder som klarer å skape <em>flere næringsbein</em> (som Skien og Mo i Rana) klarer omstillingen best.
+          </p>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>Kapittel 6.1 · Nedleggelse, konkurs og regional omstilling</span>
+        <span>15 / 17</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 13: OPPSKRIFTEN -->
+    <section class="slide">
+      <img class="slide-bg" src="Images/velstand-heroya.jpg" alt="" />
+      <div class="slide-bg-wash"></div>
+      <div class="slide-header">
+        <div>
+          <span class="kicker">12 · Oppsummering</span>
+          <h2 class="slide-title">Oppskriften: Slik ble Norge – og Grenland – rikt</h2>
+          <p class="slide-subtitle">Tre pilarer som sammen skapte høy arbeidsproduktivitet, høye lønninger og bred velferd.</p>
+        </div>
+      </div>
+      <div class="slide-body">
+        <div class="photo-frame" style="flex: 1; min-height: 210px; background: #faf8f5;">
+          <img src="Images/oppskriften-velstand.jpg" alt="Illustrasjon av oppskriften på velstand: Teknologi, Politikk og Naturressurser gir Høy velstand" style="object-fit: contain; object-position: center;" />
+        </div>
+        <div class="grid-3">
+          <div class="card" style="padding: 11px 14px;">
+            <h3 style="font-size: 14.5px;">1. Teknologi &amp; Kunnskap</h3>
+            <p style="font-size: 12.5px;">Maskiner fra Storbritannia, ingeniører i Skien (<strong>Laugstol Brug 1885</strong>) og Birkeland–Eydes gjødsel-innovasjon økte produksjonen per arbeider dramatisk.</p>
+          </div>
+          <div class="card" style="padding: 11px 14px;">
+            <h3 style="font-size: 14.5px;">2. Strategisk Politikk</h3>
+            <p style="font-size: 12.5px;">Tollbeskyttelse for unge bedrifter og offentlig eierskap/regulering av vannkraften sikret at verdiene kom lokalsamfunn og fellesskap til gode.</p>
+          </div>
+          <div class="card card-dark" style="padding: 11px 14px;">
+            <h3 style="font-size: 14.5px;">3. Unike Naturressurser</h3>
+            <p style="font-size: 12.5px;">Telemarkstømmer, bratte fossefall, fisk og isfrie fjorder som Frierfjorden ved <strong>Herøya</strong> og <strong>Rafnes</strong> ga et varig konkurransefortrinn.</p>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>Kapittel 6.1 · Den norske velstandsmodellen</span>
+        <span>16 / 17</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 14: VIKTIGE BEGREPER -->
+    <section class="slide">
+      <img class="slide-bg" src="Images/notodden.jpg" alt="" />
+      <div class="slide-bg-wash"></div>
+      <div class="slide-header">
+        <div>
+          <span class="kicker">13 · Begrepsapparat</span>
+          <h2 class="slide-title">Viktige begreper å huske til prøven</h2>
+          <p class="slide-subtitle">Koble hvert fagbegrep til et konkret eksempel fra Norge eller Telemark.</p>
+        </div>
+      </div>
+      <div class="slide-body">
+        <div class="photo-frame" style="flex: 1; min-height: 205px; background: #faf8f5;">
+          <img src="Images/begreper-velstand.jpg" alt="Illustrasjon av tre nøkkelbegreper: Arbeidsproduktivitet, Proteksjonisme og Hjørnesteinsbedrift" style="object-fit: contain; object-position: center;" />
+        </div>
+        <div class="grid-3">
+          <div class="card" style="padding: 11px 14px;">
+            <h3 style="font-size: 14.5px;">Arbeidsproduktivitet</h3>
+            <p style="font-size: 12.5px;">Verdiskaping per arbeidstime. Øker når maskiner og energi hjelper oss (traktor i Norge vs. håndredskap i Sierra Leone).</p>
+          </div>
+          <div class="card" style="padding: 11px 14px;">
+            <h3 style="font-size: 14.5px;">Proteksjonisme</h3>
+            <p style="font-size: 12.5px;">Staten beskytter egen industri med høy toll på ferdigvarer og lav toll på råvarer (norsk industrioppbygging fram mot 1960).</p>
+          </div>
+          <div class="card card-dark" style="padding: 11px 14px;">
+            <h3 style="font-size: 14.5px;">Hjørnesteinsbedrift</h3>
+            <p style="font-size: 12.5px;">Stor bedrift som bærer arbeidsplasser og samfunnsliv på et sted (Norsk Hydro på Rjukan/Herøya eller Union i Skien).</p>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>Kapittel 6.1 · Trykk «Lagre som PDF» øverst hvis du vil ha lysbildene som PDF.</span>
+        <span>17 / 17</span>
+      </div>
+    </section>
+
+  </main>
+
+  <div class="dots" id="dots" aria-label="Lysbildeoversikt"></div>
+
+  <script>
+    (function () {
+      const slides = Array.from(document.querySelectorAll('.slide'));
+      const prevBtn = document.getElementById('prevBtn');
+      const nextBtn = document.getElementById('nextBtn');
+      const counter = document.getElementById('counter');
+      const dotsEl = document.getElementById('dots');
+      let current = 0;
+
+      slides.forEach((_, idx) => {
+        const dot = document.createElement('button');
+        dot.type = 'button';
+        dot.className = 'dot' + (idx === 0 ? ' active' : '');
+        dot.setAttribute('aria-label', `Gå til lysbilde ${idx + 1}`);
+        dot.addEventListener('click', () => showSlide(idx));
+        dotsEl.appendChild(dot);
+      });
+
+      const dots = Array.from(dotsEl.querySelectorAll('.dot'));
+
+      function showSlide(index) {
+        current = Math.max(0, Math.min(index, slides.length - 1));
+        slides.forEach((s, i) => s.classList.toggle('active', i === current));
+        dots.forEach((d, i) => d.classList.toggle('active', i === current));
+        counter.textContent = `${current + 1} / ${slides.length}`;
+        prevBtn.disabled = current === 0;
+        nextBtn.disabled = current === slides.length - 1;
+      }
+
+      prevBtn.addEventListener('click', () => showSlide(current - 1));
+      nextBtn.addEventListener('click', () => showSlide(current + 1));
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowRight' || e.key === ' ') {
+          e.preventDefault();
+          showSlide(current + 1);
+        } else if (e.key === 'ArrowLeft') {
+          e.preventDefault();
+          showSlide(current - 1);
+        } else if (e.key === 'Home') {
+          showSlide(0);
+        } else if (e.key === 'End') {
+          showSlide(slides.length - 1);
+        }
+      });
+
+      const params = new URLSearchParams(window.location.search);
+      const initialSlide = parseInt(params.get('slide'), 10);
+      showSlide(Number.isFinite(initialSlide) ? initialSlide - 1 : 0);
+    })();
+  </script>
+</body>
+</html>
