@@ -169,10 +169,33 @@
     .slide-bg-wash {
       position: absolute;
       inset: 0;
-      background: linear-gradient(180deg, rgba(248, 250, 252, 0.86) 0%, rgba(248, 250, 252, 0.72) 100%);
+      background: linear-gradient(180deg, rgba(248, 250, 252, 0.72) 0%, rgba(241, 245, 249, 0.56) 100%);
       pointer-events: none;
       z-index: 0;
     }
+
+    .slide.theme-sand { background: #f3eee6; border-top: 5px solid #0c4a6e; }
+    .slide.theme-ice  { background: #e8f1f8; border-top: 5px solid #0369a1; }
+    .slide.theme-sage { background: #ebf2ee; border-top: 5px solid #0f766e; }
+    .slide.theme-navy,
+    .slide.theme-dark {
+      background: linear-gradient(135deg, #0b253a 0%, #0f172a 100%);
+      border-top: 5px solid #38bdf8;
+      color: #ffffff;
+    }
+    .slide.theme-navy .slide-title,
+    .slide.theme-dark .slide-title { color: #ffffff; }
+    .slide.theme-navy .slide-subtitle,
+    .slide.theme-dark .slide-subtitle { color: #bae6fd; }
+    .slide.theme-navy .kicker,
+    .slide.theme-dark .kicker { background: rgba(255,255,255,0.16); color: #e0f2fe; }
+    .slide.theme-navy .slide-footer,
+    .slide.theme-dark .slide-footer { color: #bae6fd; border-top-color: rgba(255,255,255,0.2); }
+    .slide.theme-navy .slide-bg-wash,
+    .slide.theme-dark .slide-bg-wash {
+      background: linear-gradient(135deg, rgba(11, 37, 58, 0.78) 0%, rgba(15, 23, 42, 0.86) 100%);
+    }
+    .slide .slide-bg { opacity: 0.18; }
 
     .slide.slide-title-hero .slide-bg-wash {
       background: linear-gradient(135deg, rgba(12, 74, 110, 0.78) 0%, rgba(15, 23, 42, 0.88) 100%);
@@ -576,7 +599,7 @@
     </section>
 
     <!-- SLIDE 2: HVA ER EGENTLIG ET RIKT LAND? -->
-    <section class="slide">
+    <section class="slide theme-ice">
       <div class="slide-header">
         <div>
           <span class="kicker">1 · Ressurser vs. velstand</span>
@@ -626,7 +649,7 @@
     </section>
 
     <!-- SLIDE 3: ARBEIDSPRODUKTIVITET -->
-    <section class="slide">
+    <section class="slide theme-sage">
       <div class="slide-header">
         <div>
           <span class="kicker">2 · Kjernebegrep</span>
@@ -673,7 +696,7 @@
     </section>
 
     <!-- SLIDE 4: BOMULLSREVOLUSJONEN I STORBRITANNIA -->
-    <section class="slide">
+    <section class="slide theme-sand">
       <img class="slide-bg" src="Images/velstand-uk-mill.jpg" alt="" />
       <div class="slide-bg-wash"></div>
       <div class="slide-header">
@@ -725,7 +748,7 @@
     </section>
 
     <!-- SLIDE 5: TEKNOLOGI SOM STATSHEMMELIGHET -->
-    <section class="slide">
+    <section class="slide theme-ice">
       <img class="slide-bg" src="Images/velstand-nydalen.jpg" alt="" />
       <div class="slide-bg-wash"></div>
       <div class="slide-header">
@@ -761,7 +784,7 @@
     </section>
 
     <!-- SLIDE 6: NORGE OG TELEMARK KOPIERER -->
-    <section class="slide">
+    <section class="slide theme-sand">
       <div class="slide-header">
         <div>
           <span class="kicker">5 · Tidlig norsk industrialisering</span>
@@ -808,7 +831,7 @@
     </section>
 
     <!-- SLIDE 7: KONSEPT: PROTEKSJONISME (RIKT INNHOLD + BAKGRUNN!) -->
-    <section class="slide">
+    <section class="slide theme-navy">
       <img class="slide-bg" src="Images/klosterfoss-skien.jpg" alt="" />
       <div class="slide-bg-wash"></div>
       <div class="slide-header">
@@ -853,7 +876,7 @@
     </section>
 
     <!-- SLIDE 8: FRA KOPIERING TIL TILPASNING -->
-    <section class="slide">
+    <section class="slide theme-ice">
       <img class="slide-bg" src="Images/velstand-skien-sluse.jpg" alt="" />
       <div class="slide-bg-wash"></div>
       <div class="slide-header">
@@ -905,7 +928,7 @@
     </section>
 
     <!-- SLIDE 9: CASE 1 – FRA TØMMER I SKIEN TIL SJØMAT -->
-    <section class="slide">
+    <section class="slide theme-sand">
       <div class="slide-header">
         <div>
           <span class="kicker">8 · Case 1: Naturressurser + teknologi</span>
@@ -946,7 +969,7 @@
     </section>
 
     <!-- SLIDE 10: GRENLANDS ENORME ISPRODUKSJON -->
-    <section class="slide">
+    <section class="slide theme-ice">
       <div class="slide-header">
         <div>
           <span class="kicker">9 · Lokalt eksporteventyr (ca. 1850–1914)</span>
@@ -988,7 +1011,7 @@
     </section>
 
     <!-- SLIDE 11: VANNKRAFT – VERDENSHISTORIE I SKIEN -->
-    <section class="slide">
+    <section class="slide theme-dark">
       <div class="slide-header">
         <div>
           <span class="kicker">9 · Norges ultimate fortrinn</span>
@@ -1028,7 +1051,7 @@
     </section>
 
     <!-- SLIDE 12: HADDE VI BYGD UT I DAG? -->
-    <section class="slide">
+    <section class="slide theme-sage">
       <div class="slide-header">
         <div>
           <span class="kicker kicker-amber">11 · Naturinngrep &amp; tidsånd</span>
@@ -1082,7 +1105,7 @@
     </section>
 
     <!-- SLIDE 11: CASE 2 – TELEMARKS INDUSTRIAKSE (MED GRENLAND-ILLUSTRASJON!) -->
-    <section class="slide">
+    <section class="slide theme-sand">
       <div class="slide-header">
         <div>
           <span class="kicker">10 · Case 2: Fra fossefall til verdensmarked</span>
@@ -1116,7 +1139,7 @@
     </section>
 
     <!-- SLIDE 12: KONSEPT: HJØRNESTEINSBEDRIFTEN & KRAFTKLEMMA -->
-    <section class="slide">
+    <section class="slide theme-ice">
       <div class="slide-header">
         <div>
           <span class="kicker">11 · Samfunnsbygging &amp; dagens dilemma</span>
@@ -1161,7 +1184,7 @@
     </section>
 
     <!-- SLIDE 14: TRE EKSEMPLER PÅ HJØRNESTEINSBEDRIFTER -->
-    <section class="slide">
+    <section class="slide theme-sage">
       <div class="slide-header">
         <div>
           <span class="kicker">13 · Case: Norske hjørnesteinsbedrifter</span>
@@ -1204,7 +1227,7 @@
     </section>
 
     <!-- SLIDE 15: HJØRNESTEINSBEDRIFTER SOM FORSVANT / KONKURS -->
-    <section class="slide">
+    <section class="slide theme-sand">
       <img class="slide-bg" src="Images/klosterfoss-skien.jpg" alt="" />
       <div class="slide-bg-wash"></div>
       <div class="slide-header">
@@ -1257,7 +1280,7 @@
     </section>
 
     <!-- SLIDE 17: SVERIGE – RIKE UTEN OLJE -->
-    <section class="slide">
+    <section class="slide theme-navy">
       <div class="slide-header">
         <div>
           <span class="kicker">16 · Nabosammenligning: Sverige</span>
@@ -1301,7 +1324,7 @@
     </section>
 
     <!-- SLIDE 13: OPPSKRIFTEN -->
-    <section class="slide">
+    <section class="slide theme-sand">
       <img class="slide-bg" src="Images/velstand-heroya.jpg" alt="" />
       <div class="slide-bg-wash"></div>
       <div class="slide-header">
@@ -1337,7 +1360,7 @@
     </section>
 
     <!-- SLIDE 14: VIKTIGE BEGREPER -->
-    <section class="slide">
+    <section class="slide theme-ice">
       <img class="slide-bg" src="Images/notodden.jpg" alt="" />
       <div class="slide-bg-wash"></div>
       <div class="slide-header">
